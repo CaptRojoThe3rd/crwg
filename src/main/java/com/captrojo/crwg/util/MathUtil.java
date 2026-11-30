@@ -36,4 +36,18 @@ public abstract class MathUtil
 	{
 		return MathHelper.SIN_TABLE[(θ + 16384) & 65535];
 	}
+
+	public static double lerp_d4_i(double a, double b, int l)
+	{
+		double la = (double) (4 - l);
+		double lb = (double) l;
+		return (a * la + b * lb) / 4.0;
+	}
+
+	public static double lerp_d8_i(double a, double b, int l)
+	{
+		double la = (double) (8 - l);
+		double lb = (double) l;
+		return (a * la + b * lb) / 8.0;
+	}
 }

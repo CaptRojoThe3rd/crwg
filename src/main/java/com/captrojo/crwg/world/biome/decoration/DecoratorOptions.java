@@ -17,9 +17,9 @@ import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType
 
 public class DecoratorOptions
 {
-	public int underwater_sand = 3;
-	public int underwater_gravel = 1;
-	public int underwater_clay = 1;
+	public int underwater_sand = 6;
+	public int underwater_gravel = 2;
+	public int underwater_clay = 2;
 
 	public int boulders = 0;
 	public float boulder_chance = 0.0F;

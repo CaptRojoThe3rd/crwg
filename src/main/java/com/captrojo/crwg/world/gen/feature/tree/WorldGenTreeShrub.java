@@ -3,7 +3,7 @@ package com.captrojo.crwg.world.gen.feature.tree;
 import java.util.Random;
 
 import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
 
 import net.minecraft.block.Block;
@@ -43,7 +43,7 @@ public class WorldGenTreeShrub extends WorldGenerator
 	public boolean generate(final World world, final Random rand, int x, int y, int z)
 	{
 		y = ((WorldCRWG) (Object) world).crwg$getGndHeight(x, z);
-		if (y <= YConst.SEA_LVL_Y) {
+		if (y <= YVals.SEA_LVL_Y) {
 			return false;
 		}
 

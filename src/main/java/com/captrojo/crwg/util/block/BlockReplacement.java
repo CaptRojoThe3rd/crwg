@@ -1,13 +1,18 @@
 package com.captrojo.crwg.util.block;
 
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import net.minecraft.block.Block;
 
 public class BlockReplacement
 {
-	public final BlockState from;
-	public final BlockState to;
+	public final BlockMeta from;
+	public final BlockMeta to;
 
-	public BlockReplacement(BlockState from, BlockState to)
+	public BlockReplacement(Block from, Block to)
+	{
+		this(new BlockMeta(from), new BlockMeta(to));
+	}
+
+	public BlockReplacement(BlockMeta from, BlockMeta to)
 	{
 		this.from = from;
 		this.to = to;

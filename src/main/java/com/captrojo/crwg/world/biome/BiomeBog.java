@@ -16,13 +16,12 @@ public class BiomeBog extends BiomeAbstractSwamp
 		final float temperature,
 		final float rainfall,
 		final int type
-	)
-	{
+	) {
 		super(info, temperature, rainfall);
 
 		if (type == 0) {
-			this.grass_color = 0xaad14f;
-			this.foliage_color = 0xc4d14f;
+			this.grass_color = 0x6a8232;
+			this.foliage_color = 0xa5af44;
 		} else {
 			this.grass_color = 0x93772a;
 			this.foliage_color = 0x93852a;
@@ -30,7 +29,7 @@ public class BiomeBog extends BiomeAbstractSwamp
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
@@ -40,6 +39,8 @@ public class BiomeBog extends BiomeAbstractSwamp
 
 		optns.reeds = 0;
 		optns.pumpkins = 0;
+
+		optns.waterlily_chance = 0.3F;
 	}
 
 	@Override

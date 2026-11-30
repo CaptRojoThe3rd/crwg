@@ -34,7 +34,7 @@ import javax.annotation.Nullable;
 import org.joml.Vector3ic;
 
 import com.captrojo.crwg.main.CRWG;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.ChunkProviderCRWG;
 import com.cardinalstar.cubicchunks.CubicChunks;
 import com.cardinalstar.cubicchunks.api.ICube;
@@ -91,24 +91,24 @@ public class CubicWorldGenerator implements IWorldGenerator
 
 	private Box getRelevantCubesForDeco(int x, int y, int z)
 	{
-		if (y >= YConst.MIN_CHUNK_Y && y <= YConst.MAX_CHUNK_Y) {
-			return new Box(x - 1, YConst.MIN_CHUNK_Y - 1, z - 1, x + 1, YConst.MAX_CHUNK_Y + 1, z + 1);
+		if (y >= YVals.MIN_CHUNK_Y && y <= YVals.MAX_CHUNK_Y) {
+			return new Box(x - 1, YVals.MIN_CHUNK_Y - 1, z - 1, x + 1, YVals.MAX_CHUNK_Y + 1, z + 1);
 		}
 		return new Box(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1);
 	}
 
 	private Box getCubesToPopulate(int x, int y, int z)
 	{
-		if (y >= YConst.MIN_CHUNK_Y && y <= YConst.MAX_CHUNK_Y) {
-			return new Box(x - 1, YConst.MIN_CHUNK_Y, z - 1, x, YConst.MAX_CHUNK_Y, z);
+		if (y >= YVals.MIN_CHUNK_Y && y <= YVals.MAX_CHUNK_Y) {
+			return new Box(x - 1, YVals.MIN_CHUNK_Y, z - 1, x, YVals.MAX_CHUNK_Y, z);
 		}
 		return new Box(x - 1, y - 1, z - 1, x, y, z);
 	}
 
 	private Box getFullyPopulatedCubes(int x, int y, int z)
 	{
-		if (y >= YConst.MIN_CHUNK_Y && y <= YConst.MAX_CHUNK_Y) {
-			return new Box(x, YConst.MIN_CHUNK_Y, z, x, YConst.MAX_CHUNK_Y, z);
+		if (y >= YVals.MIN_CHUNK_Y && y <= YVals.MAX_CHUNK_Y) {
+			return new Box(x, YVals.MIN_CHUNK_Y, z, x, YVals.MAX_CHUNK_Y, z);
 		}
 		return new Box(x, y, z, x, y, z);
 	}
@@ -127,7 +127,7 @@ public class CubicWorldGenerator implements IWorldGenerator
 	{
 		for (int dx = 0; dx <= 1; dx++) {
 			for (int dz = 0; dz <= 1; dz++) {
-				for (int chunk_y = YConst.MIN_CHUNK_Y; chunk_y <= YConst.MAX_CHUNK_Y; chunk_y++) {
+				for (int chunk_y = YVals.MIN_CHUNK_Y; chunk_y <= YVals.MAX_CHUNK_Y; chunk_y++) {
 					loader.getCube(chunk_x + dx, chunk_y, chunk_z + dz, Requirement.GENERATE);
 				}
 			}
@@ -142,13 +142,13 @@ public class CubicWorldGenerator implements IWorldGenerator
 		column.isModified = true;
 
 		try {
-			((ICubicWorldInternal.Server) this.world).fakeWorldHeight(YConst.MAX_Y_LVL + 1);
+			((ICubicWorldInternal.Server) this.world).fakeWorldHeight(YVals.MAX_Y_LVL + 1);
 			this.chunk_gen.populate(this.chunk_gen, chunk_x, chunk_z);
 			this.applyModGenerators(chunk_x, chunk_z, this.world, this.chunk_gen, this.world.getChunkProvider());
 		} catch (Throwable t) {
 			CubicChunks.LOGGER.error("Could not populate column {},{}", chunk_x, chunk_z, t);
 		} finally {
-			((ICubicWorldInternal.Server) this.world).fakeWorldHeight(YConst.MIN_Y_LVL);
+			((ICubicWorldInternal.Server) this.world).fakeWorldHeight(YVals.MIN_Y_LVL);
 		}
 	}
 
@@ -169,10 +169,10 @@ public class CubicWorldGenerator implements IWorldGenerator
 		for (cpw.mods.fml.common.IWorldGenerator generator : generators) {
 			rand.setSeed(chunk_seed);
 			try {
-				((ICubicWorldInternal.Server) world).fakeWorldHeight(YConst.MAX_Y_LVL + 1);
+				((ICubicWorldInternal.Server) world).fakeWorldHeight(YVals.MAX_Y_LVL + 1);
 				generator.generate(rand, x, z, world, chunk_gen, chunk_prov);
 			} finally {
-				((ICubicWorldInternal.Server) world).fakeWorldHeight(YConst.MIN_Y_LVL);
+				((ICubicWorldInternal.Server) world).fakeWorldHeight(YVals.MIN_Y_LVL);
 			}
 		}
 	}
@@ -186,7 +186,7 @@ public class CubicWorldGenerator implements IWorldGenerator
 			List<Cube> gen_cubes = new ArrayList<>();
 			List<Chunk> gen_chunks = new ArrayList<>();
 
-			if (chunk_y < YConst.MIN_CHUNK_Y || chunk_y > YConst.MAX_CHUNK_Y) {
+			if (chunk_y < YVals.MIN_CHUNK_Y || chunk_y > YVals.MAX_CHUNK_Y) {
 				Cube cube = new Cube(chunk, chunk_y, EMPTY_CUBE);
 				return new GenerationResult<>(cube, gen_chunks, gen_cubes);
 			}
@@ -196,9 +196,9 @@ public class CubicWorldGenerator implements IWorldGenerator
 				gen_chunks.add(chunk);
 
 				ExtendedBlockStorage[] aebs = chunk.getBlockStorageArray();
-				for (int ebs_idx = 0; ebs_idx < YConst.SUBCHUNK_COUNT; ebs_idx++) {
+				for (int ebs_idx = 0; ebs_idx < YVals.SUBCHUNK_COUNT; ebs_idx++) {
 					ExtendedBlockStorage ebs = aebs[ebs_idx];
-					Cube cube = new Cube(chunk, ebs_idx - YConst.NEG_CHUNK_Y_OFFS, ebs);
+					Cube cube = new Cube(chunk, ebs_idx - YVals.NEG_CHUNK_Y_OFFS, ebs);
 					gen_cubes.add(cube);
 				}
 
@@ -207,7 +207,7 @@ public class CubicWorldGenerator implements IWorldGenerator
 			}
 
 			Cube cube = null;
-			for (int i = 0; i < YConst.SUBCHUNK_COUNT; i++) {
+			for (int i = 0; i < YVals.SUBCHUNK_COUNT; i++) {
 				Cube c = gen_cubes.get(i);
 				if (c.getY() == chunk_y) {
 					cube = c;
@@ -231,9 +231,9 @@ public class CubicWorldGenerator implements IWorldGenerator
 			List<Cube> gen_cubes = new ArrayList<>();
 
 			ExtendedBlockStorage[] aebs = chunk.getBlockStorageArray();
-			for (int ebs_idx = 0; ebs_idx < YConst.SUBCHUNK_COUNT; ebs_idx++) {
+			for (int ebs_idx = 0; ebs_idx < YVals.SUBCHUNK_COUNT; ebs_idx++) {
 				ExtendedBlockStorage ebs = aebs[ebs_idx];
-				Cube cube = new Cube(chunk, ebs_idx - YConst.NEG_CHUNK_Y_OFFS, ebs);
+				Cube cube = new Cube(chunk, ebs_idx - YVals.NEG_CHUNK_Y_OFFS, ebs);
 				gen_cubes.add(cube);
 			}
 
@@ -260,7 +260,7 @@ public class CubicWorldGenerator implements IWorldGenerator
 
 			loader.cacheCubes(this.getRelevantCubesForDeco(chunk_x, chunk_y, chunk_z));
 
-			if (chunk_y >= YConst.MIN_CHUNK_Y && chunk_y <= YConst.MAX_CHUNK_Y) {
+			if (chunk_y >= YVals.MIN_CHUNK_Y && chunk_y <= YVals.MAX_CHUNK_Y) {
 				for (int x = -1; x <= 1; x++) {
 					for (int z = -1; z <= 1; z++) {
 						Chunk chunk = loader.getColumn(chunk_x + x, chunk_z + z, Requirement.GENERATE);

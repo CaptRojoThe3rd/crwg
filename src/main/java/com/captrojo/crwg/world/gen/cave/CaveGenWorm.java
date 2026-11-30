@@ -3,7 +3,7 @@ package com.captrojo.crwg.world.gen.cave;
 import java.util.Random;
 
 import com.captrojo.crwg.util.MathUtil;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.data.GenArrays;
 
 import net.minecraft.util.MathHelper;
@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 
 /* 80-160 block long "worms" carved into the underground.
  */
-public class CaveWorm extends CaveBase
+public class CaveGenWorm extends CaveGenBase
 {
 	void generateWorm(
 		World world,
@@ -24,18 +24,17 @@ public class CaveWorm extends CaveBase
 		int chunk_z,
 		GenArrays arrays,
 		boolean is_root
-	)
-	{
+	) {
 		Random rand = this.rand;
 
-		int max_height = arrays.gnd_height_avg - YConst.MIN_Y_LVL;
+		int max_height = arrays.gnd_height_avg - YVals.MIN_Y_LVL;
 		if (rand.nextInt(3) == 0) {
 			max_height += 15;
 		} else {
 			max_height -= 15;
 		}
 
-		final double MAX_H_LVL = (double) YConst.MAX_H_LVL;
+		final double MAX_H_LVL = (double) YVals.MAX_H_LVL;
 
 		int cx0 = chunk_x << 4;
 		int cz0 = chunk_z << 4;
@@ -47,8 +46,8 @@ public class CaveWorm extends CaveBase
 		double chk_z_n = (double) cz8 - 16.0;
 		double chk_z_p = (double) cz8 + 16.0;
 
-		final int min_β = -30000;
-		final int max_β = 30000;
+		final int min_β = -20000;
+		final int max_β = 20000;
 
 		int head_β_actual;
 
@@ -63,11 +62,11 @@ public class CaveWorm extends CaveBase
 		for (int head_pos = 0; head_pos < worm_length; head_pos++) {
 			head_α += rand.nextInt(5000) - rand.nextInt(5000);
 			if (head_β > max_β) {
-				head_β -= rand.nextInt(5000);
+				head_β -= rand.nextInt(3000);
 			} else if (head_β < min_β) {
-				head_β += rand.nextInt(5000);
+				head_β += rand.nextInt(3000);
 			} else {
-				head_β += rand.nextInt(5000) - rand.nextInt(5000);
+				head_β += rand.nextInt(3000) - rand.nextInt(3000);
 			}
 			head_β_actual = head_β * 5 / 4;
 
@@ -119,8 +118,8 @@ public class CaveWorm extends CaveBase
 			if (yn < 0) {
 				yn = 0;
 			}
-			if (yp > YConst.MAX_H_LVL) {
-				yp = YConst.MAX_H_LVL;
+			if (yp > YVals.MAX_H_LVL) {
+				yp = YVals.MAX_H_LVL;
 			}
 			if (zn < 0) {
 				zn = 0;
@@ -169,10 +168,15 @@ public class CaveWorm extends CaveBase
 						if (xa < 0 || xa >= 16) {
 							continue;
 						}
-						if (ya < 0 || ya >= YConst.MAX_H_LVL) {
+						if (ya < 5 || ya >= YVals.MAX_H_LVL) {
 							continue;
 						}
 						if (za < 0 || za >= 16) {
+							continue;
+						}
+
+						int gnd_h = arrays.gnd_height_map[xa | (za << 4)];
+						if (gnd_h < 128 && ya > (gnd_h - 4)) {
 							continue;
 						}
 
@@ -193,13 +197,13 @@ public class CaveWorm extends CaveBase
 
 		int head_α = rand.nextInt(65536);
 		double head_x = (double) rcx0 + (rand.nextDouble() * 16.0);
-		double head_y = YConst.MIN_CAVE_H_LVL + (rand.nextDouble() * (YConst.MAX_CAVE_H_LVL - YConst.MIN_CAVE_H_LVL));
+		double head_y = YVals.MIN_CAVE_H_LVL + (rand.nextDouble() * (YVals.MAX_CAVE_H_LVL - YVals.MIN_CAVE_H_LVL));
 		double head_z = (double) rcz0 + (rand.nextDouble() * 16.0);
 		this.generateWorm(world, head_α, 0, head_x, head_y, head_z, chunk_x, chunk_z, arrays, true);
 
 		head_α = rand.nextInt(65536);
 		head_x = (double) rcx0 + (rand.nextDouble() * 16.0);
-		head_y = YConst.MIN_CAVE_H_LVL + (rand.nextDouble() * (YConst.SEA_LVL_H - YConst.MIN_CAVE_H_LVL));
+		head_y = YVals.MIN_CAVE_H_LVL + (rand.nextDouble() * (YVals.SEA_LVL_H - YVals.MIN_CAVE_H_LVL));
 		head_z = (double) rcz0 + (rand.nextDouble() * 16.0);
 		this.generateWorm(world, head_α, 0, head_x, head_y, head_z, chunk_x, chunk_z, arrays, true);
 	}

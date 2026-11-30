@@ -3,6 +3,7 @@ package com.captrojo.crwg.util.block;
 import com.captrojo.crwg.block.ModBlocks;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockStatePool;
+import com.gtnewhorizon.gtnhlib.blockstate.properties.IntegerBlockProperty;
 import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 
 import net.minecraft.init.Blocks;
@@ -102,5 +103,11 @@ public abstract class BlockStates
 	public static BlockState getState(final BlockStatePool pool, final World world, final int x, final int y, final int z)
 	{
 		return BlockPropertyRegistry.getBlockState(pool, world, x, y, z);
+	}
+
+	public static void fixGTNHLib()
+	{
+		/* GTNH forgot about podzol and coarse dirt... */
+		BlockPropertyRegistry.registerProperty(Blocks.dirt, IntegerBlockProperty.meta("type", 0b11, 0));
 	}
 }

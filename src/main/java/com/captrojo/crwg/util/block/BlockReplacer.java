@@ -3,28 +3,17 @@ package com.captrojo.crwg.util.block;
 import javax.annotation.Nullable;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockStateImpl;
 
+import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
 public class BlockReplacer
 {
-	private final int length;
-	private final BlockState[] to_replace;
-	private final BlockState[] replacements;
+	private final BlockReplacement[] replacements;
 
-	private final ThreadLocal<BlockStateImpl> blockstate_obj = ThreadLocal.withInitial(() -> new BlockStateImpl());
-
-	public BlockReplacer(BlockState[]... groups)
+	public BlockReplacer(BlockReplacement... replacements)
 	{
-		this.length = groups.length;
-		this.to_replace = new BlockState[groups.length];
-		this.replacements = new BlockState[groups.length];
-		for (int i = 0; i < groups.length; i++) {
-			this.to_replace[i] = groups[i][0];
-			this.replacements[i] = groups[i][1];
-		}
+		this.replacements = replacements;
 	}
 
 	public boolean replaceAt(final World world, final BlockPos pos, final int flags)
@@ -34,7 +23,7 @@ public class BlockReplacer
 
 	public boolean replaceAt(final World world, final int x, final int y, final int z, final int flags)
 	{
-		BlockState replacement = this.getFor(world, x, y, z);
+		BlockMeta replacement = this.getFor(world, x, y, z);
 		if (replacement == null) {
 			return false;
 		}
@@ -42,18 +31,18 @@ public class BlockReplacer
 		return true;
 	}
 
-	public @Nullable BlockState getFor(final World world, final BlockPos pos)
+	public @Nullable BlockMeta getFor(final World world, final BlockPos pos)
 	{
 		return this.getFor(world, pos.x, pos.y, pos.z);
 	}
 
-	public @Nullable BlockState getFor(final World world, final int x, final int y, final int z)
+	public @Nullable BlockMeta getFor(final World world, final int x, final int y, final int z)
 	{
-		BlockStateImpl state = this.blockstate_obj.get();
-		state.fromWorld(world, x, y, z);
-		for (int i = 0; i < this.length; i++) {
-			if (state.equals(this.to_replace[i])) {
-				return this.replacements[i];
+		Block existing_block = world.getBlock(x, y, z);
+		int existing_meta = world.getBlockMetadata(x, y, z);
+		for (BlockReplacement replacement : this.replacements) {
+			if (replacement.from.equals(existing_block, existing_meta)) {
+				return replacement.to;
 			}
 		}
 		return null;

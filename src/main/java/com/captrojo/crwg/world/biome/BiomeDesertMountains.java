@@ -6,6 +6,7 @@ import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
@@ -22,7 +23,7 @@ public class BiomeDesertMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 

@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.gen.feature;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
 
 import net.minecraft.block.Block;
@@ -22,7 +22,7 @@ public class WorldGenBigMushroom extends WorldGenerator
 	{
 		int height = rand.nextInt(3) + 4;
 
-		if (!(y >= (YConst.MIN_Y_LVL + 1) && y + height + 1 < YConst.MAX_Y_LVL)) {
+		if (!(y >= (YVals.MIN_Y_LVL + 1) && y + height + 1 < YVals.MAX_Y_LVL)) {
 			return false;
 		}
 
@@ -40,7 +40,7 @@ public class WorldGenBigMushroom extends WorldGenerator
 
 			for (x1 = x - chk_range; x1 <= x + chk_range; ++x1) {
 				for (z1 = z - chk_range; z1 <= z + chk_range; ++z1) {
-					if (y1 >= YConst.MIN_Y_LVL && y1 < YConst.MAX_Y_LVL) {
+					if (y1 >= YVals.MIN_Y_LVL && y1 < YVals.MAX_Y_LVL) {
 						if (!PlacementChecks.isReplaceableByLeaves(world, x1, y1, z1)) {
 							return false;
 						}

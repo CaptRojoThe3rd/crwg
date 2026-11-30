@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
@@ -31,7 +31,7 @@ public class BiomeJungle extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 
@@ -79,7 +79,7 @@ public class BiomeJungle extends BiomeCRWGBase
 	{
 		super.decorate(world, rand, cx0, cz0);
 
-		final int y = YConst.SEA_LVL_Y + 64;
+		final int y = YVals.SEA_LVL_Y + 64;
 		final int cx8 = cx0 + 8;
 		final int cz8 = cz0 + 8;
 		for (int i = 0; i < 50; i++) {

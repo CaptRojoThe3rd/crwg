@@ -29,7 +29,7 @@ public class BiomeDesert extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 

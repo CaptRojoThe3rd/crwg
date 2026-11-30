@@ -10,6 +10,12 @@ public class NoisePerlinFractal
 	private final NoisePerlin[] noise_gens;
 	private final double[][] noise_arrays;
 
+	public NoisePerlinFractal(int octaves, boolean normalize, Random rand)
+	{
+		this(octaves, normalize);
+		this.initNoiseGens(rand);
+	}
+
 	public NoisePerlinFractal(int octaves, boolean normalize)
 	{
 		this.octaves = octaves;

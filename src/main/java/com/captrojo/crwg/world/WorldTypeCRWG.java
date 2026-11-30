@@ -1,6 +1,6 @@
 package com.captrojo.crwg.world;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.cubic.CubicWorldGenerator;
 import com.cardinalstar.cubicchunks.api.IntRange;
 import com.cardinalstar.cubicchunks.api.world.ICubicWorldType;
@@ -48,7 +48,7 @@ public class WorldTypeCRWG extends WorldType implements ICubicWorldType
 	@Override
 	public float getCloudHeight()
 	{
-		return (float) (YConst.SEA_LVL_Y + 224);
+		return (float) (YVals.SEA_LVL_Y + 224);
 	}
 
 	@Optional.Method(modid = "cubicchunks")
@@ -62,7 +62,7 @@ public class WorldTypeCRWG extends WorldType implements ICubicWorldType
 	@Override
 	public IntRange getGenerationRange(World world)
 	{
-		return new IntRange(YConst.MIN_Y_LVL, YConst.MAX_Y_LVL + 1);
+		return new IntRange(YVals.MIN_Y_LVL, YVals.MAX_Y_LVL + 1);
 	}
 
 	@Optional.Method(modid = "cubicchunks")

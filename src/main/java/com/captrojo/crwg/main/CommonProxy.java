@@ -2,6 +2,8 @@ package com.captrojo.crwg.main;
 
 import java.io.File;
 
+import com.falsepattern.chunk.api.DataRegistry;
+
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.compat.CubicFuncs;
 import com.captrojo.crwg.compat.EHLFuncs;
@@ -18,13 +20,14 @@ import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.chunk.ChunkDataMgr;
 import com.captrojo.crwg.world.gen.WorldGenEvents;
-import com.falsepattern.chunk.api.DataRegistry;
+import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+
 import net.minecraftforge.common.MinecraftForge;
 
 public class CommonProxy
@@ -38,7 +41,7 @@ public class CommonProxy
 		} else {
 			CRWG.funcs = new EHLFuncs();
 		}
-		CRWG.funcs.initYConst();
+		CRWG.funcs.initYVals();
 
 		CRWG.dir_config = event.getModConfigurationDirectory().getPath() + File.separator + "crwg";
 		File f = new File(CRWG.dir_config);
@@ -67,10 +70,13 @@ public class CommonProxy
 
 	public void init(FMLInitializationEvent event)
 	{
+		BlockStates.fixGTNHLib();
 		BlockStates.init();
 
 		ModCraftingRecipes.registerRecipes();
 		ModSmeltingRecipes.registerRecipes();
+
+		OreGens.init();
 
 		ModBiomes.registerBiomes();
 		ModBiomes.initBiomeTypes();

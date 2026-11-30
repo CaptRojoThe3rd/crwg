@@ -24,7 +24,7 @@ public class BiomeCypressSwamp extends BiomeAbstractSwamp
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);

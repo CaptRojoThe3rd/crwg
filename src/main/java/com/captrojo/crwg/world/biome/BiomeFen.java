@@ -39,12 +39,10 @@ public class BiomeFen extends BiomeAbstractSwamp
 			this.grass_color = 0xb7b459;
 			this.foliage_color = 0xabb759;
 		}
-
-		this.waterlily_chance = 0.05;
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
@@ -58,6 +56,8 @@ public class BiomeFen extends BiomeAbstractSwamp
 		optns.reeds = 0;
 		optns.pumpkins = 1;
 		optns.pumpkin_chance = 0.01F;
+		
+		optns.waterlily_chance = 0.2F;
 	}
 
 	@Override

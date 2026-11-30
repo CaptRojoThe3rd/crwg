@@ -10,6 +10,11 @@ public class HeightProvTrapezoid implements HeightProvider
 	private final int max;
 	private final int plateau;
 
+	public HeightProvTrapezoid(final int min_height, final int max_height)
+	{
+		this(min_height, max_height, 0);
+	}
+
 	public HeightProvTrapezoid(final int min_height, final int max_height, final int plateau)
 	{
 		this.min = min_height;

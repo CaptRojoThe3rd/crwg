@@ -3,10 +3,8 @@ package com.captrojo.crwg.world.gen.feature.ore;
 import java.util.Random;
 
 import com.captrojo.crwg.util.MathUtil;
+import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockReplacer;
-import com.captrojo.crwg.world.gen.placement.HeightProvider;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -14,17 +12,15 @@ import net.minecraft.world.World;
 public class FeatureOreBlob extends FeatureAbstractOre
 {
 	protected FeatureOreBlob(
-		final HeightProvider height_prov,
 		final BlockReplacer block_replacer,
 		final int size,
 		final float discard_on_exposure_chance
-	)
-	{
-		super(height_prov, block_replacer, size, discard_on_exposure_chance);
+	) {
+		super(block_replacer, size, discard_on_exposure_chance);
 	}
 
 	@Override
-	protected void doGeneration(final World world, final Random rand, final int ox, final int oy, final int oz)
+	public boolean generate(final World world, final Random rand, final int ox, final int oy, final int oz)
 	{
 		float α = rand.nextFloat() * (float) Math.PI;
 		double x_max = (double) ((float) ox + MathHelper.sin(α) * (float) this.size / 8.0F);
@@ -66,7 +62,11 @@ public class FeatureOreBlob extends FeatureAbstractOre
 							continue;
 						}
 
-						BlockState replacement = this.block_replacer.getFor(world, x, y, z);
+						if (this.shouldDiscard(world, rand, x, y, z)) {
+							continue;
+						}
+
+						BlockMeta replacement = this.block_replacer.getFor(world, x, y, z);
 						if (replacement != null) {
 							replacement.place(world, x, y, z, 2);
 						}
@@ -74,5 +74,7 @@ public class FeatureOreBlob extends FeatureAbstractOre
 				}
 			}
 		}
+
+		return true;
 	}
 }

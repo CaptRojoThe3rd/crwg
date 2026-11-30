@@ -60,20 +60,20 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 
-		optns.boulders = 4;
+		optns.boulders = 1;
 		optns.boulder_chance = 0.1F;
 
-		optns.trees = 4;
+		optns.trees = 5;
 
 		this.decorator.setAllOptions(optns);
 	}
 
 	@Override
-	public void initWithWorldSeed(final long world_seed)
+	protected void initWithWorldSeed(final long world_seed)
 	{
 		super.initWithWorldSeed(world_seed);
 		if (this.genlayer_soil != null) {

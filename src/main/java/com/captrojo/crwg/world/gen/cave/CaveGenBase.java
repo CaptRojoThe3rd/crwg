@@ -8,7 +8,7 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public abstract class CaveBase
+public abstract class CaveGenBase
 {
 	/* whether to use similar mechanism to MapGenBase, or to just call on the current chunk. */
 	boolean use_mapgen = true;

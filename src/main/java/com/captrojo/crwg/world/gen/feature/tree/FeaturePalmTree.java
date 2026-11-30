@@ -4,7 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.block.WoodBlocks;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
 
@@ -40,7 +40,7 @@ public class FeaturePalmTree extends WorldGenFeature
 		final int height = this.min_height + rand.nextInt(this.add_height);
 		final int top_y = height + y;
 
-		if (y < YConst.MIN_Y_LVL && (y + top_y) > YConst.MAX_Y_LVL) {
+		if (y < YVals.MIN_Y_LVL && (y + top_y) > YVals.MAX_Y_LVL) {
 			return false;
 		}
 

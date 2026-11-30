@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.gen.feature.tree;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
 
 import net.minecraft.block.Block;
@@ -34,7 +34,7 @@ public class WorldGenSwampTree extends WorldGenerator
 			;
 		}
 
-		if (y < (YConst.MIN_Y_LVL + 1) || (y + height + 1) > YConst.MAX_Y_LVL) {
+		if (y < (YVals.MIN_Y_LVL + 1) || (y + height + 1) > YVals.MAX_Y_LVL) {
 			return false;
 		}
 
@@ -51,7 +51,7 @@ public class WorldGenSwampTree extends WorldGenerator
 
 			for (int xa = x - b0; xa <= x + b0; xa++) {
 				for (int za = z - b0; za <= z + b0; za++) {
-					if (ya < YConst.MIN_Y_LVL && ya > YConst.MAX_Y_LVL) {
+					if (ya < YVals.MIN_Y_LVL && ya > YVals.MAX_Y_LVL) {
 						return false;
 					}
 					Block block = world.getBlock(xa, ya, za);
@@ -82,7 +82,7 @@ public class WorldGenSwampTree extends WorldGenerator
 			return false;
 		}
 
-		if (y > (YConst.MAX_Y_LVL - height)) {
+		if (y > (YVals.MAX_Y_LVL - height)) {
 			return false;
 		}
 

@@ -2,13 +2,14 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.biome.data.SoilIdx;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
@@ -40,7 +41,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 
@@ -57,7 +58,13 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initWithWorldSeed(final long world_seed)
+	protected void addAdditionalDecorators(final long world_seed)
+	{
+		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
+	}
+
+	@Override
+	protected void initWithWorldSeed(final long world_seed)
 	{
 		super.initWithWorldSeed(world_seed);
 		this.genlayer_soil.initWorldGenSeed(world_seed);
@@ -68,7 +75,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	{
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
-		if (a <= 1 && vals.pos.y > (YConst.SEA_LVL_Y + 192)) {
+		if (a <= 1 && vals.pos.y > (YVals.SEA_LVL_Y + 192)) {
 			return BlockStates.STONE;
 		}
 		SoilType soil = this.getSoilType(world, rand, vals);
@@ -84,7 +91,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	{
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
-		if (a <= 1 && vals.pos.y > (YConst.SEA_LVL_Y + 192)) {
+		if (a <= 1 && vals.pos.y > (YVals.SEA_LVL_Y + 192)) {
 			return BlockStates.STONE;
 		}
 		SoilType soil = this.getSoilType(world, rand, vals);

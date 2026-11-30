@@ -2,11 +2,12 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.noise.NoisePerlin;
 
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
@@ -39,7 +40,7 @@ public class BiomeMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 
@@ -55,7 +56,13 @@ public class BiomeMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initWithWorldSeed(final long world_seed)
+	protected void addAdditionalDecorators(final long world_seed)
+	{
+		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
+	}
+
+	@Override
+	protected void initWithWorldSeed(final long world_seed)
 	{
 		super.initWithWorldSeed(world_seed);
 
@@ -85,16 +92,16 @@ public class BiomeMountains extends BiomeCRWGBase
 		if (this.type == TYPE_FROZEN) {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);
-			if (vals.pos.y > (YConst.SEA_LVL_Y + 224 + inb)) {
+			if (vals.pos.y > (YVals.SEA_LVL_Y + 224 + inb)) {
 				return BlockStates.PACKED_ICE;
 			}
-			if (vals.pos.y > (YConst.SEA_LVL_Y + 168 + snb)) {
+			if (vals.pos.y > (YVals.SEA_LVL_Y + 168 + snb)) {
 				return BlockStates.SNOW_BLOCK;
 			}
 			return BlockStates.STONE;
 		}
 
-		if (vals.pos.y > (YConst.SEA_LVL_Y + 192 + snb)) {
+		if (vals.pos.y > (YVals.SEA_LVL_Y + 192 + snb)) {
 			return BlockStates.SNOW_BLOCK;
 		}
 		return BlockStates.STONE;
@@ -106,7 +113,7 @@ public class BiomeMountains extends BiomeCRWGBase
 		if (this.type == TYPE_FROZEN && !low) {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);
-			if (vals.pos.y > (YConst.SEA_LVL_Y + 224 + inb)) {
+			if (vals.pos.y > (YVals.SEA_LVL_Y + 224 + inb)) {
 				return BlockStates.PACKED_ICE;
 			}
 		}

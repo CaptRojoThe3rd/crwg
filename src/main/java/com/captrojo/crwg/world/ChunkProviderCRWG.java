@@ -14,11 +14,13 @@ import java.util.Map;
 import java.util.Random;
 
 import com.captrojo.crwg.main.CRWG;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.biome.BiomeCRWGBase;
 import com.captrojo.crwg.world.biome.ModBiomes;
-import com.captrojo.crwg.world.gen.cave.CaveBase;
-import com.captrojo.crwg.world.gen.cave.CaveWorm;
+import com.captrojo.crwg.world.gen.cave.CaveGenCrevice;
+import com.captrojo.crwg.world.gen.cave.CaveGenDensity;
+import com.captrojo.crwg.world.gen.cave.CaveGenFloor;
+import com.captrojo.crwg.world.gen.cave.CaveGenWorm;
 import com.captrojo.crwg.world.gen.data.GenArrays;
 import com.captrojo.crwg.world.gen.data.GenVals;
 
@@ -38,6 +40,7 @@ import net.minecraft.world.gen.structure.MapGenMineshaft;
 import net.minecraft.world.gen.structure.MapGenScatteredFeature;
 import net.minecraft.world.gen.structure.MapGenStronghold;
 import net.minecraft.world.gen.structure.MapGenVillage;
+
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate;
@@ -50,7 +53,10 @@ public class ChunkProviderCRWG implements IChunkProvider
 	private Random rand;
 	private final boolean map_features_enabled;
 
-	private CaveBase cavegen_worm = new CaveWorm();
+	private CaveGenWorm cavegen_worm;
+	private CaveGenDensity cavegen_density;
+	private CaveGenCrevice cavegen_crevice;
+	private CaveGenFloor cavegen_floor;
 
 	private MapGenStronghold mapgen_stronghold;
 	private MapGenVillage mapgen_village;
@@ -84,14 +90,17 @@ public class ChunkProviderCRWG implements IChunkProvider
 		this.rand = new Random(seed);
 		this.map_features_enabled = map_features_enabled;
 
-		this.cavegen_worm.initWorld(world);
+		this.cavegen_worm = new CaveGenWorm();
+		this.cavegen_density = new CaveGenDensity(this.rand);
+		this.cavegen_crevice = new CaveGenCrevice(this.rand);
+		this.cavegen_floor = new CaveGenFloor(this.rand);
 
 		BiomeCRWGBase.initAllBiomesWithWorldSeed(seed);
 	}
 
 	private Block[] initBlockArray(Random rand)
 	{
-		Block[] ablock = new Block[16 * 16 * YConst.CHUNK_HEIGHT];
+		Block[] ablock = new Block[16 * 16 * YVals.CHUNK_HEIGHT];
 
 		Arrays.fill(ablock, 0, 256, Blocks.bedrock);
 
@@ -107,11 +116,11 @@ public class ChunkProviderCRWG implements IChunkProvider
 		}
 
 		int ystart = 5 << 8;
-		int yend = (20 + YConst.BOTTOM_H_LVL) << 8;
+		int yend = (20 + YVals.BOTTOM_H_LVL) << 8;
 		Arrays.fill(ablock, ystart, yend, Blocks.stone);
 
 		ystart = yend;
-		yend = (128 + YConst.BOTTOM_H_LVL) << 8;
+		yend = (128 + YVals.BOTTOM_H_LVL) << 8;
 		Arrays.fill(ablock, ystart, yend, Blocks.water);
 
 		ystart = yend;
@@ -174,15 +183,15 @@ public class ChunkProviderCRWG implements IChunkProvider
 				sel_sum += s;
 			}
 			noise_sum /= sel_sum;
-			int h = (int) (noise_sum * 100.0) + YConst.BOTTOM_H_LVL;
+			int h = (int) (noise_sum * 100.0) + YVals.BOTTOM_H_LVL;
 
-			int gnd_height = h + 1 + YConst.BOTTOM_H_LVL;
+			int gnd_height = h + 1 + YVals.MIN_Y_LVL;
 			arrays.gnd_height_map[xz] = gnd_height;
 			arrays.gnd_height_avg += gnd_height;
 
 			/* fill in blocks */
 			for (int y = 20; y <= h; y++) {
-				int i = xz | ((y + YConst.BOTTOM_H_LVL) << 8);
+				int i = xz | ((y + YVals.BOTTOM_H_LVL) << 8);
 				ablock[i] = Blocks.stone;
 			}
 		}
@@ -207,6 +216,9 @@ public class ChunkProviderCRWG implements IChunkProvider
 		this.genTerrain(chunk_x, chunk_z, arrays.ablock, arrays);
 
 		this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, arrays);
+		this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, arrays);
+		this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, arrays);
+		this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, arrays);
 
 		for (int x = 0; x < 16; x++) {
 			for (int z = 0; z < 16; z++) {
@@ -312,7 +324,7 @@ public class ChunkProviderCRWG implements IChunkProvider
 		cx0 += 8;
 		cz0 += 8;
 
-		if (TerrainGen.populate(chunk_prov, world, rand, chunk_x, chunk_z, village_flag, Populate.EventType.ICE)) {
+		if (TerrainGen.populate(chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.ICE)) {
 			for (x = 0; x < 16; x++) {
 				for (z = 0; z < 16; z++) {
 					y = this.world.getPrecipitationHeight(cx0 + x, cz0 + z);

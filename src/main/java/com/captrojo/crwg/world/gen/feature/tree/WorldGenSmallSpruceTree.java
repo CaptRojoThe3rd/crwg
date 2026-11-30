@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.gen.feature.tree;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -51,7 +51,7 @@ public class WorldGenSmallSpruceTree extends WorldGenerator
 
 			for (int x1 = (x - rad); x1 <= (x + rad); x1++) {
 				for (int z1 = (z - rad); z1 <= (z + rad); z1++) {
-					if (y1 < YConst.MIN_Y_LVL || y1 >= YConst.MAX_Y_LVL) {
+					if (y1 < YVals.MIN_Y_LVL || y1 >= YVals.MAX_Y_LVL) {
 						return false;
 					}
 					Block block = world.getBlock(x1, y1, z1);

@@ -40,5 +40,5 @@ public interface ICRWGFuncs
 	/**
 	 * Init the values in YConst.
 	 */
-	void initYConst();
+	void initYVals();
 }

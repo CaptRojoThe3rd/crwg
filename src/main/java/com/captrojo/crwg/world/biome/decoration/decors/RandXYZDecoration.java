@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.biome.decoration.decors;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.func.TriArgFloatProvider;
 import com.captrojo.crwg.util.func.TriArgIntProvider;
 import com.captrojo.crwg.util.func.TriArgProvider;
@@ -45,7 +45,7 @@ public class RandXYZDecoration extends Decoration
 				continue;
 			}
 			dpos.applyRandPos(pos);
-			pos.y = rand.nextInt(YConst.MAX_Y_LVL - YConst.MIN_Y_LVL) + YConst.MIN_Y_LVL;
+			pos.y = rand.nextInt(YVals.MAX_Y_LVL - YVals.MIN_Y_LVL) + YVals.MIN_Y_LVL;
 			WorldGenerator gen = this.gen.get(world, rand, pos);
 			gen.generate(world, rand, pos.x, pos.y, pos.z);
 		}

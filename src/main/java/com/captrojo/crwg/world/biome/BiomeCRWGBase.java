@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.Decorator;
@@ -14,6 +14,7 @@ import com.captrojo.crwg.world.gen.data.GenVals;
 import com.captrojo.crwg.world.gen.feature.FeatureBlockBlob;
 import com.captrojo.crwg.world.gen.feature.FeatureBush;
 import com.captrojo.crwg.world.gen.feature.FeatureCactus;
+import com.captrojo.crwg.world.gen.feature.FeatureCattail;
 import com.captrojo.crwg.world.gen.feature.FeatureDoublePlant;
 import com.captrojo.crwg.world.gen.feature.FeatureFlowers;
 import com.captrojo.crwg.world.gen.feature.FeatureMelon;
@@ -52,7 +53,7 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 
 	public static final WorldGenerator Gen_Cactus = new FeatureCactus();
 
-	private static final WorldGenFeature Gen_Cattail = new FeatureDoublePlant(ModBlocks.dplant_cattail, 0);
+	private static final WorldGenFeature Gen_Cattail = new FeatureCattail(ModBlocks.dplant_cattail, 0);
 
 	public static final WorldGenerator Gen_Clover = new FeatureTallGrass(ModBlocks.clover, 15, 1);
 	public static final WorldGenerator Gen_Clover_Large = new FeatureTallGrass(ModBlocks.clover_large, 0);
@@ -152,13 +153,18 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 		this.worldGeneratorSwamp = null;
 	}
 
-	public abstract void initDecorators(final long world_seed);
+	protected abstract void initDecorators(final long world_seed);
 
-	public void initWithWorldSeed(final long world_seed)
+	protected void addAdditionalDecorators(final long world_seed)
+	{
+	}
+
+	protected void initWithWorldSeed(final long world_seed)
 	{
 		this.decorator = new Decorator(this, world_seed);
 		this.initDecorators(world_seed);
 		this.decorator.compileDecorations();
+		this.addAdditionalDecorators(world_seed);
 	}
 
 	public void genTerrainExt(
@@ -166,17 +172,18 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 		final Random rand,
 		final GenArrays arrays,
 		final GenVals vals
-	)
-	{
+	) {
 		BlockState tmp;
 
 		final Block[] ablock = arrays.ablock;
 		final short[] ameta = arrays.ameta;
 
+		int forced_blocks_to_place = 0;
+
 		int fill_amount = (int) ((vals.soil_bumpiness_noise / 3.0) + 3.0 + (rand.nextDouble() * 0.25));
 		int fill_remain = -1;
 
-		final float temperature = this.getFloatTemperature(vals.pos.x, 127, vals.pos.z);
+		final float temperature = this.getFloatTemperature(vals.pos.x, YVals.SEA_LVL_Y, vals.pos.z);
 		int ice_remain = (temperature < 0.15F) ? 1 : -1;
 		for (float t = temperature; t < 0.0F; t += 0.15F) {
 			ice_remain++;
@@ -188,18 +195,20 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 
 		boolean sea_gnd_lockout = false;
 
-		final int xc = vals.pos.x & 0xf;
-		final int zc = vals.pos.z & 0xf;
+		final int cx = vals.pos.x & 0xf;
+		final int cz = vals.pos.z & 0xf;
 
-		for (int y = 511; y >= 20; y--) {
-			int idx = xc | (zc << 4) | ((y + YConst.BOTTOM_H_LVL) << 8);
+		for (int ch = 511; ch >= 20; ch--) {
+			int idx = cx | (cz << 4) | ((ch + YVals.BOTTOM_H_LVL) << 8);
 
 			Block existing = ablock[idx];
 			if (existing == null || existing.getMaterial() == Material.air) {
-				continue;
+				if (forced_blocks_to_place == 0) {
+					continue;
+				}
 			}
 
-			final boolean below_sea_level = (y < 127);
+			final boolean below_sea_level = (ch < YVals.SEA_LVL_H);
 
 			if (existing != Blocks.stone) {
 				if (ice_remain > 0) {
@@ -209,9 +218,13 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 				continue;
 			}
 
+			if (forced_blocks_to_place > 0) {
+				forced_blocks_to_place--;
+			}
+
 			if (fill_remain == -1) {
 				fill_remain = fill_amount;
-				if (below_sea_level && y < 120 && !sea_gnd_lockout) {
+				if (below_sea_level && ch < 120 && !sea_gnd_lockout) {
 					ablock[idx] = Blocks.gravel;
 				} else if (below_sea_level) {
 					sea_gnd_lockout = true;
@@ -227,11 +240,12 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 						ameta[idx] = (short) tmp.getBlockMeta(0);
 					}
 				}
+				forced_blocks_to_place = 1;
 				continue;
 			} else if (fill_remain > 0) {
 				fill_remain--;
 				boolean low = (fill_remain == 0);
-				if (below_sea_level && y < 120 && !sea_gnd_lockout) {
+				if (below_sea_level && ch < 120 && !sea_gnd_lockout) {
 					ablock[idx] = Blocks.gravel;
 				} else {
 					tmp = this.getFillerBlock(world, rand, vals, low);
@@ -414,9 +428,9 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 	@Override
 	public float getFloatTemperature(final int x, final int y, final int z)
 	{
-		if (y > YConst.SEA_LVL_Y) {
+		if (y > YVals.SEA_LVL_Y) {
 			float noise = (float) BiomeGenBase.temperatureNoise.func_151601_a((double) x / 8.0, (double) z / 8.0);
-			return this.temperature - (noise * 4.0F + (float) (y - YConst.SEA_LVL_Y)) * 0.05F / 60.0F;
+			return this.temperature - (noise * 4.0F + (float) (y - YVals.SEA_LVL_Y)) * 0.05F / 60.0F;
 		}
 		return this.temperature;
 	}

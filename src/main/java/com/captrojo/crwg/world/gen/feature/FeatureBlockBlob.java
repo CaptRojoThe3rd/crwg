@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.gen.feature;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockChecks;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -23,7 +23,7 @@ public class FeatureBlockBlob extends WorldGenFeature
 	@Override
 	public boolean generate(final World world, final Random rand, int x, int y, int z)
 	{
-		final int min_y = YConst.MIN_Y_LVL + 3;
+		final int min_y = YVals.MIN_Y_LVL + 3;
 
 		while (y > min_y) {
 			Block block = world.getBlock(x, y - 1, z);

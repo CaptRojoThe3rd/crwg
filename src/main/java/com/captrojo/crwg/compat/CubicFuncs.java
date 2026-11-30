@@ -1,7 +1,7 @@
 package com.captrojo.crwg.compat;
 
 import com.captrojo.crwg.mixins.interfaces.ChunkCRWG;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.data.GenArrays;
 import com.falsepattern.endlessids.mixin.helpers.ChunkBiomeHook;
 
@@ -24,8 +24,7 @@ public class CubicFuncs implements ICRWGFuncs
 		BiomeGenBase[] abiome,
 		short[] abiomeid,
 		GenArrays arrays
-	)
-	{
+	) {
 		Chunk chunk = new Chunk(world, chunk_x, chunk_z);
 		int height = ablock.length / 256;
 		ExtendedBlockStorage[] aebs = new ExtendedBlockStorage[height >> 4];
@@ -43,7 +42,7 @@ public class CubicFuncs implements ICRWGFuncs
 
 					int chunk_y = y >> 4;
 					if (aebs[chunk_y] == null) {
-						aebs[chunk_y] = new ExtendedBlockStorage(chunk_y << 4 - YConst.NEG_CHUNK_Y_OFFS, true);
+						aebs[chunk_y] = new ExtendedBlockStorage(chunk_y << 4 - YVals.NEG_CHUNK_Y_OFFS, true);
 					}
 
 					aebs[chunk_y].func_150818_a(x, y & 0xf, z, ablock[idx]);
@@ -67,7 +66,7 @@ public class CubicFuncs implements ICRWGFuncs
 		if (!this.isWithinWorld(x, z)) {
 			return false;
 		}
-		if (y < YConst.MIN_Y_LVL || y > YConst.MAX_Y_LVL) {
+		if (y < YVals.MIN_Y_LVL || y > YVals.MAX_Y_LVL) {
 			return false;
 		}
 		return true;
@@ -86,24 +85,24 @@ public class CubicFuncs implements ICRWGFuncs
 	}
 
 	@Override
-	public void initYConst()
+	public void initYVals()
 	{
-		YConst.MIN_Y_LVL = -64;
-		YConst.MAX_Y_LVL = 447;
-		YConst.SEA_LVL_Y = 64;
+		YVals.MIN_Y_LVL = -64;
+		YVals.MAX_Y_LVL = 447;
+		YVals.SEA_LVL_Y = 64;
 
-		YConst.MIN_H_LVL = 0;
-		YConst.MAX_H_LVL = 511;
-		YConst.SEA_LVL_H = 127;
+		YVals.MIN_H_LVL = 0;
+		YVals.MAX_H_LVL = 511;
+		YVals.SEA_LVL_H = 127;
 
-		YConst.BOTTOM_H_LVL = 0;
-		YConst.MIN_CAVE_H_LVL = 0;
-		YConst.MAX_CAVE_H_LVL = 320;
-		YConst.EXT_CAVE_H = 0;
+		YVals.BOTTOM_H_LVL = 0;
+		YVals.MIN_CAVE_H_LVL = 0;
+		YVals.MAX_CAVE_H_LVL = 320;
+		YVals.EXT_CAVE_H = 0;
 
-		YConst.CHUNK_HEIGHT = 512;
-		YConst.SUBCHUNK_COUNT = 32;
-		YConst.MIN_CHUNK_Y = -4;
-		YConst.MAX_CHUNK_Y = 27;
+		YVals.CHUNK_HEIGHT = 512;
+		YVals.SUBCHUNK_COUNT = 32;
+		YVals.MIN_CHUNK_Y = -4;
+		YVals.MAX_CHUNK_Y = 27;
 	}
 }

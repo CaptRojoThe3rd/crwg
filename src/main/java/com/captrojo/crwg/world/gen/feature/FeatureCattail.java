@@ -3,7 +3,7 @@ package com.captrojo.crwg.world.gen.feature;
 import java.util.Random;
 
 import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
@@ -29,7 +29,7 @@ public class FeatureCattail extends FeatureDoublePlant
 			int x = ox + rand.nextInt(8) - rand.nextInt(8);
 			int z = oz + rand.nextInt(8) - rand.nextInt(8);
 			int y = world_crwg.crwg$getGndHeight(x, z);
-			if (y != (YConst.SEA_LVL_Y + 1)) {
+			if (y != (YVals.SEA_LVL_Y + 1)) {
 				continue;
 			}
 

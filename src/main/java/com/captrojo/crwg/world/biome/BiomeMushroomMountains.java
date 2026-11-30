@@ -30,7 +30,7 @@ public class BiomeMushroomMountains extends BiomeMushroomField
 	}
 
 	@Override
-	public void initWithWorldSeed(final long world_seed)
+	protected void initWithWorldSeed(final long world_seed)
 	{
 		super.initWithWorldSeed(world_seed);
 		this.genlayer_soil.initWorldGenSeed(world_seed);

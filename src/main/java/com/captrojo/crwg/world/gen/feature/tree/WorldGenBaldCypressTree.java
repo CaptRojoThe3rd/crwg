@@ -4,7 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.block.WoodBlocks;
-import com.captrojo.crwg.util.YConst;
+import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
 
 import net.minecraft.block.Block;
@@ -114,7 +114,7 @@ public class WorldGenBaldCypressTree extends WorldGenerator
 	@Override
 	public boolean generate(final World world, final Random rand, int x, int y, int z)
 	{
-		final int MIN_Y = YConst.SEA_LVL_Y - 10;
+		final int MIN_Y = YVals.SEA_LVL_Y - 10;
 
 		Block gnd = world.getBlock(x, y - 1, z);
 		while (gnd.getMaterial() == Material.water && y > MIN_Y) {

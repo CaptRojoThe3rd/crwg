@@ -9,16 +9,16 @@ import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 
 public class CRWGDecorateEvent extends DecorateBiomeEvent.Decorate
 {
-	public final String custom_type;
+	public final String event_desc;
 
 	public CRWGDecorateEvent(
 		final World world,
 		final Random rand,
 		final DecoCoords dpos,
 		final EventType event_type,
-		final String event_name
+		final String event_desc
 	) {
 		super(world, rand, dpos.get_x0(), dpos.get_z0(), event_type);
-		this.custom_type = event_name;
+		this.event_desc = event_desc;
 	}
 }

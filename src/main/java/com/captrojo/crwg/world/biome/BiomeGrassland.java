@@ -44,12 +44,20 @@ public class BiomeGrassland extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 
-		optns.flowers = (this.type <= TYPE_SUNFLOWER) ? 4 : 0;
+		if (this.type == TYPE_SUNFLOWER) {
+			optns.flowers = 15;
+		} else if (this.type == TYPE_PLAIN) {
+			optns.flowers = 4;
+		} else {
+			optns.flowers = 0;
+		}
 		optns.grass = 10;
+		optns.tall_grass = 2;
+		optns.tall_grass_chance = 1.0F;
 		optns.shrubs = 1;
 
 		optns.trees = 1;
@@ -75,6 +83,15 @@ public class BiomeGrassland extends BiomeCRWGBase
 	}
 
 	@Override
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos)
+	{
+		if (this.type == TYPE_SUNFLOWER) {
+			return BiomeCRWGBase.Gen_DPlant_Sunflower;
+		}
+		return super.getFlowerGen(world, rand, pos);
+	}
+
+	@Override
 	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.type != TYPE_DRY && rand.nextInt(5) == 0) {
@@ -82,7 +99,6 @@ public class BiomeGrassland extends BiomeCRWGBase
 		}
 		return BiomeCRWGBase.Gen_TallGrass;
 	}
-
 	@Override
 	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos origin)
 	{

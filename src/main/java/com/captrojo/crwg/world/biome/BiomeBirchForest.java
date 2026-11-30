@@ -33,7 +33,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public void initDecorators(final long world_seed)
+	protected void initDecorators(final long world_seed)
 	{
 		DecoratorOptions optns = new DecoratorOptions();
 
@@ -41,7 +41,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 		optns.boulder_chance = 0.05F;
 
 		if (this.type == NORMAL || this.type == OLD_GROWTH) {
-			optns.trees = 8;
+			optns.trees = 12;
 			optns.grass = 3;
 			optns.flowers = 2;
 		} else {
