@@ -41,6 +41,6 @@ public class BiomeOasis extends BiomeDesert
 	@Override
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return TreeGens.Palm;
+		return TreeGens.palm;
 	}
 }

@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -74,19 +75,19 @@ public class BiomeGrassland extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.type == TYPE_DRY) {
-			return TreeGens.Acacia_Shrub;
+			return TreeGens.acacia_shrub;
 		}
 		if (this.type == TYPE_COLD) {
-			return TreeGens.Spruce_Shrub;
+			return TreeGens.spruce_shrub;
 		}
-		return TreeGens.Oak_Shrub;
+		return TreeGens.oak_shrub;
 	}
 
 	@Override
 	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos)
 	{
 		if (this.type == TYPE_SUNFLOWER) {
-			return BiomeCRWGBase.Gen_DPlant_Sunflower;
+			return FeatureGens.dplant_sunflower;
 		}
 		return super.getFlowerGen(world, rand, pos);
 	}
@@ -95,13 +96,13 @@ public class BiomeGrassland extends BiomeCRWGBase
 	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.type != TYPE_DRY && rand.nextInt(5) == 0) {
-			return BiomeCRWGBase.Gen_Clover;
+			return FeatureGens.clover;
 		}
-		return BiomeCRWGBase.Gen_TallGrass;
+		return FeatureGens.tall_grass;
 	}
 	@Override
 	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_DPlant_TallGrass;
+		return FeatureGens.dplant_tall_grass;
 	}
 }

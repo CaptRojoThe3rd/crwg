@@ -6,6 +6,7 @@ import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
@@ -16,10 +17,10 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 public class BiomeDesert extends BiomeCRWGBase
 {
 	static final WorldGenerator[] GRASS_GENS = {
-		BiomeCRWGBase.Gen_ShortGrass_Dry_A,
-		BiomeCRWGBase.Gen_ShortGrass_Dry_B,
-		BiomeCRWGBase.Gen_ShortGrass_Dry_C,
-		BiomeCRWGBase.Gen_ShortGrass_Dry_D
+		FeatureGens.short_grass_dry_a,
+		FeatureGens.short_grass_dry_b,
+		FeatureGens.short_grass_dry_c,
+		FeatureGens.short_grass_dry_d
 	};
 
 	public BiomeDesert(final BiomeInfo info, final float temperature, final float rainfall)
@@ -65,6 +66,6 @@ public class BiomeDesert extends BiomeCRWGBase
 	@Override
 	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_Bush_Dead;
+		return FeatureGens.bush_dead;
 	}
 }

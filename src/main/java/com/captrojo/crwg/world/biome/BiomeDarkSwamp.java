@@ -3,6 +3,7 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -31,13 +32,13 @@ public class BiomeDarkSwamp extends BiomeAbstractSwamp
 	@Override
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return TreeGens.Oak_Swamp;
+		return TreeGens.oak_swamp;
 	}
 
 	@Override
 	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_Flower_BlueOrchid;
+		return FeatureGens.flower_blue_orchid;
 	}
 
 	@Override

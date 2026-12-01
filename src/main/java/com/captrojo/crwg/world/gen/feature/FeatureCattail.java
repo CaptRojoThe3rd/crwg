@@ -29,7 +29,7 @@ public class FeatureCattail extends FeatureDoublePlant
 			int x = ox + rand.nextInt(8) - rand.nextInt(8);
 			int z = oz + rand.nextInt(8) - rand.nextInt(8);
 			int y = world_crwg.crwg$getGndHeight(x, z);
-			if (y != (YVals.SEA_LVL_Y + 1)) {
+			if (y >= (YVals.SEA_LVL_Y + 1)) {
 				continue;
 			}
 

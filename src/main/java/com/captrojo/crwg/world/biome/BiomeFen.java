@@ -27,15 +27,15 @@ public class BiomeFen extends BiomeAbstractSwamp
 		super(info, temperature, rainfall);
 
 		if (type == 0) {
-			this.tree_1 = TreeGens.Spruce_Tiny;
-			this.tree_2 = TreeGens.Cedar_Tiny;
-			this.shrub = TreeGens.Cedar_Shrub;
+			this.tree_1 = TreeGens.spruce_tiny;
+			this.tree_2 = TreeGens.cedar_tiny;
+			this.shrub = TreeGens.cedar_shrub;
 			this.grass_color = 0x9bb759;
 			this.foliage_color = 0x88b759;
 		} else {
-			this.tree_1 = TreeGens.Tamarack_Tiny;
-			this.tree_2 = TreeGens.Pine_Tiny;
-			this.shrub = TreeGens.Pine_Shrub;
+			this.tree_1 = TreeGens.tamarack_tiny;
+			this.tree_2 = TreeGens.pine_tiny;
+			this.shrub = TreeGens.pine_shrub;
 			this.grass_color = 0xb7b459;
 			this.foliage_color = 0xabb759;
 		}

@@ -20,6 +20,6 @@ public class BiomeSpruceForest extends BiomeAbstractConiferous
 	@Override
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return this.old_growth ? TreeGens.Spruce_Big : TreeGens.Spruce;
+		return this.old_growth ? TreeGens.spruce_big : TreeGens.spruce;
 	}
 }

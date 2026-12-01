@@ -5,6 +5,7 @@ import java.util.Random;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -57,21 +58,21 @@ public class BiomeJungle extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextInt(10) == 0) {
-			return TreeGens.Oak_Big;
+			return TreeGens.oak_big;
 		}
 		if (rand.nextInt(3) == 0) {
-			return TreeGens.Jungle_Shrub;
+			return TreeGens.jungle_shrub;
 		}
 		if (rand.nextInt(2) == 0) {
-			return TreeGens.Jungle_Large;
+			return TreeGens.jungle_large;
 		}
-		return TreeGens.Jungle_Small;
+		return TreeGens.jungle_small;
 	}
 
 	@Override
 	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_Melon;
+		return FeatureGens.melon;
 	}
 
 	@Override
@@ -85,7 +86,7 @@ public class BiomeJungle extends BiomeCRWGBase
 		for (int i = 0; i < 50; i++) {
 			int x = cx8 + rand.nextInt(16);
 			int z = cz8 + rand.nextInt(16);
-			BiomeCRWGBase.Gen_Vines.generate(world, rand, x, y, z);
+			FeatureGens.vines.generate(world, rand, x, y, z);
 		}
 	}
 }

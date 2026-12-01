@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
@@ -41,7 +42,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 		optns.boulder_chance = 0.05F;
 
 		if (this.type == NORMAL || this.type == OLD_GROWTH) {
-			optns.trees = 12;
+			optns.trees = 10;
 			optns.grass = 3;
 			optns.flowers = 2;
 		} else {
@@ -57,9 +58,9 @@ public class BiomeBirchForest extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.type == OLD_GROWTH) {
-			return rand.nextBoolean() ? TreeGens.Birch : TreeGens.Birch_Tall;
+			return rand.nextBoolean() ? TreeGens.birch : TreeGens.birch_tall;
 		}
-		return TreeGens.Birch;
+		return TreeGens.birch;
 	}
 
 	@Override
@@ -67,7 +68,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 	{
 		int tall_flowers = rand.nextInt(5) - 2;
 		for (int i = 0; i < tall_flowers; i++) {
-			WorldGenFeature gen = rand.nextBoolean() ? BiomeCRWGBase.Gen_DPlant_Lilac : BiomeCRWGBase.Gen_DPlant_Peony;
+			WorldGenFeature gen = rand.nextBoolean() ? FeatureGens.dplant_lilac : FeatureGens.dplant_peony;
 			gen.generate(world, rand, cx0 + 8, 0, cz0 + 8);
 		}
 

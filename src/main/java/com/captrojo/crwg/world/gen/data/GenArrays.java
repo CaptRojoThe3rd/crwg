@@ -139,6 +139,7 @@ public class GenArrays
 	public void addDataToChunk(ChunkCRWG chunk)
 	{
 		int[] surf_data_map_a = chunk.crwg$getSurfDataMapA();
+		int[] gnd_height_map = chunk.crwg$getGndHeightMap();
 		for (int i = 0; i < 256; i++) {
 			int v = this.land_type_id_array[i];
 			v |= (this.biome_type_id_array[i] << ChnkConst.SHIFT_BIOMETYPE);
@@ -151,7 +152,7 @@ public class GenArrays
 			v |= (((this.species_array[i] >> 24) & 0xff) << ChnkConst.SHIFT_SUBSPECIES);
 
 			surf_data_map_a[i] = v;
+			gnd_height_map[i] = this.gnd_height_map[i];
 		}
-		chunk.crwg$setGndHeightMap(this.gnd_height_map);
 	}
 }

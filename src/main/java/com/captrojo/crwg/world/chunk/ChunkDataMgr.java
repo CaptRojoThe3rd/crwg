@@ -91,6 +91,9 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	@Override
 	public int maxPacketSize()
 	{
+		if (CRWG.TEST_MODE) {
+			return 16 * 16 * 4 * 2;
+		}
 		return 16 * 16 * 4;
 	}
 
@@ -98,10 +101,17 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	public void writeToBuffer(Chunk chunk, int sub_chunk_mask, boolean force_update, ByteBuffer buf)
 	{
 		ChunkCRWG chunk_crwg = (ChunkCRWG) (Object) chunk;
-		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();
 
+		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();
 		for (int i = 0; i < 256; i++) {
 			buf.putInt(surf_data_map_a[i]);
+		}
+
+		if (CRWG.TEST_MODE) {
+			int[] gnd_height_map = chunk_crwg.crwg$getGndHeightMap();
+			for (int i = 0; i < 256; i++) {
+				buf.putInt(gnd_height_map[i]);
+			}
 		}
 	}
 
@@ -109,10 +119,17 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	public void readFromBuffer(Chunk chunk, int sub_chunk_mask, boolean force_update, ByteBuffer buf)
 	{
 		ChunkCRWG chunk_crwg = (ChunkCRWG) (Object) chunk;
-		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();
 
+		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();
 		for (int i = 0; i < 256; i++) {
 			surf_data_map_a[i] = buf.getInt();
+		}
+
+		if (CRWG.TEST_MODE) {
+			int[] gnd_height_map = chunk_crwg.crwg$getGndHeightMap();
+			for (int i = 0; i < 256; i++) {
+				gnd_height_map[i] = buf.getInt();
+			}
 		}
 	}
 }

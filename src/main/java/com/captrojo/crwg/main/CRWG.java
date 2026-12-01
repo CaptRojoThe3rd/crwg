@@ -60,6 +60,8 @@ public class CRWG
 	/* Given to ChunkAPI */
 	public static final String DATA_VERSION = "0.0";
 
+	public static final boolean TEST_MODE = false;
+
 	public static final Logger log = LogManager.getLogger(MOD_ID);
 
 	public static ICRWGFuncs funcs;

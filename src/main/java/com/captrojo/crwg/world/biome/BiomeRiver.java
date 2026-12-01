@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
@@ -34,6 +35,6 @@ public class BiomeRiver extends BiomeCRWGBase
 	@Override
 	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return rand.nextBoolean() ? BiomeCRWGBase.Gen_Waterlily : BiomeCRWGBase.Gen_Waterlily_Small;
+		return rand.nextBoolean() ? FeatureGens.waterlily : FeatureGens.waterlily_small;
 	}
 }

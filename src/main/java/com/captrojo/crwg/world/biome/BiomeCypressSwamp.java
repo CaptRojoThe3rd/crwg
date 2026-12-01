@@ -36,7 +36,7 @@ public class BiomeCypressSwamp extends BiomeAbstractSwamp
 	@Override
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return TreeGens.Bald_Cypress;
+		return TreeGens.bald_cypress;
 	}
 
 	@Override

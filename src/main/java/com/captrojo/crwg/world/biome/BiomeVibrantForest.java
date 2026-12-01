@@ -38,20 +38,20 @@ public class BiomeVibrantForest extends BiomeCRWGBase
 			int s = world_crwg.crwg$getSubspeciesVal(origin.x, origin.z) & 3;
 			switch (s) {
 			case 0:
-				return TreeGens.Spruce;
+				return TreeGens.spruce;
 			case 1:
-				return TreeGens.Pine_Small;
+				return TreeGens.pine_small;
 			case 2:
-				return TreeGens.Cedar_Small;
+				return TreeGens.cedar_small;
 			case 3:
-				return TreeGens.Tamarack_Tiny;
+				return TreeGens.tamarack_tiny;
 			}
 		}
 
 		if (rand.nextInt(5) == 0) {
-			return TreeGens.Birch;
+			return TreeGens.birch;
 		}
 
-		return rand.nextBoolean() ? TreeGens.Oak_Big : TreeGens.Oak;
+		return rand.nextBoolean() ? TreeGens.oak_big : TreeGens.oak;
 	}
 }

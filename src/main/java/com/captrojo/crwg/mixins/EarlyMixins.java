@@ -59,14 +59,6 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 		this.loadConfig("early_mixins");
 		final List<String> mixins = new ArrayList<>();
 
-		boolean angelica = false;
-		for (String mod : loaded_core_mods) {
-			if (mod.contains("com.gtnewhorizons.angelica")) {
-				angelica = true;
-				break;
-			}
-		}
-
 		this.addMixin(mixins, "common.BlockDeadBushMixin");
 
 		this.addMixin(mixins, "common.ChunkMixin");
@@ -76,10 +68,6 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 
 		if (SIDE == MixinEnvironment.Side.CLIENT) {
 			this.addMixin(mixins, "client.BlockMyceliumMixin");
-
-			if (!angelica) {
-				this.addMixin(mixins, "client.RenderBlocksMixin");
-			}
 		}
 
 		this.saveConfig();

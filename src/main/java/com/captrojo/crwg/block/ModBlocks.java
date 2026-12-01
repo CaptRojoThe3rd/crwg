@@ -24,10 +24,10 @@ public abstract class ModBlocks
 {
 	public static Block sapling_bald_cypress;
 	public static Block sapling_cedar;
-	public static Block sapling_chromaticus_red;
-	public static Block sapling_chromaticus_green;
-	public static Block sapling_chromaticus_blue;
-	public static Block sapling_chromaticus_violet;
+	public static Block sapling_chroma_red;
+	public static Block sapling_chroma_green;
+	public static Block sapling_chroma_blue;
+	public static Block sapling_chroma_violet;
 	public static Block sapling_enchanted_ash;
 	public static Block sapling_palm;
 	public static Block sapling_pine;
@@ -38,10 +38,10 @@ public abstract class ModBlocks
 
 	public static Block leaf_bald_cypress;
 	public static Block leaf_cedar;
-	public static Block leaf_chromaticus_red;
-	public static Block leaf_chromaticus_green;
-	public static Block leaf_chromaticus_blue;
-	public static Block leaf_chromaticus_violet;
+	public static Block leaf_chroma_red;
+	public static Block leaf_chroma_green;
+	public static Block leaf_chroma_blue;
+	public static Block leaf_chroma_violet;
 	public static Block leaf_enchanted_ash;
 	public static Block leaf_palm;
 	public static Block leaf_pine;
@@ -128,13 +128,13 @@ public abstract class ModBlocks
 			.setBlockTextureName(CRWG.ident("saplings/bald_cypress"));
 		sapling_cedar = (new BlockSaplingCRWG("cedar_sapling", TreeGens::getCedarSaplingGen))
 			.setBlockTextureName(CRWG.ident("saplings/cedar"));
-		sapling_chromaticus_red = (new BlockSaplingCRWG("red_chromaticus_sapling", TreeGens::getChromaticusRedSaplingGen))
+		sapling_chroma_red = (new BlockSaplingCRWG("red_chromaticus_sapling", TreeGens::getChromaRedSaplingGen))
 			.setBlockTextureName(CRWG.ident("saplings/red_chromaticus"));
-		sapling_chromaticus_green = (new BlockSaplingCRWG("green_chromaticus_sapling", TreeGens::getChromaticusGreenSaplingGen))
+		sapling_chroma_green = (new BlockSaplingCRWG("green_chromaticus_sapling", TreeGens::getChromaGreenSaplingGen))
 			.setBlockTextureName(CRWG.ident("saplings/green_chromaticus"));
-		sapling_chromaticus_blue = (new BlockSaplingCRWG("blue_chromaticus_sapling", TreeGens::getChromaticusBlueSaplingGen))
+		sapling_chroma_blue = (new BlockSaplingCRWG("blue_chromaticus_sapling", TreeGens::getChromaBlueSaplingGen))
 			.setBlockTextureName(CRWG.ident("saplings/blue_chromaticus"));
-		sapling_chromaticus_violet = (new BlockSaplingCRWG("violet_chromaticus_sapling", TreeGens::getChromaticusVioletSaplingGen))
+		sapling_chroma_violet = (new BlockSaplingCRWG("violet_chromaticus_sapling", TreeGens::getChromaVioletSaplingGen))
 			.setBlockTextureName(CRWG.ident("saplings/violet_chromaticus"));
 		sapling_enchanted_ash = (new BlockSaplingCRWG("enchanted_ash_sapling", TreeGens::getEnchantedAshSaplingGen))
 			.setSaplingArrangement(SaplingArrangement.TWOBYTWO)
@@ -158,16 +158,16 @@ public abstract class ModBlocks
 		leaf_cedar = (new BlockLeavesCRWG("cedar_leaves", sapling_cedar))
 			.setColorizer(Colorizer.biomeFoliageAvg(0x4c964c, 0.66F))
 			.setBlockTextureName(CRWG.ident("leaves/cedar"));
-		leaf_chromaticus_red = (new BlockLeavesCRWG("red_chromaticus_leaves", sapling_chromaticus_red))
+		leaf_chroma_red = (new BlockLeavesCRWG("red_chromaticus_leaves", sapling_chroma_red))
 			.setColorizer(Colorizer.biomeFoliageAvg(0xc17ca4, 0.66F))
 			.setBlockTextureName(CRWG.ident("leaves/red_chromaticus"));
-		leaf_chromaticus_green = (new BlockLeavesCRWG("green_chromaticus_leaves", sapling_chromaticus_green))
+		leaf_chroma_green = (new BlockLeavesCRWG("green_chromaticus_leaves", sapling_chroma_green))
 			.setColorizer(Colorizer.biomeFoliageAvg(0x7cc194, 0.66F))
 			.setBlockTextureName(CRWG.ident("leaves/green_chromaticus"));
-		leaf_chromaticus_blue = (new BlockLeavesCRWG("blue_chromaticus_leaves", sapling_chromaticus_blue))
+		leaf_chroma_blue = (new BlockLeavesCRWG("blue_chromaticus_leaves", sapling_chroma_blue))
 			.setColorizer(Colorizer.biomeFoliageAvg(0x7cbec1, 0.66F))
 			.setBlockTextureName(CRWG.ident("leaves/blue_chromaticus"));
-		leaf_chromaticus_violet = (new BlockLeavesCRWG("violet_chromaticus_leaves", sapling_chromaticus_violet))
+		leaf_chroma_violet = (new BlockLeavesCRWG("violet_chromaticus_leaves", sapling_chroma_violet))
 			.setColorizer(Colorizer.biomeFoliageAvg(0x887cc1, 0.66F))
 			.setBlockTextureName(CRWG.ident("leaves/violet_chromaticus"));
 		leaf_enchanted_ash = (new BlockLeavesCRWG("enchanted_ash_leaves", sapling_enchanted_ash))
@@ -403,10 +403,10 @@ public abstract class ModBlocks
 
 		registerBlock(sapling_bald_cypress);
 		registerBlock(sapling_cedar);
-		registerBlock(sapling_chromaticus_red);
-		registerBlock(sapling_chromaticus_green);
-		registerBlock(sapling_chromaticus_blue);
-		registerBlock(sapling_chromaticus_violet);
+		registerBlock(sapling_chroma_red);
+		registerBlock(sapling_chroma_green);
+		registerBlock(sapling_chroma_blue);
+		registerBlock(sapling_chroma_violet);
 		registerBlock(sapling_enchanted_ash);
 		registerBlock(sapling_palm);
 		registerBlock(sapling_pine);
@@ -417,10 +417,10 @@ public abstract class ModBlocks
 		
 		registerBlock(leaf_bald_cypress, new ItemLeavesCRWG(leaf_bald_cypress));
 		registerBlock(leaf_cedar, new ItemLeavesCRWG(leaf_cedar));
-		registerBlock(leaf_chromaticus_red, new ItemLeavesCRWG(leaf_chromaticus_red));
-		registerBlock(leaf_chromaticus_green, new ItemLeavesCRWG(leaf_chromaticus_green));
-		registerBlock(leaf_chromaticus_blue, new ItemLeavesCRWG(leaf_chromaticus_blue));
-		registerBlock(leaf_chromaticus_violet, new ItemLeavesCRWG(leaf_chromaticus_violet));
+		registerBlock(leaf_chroma_red, new ItemLeavesCRWG(leaf_chroma_red));
+		registerBlock(leaf_chroma_green, new ItemLeavesCRWG(leaf_chroma_green));
+		registerBlock(leaf_chroma_blue, new ItemLeavesCRWG(leaf_chroma_blue));
+		registerBlock(leaf_chroma_violet, new ItemLeavesCRWG(leaf_chroma_violet));
 		registerBlock(leaf_enchanted_ash, new ItemLeavesCRWG(leaf_enchanted_ash));
 		registerBlock(leaf_palm, new ItemLeavesCRWG(leaf_palm));
 		registerBlock(leaf_pine, new ItemLeavesCRWG(leaf_pine));

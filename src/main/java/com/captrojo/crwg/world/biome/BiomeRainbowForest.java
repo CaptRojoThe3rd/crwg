@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -17,19 +18,19 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 public class BiomeRainbowForest extends BiomeCRWGBase
 {
 	private static final WorldGenerator[] FLOWERS = {
-		BiomeCRWGBase.Gen_Flower_Allium,
-		BiomeCRWGBase.Gen_Flower_Houstonia,
-		BiomeCRWGBase.Gen_Flower_TulipRed,
-		BiomeCRWGBase.Gen_Flower_TulipOrange,
-		BiomeCRWGBase.Gen_Flower_TulipWhite,
-		BiomeCRWGBase.Gen_Flower_TulipPink,
-		BiomeCRWGBase.Gen_Flower_OxeyeDaisy,
+		FeatureGens.flower_allium,
+		FeatureGens.flower_houstonia,
+		FeatureGens.flower_tulip_red,
+		FeatureGens.flower_tulip_orange,
+		FeatureGens.flower_tulip_white,
+		FeatureGens.flower_tulip_pink,
+		FeatureGens.flower_oxeye_daisy,
 
-		BiomeCRWGBase.Gen_Flower_PurpleOwlsClover,
+		FeatureGens.flower_purple_owls_clover,
 
-		BiomeCRWGBase.Gen_Flower_LongspurLupine,
-		BiomeCRWGBase.Gen_Flower_SilverLupine,
-		BiomeCRWGBase.Gen_Flower_SkyBlueLupine
+		FeatureGens.flower_longspur_lupine,
+		FeatureGens.flower_silver_lupine,
+		FeatureGens.flower_sky_blue_lupine
 	};
 
 	private final boolean jungle;
@@ -62,39 +63,39 @@ public class BiomeRainbowForest extends BiomeCRWGBase
 		if (rand.nextBoolean()) {
 			switch (rand.nextInt(5)) {
 			case 0:
-				return TreeGens.Chromaticus_Red_Shrub;
+				return TreeGens.chroma_red_shrub;
 			case 1:
-				return TreeGens.Chromaticus_Green_Shrub;
+				return TreeGens.chroma_green_shrub;
 			case 2:
-				return TreeGens.Chromaticus_Blue_Shrub;
+				return TreeGens.chroma_blue_shrub;
 			case 3:
-				return TreeGens.Chromaticus_Violet_Shrub;
+				return TreeGens.chroma_violet_shrub;
 			case 4:
-				return TreeGens.Jungle_Shrub;
+				return TreeGens.jungle_shrub;
 			}
 		}
 
 		switch (rand.nextInt(this.jungle ? 10 : 9)) {
 		case 0:
-			return TreeGens.Chromaticus_Red;
+			return TreeGens.chroma_red;
 		case 1:
-			return TreeGens.Chromaticus_Green;
+			return TreeGens.chroma_green;
 		case 2:
-			return TreeGens.Chromaticus_Blue;
+			return TreeGens.chroma_blue;
 		case 3:
-			return TreeGens.Chromaticus_Violet;
+			return TreeGens.chroma_violet;
 		case 4:
-			return TreeGens.Chromaticus_Red_Big;
+			return TreeGens.chroma_red_big;
 		case 5:
-			return TreeGens.Chromaticus_Green_Big;
+			return TreeGens.chroma_green_big;
 		case 6:
-			return TreeGens.Chromaticus_Blue_Big;
+			return TreeGens.chroma_blue_big;
 		case 7:
-			return TreeGens.Chromaticus_Violet_Big;
+			return TreeGens.chroma_violet_big;
 		case 8:
-			return TreeGens.Jungle_Small;
+			return TreeGens.jungle_small;
 		case 9:
-			return TreeGens.Jungle_Large;
+			return TreeGens.jungle_large;
 		}
 
 		return null; /* unreachable - the java compiler can be annoying sometimes */
@@ -112,6 +113,6 @@ public class BiomeRainbowForest extends BiomeCRWGBase
 	@Override
 	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_Melon;
+		return FeatureGens.melon;
 	}
 }

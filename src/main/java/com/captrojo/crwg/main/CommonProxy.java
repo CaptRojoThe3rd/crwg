@@ -20,7 +20,9 @@ import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.chunk.ChunkDataMgr;
 import com.captrojo.crwg.world.gen.WorldGenEvents;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
+import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -76,7 +78,7 @@ public class CommonProxy
 		ModCraftingRecipes.registerRecipes();
 		ModSmeltingRecipes.registerRecipes();
 
-		OreGens.init();
+		FeatureGens.init();
 
 		ModBiomes.registerBiomes();
 		ModBiomes.initBiomeTypes();

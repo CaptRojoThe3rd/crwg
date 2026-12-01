@@ -11,19 +11,7 @@ import com.captrojo.crwg.world.biome.decoration.Decorator;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenArrays;
 import com.captrojo.crwg.world.gen.data.GenVals;
-import com.captrojo.crwg.world.gen.feature.FeatureBlockBlob;
-import com.captrojo.crwg.world.gen.feature.FeatureBush;
-import com.captrojo.crwg.world.gen.feature.FeatureCactus;
-import com.captrojo.crwg.world.gen.feature.FeatureCattail;
-import com.captrojo.crwg.world.gen.feature.FeatureDoublePlant;
-import com.captrojo.crwg.world.gen.feature.FeatureFlowers;
-import com.captrojo.crwg.world.gen.feature.FeatureMelon;
-import com.captrojo.crwg.world.gen.feature.FeatureShallowPond;
-import com.captrojo.crwg.world.gen.feature.FeatureTallGrass;
-import com.captrojo.crwg.world.gen.feature.FeatureWaterlily;
-import com.captrojo.crwg.world.gen.feature.WorldGenBigMushroom;
-import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
-import com.captrojo.crwg.world.gen.feature.WorldGenUnderwaterBlockBlob;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -35,96 +23,11 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeDecorator;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.gen.feature.WorldGenLiquids;
-import net.minecraft.world.gen.feature.WorldGenReed;
-import net.minecraft.world.gen.feature.WorldGenVines;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
 public abstract class BiomeCRWGBase extends BiomeGenBase
 {
 	public static final ArrayList<BiomeCRWGBase> BIOMES = new ArrayList<BiomeCRWGBase>();
-
-	public static final WorldGenerator Gen_BigMushroom = new WorldGenBigMushroom();
-
-	public static final WorldGenerator Gen_Boulder_MossyCobble = new FeatureBlockBlob(Blocks.mossy_cobblestone);
-
-	public static final WorldGenerator Gen_Bush = new FeatureBush(ModBlocks.bush);
-	public static final WorldGenerator Gen_Bush_Dead = new FeatureBush(Blocks.deadbush);
-
-	public static final WorldGenerator Gen_Cactus = new FeatureCactus();
-
-	private static final WorldGenFeature Gen_Cattail = new FeatureCattail(ModBlocks.dplant_cattail, 0);
-
-	public static final WorldGenerator Gen_Clover = new FeatureTallGrass(ModBlocks.clover, 15, 1);
-	public static final WorldGenerator Gen_Clover_Large = new FeatureTallGrass(ModBlocks.clover_large, 0);
-
-	public static final FeatureDoublePlant Gen_DPlant_Sunflower = new FeatureDoublePlant(0);
-	public static final FeatureDoublePlant Gen_DPlant_Lilac = new FeatureDoublePlant(1);
-	public static final FeatureDoublePlant Gen_DPlant_TallGrass = new FeatureDoublePlant(2);
-	public static final FeatureDoublePlant Gen_DPlant_LargeFern = new FeatureDoublePlant(3);
-	public static final FeatureDoublePlant Gen_DPlant_RoseBush = new FeatureDoublePlant(4);
-	public static final FeatureDoublePlant Gen_DPlant_Peony = new FeatureDoublePlant(5);
-
-	public static final FeatureDoublePlant Gen_DPlant_PurpleNightshade = new FeatureDoublePlant(ModBlocks.dflower_purple_nightshade, 0);
-
-	public static final FeatureFlowers Gen_Flower_Dandelion = new FeatureFlowers(Blocks.yellow_flower, 0);
-	public static final FeatureFlowers Gen_Flower_Poppy = new FeatureFlowers(Blocks.red_flower, 0);
-	public static final FeatureFlowers Gen_Flower_BlueOrchid = new FeatureFlowers(Blocks.red_flower, 1);
-	public static final FeatureFlowers Gen_Flower_Allium = new FeatureFlowers(Blocks.red_flower, 2);
-	public static final FeatureFlowers Gen_Flower_Houstonia = new FeatureFlowers(Blocks.red_flower, 3);
-	public static final FeatureFlowers Gen_Flower_TulipRed = new FeatureFlowers(Blocks.red_flower, 4);
-	public static final FeatureFlowers Gen_Flower_TulipOrange = new FeatureFlowers(Blocks.red_flower, 5);
-	public static final FeatureFlowers Gen_Flower_TulipWhite = new FeatureFlowers(Blocks.red_flower, 6);
-	public static final FeatureFlowers Gen_Flower_TulipPink = new FeatureFlowers(Blocks.red_flower, 7);
-	public static final FeatureFlowers Gen_Flower_OxeyeDaisy = new FeatureFlowers(Blocks.red_flower, 8);
-
-	public static final FeatureFlowers Gen_Flower_PurpleOwlsClover = new FeatureFlowers(ModBlocks.flower_purple_owls_clover, 0);
-
-	public static final FeatureFlowers Gen_Flower_LongspurLupine = new FeatureFlowers(ModBlocks.flower_longspur_lupine, 0);
-	public static final FeatureFlowers Gen_Flower_SilverLupine = new FeatureFlowers(ModBlocks.flower_silver_lupine, 0);
-	public static final FeatureFlowers Gen_Flower_SkyBlueLupine = new FeatureFlowers(ModBlocks.flower_sky_blue_lupine, 0);
-
-	public static final FeatureFlowers Gen_Flower_Sage = new FeatureFlowers(ModBlocks.flower_sage, 0);
-	public static final FeatureFlowers Gen_Flower_WoodlandSage = new FeatureFlowers(ModBlocks.flower_woodland_sage, 0);
-
-	public static final FeatureFlowers Gen_Flower_AquaHyacinth = new FeatureFlowers(ModBlocks.flower_hyacinth_aqua, 0);
-	public static final FeatureFlowers Gen_Flower_CreamHyacinth = new FeatureFlowers(ModBlocks.flower_hyacinth_cream, 0);
-	public static final FeatureFlowers Gen_Flower_CrimsonHyacinth = new FeatureFlowers(ModBlocks.flower_hyacinth_crimson, 0);
-	public static final FeatureFlowers Gen_Flower_DeepBlueHyacinth = new FeatureFlowers(ModBlocks.flower_hyacinth_deepblue, 0);
-	public static final FeatureFlowers Gen_Flower_PinkHyacinth = new FeatureFlowers(ModBlocks.flower_hyacinth_pink, 0);
-	public static final FeatureFlowers Gen_Flower_SalmonPinkHyacinth = new FeatureFlowers(ModBlocks.flower_hyacinth_salmonpink, 0);
-
-	public static final WorldGenerator Gen_Liquid_Water = new WorldGenLiquids(Blocks.flowing_water);
-	public static final WorldGenerator Gen_Liquid_Lava = new WorldGenLiquids(Blocks.flowing_lava);
-
-	public static final WorldGenerator Gen_Melon = new FeatureMelon(Blocks.melon_block);
-
-	public static final WorldGenerator Gen_Mushroom_Brown = new FeatureFlowers(Blocks.brown_mushroom, 0);
-	public static final WorldGenerator Gen_Mushroom_Red = new FeatureFlowers(Blocks.red_mushroom, 0);
-
-	public static final WorldGenerator Gen_Plant_PurpleBush = new FeatureFlowers(ModBlocks.purple_bush, 0);
-
-	public static final WorldGenerator Gen_Pumpkin = new FeatureMelon(Blocks.pumpkin);
-
-	public static final WorldGenerator Gen_ShallowPond = new FeatureShallowPond();
-
-	public static final WorldGenerator Gen_ShortGrass_Dry_A = new FeatureTallGrass(ModBlocks.dry_short_grass, 0);
-	public static final WorldGenerator Gen_ShortGrass_Dry_B = new FeatureTallGrass(ModBlocks.dry_short_grass, 1);
-	public static final WorldGenerator Gen_ShortGrass_Dry_C = new FeatureTallGrass(ModBlocks.dry_short_grass, 2);
-	public static final WorldGenerator Gen_ShortGrass_Dry_D = new FeatureTallGrass(ModBlocks.dry_short_grass, 3);
-
-	public static final WorldGenerator Gen_Sugarcane = new WorldGenReed();
-
-	public static final WorldGenerator Gen_TallGrass = new FeatureTallGrass(Blocks.tallgrass, 1);
-
-	public static final WorldGenerator Gen_UnderwaterSand = new WorldGenUnderwaterBlockBlob(Blocks.sand, 7, false);
-	public static final WorldGenerator Gen_UnderwaterClay = new WorldGenUnderwaterBlockBlob(Blocks.clay, 4, true);
-	public static final WorldGenerator Gen_UnderwaterGravel = new WorldGenUnderwaterBlockBlob(Blocks.gravel, 6, false);
-
-	public static final WorldGenerator Gen_Vines = new WorldGenVines();
-
-	public static final WorldGenerator Gen_Waterlily = new FeatureWaterlily();
-	public static final WorldGenerator Gen_Waterlily_Small = new FeatureWaterlily(ModBlocks.small_waterlily);
 
 	public static void initAllBiomesWithWorldSeed(final long world_seed)
 	{
@@ -303,105 +206,105 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 
 	public WorldGenerator getUnderwaterSandGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_UnderwaterSand;
+		return FeatureGens.underwater_sand;
 	}
 
 	public WorldGenerator getUnderwaterClayGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_UnderwaterClay;
+		return FeatureGens.underwater_clay;
 	}
 
 	public WorldGenerator getUnderwaterGravelGen(final World world, final Random rand, final BlockPos pis)
 	{
-		return BiomeCRWGBase.Gen_UnderwaterGravel;
+		return FeatureGens.underwater_gravel;
 	}
 
 	public WorldGenerator getBoulderGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Boulder_MossyCobble;
+		return FeatureGens.boulder_mossy_cobble;
 	}
 
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return (rand.nextInt(10) == 0) ? TreeGens.Oak_Big : TreeGens.Oak;
+		return (rand.nextInt(10) == 0) ? TreeGens.oak_big : TreeGens.oak;
 	}
 
 	public WorldGenerator getBigMushroomGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_BigMushroom;
+		return FeatureGens.big_mushroom;
 	}
 
 	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return (rand.nextInt(3) > 0) ? BiomeCRWGBase.Gen_Flower_Dandelion : BiomeCRWGBase.Gen_Flower_Poppy;
+		return (rand.nextInt(3) > 0) ? FeatureGens.flower_dandelion : FeatureGens.flower_poppy;
 	}
 
 	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_TallGrass;
+		return FeatureGens.tall_grass;
 	}
 
 	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_DPlant_TallGrass;
+		return FeatureGens.dplant_tall_grass;
 	}
 
 	public WorldGenerator getCattailGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Cattail;
+		return FeatureGens.cattail;
 	}
 
 	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Bush;
+		return FeatureGens.bush;
 	}
 
 	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Waterlily;
+		return FeatureGens.waterlily;
 	}
 
 	public WorldGenerator getMushroomGen(final World world, final Random rand, final BlockPos pos)
 	{
 		if (rand.nextInt(3) == 0) {
-			return BiomeCRWGBase.Gen_Mushroom_Red;
+			return FeatureGens.mushroom_red;
 		}
-		return BiomeCRWGBase.Gen_Mushroom_Brown;
+		return FeatureGens.mushroom_brown;
 	}
 
 	public WorldGenerator getBrownMushroomGen(final World world, final Random rand, final BlockPos pos, boolean always)
 	{
-		return BiomeCRWGBase.Gen_Mushroom_Brown;
+		return FeatureGens.mushroom_brown;
 	}
 
 	public WorldGenerator getRedMushroomGen(final World world, final Random rand, final BlockPos pos, boolean always)
 	{
-		return BiomeCRWGBase.Gen_Mushroom_Red;
+		return FeatureGens.mushroom_red;
 	}
 
 	public WorldGenerator getReedGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Sugarcane;
+		return FeatureGens.sugarcane;
 	}
 
 	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Pumpkin;
+		return FeatureGens.pumpkin;
 	}
 
 	public WorldGenerator getCactusGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Cactus;
+		return FeatureGens.cactus;
 	}
 
 	public WorldGenerator getLiquidWaterGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Liquid_Water;
+		return FeatureGens.liquid_water;
 	}
 
 	public WorldGenerator getLiquidLavaGen(final World world, final Random rand, final BlockPos pos)
 	{
-		return BiomeCRWGBase.Gen_Liquid_Lava;
+		return FeatureGens.liquid_lava;
 	}
 
 	@Override

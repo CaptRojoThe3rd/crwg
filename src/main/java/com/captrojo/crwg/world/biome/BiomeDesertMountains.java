@@ -6,7 +6,7 @@ import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
-import com.captrojo.crwg.world.gen.feature.ore.OreGens;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
@@ -59,6 +59,6 @@ public class BiomeDesertMountains extends BiomeCRWGBase
 	@Override
 	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_Bush_Dead;
+		return FeatureGens.bush_dead;
 	}
 }

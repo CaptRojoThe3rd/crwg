@@ -108,6 +108,6 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	@Override
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return rand.nextBoolean() ? TreeGens.Spruce : TreeGens.Oak_Big;
+		return rand.nextBoolean() ? TreeGens.spruce : TreeGens.oak_big;
 	}
 }

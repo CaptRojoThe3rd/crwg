@@ -21,11 +21,11 @@ public class BiomePineForest extends BiomeAbstractConiferous
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.old_growth) {
-			return TreeGens.Pine_Big;
+			return TreeGens.pine_big;
 		}
 		if (rand.nextBoolean()) {
-			return TreeGens.Pine_Med;
+			return TreeGens.pine_med;
 		}
-		return TreeGens.Pine_Small;
+		return TreeGens.pine_small;
 	}
 }

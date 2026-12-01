@@ -6,6 +6,7 @@ import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -21,14 +22,14 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 public class BiomeEnchantedAshForest extends BiomeCRWGBase
 {
 	private static final WorldGenerator[] FLOWERS = {
-		BiomeCRWGBase.Gen_Flower_Allium,
+		FeatureGens.flower_allium,
 
-		BiomeCRWGBase.Gen_Flower_Sage,
-		BiomeCRWGBase.Gen_Flower_WoodlandSage,
+		FeatureGens.flower_sage,
+		FeatureGens.flower_woodland_sage,
 
-		BiomeCRWGBase.Gen_Flower_AquaHyacinth,
-		BiomeCRWGBase.Gen_Flower_DeepBlueHyacinth,
-		BiomeCRWGBase.Gen_Flower_PinkHyacinth
+		FeatureGens.flower_aqua_hyacinth,
+		FeatureGens.flower_deep_blue_hyacinth,
+		FeatureGens.flower_pink_hyacinth
 	};
 
 	public BiomeEnchantedAshForest(final BiomeInfo info, final float temperature, final float rainfall)
@@ -64,16 +65,16 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextInt(10) == 0) {
-			return TreeGens.Spruce_Tiny;
+			return TreeGens.spruce_tiny;
 		}
-		return TreeGens.Enchanted_Ash;
+		return TreeGens.enchanted_ash;
 	}
 
 	@Override
 	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextInt(15) == 0) {
-			return BiomeCRWGBase.Gen_Flower_BlueOrchid;
+			return FeatureGens.flower_blue_orchid;
 		}
 		return FLOWERS[rand.nextInt(FLOWERS.length)];
 	}
@@ -82,12 +83,12 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextBoolean()) {
-			return BiomeCRWGBase.Gen_TallGrass;
+			return FeatureGens.tall_grass;
 		}
 		if (rand.nextBoolean()) {
-			return BiomeCRWGBase.Gen_Clover_Large;
+			return FeatureGens.clover_large;
 		}
-		return BiomeCRWGBase.Gen_Clover;
+		return FeatureGens.clover;
 	}
 
 	@Override
@@ -99,7 +100,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 			x = cx0 + 8 + rand.nextInt(16);
 			z = cz0 + 8 + rand.nextInt(16);
 			y = world_crwg.crwg$getGndHeight(x, z);
-			BiomeCRWGBase.Gen_ShallowPond.generate(world, rand, x, y, z);
+			FeatureGens.shallow_pond.generate(world, rand, x, y, z);
 		}
 		super.decorate(world, rand, cx0, cz0);
 	}

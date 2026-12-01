@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -32,12 +33,12 @@ public class BiomeVioletForest extends BiomeAbstractConiferous
 	@Override
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return this.old_growth ? TreeGens.Violet_Big : TreeGens.Violet_Small;
+		return this.old_growth ? TreeGens.violet_big : TreeGens.violet_small;
 	}
 
 	@Override
 	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
 	{
-		return BiomeCRWGBase.Gen_Plant_PurpleBush;
+		return FeatureGens.plant_purple_bush;
 	}
 }

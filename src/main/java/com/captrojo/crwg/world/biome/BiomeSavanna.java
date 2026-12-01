@@ -40,8 +40,8 @@ public class BiomeSavanna extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextInt(5) == 0) {
-			return TreeGens.Oak;
+			return TreeGens.oak;
 		}
-		return TreeGens.Acacia;
+		return TreeGens.acacia;
 	}
 }

@@ -132,12 +132,18 @@ public class ClientEvents
 				SoilType soil_type = world_crwg.crwg$getSoilType(x, z);
 				int species = world_crwg.crwg$getSubspeciesVal(x, z);
 				str = String.format(
-					"lt: %s, st: %s, sp: %d",
+					"lt: %s, st: %s, sbsp: %d",
 					land_type.name,
 					soil_type.name,
 					species
 				);
 				event.left.add(str);
+
+				if (CRWG.TEST_MODE) {
+					int gnd_height = world_crwg.crwg$getGndHeight(x, z);
+					str = String.format("gnd: %d", gnd_height);
+					event.left.add(str);
+				}
 			}
 		}
 

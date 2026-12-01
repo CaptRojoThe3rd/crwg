@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -34,9 +35,9 @@ public class BiomeDarkOakForest extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextInt(3) == 0) {
-			return TreeGens.Birch;
+			return TreeGens.birch;
 		}
-		return TreeGens.Dark_Oak;
+		return TreeGens.dark_oak;
 	}
 
 	@Override
@@ -51,7 +52,7 @@ public class BiomeDarkOakForest extends BiomeCRWGBase
 				pos.y = world.getHeightValue(pos.x, pos.z);
 
 				if (rand.nextInt(20) == 0) {
-					BiomeCRWGBase.Gen_BigMushroom.generate(world, rand, pos.x, pos.y, pos.z);
+					FeatureGens.big_mushroom.generate(world, rand, pos.x, pos.y, pos.z);
 				} else {
 					WorldGenerator tree = this.getTreeGen(world, rand, pos);
 					tree.generate(world, rand, pos.x, pos.y, pos.z);

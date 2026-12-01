@@ -51,6 +51,7 @@ public class WorldGenBigTreeF extends WorldGenBigTree
 		if (this.worldObj != null) {
 			return false; /* because for some reason Mojang wrote it this way */
 		}
+		this.setScale(1.0, 1.0, 1.0);
 		this.heightLimit = this.min_height + rand.nextInt(this.heightLimitLimit);
 		return super.generate(world, rand, x, y, z);
 	}

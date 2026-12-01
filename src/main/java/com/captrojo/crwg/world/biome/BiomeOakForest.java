@@ -9,6 +9,7 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
 import com.captrojo.crwg.world.gen.feature.FeatureDoublePlant;
 import com.captrojo.crwg.world.gen.feature.FeatureFlowers;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
@@ -24,37 +25,37 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 public class BiomeOakForest extends BiomeCRWGBase
 {
 	private static final FeatureFlowers[] FLOWER_FOREST_FLOWERS_A = {
-		BiomeCRWGBase.Gen_Flower_Poppy,
-		BiomeCRWGBase.Gen_Flower_Allium,
-		BiomeCRWGBase.Gen_Flower_Houstonia,
-		BiomeCRWGBase.Gen_Flower_TulipRed,
-		BiomeCRWGBase.Gen_Flower_TulipOrange,
-		BiomeCRWGBase.Gen_Flower_TulipWhite,
-		BiomeCRWGBase.Gen_Flower_TulipPink,
-		BiomeCRWGBase.Gen_Flower_OxeyeDaisy,
+		FeatureGens.flower_poppy,
+		FeatureGens.flower_allium,
+		FeatureGens.flower_houstonia,
+		FeatureGens.flower_tulip_red,
+		FeatureGens.flower_tulip_orange,
+		FeatureGens.flower_tulip_white,
+		FeatureGens.flower_tulip_pink,
+		FeatureGens.flower_oxeye_daisy,
 
 		/* duplicate this one to make it more common */
-		BiomeCRWGBase.Gen_Flower_WoodlandSage,
-		BiomeCRWGBase.Gen_Flower_WoodlandSage
+		FeatureGens.flower_woodland_sage,
+		FeatureGens.flower_woodland_sage
 	};
 
 	private static final FeatureFlowers[] FLOWER_FOREST_FLOWERS_B = {
-		BiomeCRWGBase.Gen_Flower_Sage,
-		BiomeCRWGBase.Gen_Flower_WoodlandSage,
+		FeatureGens.flower_sage,
+		FeatureGens.flower_woodland_sage,
 
-		BiomeCRWGBase.Gen_Flower_AquaHyacinth,
-		BiomeCRWGBase.Gen_Flower_CreamHyacinth,
-		BiomeCRWGBase.Gen_Flower_CrimsonHyacinth,
-		BiomeCRWGBase.Gen_Flower_DeepBlueHyacinth,
-		BiomeCRWGBase.Gen_Flower_PinkHyacinth,
-		BiomeCRWGBase.Gen_Flower_SalmonPinkHyacinth
+		FeatureGens.flower_aqua_hyacinth,
+		FeatureGens.flower_cream_hyacinth,
+		FeatureGens.flower_crimson_hyacinth,
+		FeatureGens.flower_deep_blue_hyacinth,
+		FeatureGens.flower_pink_hyacinth,
+		FeatureGens.flower_salmon_pink_hyacinth
 	};
 
 	private static final FeatureDoublePlant[] FLOWER_FOREST_DOUBLE_PLANTS = {
-		BiomeCRWGBase.Gen_DPlant_Lilac,
-		BiomeCRWGBase.Gen_DPlant_Peony,
-		BiomeCRWGBase.Gen_DPlant_RoseBush,
-		BiomeCRWGBase.Gen_DPlant_PurpleNightshade
+		FeatureGens.dplant_lilac,
+		FeatureGens.dplant_peony,
+		FeatureGens.dplant_rose_bush,
+		FeatureGens.dplant_purple_nightshade
 	};
 
 	public static final byte NORMAL = 0;
@@ -129,9 +130,9 @@ public class BiomeOakForest extends BiomeCRWGBase
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.chaparral) {
-			return (rand.nextInt(10) == 0) ? TreeGens.Oak_Big : TreeGens.Oak;
+			return (rand.nextInt(10) == 0) ? TreeGens.oak_big : TreeGens.oak;
 		}
-		return TreeGens.Oak_Big;
+		return TreeGens.oak_big;
 	}
 
 	@Override
@@ -146,7 +147,7 @@ public class BiomeOakForest extends BiomeCRWGBase
 			return flower_arr[i];
 		}
 		if (rand.nextBoolean()) {
-			return BiomeCRWGBase.Gen_Flower_WoodlandSage;
+			return FeatureGens.flower_woodland_sage;
 		}
 		return super.getFlowerGen(world, rand, origin);
 	}
@@ -155,12 +156,12 @@ public class BiomeOakForest extends BiomeCRWGBase
 	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (rand.nextInt(4) == 0) {
-			return BiomeCRWGBase.Gen_TallGrass;
+			return FeatureGens.tall_grass;
 		}
 		if (rand.nextInt(3) == 0) {
-			return BiomeCRWGBase.Gen_Clover_Large;
+			return FeatureGens.clover_large;
 		}
-		return BiomeCRWGBase.Gen_Clover;
+		return FeatureGens.clover;
 	}
 
 	@Override

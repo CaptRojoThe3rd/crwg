@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
@@ -46,8 +47,8 @@ public class BiomeAbstractSwamp extends BiomeCRWGBase
 	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos pos)
 	{
 		if (rand.nextInt(5) >= 3) {
-			return BiomeCRWGBase.Gen_Waterlily;
+			return FeatureGens.waterlily;
 		}
-		return BiomeCRWGBase.Gen_Waterlily_Small;
+		return FeatureGens.waterlily_small;
 	}
 }

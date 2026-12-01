@@ -26,8 +26,8 @@ public class BiomeCedarForest extends BiomeAbstractConiferous
 	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
 	{
 		if (this.old_growth) {
-			return TreeGens.Cedar_Big;
+			return TreeGens.cedar_big;
 		}
-		return TreeGens.Cedar_Small;
+		return TreeGens.cedar_small;
 	}
 }
