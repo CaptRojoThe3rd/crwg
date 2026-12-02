@@ -21,14 +21,10 @@ import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.chunk.ChunkDataMgr;
 import com.captrojo.crwg.world.gen.WorldGenEvents;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
-import com.captrojo.crwg.world.gen.feature.ore.OreGens;
-import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
 import net.minecraftforge.common.MinecraftForge;
 
@@ -87,13 +83,5 @@ public class CommonProxy
 		WorldTypeCRWG.TYPE_CRWG_ISLANDS = new WorldTypeCRWG("CRWGIslands", WorldTypeCRWG.SUBTYPE_ISLANDS);
 
 		DataRegistry.registerDataManager(new ChunkDataMgr(), 0);
-	}
-
-	public void postInit(FMLPostInitializationEvent event)
-	{
-	}
-
-	public void serverStarting(FMLServerStartingEvent event)
-	{
 	}
 }

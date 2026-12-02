@@ -37,15 +37,15 @@ public class BiomeJungle extends BiomeCRWGBase
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.sparseness == 0) {
-			optns.trees = 35;
+			optns.trees = 25;
 			optns.grass = 25;
 			optns.flowers = 4;
 		} else if (this.sparseness == 1) {
-			optns.trees = 12;
+			optns.trees = 9;
 			optns.grass = 17;
 			optns.flowers = 3;
 		} else {
-			optns.trees = 5;
+			optns.trees = 4;
 			optns.grass = 10;
 			optns.flowers = 2;
 		}
@@ -60,10 +60,10 @@ public class BiomeJungle extends BiomeCRWGBase
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.oak_big;
 		}
-		if (rand.nextInt(3) == 0) {
+		if (rand.nextInt(4) == 0) {
 			return TreeGens.jungle_shrub;
 		}
-		if (rand.nextInt(2) == 0) {
+		if (rand.nextInt(3) == 0) {
 			return TreeGens.jungle_large;
 		}
 		return TreeGens.jungle_small;

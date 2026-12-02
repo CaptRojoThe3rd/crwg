@@ -38,6 +38,12 @@ public class BlockLeavesCRWG extends BlockLeaves
 	}
 
 	@Override
+	public boolean isOpaqueCube()
+	{
+		return false;
+	}
+
+	@Override
 	public String[] func_150125_e()
 	{
 		return null;

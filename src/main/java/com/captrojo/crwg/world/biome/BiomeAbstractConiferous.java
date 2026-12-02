@@ -67,7 +67,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
 		optns.boulders = 1;
 		optns.boulder_chance = 0.1F;
 
-		optns.trees = 5;
+		optns.trees = 4;
 
 		this.decorator.setAllOptions(optns);
 	}

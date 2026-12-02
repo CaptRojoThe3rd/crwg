@@ -616,7 +616,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 			this.zeroSelector(arrays.shallow_ocean_sel, asize);
 			this.n_sel_shallowocean.resetEncountered();
 		}
-		if (deep_ocean || ocean || shallow_ocean || beach || lowlands || islands || river) {
+		if (deep_ocean || ocean || shallow_ocean || beach || lowlands || islands || hills || river) {
 			arrays.beach_sel = this.n_sel_beach.generate(ax, ay, aw, ah, asize, null);
 		} else if (this.n_sel_beach.didWeEncounterAnything()) {
 			this.zeroSelector(arrays.beach_sel, asize);

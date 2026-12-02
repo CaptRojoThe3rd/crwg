@@ -113,7 +113,7 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 
 			final boolean below_sea_level = (ch < YVals.SEA_LVL_H);
 
-			if (existing != Blocks.stone) {
+			if (existing != Blocks.stone && forced_blocks_to_place == 0) {
 				if (ice_remain > 0) {
 					ice_remain--;
 					ablock[idx] = Blocks.ice;

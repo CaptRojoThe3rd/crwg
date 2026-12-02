@@ -92,16 +92,13 @@ public class BiomeMountains extends BiomeCRWGBase
 		if (this.type == TYPE_FROZEN) {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);
-			if (vals.pos.y > (YVals.SEA_LVL_Y + 224 + inb)) {
+			if (vals.pos.y > (YVals.SEA_LVL_Y + 180 + inb)) {
 				return BlockStates.PACKED_ICE;
 			}
-			if (vals.pos.y > (YVals.SEA_LVL_Y + 168 + snb)) {
-				return BlockStates.SNOW_BLOCK;
-			}
-			return BlockStates.STONE;
+			return BlockStates.SNOW_BLOCK;
 		}
 
-		if (vals.pos.y > (YVals.SEA_LVL_Y + 192 + snb)) {
+		if (vals.pos.y > (YVals.SEA_LVL_Y + 156 + snb)) {
 			return BlockStates.SNOW_BLOCK;
 		}
 		return BlockStates.STONE;
@@ -113,9 +110,10 @@ public class BiomeMountains extends BiomeCRWGBase
 		if (this.type == TYPE_FROZEN && !low) {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);
-			if (vals.pos.y > (YVals.SEA_LVL_Y + 224 + inb)) {
+			if (vals.pos.y > (YVals.SEA_LVL_Y + 180 + inb)) {
 				return BlockStates.PACKED_ICE;
 			}
+			return BlockStates.SNOW_BLOCK;
 		}
 		return BlockStates.STONE;
 	}

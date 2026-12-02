@@ -28,9 +28,7 @@ import com.captrojo.crwg.creativetab.TabBlocks;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.util.ResourceLocation;
@@ -49,10 +47,10 @@ public class CRWG
 
 //	public static final String VERSION = "v1.0.0.0";
 //	public static final String VERSIONS_ACCEPTED = "v1.0.0.*";
-//	public static final String VERSION_NAME = "v1.0.0.0 (Build #0002) [" + GeneratedTags.VERSION + "]";
-//	public static final String VERSION = "X0002";
-//	public static final String VERSIONS_ACCEPTED = "X0002";
-//	public static final String VERSION_NAME = "Build #0002 [" + GeneratedTags.VERSION + "]";
+//	public static final String VERSION_NAME = "v1.0.0.0 (Build #0003) [" + GeneratedTags.VERSION + "]";
+//	public static final String VERSION = "X0003";
+//	public static final String VERSIONS_ACCEPTED = "X0003";
+//	public static final String VERSION_NAME = "Build #0003 [" + GeneratedTags.VERSION + "]";
 	public static final String VERSION = GeneratedTags.VERSION;
 	public static final String VERSIONS_ACCEPTED = GeneratedTags.VERSION;
 	public static final String VERSION_NAME = GeneratedTags.VERSION;
@@ -60,7 +58,7 @@ public class CRWG
 	/* Given to ChunkAPI */
 	public static final String DATA_VERSION = "0.0";
 
-	public static final boolean TEST_MODE = false;
+	public static final boolean TEST_MODE = true;
 
 	public static final Logger log = LogManager.getLogger(MOD_ID);
 
@@ -99,17 +97,5 @@ public class CRWG
 	public void init(FMLInitializationEvent event)
 	{
 		proxy.init(event);
-	}
-
-	@Mod.EventHandler
-	public void postInit(FMLPostInitializationEvent event)
-	{
-		proxy.postInit(event);
-	}
-
-	@Mod.EventHandler
-	public void serverStarting(FMLServerStartingEvent event)
-	{
-		proxy.serverStarting(event);
 	}
 }

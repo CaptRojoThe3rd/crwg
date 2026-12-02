@@ -38,7 +38,7 @@ public class BiomeMarsh extends BiomeAbstractSwamp
 	{
 		double d = BiomeGenBase.plantNoise.func_151601_a(
 			(double) dpos.get_x0() / 256.0,
-			(double) dpos.get_x0() / 256.0
+			(double) dpos.get_z0() / 256.0
 		);
 		if (d < -0.333) {
 			return 7;

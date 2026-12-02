@@ -37,7 +37,7 @@ public class BiomeAbstractSwamp extends BiomeCRWGBase
 
 		optns.waterlilies = 45;
 		optns.waterlily_chance = 0.75F;
-//		optns.mushrooms = 8;
+		optns.mushrooms = 8;
 		optns.reeds = 10;
 
 		this.decorator.setAllOptions(optns);
