@@ -11,13 +11,11 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockDoorCRWG extends BlockDoor
-{
+public class BlockDoorCRWG extends BlockDoor {
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockDoorCRWG(String name, Material material)
-	{
+	public BlockDoorCRWG(final String name, final Material material) {
 		super(material);
 		this.setBlockName(name);
 
@@ -29,33 +27,32 @@ public class BlockDoorCRWG extends BlockDoor
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public Item getItem(World worldIn, int x, int y, int z)
-	{
+	public Item getItem(final World world, final int x, final int y, final int z) {
 		return Item.getItemFromBlock(this);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public String getItemIconName()
-	{
+	public String getItemIconName() {
 		return this.textureName;
 	}
 
 	@Override
-	public Item getItemDropped(int meta, Random random, int fortune)
-	{
+	public Item getItemDropped(final int meta, final Random random, final int fortune) {
 		return Item.getItemFromBlock(this);
 	}
 
 	@Override
-	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFlammability(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFireSpreadSpeed(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.fire_spread_speed;
 	}
 }

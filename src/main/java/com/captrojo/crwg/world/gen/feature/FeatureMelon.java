@@ -8,18 +8,15 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public class FeatureMelon extends WorldGenFeature
-{
+public class FeatureMelon extends WorldGenFeature {
 	private final Block block;
 
-	public FeatureMelon(Block block)
-	{
+	public FeatureMelon(final Block block) {
 		this.block = block;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		for (int l = 0; l < 64; l++) {
 			if (rand.nextInt(7) != 0) {
 				continue;
@@ -31,8 +28,8 @@ public class FeatureMelon extends WorldGenFeature
 
 			if (
 				world.isAirBlock(x, y, z)
-				&& BlockChecks.isGrass(world.getBlock(x, y - 1, z))
-				&& Blocks.melon_block.canPlaceBlockAt(world, x, y, z)
+					&& BlockChecks.isGrass(world.getBlock(x, y - 1, z))
+					&& Blocks.melon_block.canPlaceBlockAt(world, x, y, z)
 			) {
 				world.setBlock(x, y, z, this.block, 0, 2);
 			}

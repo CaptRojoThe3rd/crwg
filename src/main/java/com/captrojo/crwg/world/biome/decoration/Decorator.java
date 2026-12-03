@@ -24,8 +24,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.OreGenEvent;
 
-public class Decorator
-{
+public class Decorator {
 	private boolean _decorating = false;
 
 	private final BiomeCRWGBase biome;
@@ -36,31 +35,26 @@ public class Decorator
 
 	private List<Decoration> ore_decorations;
 
-	public Decorator(final BiomeCRWGBase biome, final long seed)
-	{
+	public Decorator(final BiomeCRWGBase biome, final long seed) {
 		this.biome = biome;
 		this.setLandTypeDecoMode(LandTypeDecoMode.SINGLE_LAND_TYPE);
 		this.ore_decorations = OreGens.getDefaultOreGens();
 	}
 
-	public void setLandTypeDecoMode(final LandTypeDecoMode mode)
-	{
+	public void setLandTypeDecoMode(final LandTypeDecoMode mode) {
 		this.lt_mode = mode;
 		this.deco_optns = new DecoratorOptions[this.lt_mode.arr_size];
 	}
 
-	public void setOptions(final DecoratorOptions optns, final LandType lt)
-	{
+	public void setOptions(final DecoratorOptions optns, final LandType lt) {
 		this.deco_optns[this.lt_mode.lt_to_idx[lt.ordinal()]] = optns;
 	}
 
-	public void setAllOptions(final DecoratorOptions optns)
-	{
+	public void setAllOptions(final DecoratorOptions optns) {
 		Arrays.fill(this.deco_optns, optns);
 	}
 
-	public DecoratorOptions getOptions(final LandType lt)
-	{
+	public DecoratorOptions getOptions(final LandType lt) {
 		if (lt == null) {
 			return this.deco_optns[0];
 		}
@@ -68,8 +62,7 @@ public class Decorator
 	}
 
 	@SuppressWarnings("unchecked")
-	public void compileDecorations()
-	{
+	public void compileDecorations() {
 		this.decorations = (List<Decoration>[]) new ArrayList[this.lt_mode.arr_size];
 		for (int i = 0; i < this.lt_mode.arr_size; i++) {
 			this.decorations[i] = this.deco_optns[i].compileDecorations(this.biome);
@@ -77,13 +70,11 @@ public class Decorator
 		this.deco_optns = null;
 	}
 
-	public void addOreDecoration(final Decoration deco)
-	{
+	public void addOreDecoration(final Decoration deco) {
 		this.ore_decorations.add(deco);
 	}
 
-	public void decorate(final World world, final Random rand, final int x0, final int z0)
-	{
+	public void decorate(final World world, final Random rand, final int x0, final int z0) {
 		if (this._decorating) {
 			CRWG.log.error("Already decorating! Chunk: {}, {} (Pos: {}, {})", x0 >> 4, z0 >> 4, x0, z0);
 			Thread.dumpStack();
@@ -97,8 +88,7 @@ public class Decorator
 		this._decorating = false;
 	}
 
-	protected void genDecorations(final World world, final Random rand, final int x0, final int z0)
-	{
+	protected void genDecorations(final World world, final Random rand, final int x0, final int z0) {
 		final Random event_rand = new Random(rand.nextLong());
 		final DecoCoords dpos = new DecoCoords(rand, x0, z0);
 
@@ -124,8 +114,7 @@ public class Decorator
 		MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Post(world, event_rand, x0, z0));
 	}
 
-	private ReportedException crash(final int x0, final int z0, final Throwable t)
-	{
+	private ReportedException crash(final int x0, final int z0, final Throwable t) {
 		CrashReport crash = CrashReport.makeCrashReport(t, t.getMessage());
 		CrashReportCategory cat = crash.makeCategory("DecorationChunk");
 		cat.addCrashSection("x0", Integer.valueOf(x0));

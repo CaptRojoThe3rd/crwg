@@ -25,12 +25,10 @@ import net.minecraft.world.biome.BiomeDecorator;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public abstract class BiomeCRWGBase extends BiomeGenBase
-{
+public abstract class BiomeCRWGBase extends BiomeGenBase {
 	public static final ArrayList<BiomeCRWGBase> BIOMES = new ArrayList<BiomeCRWGBase>();
 
-	public static void initAllBiomesWithWorldSeed(final long world_seed)
-	{
+	public static void initAllBiomesWithWorldSeed(final long world_seed) {
 		for (BiomeCRWGBase biome : BIOMES) {
 			biome.initWithWorldSeed(world_seed);
 		}
@@ -40,8 +38,7 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 
 	public Decorator decorator;
 
-	public BiomeCRWGBase(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+	public BiomeCRWGBase(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info.id);
 		this.info = info;
 		BiomeCRWGBase.BIOMES.add(this);
@@ -58,12 +55,10 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 
 	protected abstract void initDecorators(final long world_seed);
 
-	protected void addAdditionalDecorators(final long world_seed)
-	{
+	protected void addAdditionalDecorators(final long world_seed) {
 	}
 
-	protected void initWithWorldSeed(final long world_seed)
-	{
+	protected void initWithWorldSeed(final long world_seed) {
 		this.decorator = new Decorator(this, world_seed);
 		this.initDecorators(world_seed);
 		this.decorator.compileDecorations();
@@ -177,24 +172,24 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 		}
 	}
 
-	protected SoilType getSoilType(final World world, final Random rand, final GenVals vals)
-	{
+	protected SoilType getSoilType(final World world, final Random rand, final GenVals vals) {
 		return SoilType.Soil_Map[vals.s_temp][vals.s_rain][(vals.species >> 16) & 0x3];
 	}
 
-	protected BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	protected BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		return this.getSoilType(world, rand, vals).grass;
 	}
 
-	protected BlockState getFillerBlock(final World world, final Random rand, final GenVals vals, final boolean low)
-	{
+	protected BlockState getFillerBlock(
+		final World world, final Random rand, final GenVals vals, final boolean low
+	) {
 		SoilType soil = this.getSoilType(world, rand, vals);
 		return low ? soil.coarse_dirt : soil.dirt;
 	}
 
-	protected BlockState getExtFillerBlock(final World world, final Random rand, final GenVals vals, final BlockState filler)
-	{
+	protected BlockState getExtFillerBlock(
+		final World world, final Random rand, final GenVals vals, final BlockState filler
+	) {
 		if (filler.getBlock() == Blocks.sand) {
 			return BlockStates.SANDSTONE;
 		}
@@ -204,143 +199,124 @@ public abstract class BiomeCRWGBase extends BiomeGenBase
 		return null;
 	}
 
-	public WorldGenerator getUnderwaterSandGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getUnderwaterSandGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.underwater_sand;
 	}
 
-	public WorldGenerator getUnderwaterClayGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getUnderwaterClayGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.underwater_clay;
 	}
 
-	public WorldGenerator getUnderwaterGravelGen(final World world, final Random rand, final BlockPos pis)
-	{
+	public WorldGenerator getUnderwaterGravelGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.underwater_gravel;
 	}
 
-	public WorldGenerator getBoulderGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getBoulderGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.boulder_mossy_cobble;
 	}
 
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos pos) {
 		return (rand.nextInt(10) == 0) ? TreeGens.oak_big : TreeGens.oak;
 	}
 
-	public WorldGenerator getBigMushroomGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getBigMushroomGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.big_mushroom;
 	}
 
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos) {
 		return (rand.nextInt(3) > 0) ? FeatureGens.flower_dandelion : FeatureGens.flower_poppy;
 	}
 
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.tall_grass;
 	}
 
-	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.dplant_tall_grass;
 	}
 
-	public WorldGenerator getCattailGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getCattailGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.cattail;
 	}
 
-	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.bush;
 	}
 
-	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.waterlily;
 	}
 
-	public WorldGenerator getMushroomGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getMushroomGen(final World world, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(3) == 0) {
 			return FeatureGens.mushroom_red;
 		}
 		return FeatureGens.mushroom_brown;
 	}
 
-	public WorldGenerator getBrownMushroomGen(final World world, final Random rand, final BlockPos pos, boolean always)
-	{
+	public WorldGenerator getBrownMushroomGen(
+		final World world, final Random rand, final BlockPos pos, boolean always
+	) {
 		return FeatureGens.mushroom_brown;
 	}
 
-	public WorldGenerator getRedMushroomGen(final World world, final Random rand, final BlockPos pos, boolean always)
-	{
+	public WorldGenerator getRedMushroomGen(
+		final World world, final Random rand, final BlockPos pos, boolean always
+	) {
 		return FeatureGens.mushroom_red;
 	}
 
-	public WorldGenerator getReedGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getReedGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.sugarcane;
 	}
 
-	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.pumpkin;
 	}
 
-	public WorldGenerator getCactusGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getCactusGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.cactus;
 	}
 
-	public WorldGenerator getLiquidWaterGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getLiquidWaterGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.liquid_water;
 	}
 
-	public WorldGenerator getLiquidLavaGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getLiquidLavaGen(final World world, final Random rand, final BlockPos pos) {
 		return FeatureGens.liquid_lava;
 	}
 
 	@Override
-	public BiomeCRWGBase setDisableRain()
-	{
+	public BiomeCRWGBase setDisableRain() {
 		super.setDisableRain();
 		return this;
 	}
 
 	@Override
-	public BiomeCRWGBase setEnableSnow()
-	{
+	public BiomeCRWGBase setEnableSnow() {
 		super.setEnableSnow();
 		return this;
 	}
 
 	@Override
-	public BiomeDecorator createBiomeDecorator()
-	{
+	public BiomeDecorator createBiomeDecorator() {
 		/* just remove the vanilla decorator */
 		return null;
 	}
 
 	@Override
-	public float getFloatTemperature(final int x, final int y, final int z)
-	{
+	public float getFloatTemperature(final int x, final int y, final int z) {
 		if (y > YVals.SEA_LVL_Y) {
-			float noise = (float) BiomeGenBase.temperatureNoise.func_151601_a((double) x / 8.0, (double) z / 8.0);
+			float noise = (float) BiomeGenBase.temperatureNoise.func_151601_a(
+				(double) x / 8.0, (double) z / 8.0
+			);
 			return this.temperature - (noise * 4.0F + (float) (y - YVals.SEA_LVL_Y)) * 0.05F / 60.0F;
 		}
 		return this.temperature;
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0)
-	{
+	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		this.decorator.decorate(world, rand, cx0, cz0);
 	}
 }

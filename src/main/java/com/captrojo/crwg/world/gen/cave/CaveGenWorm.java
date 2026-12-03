@@ -11,19 +11,18 @@ import net.minecraft.world.World;
 
 /* 80-160 block long "worms" carved into the underground.
  */
-public class CaveGenWorm extends CaveGenBase
-{
+public class CaveGenWorm extends CaveGenBase {
 	void generateWorm(
-		World world,
+		final World world,
 		int head_α,
 		int head_β,
 		double head_x,
 		double head_y,
 		double head_z,
-		int chunk_x,
-		int chunk_z,
-		GenArrays arrays,
-		boolean is_root
+		final int chunk_x,
+		final int chunk_z,
+		final GenArrays arrays,
+		final boolean is_root
 	) {
 		Random rand = this.rand;
 
@@ -58,8 +57,7 @@ public class CaveGenWorm extends CaveGenBase
 		int worm_length = rand.nextInt(80) + 80;
 //		int remaining_forks = 3;
 
-	move_loop:
-		for (int head_pos = 0; head_pos < worm_length; head_pos++) {
+		move_loop: for (int head_pos = 0; head_pos < worm_length; head_pos++) {
 			head_α += rand.nextInt(5000) - rand.nextInt(5000);
 			if (head_β > max_β) {
 				head_β -= rand.nextInt(3000);
@@ -189,8 +187,14 @@ public class CaveGenWorm extends CaveGenBase
 	}
 
 	@Override
-	public void generate(World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, GenArrays arrays)
-	{
+	public void generate(
+		final World world,
+		final int r_chunk_x,
+		final int r_chunk_z,
+		final int chunk_x,
+		final int chunk_z,
+		final GenArrays arrays
+	) {
 		Random rand = this.rand;
 		int rcx0 = r_chunk_x << 4;
 		int rcz0 = r_chunk_z << 4;

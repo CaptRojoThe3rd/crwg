@@ -15,8 +15,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeGrassland extends BiomeCRWGBase
-{
+public class BiomeGrassland extends BiomeCRWGBase {
 	static final byte TYPE_PLAIN = 0;
 	static final byte TYPE_SUNFLOWER = 1;
 	static final byte TYPE_DRY = 2;
@@ -24,8 +23,9 @@ public class BiomeGrassland extends BiomeCRWGBase
 
 	private final byte type;
 
-	public BiomeGrassland(final BiomeInfo info, final float temperature, final float rainfall, final byte type)
-	{
+	public BiomeGrassland(
+		final BiomeInfo info, final float temperature, final float rainfall, final byte type
+	) {
 		super(info, temperature, rainfall);
 		this.type = type;
 
@@ -45,8 +45,7 @@ public class BiomeGrassland extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.type == TYPE_SUNFLOWER) {
@@ -72,8 +71,7 @@ public class BiomeGrassland extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (this.type == TYPE_DRY) {
 			return TreeGens.acacia_shrub;
 		}
@@ -84,8 +82,7 @@ public class BiomeGrassland extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos pos) {
 		if (this.type == TYPE_SUNFLOWER) {
 			return FeatureGens.dplant_sunflower;
 		}
@@ -93,16 +90,15 @@ public class BiomeGrassland extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin) {
 		if (this.type != TYPE_DRY && rand.nextInt(5) == 0) {
 			return FeatureGens.clover;
 		}
 		return FeatureGens.tall_grass;
 	}
+
 	@Override
-	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTallGrassGen(final World world, final Random rand, final BlockPos origin) {
 		return FeatureGens.dplant_tall_grass;
 	}
 }

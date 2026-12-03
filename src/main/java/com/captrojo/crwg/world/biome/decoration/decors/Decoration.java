@@ -22,10 +22,9 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate;
 import net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable;
 
-public abstract class Decoration
-{
+public abstract class Decoration {
 	public static Decoration newRandXZ(
-		final Decorate.EventType type, 
+		final Decorate.EventType type,
 		final String desc,
 		final TriArgProvider<World, Random, BlockPos, WorldGenerator> p_gen,
 		final int count,
@@ -47,7 +46,7 @@ public abstract class Decoration
 	}
 
 	public static Decoration newRandXZGnd(
-		final Decorate.EventType type, 
+		final Decorate.EventType type,
 		final String desc,
 		final TriArgProvider<World, Random, BlockPos, WorldGenerator> p_gen,
 		final int count,
@@ -69,7 +68,7 @@ public abstract class Decoration
 	}
 
 	public static Decoration newRandXYZ(
-		final Decorate.EventType type, 
+		final Decorate.EventType type,
 		final String desc,
 		final TriArgProvider<World, Random, BlockPos, WorldGenerator> p_gen,
 		final int count,
@@ -127,22 +126,19 @@ public abstract class Decoration
 	private final Enum<?> event_type;
 	private final String event_desc;
 
-	public Decoration(final Enum<?> event_type, final String event_desc)
-	{
+	public Decoration(final Enum<?> event_type, final String event_desc) {
 		this.event_type = event_type;
 		this.event_desc = event_desc;
 	}
 
 	public abstract void decorate(World world, Random rand, DecoCoords dpos);
 
-	protected WorldGenerator getConstantGenerator()
-	{
+	protected WorldGenerator getConstantGenerator() {
 		throw new UnsupportedOperationException();
 	}
 
 	/* A return value of `true` indiciates decoration can proceed */
-	public boolean preDecoEvent(final World world, final Random rand, final DecoCoords dpos)
-	{
+	public boolean preDecoEvent(final World world, final Random rand, final DecoCoords dpos) {
 		if (this.event_type instanceof Decorate.EventType) {
 			Event event = new CRWGDecorateEvent(
 				world,

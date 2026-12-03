@@ -10,8 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 /* Just fixes the caves hitting bedrock and creating a hard floor. */
-public class CaveGenFloor extends CaveGenBase
-{
+public class CaveGenFloor extends CaveGenBase {
 	{
 		this.use_mapgen = false;
 	}
@@ -19,14 +18,19 @@ public class CaveGenFloor extends CaveGenBase
 	private final NoisePerlinFractal noise;
 	private double[] arr;
 
-	public CaveGenFloor(final Random rand)
-	{
+	public CaveGenFloor(final Random rand) {
 		this.noise = new NoisePerlinFractal(3, true, rand);
 	}
 
 	@Override
-	public void generate(World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, GenArrays arrays)
-	{
+	public void generate(
+		final World world,
+		final int r_chunk_x,
+		final int r_chunk_z,
+		final int chunk_x,
+		final int chunk_z,
+		final GenArrays arrays
+	) {
 		int nx0 = chunk_x << 1;
 		int nz0 = chunk_z << 1;
 		this.arr = this.noise.calcArray(this.arr, nx0, nz0, 3, 3, 0.25, 0.25);

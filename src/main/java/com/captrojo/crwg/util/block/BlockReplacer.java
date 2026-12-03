@@ -7,22 +7,18 @@ import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class BlockReplacer
-{
+public class BlockReplacer {
 	private final BlockReplacement[] replacements;
 
-	public BlockReplacer(BlockReplacement... replacements)
-	{
+	public BlockReplacer(final BlockReplacement... replacements) {
 		this.replacements = replacements;
 	}
 
-	public boolean replaceAt(final World world, final BlockPos pos, final int flags)
-	{
+	public boolean replaceAt(final World world, final BlockPos pos, final int flags) {
 		return this.replaceAt(world, pos.x, pos.y, pos.z, flags);
 	}
 
-	public boolean replaceAt(final World world, final int x, final int y, final int z, final int flags)
-	{
+	public boolean replaceAt(final World world, final int x, final int y, final int z, final int flags) {
 		BlockMeta replacement = this.getFor(world, x, y, z);
 		if (replacement == null) {
 			return false;
@@ -31,13 +27,11 @@ public class BlockReplacer
 		return true;
 	}
 
-	public @Nullable BlockMeta getFor(final World world, final BlockPos pos)
-	{
+	public @Nullable BlockMeta getFor(final World world, final BlockPos pos) {
 		return this.getFor(world, pos.x, pos.y, pos.z);
 	}
 
-	public @Nullable BlockMeta getFor(final World world, final int x, final int y, final int z)
-	{
+	public @Nullable BlockMeta getFor(final World world, final int x, final int y, final int z) {
 		Block existing_block = world.getBlock(x, y, z);
 		int existing_meta = world.getBlockMetadata(x, y, z);
 		for (BlockReplacement replacement : this.replacements) {

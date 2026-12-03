@@ -7,8 +7,7 @@ import com.captrojo.crwg.world.biome.decoration.util.DecoCoords;
 import net.minecraft.world.World;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 
-public class CRWGDecorateEvent extends DecorateBiomeEvent.Decorate
-{
+public class CRWGDecorateEvent extends DecorateBiomeEvent.Decorate {
 	public final String event_desc;
 
 	public CRWGDecorateEvent(

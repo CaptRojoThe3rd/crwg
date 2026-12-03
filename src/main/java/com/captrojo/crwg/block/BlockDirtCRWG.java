@@ -5,26 +5,27 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockDirtCRWG extends BlockCRWG
-{
-	public BlockDirtCRWG(String name, Material material)
-	{
+public class BlockDirtCRWG extends BlockCRWG {
+	public BlockDirtCRWG(final String name, final Material material) {
 		super(name, material);
 	}
 
 	@Override
-	public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable)
-	{
+	public boolean canSustainPlant(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final ForgeDirection direction,
+		final IPlantable plantable
+	) {
 		switch (plantable.getPlantType(world, x, y, z)) {
 		case Plains:
 			return true;
 		case Beach:
-			boolean hasWater = (
-				world.getBlock(x - 1, y, z).getMaterial() == Material.water ||
+			boolean hasWater = (world.getBlock(x - 1, y, z).getMaterial() == Material.water
+				||
 				world.getBlock(x + 1, y, z).getMaterial() == Material.water ||
 				world.getBlock(x, y, z - 1).getMaterial() == Material.water ||
-				world.getBlock(x, y, z + 1).getMaterial() == Material.water
-			);
+				world.getBlock(x, y, z + 1).getMaterial() == Material.water);
 			return hasWater;
 		default:
 			return super.canSustainPlant(world, x, y, z, direction, plantable);

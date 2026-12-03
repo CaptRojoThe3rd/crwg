@@ -5,11 +5,9 @@ import java.util.Random;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public class FeatureCactus extends WorldGenFeature
-{
+public class FeatureCactus extends WorldGenFeature {
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		for (int l = 0; l < 10; l++) {
 			if (rand.nextInt(7) != 0) {
 				continue;

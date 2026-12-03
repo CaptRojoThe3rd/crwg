@@ -14,21 +14,18 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 /**
  * Those gravel, sand, and clay blobs in shallow water
  */
-public class WorldGenUnderwaterBlockBlob extends WorldGenerator
-{
+public class WorldGenUnderwaterBlockBlob extends WorldGenerator {
 	protected final Block block;
 	protected final int size;
 	protected final boolean clay;
 
-	public WorldGenUnderwaterBlockBlob(Block block, int size, boolean clay)
-	{
+	public WorldGenUnderwaterBlockBlob(final Block block, final int size, final boolean clay) {
 		this.block = block;
 		this.size = size;
 		this.clay = clay;
 	}
 
-	private boolean isValidBlock(Block block)
-	{
+	private boolean isValidBlock(final Block block) {
 		if (BlockChecks.isAnyDirt(block)) {
 			return true;
 		}
@@ -36,8 +33,7 @@ public class WorldGenUnderwaterBlockBlob extends WorldGenerator
 	}
 
 	@Override
-	public boolean generate(World world, Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		if (world.getBlock(x, y, z).getMaterial() != Material.water) {
 			return false;
 		}

@@ -5,20 +5,17 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class FeatureFlowers extends WorldGenFeature
-{
+public class FeatureFlowers extends WorldGenFeature {
 	public final Block block;
 	public final int meta;
 
-	public FeatureFlowers(Block block, int meta)
-	{
+	public FeatureFlowers(final Block block, final int meta) {
 		this.block = block;
 		this.meta = meta;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		for (int i = 0; i < 64; i++) {
 			if (rand.nextInt(7) != 0) {
 				continue;

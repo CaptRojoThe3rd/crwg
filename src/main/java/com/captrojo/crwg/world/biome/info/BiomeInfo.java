@@ -4,8 +4,7 @@ import java.util.ArrayList;
 
 import com.captrojo.crwg.util.I18nUtil;
 
-public class BiomeInfo
-{
+public class BiomeInfo {
 	private static final ArrayList<BiomeInfo> INFO_LIST = new ArrayList<>();
 
 	/* BASIC BIOMES */
@@ -131,8 +130,7 @@ public class BiomeInfo
 	public static final BiomeInfo snowy_violet_forest = (new BiomeInfo(0x206, "snowy_violet_forest", 0x604faf));
 	public static final BiomeInfo snowy_old_growth_violet_forest = (new BiomeInfo(0x207, "snowy_old_growth_violet_forest", 0x69628c));
 
-	public static ArrayList<BiomeInfo> getInfoList()
-	{
+	public static ArrayList<BiomeInfo> getInfoList() {
 		return INFO_LIST;
 	}
 
@@ -140,8 +138,7 @@ public class BiomeInfo
 	public final String unlocalized_name;
 	public final int color;
 
-	private BiomeInfo(int default_id, String unlocalized_name, int color)
-	{
+	private BiomeInfo(final int default_id, final String unlocalized_name, final int color) {
 		BiomeInfo.INFO_LIST.add(this);
 
 		this.id = default_id;
@@ -149,8 +146,7 @@ public class BiomeInfo
 		this.color = color;
 	}
 
-	public String getLocalizedName()
-	{
+	public String getLocalizedName() {
 		return I18nUtil.get("biome." + this.unlocalized_name + ".name");
 	}
 }

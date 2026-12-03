@@ -21,13 +21,11 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.event.terraingen.TerrainGen;
 
-public class BlockSaplingCRWG extends BlockSapling
-{
-	final WorldXYZArgProvider<WorldGenerator> func_gen;
-	SaplingArrangement arrangement;
+public class BlockSaplingCRWG extends BlockSapling {
+	private final WorldXYZArgProvider<WorldGenerator> func_gen;
+	private SaplingArrangement arrangement;
 
-	public BlockSaplingCRWG(String name, WorldXYZArgProvider<WorldGenerator> func_gen)
-	{
+	public BlockSaplingCRWG(final String name, final WorldXYZArgProvider<WorldGenerator> func_gen) {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setStepSound(Block.soundTypeGrass);
@@ -36,15 +34,13 @@ public class BlockSaplingCRWG extends BlockSapling
 		this.arrangement = SaplingArrangement.SINGLE;
 	}
 
-	public BlockSaplingCRWG setSaplingArrangement(SaplingArrangement arrangement)
-	{
+	public BlockSaplingCRWG setSaplingArrangement(final SaplingArrangement arrangement) {
 		this.arrangement = arrangement;
 		return this;
 	}
 
 	@Override
-	public BlockSaplingCRWG setBlockTextureName(String texture_name)
-	{
+	public BlockSaplingCRWG setBlockTextureName(final String texture_name) {
 		super.setBlockTextureName(texture_name);
 		return this;
 	}
@@ -53,8 +49,9 @@ public class BlockSaplingCRWG extends BlockSapling
 	 * Tree growth function
 	 */
 	@Override
-	public void func_149878_d(World world, int x, int y, int z, Random rand)
-	{
+	public void func_149878_d(
+		final World world, int x, int y, int z, final Random rand
+	) {
 		if (!TerrainGen.saplingGrowTree(world, rand, x, y, z)) {
 			return;
 		}
@@ -68,8 +65,7 @@ public class BlockSaplingCRWG extends BlockSapling
 			}
 		} else {
 			boolean saplings_correct = false;
-		checkloop:
-			for (x_offs = 0; x_offs >= this.arrangement.xo; x_offs--) {
+			checkloop: for (x_offs = 0; x_offs >= this.arrangement.xo; x_offs--) {
 				for (z_offs = 0; z_offs >= this.arrangement.zo; z_offs--) {
 					if (this.arrangement.check(world, x + x_offs, y, z + z_offs, this)) {
 						saplings_correct = true;
@@ -97,8 +93,7 @@ public class BlockSaplingCRWG extends BlockSapling
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(Block ground)
-	{
+	protected boolean canPlaceBlockOn(final Block ground) {
 		if (this == ModBlocks.sapling_palm && ground == Blocks.sand) {
 			return true;
 		}
@@ -107,22 +102,19 @@ public class BlockSaplingCRWG extends BlockSapling
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list)
-	{
+	public void getSubBlocks(final Item item, final CreativeTabs tab, final List<ItemStack> list) {
 		list.add(new ItemStack(item));
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		return this.blockIcon;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.textureName);
 	}
 }

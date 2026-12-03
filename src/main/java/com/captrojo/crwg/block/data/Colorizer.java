@@ -8,23 +8,20 @@ import net.minecraft.world.ColorizerFoliage;
 import net.minecraft.world.ColorizerGrass;
 import net.minecraft.world.IBlockAccess;
 
-public class Colorizer
-{
+public class Colorizer {
 	public static final Colorizer NONE = Colorizer.fixed(0xffffff);
 	public static final Colorizer PINE = Colorizer.fixed(0x619961);
 	public static final Colorizer BIOME_FOLIAGE = new Colorizer(ColorType.BIOME_FOLIAGE);
 	public static final Colorizer BIOME_GRASS = new Colorizer(ColorType.BIOME_GRASS);
 
-	public static Colorizer biomeFoliageAvg(int color, float biome_color_weight)
-	{
+	public static Colorizer biomeFoliageAvg(final int color, final float biome_color_weight) {
 		Colorizer c = new Colorizer(ColorType.BIOME_FOLIAGE_AVERAGED);
 		c.fixed_color = color;
 		c.biome_color_weight = biome_color_weight;
 		return c;
 	}
 
-	public static Colorizer fixed(int color)
-	{
+	public static Colorizer fixed(final int color) {
 		Colorizer c = new Colorizer(ColorType.FIXED);
 		c.fixed_color = color;
 		return c;
@@ -36,20 +33,17 @@ public class Colorizer
 	int fixed_color;
 	float biome_color_weight;
 
-	private Colorizer(ColorType type)
-	{
+	private Colorizer(final ColorType type) {
 		this.type = type;
 	}
 
-	public Colorizer notForItem()
-	{
+	public Colorizer notForItem() {
 		this.for_item = false;
 		return this;
 	}
 
 	@SideOnly(Side.CLIENT)
-	private int getBiomeFoliageColor(IBlockAccess world, int x, int y, int z)
-	{
+	private int getBiomeFoliageColor(final IBlockAccess world, final int x, final int y, final int z) {
 		int red = 0;
 		int green = 0;
 		int blue = 0;
@@ -71,8 +65,7 @@ public class Colorizer
 	}
 
 	@SideOnly(Side.CLIENT)
-	private int getBiomeGrassColor(IBlockAccess world, int x, int y, int z)
-	{
+	private int getBiomeGrassColor(final IBlockAccess world, final int x, final int y, final int z) {
 		int red = 0;
 		int green = 0;
 		int blue = 0;
@@ -94,8 +87,7 @@ public class Colorizer
 	}
 
 	@SideOnly(Side.CLIENT)
-	public int getRenderColor()
-	{
+	public int getRenderColor() {
 		if (!this.for_item) {
 			return 0xffffff;
 		}
@@ -115,8 +107,7 @@ public class Colorizer
 	}
 
 	@SideOnly(Side.CLIENT)
-	public int colorMultipler(IBlockAccess world, int x, int y, int z)
-	{
+	public int colorMultipler(final IBlockAccess world, final int x, final int y, final int z) {
 		switch (this.type) {
 		default:
 		case BIOME_FOLIAGE:

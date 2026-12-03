@@ -15,16 +15,13 @@ import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeDarkOakForest extends BiomeCRWGBase
-{
-	public BiomeDarkOakForest(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+public class BiomeDarkOakForest extends BiomeCRWGBase {
+	public BiomeDarkOakForest(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 		optns.trees = 0; /* we will generate them ourselves */
 		optns.grass = 2;
@@ -32,8 +29,7 @@ public class BiomeDarkOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextInt(3) == 0) {
 			return TreeGens.birch;
 		}
@@ -41,8 +37,7 @@ public class BiomeDarkOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0)
-	{
+	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		/* We generate trees here to ensure they are spaced nicely and create a canopy */
 		final BlockPos pos = new BlockPos();
 		for (int xt = 0; xt < 4; xt++) {
@@ -64,8 +59,7 @@ public class BiomeDarkOakForest extends BiomeCRWGBase
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z)
-	{
+	public int getBiomeGrassColor(final int x, final int y, final int z) {
 		/* Don't really understand it; this is just what Minecraft does for dark oak forests. */
 		int color = super.getBiomeGrassColor(x, y, z);
 		return (color & 0xfefefe) + 0x28340a >> 1;

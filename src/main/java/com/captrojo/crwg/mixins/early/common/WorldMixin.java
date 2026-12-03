@@ -16,11 +16,14 @@ import net.minecraft.util.ReportedException;
 import net.minecraft.world.World;
 
 @Mixin(World.class)
-public abstract class WorldMixin implements WorldCRWG
-{
+public abstract class WorldMixin implements WorldCRWG {
 	@Unique
-	private ReportedException crwg$crash(Throwable throwable, String msg, int x, int y, int z, ChunkCRWG chunk)
-	{
+	private ReportedException crwg$crash(
+		final Throwable throwable,
+		final String msg,
+		final int x, final int y, final int z,
+		final ChunkCRWG chunk
+	) {
 		CrashReport report = CrashReport.makeCrashReport(throwable, msg);
 		CrashReportCategory cat = report.makeCategory("Requested block coordinates");
 		cat.addCrashSection("Found chunk", Boolean.valueOf(chunk == null));
@@ -30,22 +33,19 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public ChunkCRWG crwg$getChunk(int chunk_x, int chunk_z)
-	{
+	public ChunkCRWG crwg$getChunk(final int chunk_x, final int chunk_z) {
 		return (ChunkCRWG) ((World) (Object) this).getChunkFromChunkCoords(chunk_x, chunk_z);
 	}
 
 	@Override
 	@Unique
-	public ChunkCRWG crwg$getChunkFromBlockCoords(int x, int z)
-	{
+	public ChunkCRWG crwg$getChunkFromBlockCoords(final int x, final int z) {
 		return (ChunkCRWG) ((World) (Object) this).getChunkFromBlockCoords(x, z);
 	}
 
 	@Override
 	@Unique
-	public LandType crwg$getLandType(int x, int z)
-	{
+	public LandType crwg$getLandType(final int x, final int z) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return LandType.NULL;
 		}
@@ -60,8 +60,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public boolean crwg$setLandType(int x, int z, LandType land_type)
-	{
+	public boolean crwg$setLandType(final int x, final int z, final LandType land_type) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return false;
 		}
@@ -77,8 +76,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public BiomeTypeCRWG crwg$getBiomeType(int x, int z)
-	{
+	public BiomeTypeCRWG crwg$getBiomeType(final int x, final int z) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return null;
 		}
@@ -93,8 +91,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public boolean crwg$setBiomeType(int x, int z, BiomeTypeCRWG biome_type)
-	{
+	public boolean crwg$setBiomeType(final int x, final int z, final BiomeTypeCRWG biome_type) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return false;
 		}
@@ -110,8 +107,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public SoilType crwg$getSoilType(int x, int z)
-	{
+	public SoilType crwg$getSoilType(final int x, final int z) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return SoilType.NORMAL;
 		}
@@ -126,8 +122,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public boolean crwg$setSoilType(int x, int z, SoilType soil_type)
-	{
+	public boolean crwg$setSoilType(final int x, final int z, final SoilType soil_type) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return false;
 		}
@@ -143,8 +138,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public int crwg$getSubspeciesVal(int x, int z)
-	{
+	public int crwg$getSubspeciesVal(final int x, final int z) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return 0;
 		}
@@ -159,8 +153,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public boolean crwg$setSubspeciesVal(int x, int z, int species)
-	{
+	public boolean crwg$setSubspeciesVal(final int x, final int z, final int species) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return false;
 		}
@@ -176,8 +169,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public int crwg$getGndHeight(int x, int z)
-	{
+	public int crwg$getGndHeight(final int x, final int z) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return 0;
 		}
@@ -192,8 +184,7 @@ public abstract class WorldMixin implements WorldCRWG
 
 	@Override
 	@Unique
-	public boolean crwg$setGndHeight(int x, int z, int height)
-	{
+	public boolean crwg$setGndHeight(final int x, final int z, final int height) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
 			return false;
 		}

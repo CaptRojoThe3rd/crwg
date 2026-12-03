@@ -60,8 +60,7 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class WorldChunkManagerCRWG extends WorldChunkManager
-{
+public class WorldChunkManagerCRWG extends WorldChunkManager {
 	public static double temp_scale;
 	public static double temp_scale_64;
 
@@ -134,8 +133,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 	 */
 	public NoiseGeneratorPerlin noise_soil_bumpiness;
 
-	public WorldChunkManagerCRWG(World world, int subtype)
-	{
+	public WorldChunkManagerCRWG(final World world, final int subtype) {
 		long seed = world.getSeed();
 		Random rand = new Random(seed);
 
@@ -143,7 +141,11 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		this.noise_rainfall = (new NoisePerlinFractal(4, true)).initNoiseGens(rand);
 		this.noise_awesomeness = (new NoisePerlinFractal(4, true)).initNoiseGens(rand);
 
-		GenLayer glayer_main, glayer_river, glayer_biometype, glayer_species, glayer_landtype_unscaled;
+		GenLayer glayer_main;
+		GenLayer glayer_river;
+		GenLayer glayer_biometype;
+		GenLayer glayer_species;
+		GenLayer glayer_landtype_unscaled;
 		NLayer nlayer1, nlayer2;
 
 		/* Continents */
@@ -183,7 +185,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 			glayer_main = new GenLayerForcedIsland(glayer_main);
 		}
 
-		glayer_main = new GenLayerRareIsland(190L, glayer_main, (subtype == WorldTypeCRWG.SUBTYPE_ISLANDS) ? 20 : 40);
+		glayer_main = new GenLayerRareIsland(
+			190L, glayer_main, (subtype == WorldTypeCRWG.SUBTYPE_ISLANDS) ? 20 : 40
+		);
 		glayer_main = GenLayerZoom.magnify(240L, glayer_main, 1);
 		glayer_main = new GenLayerIslandOceans(191L, glayer_main, GConst.DEEPOCEAN, GConst.OCEAN);
 		glayer_main = new GenLayerLTRaiseMulti(
@@ -194,7 +198,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 			new int[] {4, 4, 4},
 			new int[] {5, 5, 5}
 		);
-		glayer_main = new GenLayerLTRaiseGenerous(255L, glayer_main, GConst.HIGHLANDS, GConst.PLATEAUS, 1, 4);
+		glayer_main = new GenLayerLTRaiseGenerous(
+			255L, glayer_main, GConst.HIGHLANDS, GConst.PLATEAUS, 1, 4
+		);
 
 		glayer_main = new GenLayerLakes(370L, glayer_main);
 		glayer_main = new GenLayerLTInfect(375L, glayer_main, GConst.LAKES, 2, 3);
@@ -233,7 +239,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		this.genlayer_landtype_unscaled = (GenLayerCached) glayer_landtype_unscaled;
 
 		/* Biome types */
-		glayer_biometype = new GenLayerBiomeTypes(1000L, this.noise_temperature, this.noise_rainfall, this.noise_awesomeness);
+		glayer_biometype = new GenLayerBiomeTypes(
+			1000L, this.noise_temperature, this.noise_rainfall, this.noise_awesomeness
+		);
 		for (int i = 0; i < 2; i++) {
 			glayer_biometype = new GenLayerZoom((long) (1010 + i), glayer_biometype);
 		}
@@ -259,22 +267,50 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		this.genlayer_biomes = glayerl_biomes;
 
 		/* Selectors */
-		this.n_sel_deepocean = this.createSelector(3000, glayer_landtype_unscaled, GConst.DEEPOCEAN, 1000);
-		this.n_sel_ocean = this.createSelector(3100, glayer_landtype_unscaled, GConst.OCEAN, 1000);
-		this.n_sel_shallowocean = this.createSelector(3200, glayer_landtype_unscaled, GConst.SHALLOWOCEAN, 1000);
-		this.n_sel_beach = this.createSelector(3300, glayer_landtype_unscaled, GConst.BEACH, 1000);
+		this.n_sel_deepocean = this.createSelector(
+			3000, glayer_landtype_unscaled, GConst.DEEPOCEAN, 1000
+		);
+		this.n_sel_ocean = this.createSelector(
+			3100, glayer_landtype_unscaled, GConst.OCEAN, 1000
+		);
+		this.n_sel_shallowocean = this.createSelector(
+			3200, glayer_landtype_unscaled, GConst.SHALLOWOCEAN, 1000
+		);
+		this.n_sel_beach = this.createSelector(
+			3300, glayer_landtype_unscaled, GConst.BEACH, 1000
+		);
 
-		this.n_sel_lowlands = this.createSelector(3400, glayer_landtype_unscaled, GConst.LOWLANDS, GConst.ISLAND, GConst.MUSHROOM_ISLAND, 1000);
-		this.n_sel_hills = this.createSelector(3500, glayer_landtype_unscaled, GConst.HILLS, GConst.ISLAND_HILLS, GConst.MUSHROOM_ISLAND_HILLS, 1000);
-		this.n_sel_highlands = this.createSelector(3600, glayer_landtype_unscaled, GConst.HIGHLANDS, 1000);
+		this.n_sel_lowlands = this.createSelector(
+			3400, glayer_landtype_unscaled,
+			GConst.LOWLANDS, GConst.ISLAND, GConst.MUSHROOM_ISLAND, 1000
+		);
+		this.n_sel_hills = this.createSelector(
+			3500, glayer_landtype_unscaled,
+			GConst.HILLS, GConst.ISLAND_HILLS, GConst.MUSHROOM_ISLAND_HILLS, 1000
+		);
+		this.n_sel_highlands = this.createSelector(
+			3600, glayer_landtype_unscaled, GConst.HIGHLANDS, 1000
+		);
 
-		this.n_sel_mountains = this.createSelector(3700, glayer_landtype_unscaled, GConst.MOUNTAINS, 1000);
-		this.n_sel_plateaus = this.createSelector(3800, glayer_landtype_unscaled, GConst.PLATEAUS, 1000);
-		this.n_sel_foothills = this.createSelector(3900, glayer_landtype_unscaled, GConst.FOOTHILLS, GConst.EXTREME_HILLS, 1000);
+		this.n_sel_mountains = this.createSelector(
+			3700, glayer_landtype_unscaled, GConst.MOUNTAINS, 1000
+		);
+		this.n_sel_plateaus = this.createSelector(
+			3800, glayer_landtype_unscaled, GConst.PLATEAUS, 1000
+		);
+		this.n_sel_foothills = this.createSelector(
+			3900, glayer_landtype_unscaled, GConst.FOOTHILLS, GConst.EXTREME_HILLS, 1000
+		);
 
-		this.n_sel_rivers = this.createSelector(4000, glayer_landtype_unscaled, GConst.RIVERS, 1500);
-		this.n_sel_lakes = this.createSelector(4100, glayer_landtype_unscaled, GConst.LAKES, 1000);
-		this.n_sel_wetlands = this.createSelector(4200, glayer_landtype_unscaled, GConst.WETLANDS, 1000);
+		this.n_sel_rivers = this.createSelector(
+			4000, glayer_landtype_unscaled, GConst.RIVERS, 1500
+		);
+		this.n_sel_lakes = this.createSelector(
+			4100, glayer_landtype_unscaled, GConst.LAKES, 1000
+		);
+		this.n_sel_wetlands = this.createSelector(
+			4200, glayer_landtype_unscaled, GConst.WETLANDS, 1000
+		);
 
 		/* World seed */
 		glayerl_biomes.initWorldGenSeed(seed);
@@ -375,33 +411,43 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		this.noise_soil_bumpiness = new NoiseGeneratorPerlin(rand, 4);
 	}
 
-	public void resetArrays()
-	{
+	public void resetArrays() {
 		IntCache.resetIntCache();
 		LongCache.resetLongCache();
 		this.genlayer_landtype_unscaled.reset();
 	}
 
-	private NLayerGDiv createSelector(int base_seed, GenLayer unscaled, int lt, int value)
-	{
+	private NLayerGDiv createSelector(
+		final int base_seed, final GenLayer unscaled, final int lt, final int value
+	) {
 		GenLayer glayer_sel = new GenLayerLTValue((long) base_seed, unscaled, lt, value);
 		return this.finishCreatingSelector(base_seed, glayer_sel);
 	}
 
-	private NLayerGDiv createSelector(int base_seed, GenLayer unscaled, int lt1, int lt2, int value)
-	{
+	private NLayerGDiv createSelector(
+		final int base_seed,
+		final GenLayer unscaled,
+		final int lt1,
+		final int lt2,
+		final int value
+	) {
 		GenLayer glayer_sel = new GenLayerLTValueDouble((long) base_seed, unscaled, lt1, lt2, value);
 		return this.finishCreatingSelector(base_seed, glayer_sel);
 	}
 
-	private NLayerGDiv createSelector(int base_seed, GenLayer unscaled, int lt1, int lt2, int lt3, int value)
-	{
+	private NLayerGDiv createSelector(
+		final int base_seed,
+		final GenLayer unscaled,
+		final int lt1,
+		final int lt2,
+		final int lt3,
+		final int value
+	) {
 		GenLayer glayer_sel = new GenLayerLTValueTriple((long) base_seed, unscaled, lt1, lt2, lt3, value);
 		return this.finishCreatingSelector(base_seed, glayer_sel);
 	}
 
-	private NLayerGDiv finishCreatingSelector(int base_seed, GenLayer glayer_sel)
-	{
+	private NLayerGDiv finishCreatingSelector(final int base_seed, GenLayer glayer_sel) {
 		for (int i = 0; i < 4; i++) {
 			glayer_sel = new GenLayerAverage((long) (base_seed + 10 + i), glayer_sel);
 			glayer_sel = new GenLayerZoom((long) (base_seed + 20 + i), glayer_sel);
@@ -412,13 +458,11 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		return new NLayerGDiv(glayer_sel, 1000);
 	}
 
-	public GenArrays calcArrays(int chunk_x, int chunk_z)
-	{
+	public GenArrays calcArrays(final int chunk_x, final int chunk_z) {
 		return this.generateArrays(chunk_x << 4, chunk_z << 4, 16, 16);
 	}
 
-	public GenArrays generateArrays(int ax, int ay, int aw, int ah)
-	{
+	public GenArrays generateArrays(final int ax, final int ay, final int aw, final int ah) {
 		final int asize = aw * ah;
 
 		this.resetArrays();
@@ -459,46 +503,72 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 
 		/* noise */
 		if (this.n_sel_deepocean.didWeEncounterAnything()) {
-			arrays.deep_ocean_noise = this.n_gen_deepocean.generate(ax, ay, aw, ah, asize, arrays.deep_ocean_sel);
+			arrays.deep_ocean_noise = this.n_gen_deepocean.generate(
+				ax, ay, aw, ah, asize, arrays.deep_ocean_sel
+			);
 		}
 		if (this.n_sel_ocean.didWeEncounterAnything()) {
-			arrays.ocean_noise = this.n_gen_ocean.generate(ax, ay, aw, ah, asize, arrays.ocean_sel);
+			arrays.ocean_noise = this.n_gen_ocean.generate(
+				ax, ay, aw, ah, asize, arrays.ocean_sel
+			);
 		}
 		if (this.n_sel_shallowocean.didWeEncounterAnything()) {
-			arrays.shallow_ocean_noise = this.n_gen_shallowocean.generate(ax, ay, aw, ah, asize, arrays.shallow_ocean_sel);
+			arrays.shallow_ocean_noise = this.n_gen_shallowocean.generate(
+				ax, ay, aw, ah, asize, arrays.shallow_ocean_sel
+			);
 		}
 		if (this.n_sel_beach.didWeEncounterAnything()) {
-			arrays.beach_noise = this.n_gen_beach.generate(ax, ay, aw, ah, asize, arrays.beach_sel);
+			arrays.beach_noise = this.n_gen_beach.generate(
+				ax, ay, aw, ah, asize, arrays.beach_sel
+			);
 		}
 
 		if (this.n_sel_lowlands.didWeEncounterAnything()) {
-			arrays.lowland_noise = this.n_gen_lowlands.generate(ax, ay, aw, ah, asize, arrays.lowland_sel);
+			arrays.lowland_noise = this.n_gen_lowlands.generate(
+				ax, ay, aw, ah, asize, arrays.lowland_sel
+			);
 		}
 		if (this.n_sel_hills.didWeEncounterAnything()) {
-			arrays.hill_noise = this.n_gen_hills.generate(ax, ay, aw, ah, asize, arrays.hill_sel);
+			arrays.hill_noise = this.n_gen_hills.generate(
+				ax, ay, aw, ah, asize, arrays.hill_sel
+			);
 		}
 		if (this.n_sel_highlands.didWeEncounterAnything()) {
-			arrays.highland_noise = this.n_gen_highlands.generate(ax, ay, aw, ah, asize, arrays.highland_sel);
+			arrays.highland_noise = this.n_gen_highlands.generate(
+				ax, ay, aw, ah, asize, arrays.highland_sel
+			);
 		}
 		if (this.n_sel_mountains.didWeEncounterAnything()) {
-			arrays.mountain_noise = this.n_gen_mountains.generate(ax, ay, aw, ah, asize, arrays.mountain_sel);
+			arrays.mountain_noise = this.n_gen_mountains.generate(
+				ax, ay, aw, ah, asize, arrays.mountain_sel
+			);
 		}
 
 		if (this.n_sel_plateaus.didWeEncounterAnything()) {
-			arrays.plateau_noise = this.n_gen_plateaus.generate(ax, ay, aw, ah, asize, arrays.plateau_sel);
+			arrays.plateau_noise = this.n_gen_plateaus.generate(
+				ax, ay, aw, ah, asize, arrays.plateau_sel
+			);
 		}
 		if (this.n_sel_foothills.didWeEncounterAnything()) {
-			arrays.foothill_noise = this.n_gen_foothills.generate(ax, ay, aw, ah, asize, arrays.foothill_sel);
+			arrays.foothill_noise = this.n_gen_foothills.generate(
+				ax, ay, aw, ah, asize, arrays.foothill_sel
+			);
 		}
 
 		if (this.n_sel_rivers.didWeEncounterAnything()) {
-			arrays.river_noise = this.n_gen_rivers.generate(ax, ay, aw, ah, asize, arrays.river_sel);
+			arrays.river_noise = this.n_gen_rivers.generate(
+				ax, ay, aw, ah, asize, arrays.river_sel
+			);
 		}
 		if (this.n_sel_lakes.didWeEncounterAnything()) {
-			arrays.lake_noise = this.n_gen_lakes.generate(ax, ay, aw, ah, asize, arrays.lake_sel);
+			arrays.lake_noise = this.n_gen_lakes.generate(
+				ax, ay, aw, ah, asize, arrays.lake_sel
+			);
 		}
 		if (this.n_sel_wetlands.didWeEncounterAnything()) {
-			arrays.wetlands_noise = this.n_gen_wetlands.generate(ax, ay, aw, ah, asize, arrays.wetlands_sel);
+			arrays.wetlands_noise = this.n_gen_wetlands.generate(
+				ax, ay, aw, ah, asize, arrays.wetlands_sel
+			);
 		}
 
 		this.gen_arrays.soil_bumpiness_noise = this.noise_soil_bumpiness.func_151599_a(
@@ -515,13 +585,14 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		return this.gen_arrays;
 	}
 
-	private void calcSelectors(GenArrays arrays, int ax, int ay, int aw, int ah, int asize)
-	{
+	private void calcSelectors(
+		final GenArrays arrays, final int ax, final int ay, final int aw, final int ah, final int asize
+	) {
 		boolean deep_ocean = false;
 		boolean ocean = false;
 		boolean shallow_ocean = false;
 		boolean beach = false;
-		
+
 		boolean island = false;
 		boolean island_hills = false;
 
@@ -540,7 +611,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		for (int i = 0; i < asize; i++) {
 			LandType lt = arrays.land_type_array[i];
 			switch (lt) {
-			case NULL -> 
+			case NULL ->
 				CRWG.log.warn("Land type was null at {}, {}", ax, ay);
 
 			case DEEP_OCEAN ->
@@ -590,7 +661,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		boolean std_lands = lowlands || hills || highlands;
 		boolean tall_lands = mountains || plateau || foothills;
 		boolean everywhere_water = river || lake || wetlands;
-		
+
 		/* If anyone is confused by this...
 		 * We first check if the selector should be generated. If not, we then check if
 		 * it encountered anything in the last chunk. If not, then we don't need to zero
@@ -666,14 +737,12 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		arrays.wetlands_sel = this.n_sel_wetlands.generate(ax, ay, aw, ah, asize, null);
 	}
 
-	private void zeroSelector(double[] arr, int asize)
-	{
+	private void zeroSelector(final double[] arr, final int asize) {
 		Arrays.fill(arr, 0, asize, 0.0);
 	}
 
 	@Override
-	public float[] getRainfall(float[] array, int ax, int az, int aw, int ah)
-	{
+	public float[] getRainfall(float[] array, final int ax, final int az, final int aw, final int ah) {
 		this.resetArrays();
 
 		int size = aw * ah;
@@ -694,8 +763,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 	}
 
 	@Override
-	public BiomeGenBase[] getBiomesForGeneration(BiomeGenBase[] array, int ax, int az, int aw, int ah)
-	{
+	public BiomeGenBase[] getBiomesForGeneration(
+		BiomeGenBase[] array, final int ax, final int az, final int aw, final int ah
+	) {
 		this.resetArrays();
 
 		int size = aw * ah;
@@ -714,8 +784,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		return array;
 	}
 
-	public BiomeGenBase[] getBiomeGenAt(BiomeGenBase[] array, int ax, int az, int aw, int ah, boolean use_cache)
-	{
+	public BiomeGenBase[] getBiomeGenAt(
+		BiomeGenBase[] array, final int ax, final int az, final int aw, final int ah, final boolean use_cache
+	) {
 		this.resetArrays();
 
 		if (array == null || array.length < aw * ah) {
@@ -737,8 +808,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		}
 	}
 
-	public boolean areBiomesViable(int x, int z, int size, List<BiomeGenBase> biome_list)
-	{
+	public boolean areBiomesViable(
+		final int x, final int z, final int size, final List<BiomeGenBase> biome_list
+	) {
 		this.resetArrays();
 
 		int ax = x - size;
@@ -759,8 +831,9 @@ public class WorldChunkManagerCRWG extends WorldChunkManager
 		return true;
 	}
 
-	public ChunkPosition findBiomePosition(int x, int z, int size, List<BiomeGenBase> biome_list, Random rand)
-	{
+	public ChunkPosition findBiomePosition(
+		final int x, final int z, final int size, final List<BiomeGenBase> biome_list, final Random rand
+	) {
 		this.resetArrays();
 
 		int ax = x - size;

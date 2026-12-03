@@ -13,12 +13,10 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-public class BlockMyceliumCRWG extends BlockMycelium
-{
+public class BlockMyceliumCRWG extends BlockMycelium {
 	private final Block dirt_block;
 
-	public BlockMyceliumCRWG(String name, Block dirt_block)
-	{
+	public BlockMyceliumCRWG(final String name, final Block dirt_block) {
 		this.dirt_block = dirt_block;
 
 		this.setBlockName(name);
@@ -28,8 +26,7 @@ public class BlockMyceliumCRWG extends BlockMycelium
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		if (side == 1) {
 			return this.field_150200_a;
 		}
@@ -41,8 +38,9 @@ public class BlockMyceliumCRWG extends BlockMycelium
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side)
-	{
+	public IIcon getIcon(
+		final IBlockAccess world, final int x, final int y, final int z, final int side
+	) {
 		if (side == 1) {
 			return this.field_150200_a;
 		}
@@ -58,16 +56,16 @@ public class BlockMyceliumCRWG extends BlockMycelium
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.getTextureName() + "_side");
 		this.field_150200_a = reg.registerIcon(this.getTextureName() + "_top");
 		this.field_150199_b = reg.registerIcon(this.getTextureName() + "_side_snowed");
 	}
 
 	@Override
-	public void updateTick(World world, int x, int y, int z, Random rand)
-	{
+	public void updateTick(
+		final World world, final int x, final int y, final int z, final Random rand
+	) {
 		if (world.isRemote) {
 			return;
 		}
@@ -80,10 +78,11 @@ public class BlockMyceliumCRWG extends BlockMycelium
 				int z1 = z + rand.nextInt(3) - 1;
 
 				if (
-					world.getBlock(x1, y1, z1) == this.dirt_block &&
-					world.getBlockMetadata(x1, y1, z1) == 0 &&
-					world.getBlockLightValue(x1, y1 + 1, z1) >= 4 &&
-					world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
+					world.getBlock(x1, y1, z1) == this.dirt_block
+						&&
+						world.getBlockMetadata(x1, y1, z1) == 0 &&
+						world.getBlockLightValue(x1, y1 + 1, z1) >= 4 &&
+						world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
 				) {
 					world.setBlock(x1, y1, z1, this);
 				}
@@ -92,8 +91,7 @@ public class BlockMyceliumCRWG extends BlockMycelium
 	}
 
 	@Override
-	public Item getItemDropped(int meta, Random rand, int fortune)
-	{
+	public Item getItemDropped(final int meta, final Random rand, final int fortune) {
 		return this.dirt_block.getItemDropped(0, rand, fortune);
 	}
 }

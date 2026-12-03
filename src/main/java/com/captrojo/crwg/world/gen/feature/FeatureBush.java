@@ -7,18 +7,15 @@ import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class FeatureBush extends WorldGenFeature
-{
+public class FeatureBush extends WorldGenFeature {
 	private final Block block;
 
-	public FeatureBush(final Block block)
-	{
+	public FeatureBush(final Block block) {
 		this.block = block;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		WorldCRWG world_crwg = (WorldCRWG) (Object) world;
 
 		for (int l = 0; l < 4; l++) {

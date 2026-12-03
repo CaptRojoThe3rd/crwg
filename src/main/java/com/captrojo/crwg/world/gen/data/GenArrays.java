@@ -9,11 +9,10 @@ import com.captrojo.crwg.world.chunk.ChnkConst;
 import net.minecraft.block.Block;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class GenArrays
-{
+public class GenArrays {
 	private int asize = 0;
 	private GenVals gen_vals = new GenVals();
-	
+
 	/* block state */
 	public Block[] ablock;
 	public short[] ameta;
@@ -74,8 +73,7 @@ public class GenArrays
 	public int[] gnd_height_map;
 	public int gnd_height_avg;
 
-	public void initCertainArraysIfNecessary(int asize)
-	{
+	public void initCertainArraysIfNecessary(final int asize) {
 		if (this.asize >= asize) {
 			return;
 		}
@@ -90,7 +88,7 @@ public class GenArrays
 		this.land_type_id_array = new int[asize];
 		this.land_type_array = new LandType[asize];
 		this.gnd_height_map = new int[asize];
-		
+
 		this.deep_ocean_noise = new double[asize];
 		this.ocean_noise = new double[asize];
 		this.shallow_ocean_noise = new double[asize];
@@ -126,8 +124,7 @@ public class GenArrays
 		this.wetlands_sel = new double[asize];
 	}
 
-	public GenVals getVals(int idx)
-	{
+	public GenVals getVals(final int idx) {
 		this.gen_vals.species = this.species_array[idx];
 		this.gen_vals.s_temp = this.s_temperatures[idx];
 		this.gen_vals.s_rain = this.s_rainfalls[idx];
@@ -136,8 +133,7 @@ public class GenArrays
 		return this.gen_vals;
 	}
 
-	public void addDataToChunk(ChunkCRWG chunk)
-	{
+	public void addDataToChunk(final ChunkCRWG chunk) {
 		int[] surf_data_map_a = chunk.crwg$getSurfDataMapA();
 		int[] gnd_height_map = chunk.crwg$getGndHeightMap();
 		for (int i = 0; i < 256; i++) {

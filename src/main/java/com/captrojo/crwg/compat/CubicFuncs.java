@@ -12,18 +12,16 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-public class CubicFuncs implements ICRWGFuncs
-{
+public class CubicFuncs implements ICRWGFuncs {
 	@Override
 	public Chunk createChunkFromArrays(
-		World world,
-		int chunk_x,
-		int chunk_z,
-		Block[] ablock,
-		short[] ameta,
-		BiomeGenBase[] abiome,
-		short[] abiomeid,
-		GenArrays arrays
+		final World world,
+		final int chunk_x, final int chunk_z,
+		final Block[] ablock,
+		final short[] ameta,
+		final BiomeGenBase[] abiome,
+		final short[] abiomeid,
+		final GenArrays arrays
 	) {
 		Chunk chunk = new Chunk(world, chunk_x, chunk_z);
 		int height = ablock.length / 256;
@@ -61,8 +59,7 @@ public class CubicFuncs implements ICRWGFuncs
 	}
 
 	@Override
-	public boolean isWithinWorld(int x, int y, int z)
-	{
+	public boolean isWithinWorld(final int x, final int y, final int z) {
 		if (!this.isWithinWorld(x, z)) {
 			return false;
 		}
@@ -73,8 +70,7 @@ public class CubicFuncs implements ICRWGFuncs
 	}
 
 	@Override
-	public boolean isWithinWorld(int x, int z)
-	{
+	public boolean isWithinWorld(final int x, final int z) {
 		if (-30_000_000 > x || x >= 30_000_000) {
 			return false;
 		}
@@ -85,8 +81,7 @@ public class CubicFuncs implements ICRWGFuncs
 	}
 
 	@Override
-	public void initYVals()
-	{
+	public void initYVals() {
 		YVals.MIN_Y_LVL = -64;
 		YVals.MAX_Y_LVL = 447;
 		YVals.SEA_LVL_Y = 64;

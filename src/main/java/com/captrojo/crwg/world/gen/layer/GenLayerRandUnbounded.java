@@ -3,16 +3,13 @@ package com.captrojo.crwg.world.gen.layer;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerRandUnbounded extends GenLayer
-{
-	public GenLayerRandUnbounded(long base_seed)
-	{
+public class GenLayerRandUnbounded extends GenLayer {
+	public GenLayerRandUnbounded(final long base_seed) {
 		super(base_seed);
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		final int asize = aw * ah;
 		int[] array = IntCache.getIntCache(asize);
 

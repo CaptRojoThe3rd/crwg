@@ -8,16 +8,13 @@ import com.captrojo.crwg.util.YVals;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class FeatureCattail extends FeatureDoublePlant
-{
-	public FeatureCattail(Block block, int meta)
-	{
+public class FeatureCattail extends FeatureDoublePlant {
+	public FeatureCattail(final Block block, final int meta) {
 		super(block, meta);
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		final WorldCRWG world_crwg = (WorldCRWG) world;
 		boolean flag = false;
 

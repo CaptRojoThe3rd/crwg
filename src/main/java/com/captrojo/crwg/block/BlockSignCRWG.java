@@ -14,61 +14,52 @@ import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
-public class BlockSignCRWG extends BlockSign
-{
-	public final Sign sign;
+public class BlockSignCRWG extends BlockSign {
+	private final Sign sign;
 	private String item_texture_name;
+	private Block standing_sign;
 
-	public Block standing_sign;
-
-	private BlockSignCRWG(String name, Sign sign, boolean standing)
-	{
+	private BlockSignCRWG(final String name, final Sign sign, final boolean standing) {
 		super(TESignCRWG.class, true);
 		this.sign = sign;
 		this.setBlockName(name);
 	}
 
-	public BlockSignCRWG(String name, Sign sign, String item_name)
-	{
+	public BlockSignCRWG(final String name, final Sign sign, final String item_name) {
 		this(name, sign, true);
 		this.item_texture_name = CRWG.ident("wood/" + item_name);
 	}
 
-	public BlockSignCRWG(String name, Sign sign, Block standing_sign)
-	{
+	public BlockSignCRWG(final String name, final Sign sign, final Block standing_sign) {
 		this(name, sign, false);
 		this.standing_sign = standing_sign;
 	}
 
 	@Override
-	public TileEntity createNewTileEntity(World world, int meta)
-	{
-		return new TESignCRWG(this.sign);
-	}
-
-	@Override
-	public Item getItemDropped(int meta, Random random, int fortune)
-	{
-		if (this.standing_sign == null) {
-			return Item.getItemFromBlock(this);
-		}
-		return Item.getItemFromBlock(this.standing_sign);
-	}
-
-	@Override
 	@SideOnly(Side.CLIENT)
-	public Item getItem(World worldIn, int x, int y, int z)
-	{
-		if (this.standing_sign == null) {
-			return Item.getItemFromBlock(this);
-		}
-		return Item.getItemFromBlock(this.standing_sign);
-	}
-
-	@Override
-	@SideOnly(Side.CLIENT)
-	public String getItemIconName()
-	{
+	public String getItemIconName() {
 		return this.item_texture_name;
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public Item getItem(final World world, final int x, final int y, final int z) {
+		if (this.standing_sign == null) {
+			return Item.getItemFromBlock(this);
+		}
+		return Item.getItemFromBlock(this.standing_sign);
+	}
+
+	@Override
+	public Item getItemDropped(final int meta, final Random rand, final int fortune) {
+		if (this.standing_sign == null) {
+			return Item.getItemFromBlock(this);
+		}
+		return Item.getItemFromBlock(this.standing_sign);
+	}
+
+	@Override
+	public TileEntity createNewTileEntity(final World world, final int meta) {
+		return new TESignCRWG(this.sign);
 	}
 }

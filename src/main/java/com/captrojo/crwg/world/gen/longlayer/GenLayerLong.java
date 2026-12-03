@@ -2,30 +2,25 @@ package com.captrojo.crwg.world.gen.longlayer;
 
 import net.minecraft.world.gen.layer.GenLayer;
 
-public abstract class GenLayerLong extends GenLayer
-{
+public abstract class GenLayerLong extends GenLayer {
 	protected GenLayerLong l_parent;
-	
-	public GenLayerLong(long base_seed)
-	{
+
+	public GenLayerLong(final long base_seed) {
 		super(base_seed);
 	}
 
-	public abstract long[] getLongs(int ax, int ay, int aw, int ah);
-	
-	protected void setParent(GenLayerLong parent)
-	{
+	public abstract long[] getLongs(final int ax, final int ay, final int aw, final int ah);
+
+	protected void setParent(final GenLayerLong parent) {
 		this.l_parent = parent;
 		this.parent = parent;
 	}
 
-	protected long selectRandom(long... p_151619_1_)
-	{
+	protected long selectRandom(final long... p_151619_1_) {
 		return p_151619_1_[this.nextInt(p_151619_1_.length)];
 	}
 
-	protected long selectModeOrRandom(long p1, long p2, long p3, long p4)
-	{
+	protected long selectModeOrRandom(final long p1, final long p2, final long p3, final long p4) {
 		/* I hope this is just a result of the decompiler and not something
 		 * Mojang actually wrote...
 		 */
@@ -33,8 +28,7 @@ public abstract class GenLayerLong extends GenLayer
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
-		throw new IllegalStateException();
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
+		throw new UnsupportedOperationException();
 	}
 }

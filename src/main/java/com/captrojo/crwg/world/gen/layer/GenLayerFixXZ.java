@@ -3,17 +3,14 @@ package com.captrojo.crwg.world.gen.layer;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerFixXZ extends GenLayer
-{
-	public GenLayerFixXZ(long base_seed, GenLayer parent)
-	{
+public class GenLayerFixXZ extends GenLayer {
+	public GenLayerFixXZ(final long base_seed, final GenLayer parent) {
 		super(base_seed);
 		this.parent = parent;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		final int asize = aw * ah;
 
 		int[] old_arr = this.parent.getInts(ax, ay, aw, ah);

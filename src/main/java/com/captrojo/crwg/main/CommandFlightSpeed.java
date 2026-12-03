@@ -11,35 +11,29 @@ import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.entity.player.EntityPlayer;
 
-public class CommandFlightSpeed extends CommandBase
-{
+public class CommandFlightSpeed extends CommandBase {
 	@SideOnly(Side.CLIENT)
-	public void setFS(float speed)
-	{
+	public void setFS(final float speed) {
 		Minecraft.getMinecraft().thePlayer.capabilities.setFlySpeed(speed);
 	}
 
 	@Override
-	public int getRequiredPermissionLevel()
-	{
+	public int getRequiredPermissionLevel() {
 		return 0;
 	}
 
 	@Override
-	public String getCommandName()
-	{
+	public String getCommandName() {
 		return "fs";
 	}
 
 	@Override
-	public String getCommandUsage(ICommandSender sender)
-	{
+	public String getCommandUsage(final ICommandSender sender) {
 		return "commands.fs.usage";
 	}
 
 	@Override
-	public void processCommand(ICommandSender sender, String[] args)
-	{
+	public void processCommand(final ICommandSender sender, final String[] args) {
 		if (args.length < 1) {
 			throw new WrongUsageException(this.getCommandUsage(sender));
 		}
@@ -57,8 +51,7 @@ public class CommandFlightSpeed extends CommandBase
 	}
 
 	@Override
-	public List<String> addTabCompletionOptions(ICommandSender sender, String[] args)
-	{
+	public List<String> addTabCompletionOptions(final ICommandSender sender, final String[] args) {
 		List<String> list = null;
 		if (args.length == 1) {
 			list = new ArrayList<String>();

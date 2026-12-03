@@ -14,8 +14,7 @@ import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 
-public class BiomeMountains extends BiomeCRWGBase
-{
+public class BiomeMountains extends BiomeCRWGBase {
 	private static final byte TYPE_FROZEN = 0;
 	private static final byte TYPE_STONY = 1;
 	private static final byte TYPE_STANDARD = 2;
@@ -26,8 +25,7 @@ public class BiomeMountains extends BiomeCRWGBase
 	private NoisePerlin snow_noise;
 	private NoisePerlin ice_noise;
 
-	public BiomeMountains(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+	public BiomeMountains(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 
 		if (temperature <= 0.0F) {
@@ -40,8 +38,7 @@ public class BiomeMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 0;
@@ -56,14 +53,12 @@ public class BiomeMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void addAdditionalDecorators(final long world_seed)
-	{
+	protected void addAdditionalDecorators(final long world_seed) {
 		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed)
-	{
+	protected void initWithWorldSeed(final long world_seed) {
 		super.initWithWorldSeed(world_seed);
 
 		if (this.noise_rand == null) {
@@ -80,8 +75,7 @@ public class BiomeMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (this.type == TYPE_STONY) {
 			return BlockStates.STONE;
 		}
@@ -105,8 +99,9 @@ public class BiomeMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public BlockState getFillerBlock(final World world, final Random rand, final GenVals vals, final boolean low)
-	{
+	public BlockState getFillerBlock(
+		final World world, final Random rand, final GenVals vals, final boolean low
+	) {
 		if (this.type == TYPE_FROZEN && !low) {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);

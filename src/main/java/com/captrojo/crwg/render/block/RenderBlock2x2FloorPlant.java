@@ -10,13 +10,14 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.EnumPlantType;
 
-public class RenderBlock2x2FloorPlant implements ISimpleBlockRenderingHandler
-{
-	private void renderPiece(double x, double y, double z, IIcon icon, int color, int rot)
-	{
+public class RenderBlock2x2FloorPlant implements ISimpleBlockRenderingHandler {
+	private void renderPiece(
+		final double x, final double y, final double z,
+		final IIcon icon,
+		final int color,
+		final int rot
+	) {
 		Tessellator ts = Tessellator.instance;
-
-		rot = 1;
 
 		double u0 = (double) icon.getMinU();
 		double u1 = (double) icon.getMaxU();
@@ -92,13 +93,19 @@ public class RenderBlock2x2FloorPlant implements ISimpleBlockRenderingHandler
 	}
 
 	@Override
-	public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks rb)
-	{
+	public void renderInventoryBlock(
+		final Block block, final int meta, final int model_id, final RenderBlocks rb
+	) {
 	}
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb)
-	{
+	public boolean renderWorldBlock(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final Block block,
+		final int model_id,
+		final RenderBlocks rb
+	) {
 		if (!(block instanceof Block2x2FloorPlant blockplant)) {
 			return false;
 		}
@@ -156,14 +163,12 @@ public class RenderBlock2x2FloorPlant implements ISimpleBlockRenderingHandler
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int model_id)
-	{
+	public boolean shouldRender3DInInventory(final int model_id) {
 		return false;
 	}
 
 	@Override
-	public int getRenderId()
-	{
+	public int getRenderId() {
 		return BlockRenderIDs.FLOOR_PLANT_2X2.id;
 	}
 }

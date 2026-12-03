@@ -7,13 +7,11 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraft.init.Blocks;
 import net.minecraftforge.event.terraingen.BiomeEvent;
 
-public class WorldGenEvents
-{
+public class WorldGenEvents {
 	public static WorldGenEvents instance;
 
 	@SubscribeEvent
-	public void getVillageBlockID(BiomeEvent.GetVillageBlockID event)
-	{
+	public void getVillageBlockID(final BiomeEvent.GetVillageBlockID event) {
 		/* dark swamp */
 		if (event.biome == ModBiomes.dark_swamp) {
 			event.setResult(Result.DENY);
@@ -96,8 +94,7 @@ public class WorldGenEvents
 	}
 
 	@SubscribeEvent
-	public void getVillageBlockMeta(BiomeEvent.GetVillageBlockMeta event)
-	{
+	public void getVillageBlockMeta(final BiomeEvent.GetVillageBlockMeta event) {
 		/* dark swamp */
 		if (event.biome == ModBiomes.dark_swamp) {
 			event.setResult(Result.DENY);

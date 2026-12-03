@@ -8,23 +8,19 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public class FeatureWaterlily extends WorldGenFeature
-{
+public class FeatureWaterlily extends WorldGenFeature {
 	private final Block block;
 
-	public FeatureWaterlily()
-	{
+	public FeatureWaterlily() {
 		this(Blocks.waterlily);
 	}
 
-	public FeatureWaterlily(Block block)
-	{
+	public FeatureWaterlily(final Block block) {
 		this.block = block;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		for (int l = 0; l < 10; l++) {
 			if (rand.nextInt(7) != 0) {
 				continue;

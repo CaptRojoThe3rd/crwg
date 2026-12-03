@@ -1,16 +1,13 @@
 package com.captrojo.crwg.world.gen.longlayer;
 
-public class GenLayerLongSmooth extends GenLayerLong
-{
-	public GenLayerLongSmooth(long base_seed, GenLayerLong parent)
-	{
+public class GenLayerLongSmooth extends GenLayerLong {
+	public GenLayerLongSmooth(final long base_seed, final GenLayerLong parent) {
 		super(base_seed);
 		this.setParent(parent);
 	}
 
 	@Override
-	public long[] getLongs(int ax, int ay, int aw, int ah)
-	{
+	public long[] getLongs(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

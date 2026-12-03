@@ -11,30 +11,30 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 
-public class ItemLogCRWG extends ItemBlock
-{
-	public ItemLogCRWG(Block block)
-	{
+public class ItemLogCRWG extends ItemBlock {
+	public ItemLogCRWG(final Block block) {
 		super(block);
 		this.setHasSubtypes(true);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, EntityPlayer player, List<String> list, boolean advanced_tooltips)
-	{
+	public void addInformation(
+		final ItemStack stack,
+		final EntityPlayer player,
+		final List<String> list,
+		final boolean advanced_tooltips
+	) {
 		I18nUtil.addItemDesc(stack, list);
 	}
 
 	@Override
-	public int getMetadata(int meta)
-	{
+	public int getMetadata(final int meta) {
 		return meta;
 	}
 
 	@Override
-	public String getUnlocalizedName(ItemStack stack)
-	{
+	public String getUnlocalizedName(final ItemStack stack) {
 		int meta = stack.getItemDamage() & 0xd;
 
 		switch (meta) {

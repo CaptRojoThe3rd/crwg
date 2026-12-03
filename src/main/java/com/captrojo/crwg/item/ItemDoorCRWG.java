@@ -7,17 +7,21 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-public class ItemDoorCRWG extends ItemBlockCRWG
-{
-	public ItemDoorCRWG(Block block)
-	{
+public class ItemDoorCRWG extends ItemBlockCRWG {
+	public ItemDoorCRWG(final Block block) {
 		super(block);
 		this.setCreativeTab(null);
 	}
 
 	@Override
-	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx, float hy, float hz)
-	{
+	public boolean onItemUse(
+		final ItemStack stack,
+		final EntityPlayer player,
+		final World world,
+		int x, int y, int z,
+		final int side,
+		final float hx, final float hy, final float hz
+	) {
 		if (side != 1) {
 			return false;
 		}

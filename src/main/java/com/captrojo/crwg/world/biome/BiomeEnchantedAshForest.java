@@ -19,8 +19,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeEnchantedAshForest extends BiomeCRWGBase
-{
+public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 	private static final WorldGenerator[] FLOWERS = {
 		FeatureGens.flower_allium,
 
@@ -32,8 +31,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 		FeatureGens.flower_pink_hyacinth
 	};
 
-	public BiomeEnchantedAshForest(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+	public BiomeEnchantedAshForest(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 
 		this.addFlower(Blocks.red_flower, 1, 3);
@@ -48,8 +46,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 3;
@@ -62,8 +59,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.spruce_tiny;
 		}
@@ -71,8 +67,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextInt(15) == 0) {
 			return FeatureGens.flower_blue_orchid;
 		}
@@ -80,8 +75,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextBoolean()) {
 			return FeatureGens.tall_grass;
 		}
@@ -92,8 +86,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0)
-	{
+	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		final WorldCRWG world_crwg = (WorldCRWG) world;
 		int x, y, z;
 		for (int i = 0; i < 2; i++) {
@@ -107,8 +100,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z)
-	{
+	public int getBiomeGrassColor(final int x, final int y, final int z) {
 		double d0 = BiomeGenBase.plantNoise.func_151601_a((double) x * 0.0225, (double) z * 0.0225);
 		if (d0 < -0.3) {
 			return 0x69bc8c;

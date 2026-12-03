@@ -16,8 +16,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 
 import net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable.EventType;
 
-public abstract class OreGens
-{
+public abstract class OreGens {
 	private static Decoration deco_coal_upper;
 	private static Decoration deco_coal_lower;
 
@@ -41,8 +40,7 @@ public abstract class OreGens
 	private static Decoration deco_diamond_large;
 	private static Decoration deco_diamond_buried;
 
-	public static void init()
-	{
+	public static void init() {
 		BlockReplacer coal_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.coal_ore));
 		BlockReplacer iron_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.iron_ore));
 		BlockReplacer gold_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.gold_ore));
@@ -138,8 +136,7 @@ public abstract class OreGens
 		);
 	}
 
-	public static List<Decoration> getDefaultOreGens()
-	{
+	public static List<Decoration> getDefaultOreGens() {
 		return Lists.newArrayList(
 			deco_coal_upper,
 			deco_coal_lower,
@@ -155,7 +152,7 @@ public abstract class OreGens
 
 			deco_lapis,
 			deco_lapis_buried,
-			
+
 			deco_diamond_small,
 			deco_diamond_medium,
 			deco_diamond_large,

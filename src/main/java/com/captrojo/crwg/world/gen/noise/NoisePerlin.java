@@ -7,8 +7,15 @@ import java.util.Random;
 /**
  * https://rtouti.github.io/graphics/perlin-noise-algorithm
  */
-public class NoisePerlin
-{
+public class NoisePerlin {
+	private static final double lerp(final double t, final double a, final double b) {
+		return a + t * (b - a);
+	}
+
+	private static final double fade(final double t) {
+		return ((6 * t - 15) * t + 10) * t * t * t;
+	}
+
 	private static final double[] const_vec_x = {1.0, -1.0, -1.0, 1.0};
 	private static final double[] const_vec_y = {1.0, 1.0, -1.0, -1.0};
 
@@ -17,8 +24,7 @@ public class NoisePerlin
 	private final double x_offset;
 	private final double y_offset;
 
-	public NoisePerlin(Random rand)
-	{
+	public NoisePerlin(final Random rand) {
 		this.permutations = new int[2048];
 		for (int i = 0; i < 1024; i++) {
 			this.permutations[i] = i;
@@ -37,18 +43,7 @@ public class NoisePerlin
 		this.y_offset = rand.nextDouble() * 1024.0;
 	}
 
-	private final double lerp(double t, double a, double b)
-	{
-		return a + t * (b - a);
-	}
-
-	private final double fade(double t)
-	{
-		return ((6 * t - 15) * t + 10) * t * t * t;
-	}
-
-	public final double calcPoint(double x, double y)
-	{
+	public final double calcPoint(final double x, final double y) {
 		final int xi = MathHelper.floor_double(x);
 		final int yi = MathHelper.floor_double(y);
 		final int xp = xi & 1023;
@@ -75,13 +70,20 @@ public class NoisePerlin
 		final double dot_br = vec_br_x * NoisePerlin.const_vec_x[val_br] + vec_br_y * NoisePerlin.const_vec_y[val_br];
 		final double dot_bl = vec_bl_x * NoisePerlin.const_vec_x[val_bl] + vec_bl_y * NoisePerlin.const_vec_y[val_bl];
 
-		final double u = this.fade(xf);
-		final double v = this.fade(yf);
-		return this.lerp(u, this.lerp(v, dot_bl, dot_tl), this.lerp(v, dot_br, dot_tr));
+		final double u = fade(xf);
+		final double v = fade(yf);
+		return lerp(u, lerp(v, dot_bl, dot_tl), lerp(v, dot_br, dot_tr));
 	}
 
-	public final double[] calcArray(double[] array, int pos_x, int pos_y, int width, int height, double scale_x, double scale_y)
-	{
+	public final double[] calcArray(
+		double[] array,
+		final int pos_x,
+		final int pos_y,
+		final int width,
+		final int height,
+		final double scale_x,
+		final double scale_y
+	) {
 		int size = width * height;
 		if (array == null || array.length < size) {
 			array = new double[size];
@@ -103,9 +105,17 @@ public class NoisePerlin
 
 		return array;
 	}
-	
-	public final double[] calcArray(double[] array, int pos_x, int pos_y, int width, int height, double scale_x, double scale_y, double[] selector)
-	{
+
+	public final double[] calcArray(
+		double[] array,
+		final int pos_x,
+		final int pos_y,
+		final int width,
+		final int height,
+		final double scale_x,
+		final double scale_y,
+		final double[] selector
+	) {
 		int size = width * height;
 		if (array == null || array.length < size) {
 			array = new double[size];
@@ -114,7 +124,7 @@ public class NoisePerlin
 		for (int x = 0; x < width; x++) {
 			for (int y = 0; y < height; y++) {
 				int idx = x + (y * height);
-				
+
 				if (selector[idx] < 0.001) {
 					continue;
 				}

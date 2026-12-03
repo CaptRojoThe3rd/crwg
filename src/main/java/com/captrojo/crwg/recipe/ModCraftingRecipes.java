@@ -7,10 +7,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
-public abstract class ModCraftingRecipes
-{
-	public static void registerRecipes()
-	{
+public abstract class ModCraftingRecipes {
+	public static void registerRecipes() {
 		for (WoodBlocks wood : WoodBlocks.values()) {
 			addShaped(new ItemStack(wood.log, 3, 12), "aa", "aa", 'a', new ItemStack(wood.log, 1, 0));
 			addShaped(new ItemStack(wood.log, 3, 13), "aa", "aa", 'a', new ItemStack(wood.log, 1, 1));
@@ -40,18 +38,15 @@ public abstract class ModCraftingRecipes
 		addShaped(new ItemStack(ModBlocks.orange_smooth_sandstone_stairs, 4), "a  ", "aa ", "aaa", 'a', ModBlocks.orange_smooth_sandstone);
 	}
 
-	private static void addShaped(ItemStack result, Object... objs)
-	{
+	private static void addShaped(ItemStack result, Object... objs) {
 		GameRegistry.addShapedRecipe(result, objs);
 	}
 
-	private static void addShapedOre(ItemStack result, Object... objs)
-	{
+	private static void addShapedOre(ItemStack result, Object... objs) {
 		GameRegistry.addRecipe(new ShapedOreRecipe(result, objs));
 	}
 
-	private static void addShapeless(ItemStack result, Object... objs)
-	{
+	private static void addShapeless(ItemStack result, Object... objs) {
 		GameRegistry.addShapelessRecipe(result, objs);
 	}
 }

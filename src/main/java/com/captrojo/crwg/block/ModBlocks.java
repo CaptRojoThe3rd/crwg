@@ -20,8 +20,7 @@ import net.minecraft.item.ItemBlockWithMetadata;
 import net.minecraft.item.ItemSlab;
 import net.minecraftforge.common.EnumPlantType;
 
-public abstract class ModBlocks
-{
+public abstract class ModBlocks {
 	public static Block sapling_bald_cypress;
 	public static Block sapling_cedar;
 	public static Block sapling_chroma_red;
@@ -120,10 +119,9 @@ public abstract class ModBlocks
 	public static Block orange_sandstone_stairs;
 	public static Block orange_smooth_sandstone_stairs;
 
-	public static void initBlocks()
-	{
+	public static void initBlocks() {
 		WoodBlocks.values();
-		
+
 		sapling_bald_cypress = (new BlockSaplingCRWG("bald_cypress_sapling", TreeGens::getBaldCypressSaplingGen))
 			.setBlockTextureName(CRWG.ident("saplings/bald_cypress"));
 		sapling_cedar = (new BlockSaplingCRWG("cedar_sapling", TreeGens::getCedarSaplingGen))
@@ -395,8 +393,7 @@ public abstract class ModBlocks
 		orange_smooth_sandstone_stairs = new BlockStairsCRWG("smooth_orange_sandstone_stairs", (BlockCRWG) orange_smooth_sandstone, 0);
 	}
 
-	public static void registerBlocks()
-	{
+	public static void registerBlocks() {
 		for (WoodBlocks type : WoodBlocks.values()) {
 			type.registerBlocks();
 		}
@@ -414,7 +411,7 @@ public abstract class ModBlocks
 		registerBlock(sapling_violet);
 		registerBlock(sapling_willow_black);
 		registerBlock(sapling_willow_white);
-		
+
 		registerBlock(leaf_bald_cypress, new ItemLeavesCRWG(leaf_bald_cypress));
 		registerBlock(leaf_cedar, new ItemLeavesCRWG(leaf_cedar));
 		registerBlock(leaf_chroma_red, new ItemLeavesCRWG(leaf_chroma_red));
@@ -497,42 +494,35 @@ public abstract class ModBlocks
 		registerBlock(orange_smooth_sandstone_stairs);
 	}
 
-	static void registerBlock(Block block)
-	{
+	static void registerBlock(Block block) {
 		GameRegistry.registerBlock(block, ItemBlockCRWG.class, block.getUnlocalizedName());
 	}
 
-	static void registerBlock(Block block, Class<? extends ItemBlock> item_class)
-	{
+	static void registerBlock(Block block, Class<? extends ItemBlock> item_class) {
 		GameRegistry.registerBlock(block, item_class, block.getUnlocalizedName());
 	}
 
-	static void registerBlock(Block block, ItemBlock item)
-	{
+	static void registerBlock(Block block, ItemBlock item) {
 		GameRegistry2.registerBlock(block, item, block.getUnlocalizedName());
 	}
 
-	static void registerSlabs(Block single_slab, Block double_slab)
-	{
+	static void registerSlabs(Block single_slab, Block double_slab) {
 		GameRegistry2.registerBlock(single_slab, makeSlabItem(single_slab, double_slab, false), single_slab.getUnlocalizedName());
 		GameRegistry2.registerBlock(double_slab, makeSlabItem(single_slab, double_slab, true), double_slab.getUnlocalizedName());
 	}
 
-	static Item makeSlabItem(Block single_slab, Block double_slab, boolean is_double)
-	{
+	static Item makeSlabItem(Block single_slab, Block double_slab, boolean is_double) {
 		if (is_double) {
 			return new ItemSlab(double_slab, (BlockSlab) single_slab, (BlockSlab) double_slab, false);
 		}
 		return new ItemSlab(single_slab, (BlockSlab) single_slab, (BlockSlab) double_slab, true);
 	}
 
-	public static boolean isModGrassBlock(Block block)
-	{
+	public static boolean isModGrassBlock(Block block) {
 		return (block instanceof BlockGrassCRWG);
 	}
 
-	public static boolean isModDirtBlock(Block block)
-	{
+	public static boolean isModDirtBlock(Block block) {
 		/* The Eclipse formatter can be dumb sometimes, and this code is in a place
 		 * that is edited frequently.
 		 */
@@ -550,8 +540,7 @@ public abstract class ModBlocks
 		/* @formatter:on */
 	}
 
-	public static boolean isModFarmlandBlock(Block block)
-	{
+	public static boolean isModFarmlandBlock(Block block) {
 		return (block instanceof BlockFarmlandCRWG);
 	}
 }

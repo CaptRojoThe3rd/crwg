@@ -10,10 +10,14 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-public class RenderBlockDoublePlant implements ISimpleBlockRenderingHandler
-{
-	private void render(IIcon icon, int brightness, int color, double xd, double yd, double zd, RenderBlocks rb)
-	{
+public class RenderBlockDoublePlant implements ISimpleBlockRenderingHandler {
+	private void render(
+		final IIcon icon,
+		final int brightness,
+		final int color,
+		final double xd, final double yd, final double zd,
+		final RenderBlocks rb
+	) {
 		Tessellator ts = Tessellator.instance;
 		ts.setBrightness(brightness);
 
@@ -33,15 +37,21 @@ public class RenderBlockDoublePlant implements ISimpleBlockRenderingHandler
 		ts.setColorOpaque_F(red, green, blue);
 		rb.drawCrossedSquares(icon, xd, yd, zd, 1.0F);
 	}
-	
+
 	@Override
-	public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks rb)
-	{
+	public void renderInventoryBlock(
+		final Block block, final int meta, final int model_id, final RenderBlocks rb
+	) {
 	}
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb)
-	{
+	public boolean renderWorldBlock(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final Block block,
+		final int model_id,
+		final RenderBlocks rb
+	) {
 		BlockDoublePlantCRWG blockplant = (BlockDoublePlantCRWG) block;
 
 		int brightness = blockplant.getMixedBrightnessForBlock(world, x, y, z);
@@ -54,7 +64,7 @@ public class RenderBlockDoublePlant implements ISimpleBlockRenderingHandler
 		double zd = (double) z;
 		xd += ((double) ((float) (rng >> 16 & 15L) / 15.0F) - 0.5D) * 0.3D;
 		zd += ((double) ((float) (rng >> 24 & 15L) / 15.0F) - 0.5D) * 0.3D;
-		
+
 		IIcon icon = blockplant.getIcon(world, x, y, z, 0, false);
 		this.render(icon, brightness, block.colorMultiplier(world, x, y, z), xd, yd, zd, rb);
 		if (blockplant.non_colored_layer) {
@@ -66,14 +76,12 @@ public class RenderBlockDoublePlant implements ISimpleBlockRenderingHandler
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int model_id)
-	{
+	public boolean shouldRender3DInInventory(final int model_id) {
 		return false;
 	}
 
 	@Override
-	public int getRenderId()
-	{
+	public int getRenderId() {
 		return BlockRenderIDs.DOUBLE_PLANT.id;
 	}
 }

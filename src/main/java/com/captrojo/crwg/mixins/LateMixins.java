@@ -9,18 +9,15 @@ import java.util.List;
 import java.util.Set;
 
 @LateMixin
-public class LateMixins implements ILateMixinLoader
-{
+public class LateMixins implements ILateMixinLoader {
 	@Override
-	public String getMixinConfig()
-	{
+	public String getMixinConfig() {
 		return "mixins.crwg.late.json";
 	}
 
 	@Nonnull
 	@Override
-	public List<String> getMixins(final Set<String> loaded_mods)
-	{
+	public List<String> getMixins(final Set<String> loaded_mods) {
 		final List<String> mixins = new ArrayList<>();
 		return mixins;
 	}

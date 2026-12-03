@@ -9,8 +9,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 
 import net.minecraftforge.event.terraingen.OreGenEvent;
 
-public class CRWGGenerateMinableEvent extends OreGenEvent.GenerateMinable
-{
+public class CRWGGenerateMinableEvent extends OreGenEvent.GenerateMinable {
 	public final String event_desc;
 
 	public CRWGGenerateMinableEvent(

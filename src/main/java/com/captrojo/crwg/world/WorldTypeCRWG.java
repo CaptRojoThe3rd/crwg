@@ -17,8 +17,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 	iface = "com.cardinalstar.cubicchunks.api.world.ICubicWorldType",
 	modid = "cubicchunks"
 )
-public class WorldTypeCRWG extends WorldType implements ICubicWorldType
-{
+public class WorldTypeCRWG extends WorldType implements ICubicWorldType {
 	public static final int SUBTYPE_NORMAL = 0;
 	public static final int SUBTYPE_ISLANDS = 1;
 
@@ -27,48 +26,41 @@ public class WorldTypeCRWG extends WorldType implements ICubicWorldType
 
 	private final int subtype;
 
-	public WorldTypeCRWG(String name, int subtype)
-	{
+	public WorldTypeCRWG(final String name, final int subtype) {
 		super(name);
 		this.subtype = subtype;
 	}
 
 	@Override
-	public IChunkProvider getChunkGenerator(World world, String generatorOptions)
-	{
+	public IChunkProvider getChunkGenerator(final World world, final String gen_optns) {
 		return new ChunkProviderCRWG(world, world.getSeed(), world.getWorldInfo().isMapFeaturesEnabled());
 	}
 
 	@Override
-	public WorldChunkManager getChunkManager(World world)
-	{
+	public WorldChunkManager getChunkManager(World world) {
 		return new WorldChunkManagerCRWG(world, this.subtype);
 	}
 
 	@Override
-	public float getCloudHeight()
-	{
+	public float getCloudHeight() {
 		return (float) (YVals.SEA_LVL_Y + 224);
 	}
 
 	@Optional.Method(modid = "cubicchunks")
 	@Override
-	public IWorldGenerator createCubeGenerator(WorldServer world, IChunkProvider chunk_gen)
-	{
+	public IWorldGenerator createCubeGenerator(final WorldServer world, final IChunkProvider chunk_gen) {
 		return new CubicWorldGenerator(world, (ChunkProviderCRWG) chunk_gen);
 	}
 
 	@Optional.Method(modid = "cubicchunks")
 	@Override
-	public IntRange getGenerationRange(World world)
-	{
+	public IntRange getGenerationRange(final World world) {
 		return new IntRange(YVals.MIN_Y_LVL, YVals.MAX_Y_LVL + 1);
 	}
 
 	@Optional.Method(modid = "cubicchunks")
 	@Override
-	public boolean hasCubicGeneratorForWorld(World world)
-	{
+	public boolean hasCubicGeneratorForWorld(final World world) {
 		return (world.provider.dimensionId == 0);
 	}
 }

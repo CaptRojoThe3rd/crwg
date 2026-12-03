@@ -8,22 +8,23 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public abstract class CaveGenBase
-{
+public abstract class CaveGenBase {
 	/* whether to use similar mechanism to MapGenBase, or to just call on the current chunk. */
-	boolean use_mapgen = true;
+	protected boolean use_mapgen = true;
 
-	int range = 8;
-	Random rand = new Random();
+	protected int range = 8;
+	protected Random rand = new Random();
 
-	public void initWorld(World world)
-	{
+	public void initWorld(final World world) {
 	}
 
-	public abstract void generate(World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, GenArrays arrays);
+	public abstract void generate(
+		World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, GenArrays arrays
+	);
 
-	public void generateAll(World world, int chunk_x, int chunk_z, GenArrays arrays)
-	{
+	public void generateAll(
+		final World world, final int chunk_x, final int chunk_z, final GenArrays arrays
+	) {
 		if (!this.use_mapgen) {
 			this.generate(world, chunk_x, chunk_z, chunk_x, chunk_z, arrays);
 			return;
@@ -44,17 +45,15 @@ public abstract class CaveGenBase
 		}
 	}
 
-	void dig(GenArrays arrays, int idx, int ya)
-	{
-		if (ya < 20) {
+	void dig(final GenArrays arrays, final int idx, final int cy) {
+		if (cy < 20) {
 			arrays.ablock[idx] = Blocks.lava;
 		} else {
 			arrays.ablock[idx] = Blocks.air;
 		}
 	}
 
-	boolean isWater(GenArrays arrays, int idx)
-	{
+	boolean isWater(final GenArrays arrays, final int idx) {
 		Block block = arrays.ablock[idx];
 		return (block == Blocks.flowing_water || block == Blocks.water);
 	}

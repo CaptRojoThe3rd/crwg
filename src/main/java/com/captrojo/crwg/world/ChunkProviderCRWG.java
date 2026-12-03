@@ -1,12 +1,5 @@
 package com.captrojo.crwg.world;
 
-import static net.minecraftforge.event.terraingen.InitMapGenEvent.EventType.MINESHAFT;
-import static net.minecraftforge.event.terraingen.InitMapGenEvent.EventType.SCATTERED_FEATURE;
-import static net.minecraftforge.event.terraingen.InitMapGenEvent.EventType.STRONGHOLD;
-import static net.minecraftforge.event.terraingen.InitMapGenEvent.EventType.VILLAGE;
-import static net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate.EventType.ANIMALS;
-import static net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate.EventType.DUNGEON;
-
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -42,12 +35,12 @@ import net.minecraft.world.gen.structure.MapGenStronghold;
 import net.minecraft.world.gen.structure.MapGenVillage;
 
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate;
 import net.minecraftforge.event.terraingen.TerrainGen;
 
-public class ChunkProviderCRWG implements IChunkProvider
-{
+public class ChunkProviderCRWG implements IChunkProvider {
 	private World world;
 	private WorldChunkManagerCRWG wcm;
 	private Random rand;
@@ -68,24 +61,31 @@ public class ChunkProviderCRWG implements IChunkProvider
 
 	{
 		this.mapgen_stronghold = new MapGenStronghold();
-		this.mapgen_stronghold = (MapGenStronghold) TerrainGen.getModdedMapGen(this.mapgen_stronghold, STRONGHOLD);
+		this.mapgen_stronghold = (MapGenStronghold) TerrainGen.getModdedMapGen(
+			this.mapgen_stronghold, InitMapGenEvent.EventType.STRONGHOLD
+		);
 
 		Map<String, String> village_config = new HashMap<String, String>();
 		village_config.put("size", "4");
 		this.mapgen_village = new MapGenVillage(village_config);
-		this.mapgen_village = (MapGenVillage) TerrainGen.getModdedMapGen(this.mapgen_village, VILLAGE);
+		this.mapgen_village = (MapGenVillage) TerrainGen.getModdedMapGen(
+			this.mapgen_village, InitMapGenEvent.EventType.VILLAGE
+		);
 		this.mapgen_village.field_82666_h = 24;
 		this.mapgen_village.field_82665_g = 48;
 
 		this.mapgen_mineshaft = new MapGenMineshaft();
-		this.mapgen_mineshaft = (MapGenMineshaft) TerrainGen.getModdedMapGen(this.mapgen_mineshaft, MINESHAFT);
+		this.mapgen_mineshaft = (MapGenMineshaft) TerrainGen.getModdedMapGen(
+			this.mapgen_mineshaft, InitMapGenEvent.EventType.MINESHAFT
+		);
 
 		this.mapgen_scattered_feature = new MapGenScatteredFeature();
-		this.mapgen_scattered_feature = (MapGenScatteredFeature) TerrainGen.getModdedMapGen(this.mapgen_scattered_feature, SCATTERED_FEATURE);
+		this.mapgen_scattered_feature = (MapGenScatteredFeature) TerrainGen.getModdedMapGen(
+			this.mapgen_scattered_feature, InitMapGenEvent.EventType.SCATTERED_FEATURE
+		);
 	}
 
-	public ChunkProviderCRWG(World world, long seed, boolean map_features_enabled)
-	{
+	public ChunkProviderCRWG(final World world, final long seed, final boolean map_features_enabled) {
 		this.world = world;
 		this.rand = new Random(seed);
 		this.map_features_enabled = map_features_enabled;
@@ -98,8 +98,7 @@ public class ChunkProviderCRWG implements IChunkProvider
 		BiomeCRWGBase.initAllBiomesWithWorldSeed(seed);
 	}
 
-	private Block[] initBlockArray(Random rand)
-	{
+	private Block[] initBlockArray(final Random rand) {
 		Block[] ablock = new Block[16 * 16 * YVals.CHUNK_HEIGHT];
 
 		Arrays.fill(ablock, 0, 256, Blocks.bedrock);
@@ -130,8 +129,9 @@ public class ChunkProviderCRWG implements IChunkProvider
 		return ablock;
 	}
 
-	private void genTerrain(int chunk_x, int chunk_z, Block[] ablock, GenArrays arrays)
-	{
+	private void genTerrain(
+		final int chunk_x, final int chunk_z, final Block[] ablock, final GenArrays arrays
+	) {
 		final double[][] noise_arrays = {
 			arrays.deep_ocean_noise,
 			arrays.ocean_noise,
@@ -199,8 +199,7 @@ public class ChunkProviderCRWG implements IChunkProvider
 		arrays.gnd_height_avg /= 256;
 	}
 
-	public GenArrays provideArrays(int chunk_x, int chunk_z)
-	{
+	public GenArrays provideArrays(final int chunk_x, final int chunk_z) {
 		this.rand.setSeed((long) chunk_x * 341873128712L + (long) chunk_z * 132897987541L);
 		final int cx0 = chunk_x << 4;
 		final int cz0 = chunk_z << 4;
@@ -232,7 +231,7 @@ public class ChunkProviderCRWG implements IChunkProvider
 				} else {
 					biome_crwg = ModBiomes.grassland;
 				}
-				
+
 				gen_vals.pos.x = cx0 + x;
 				gen_vals.pos.z = cz0 + z;
 
@@ -252,14 +251,12 @@ public class ChunkProviderCRWG implements IChunkProvider
 	}
 
 	@Override
-	public boolean chunkExists(int chunk_x, int chunk_z)
-	{
+	public boolean chunkExists(final int chunk_x, final int chunk_z) {
 		return true;
 	}
 
 	@Override
-	public Chunk provideChunk(int chunk_x, int chunk_z)
-	{
+	public Chunk provideChunk(final int chunk_x, final int chunk_z) {
 		GenArrays arrays = this.provideArrays(chunk_x, chunk_z);
 		short[] abiome = new short[256];
 		for (int i = 0; i < 256; i++) {
@@ -270,16 +267,14 @@ public class ChunkProviderCRWG implements IChunkProvider
 	}
 
 	@Override
-	public Chunk loadChunk(int chunk_x, int chunk_z)
-	{
+	public Chunk loadChunk(final int chunk_x, final int chunk_z) {
 		return this.provideChunk(chunk_x, chunk_z);
 	}
 
 	/* @formatter off */
 
 	@Override
-	public void populate(IChunkProvider chunk_prov, int chunk_x, int chunk_z)
-	{
+	public void populate(final IChunkProvider chunk_prov, final int chunk_x, final int chunk_z) {
 		BlockFalling.fallInstantly = true;
 		int cx0 = chunk_x << 4;
 		int cz0 = chunk_z << 4;
@@ -292,21 +287,31 @@ public class ChunkProviderCRWG implements IChunkProvider
 
 		boolean village_flag = false;
 
-		MinecraftForge.EVENT_BUS.post(
-			new PopulateChunkEvent.Pre(chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag)
-		);
+		MinecraftForge.EVENT_BUS.post(new PopulateChunkEvent.Pre(
+			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag
+		));
 
 		if (this.map_features_enabled) {
-			this.mapgen_mineshaft.generateStructuresInChunk(this.world, this.rand, chunk_x, chunk_z);
-			village_flag = this.mapgen_village.generateStructuresInChunk(this.world, this.rand, chunk_x, chunk_z);
-			this.mapgen_stronghold.generateStructuresInChunk(this.world, this.rand, chunk_x, chunk_z);
-			this.mapgen_scattered_feature.generateStructuresInChunk(this.world, this.rand, chunk_x, chunk_z);
+			this.mapgen_mineshaft.generateStructuresInChunk(
+				this.world, this.rand, chunk_x, chunk_z
+			);
+			village_flag = this.mapgen_village.generateStructuresInChunk(
+				this.world, this.rand, chunk_x, chunk_z
+			);
+			this.mapgen_stronghold.generateStructuresInChunk(
+				this.world, this.rand, chunk_x, chunk_z
+			);
+			this.mapgen_scattered_feature.generateStructuresInChunk(
+				this.world, this.rand, chunk_x, chunk_z
+			);
 		}
 
 		int i;
 		int x, y, z;
 
-		if (TerrainGen.populate(chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, DUNGEON)) {
+		if (TerrainGen.populate(
+			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.DUNGEON
+		)) {
 			for (i = 0; i < 8; i++) {
 				x = cx0 + this.rand.nextInt(16) + 8;
 				y = this.rand.nextInt(192);
@@ -317,32 +322,36 @@ public class ChunkProviderCRWG implements IChunkProvider
 
 		biome.decorate(this.world, this.rand, cx0, cz0);
 
-		if (TerrainGen.populate(chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, ANIMALS)) {
+		if (TerrainGen.populate(
+			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.ANIMALS
+		)) {
 			SpawnerAnimals.performWorldGenSpawning(this.world, biome, cx0 + 8, cz0 + 8, 16, 16, this.rand);
 		}
 
-		cx0 += 8;
-		cz0 += 8;
+		int cx8 = cx0 + 8;
+		int cz8 = cz0 + 8;
 
-		if (TerrainGen.populate(chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.ICE)) {
+		if (TerrainGen.populate(
+			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.ICE
+		)) {
 			for (x = 0; x < 16; x++) {
 				for (z = 0; z < 16; z++) {
-					y = this.world.getPrecipitationHeight(cx0 + x, cz0 + z);
+					y = this.world.getPrecipitationHeight(cx8 + x, cz8 + z);
 
-					if (this.world.isBlockFreezable(x + cx0, y - 1, z + cz0)) {
-						this.world.setBlock(x + cx0, y - 1, z + cz0, Blocks.ice, 0, 2);
+					if (this.world.isBlockFreezable(x + cx8, y - 1, z + cz8)) {
+						this.world.setBlock(x + cx8, y - 1, z + cz8, Blocks.ice, 0, 2);
 					}
 
-					if (this.world.func_147478_e(x + cx0, y, z + cz0, true)) {
-						this.world.setBlock(x + cx0, y, z + cz0, Blocks.snow_layer, 0, 2);
+					if (this.world.func_147478_e(x + cx8, y, z + cz8, true)) {
+						this.world.setBlock(x + cx8, y, z + cz8, Blocks.snow_layer, 0, 2);
 					}
 				}
 			}
 		}
 
-		MinecraftForge.EVENT_BUS.post(
-			new PopulateChunkEvent.Post(chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag)
-		);
+		MinecraftForge.EVENT_BUS.post(new PopulateChunkEvent.Post(
+			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag
+		));
 
 		BlockFalling.fallInstantly = false;
 	}
@@ -350,32 +359,29 @@ public class ChunkProviderCRWG implements IChunkProvider
 	/* @formatter on */
 
 	@Override
-	public boolean saveChunks(boolean p_73151_1_, IProgressUpdate p_73151_2_)
-	{
+	public boolean saveChunks(final boolean save_all, final IProgressUpdate prog_update) {
 		return true;
 	}
 
 	@Override
-	public boolean unloadQueuedChunks()
-	{
+	public boolean unloadQueuedChunks() {
 		return false;
 	}
 
 	@Override
-	public boolean canSave()
-	{
+	public boolean canSave() {
 		return true;
 	}
 
 	@Override
-	public String makeString()
-	{
+	public String makeString() {
 		return "RandomLevelSource";
 	}
 
 	@Override
-	public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType type, int x, int y, int z)
-	{
+	public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(
+		final EnumCreatureType type, final int x, final int y, final int z
+	) {
 		BiomeGenBase biome = this.world.getBiomeGenForCoords(x, z);
 		if (type == EnumCreatureType.monster && this.mapgen_scattered_feature.func_143030_a(x, y, z)) {
 			return this.mapgen_scattered_feature.getScatteredFeatureSpawnList();
@@ -384,8 +390,9 @@ public class ChunkProviderCRWG implements IChunkProvider
 	}
 
 	@Override
-	public ChunkPosition func_147416_a(World world, String name, int x, int y, int z)
-	{
+	public ChunkPosition func_147416_a(
+		final World world, final String name, final int x, final int y, final int z
+	) {
 		if ("Stronghold".equals(name) && this.mapgen_stronghold != null) {
 			return this.mapgen_stronghold.func_151545_a(world, x, y, z);
 		}
@@ -393,24 +400,21 @@ public class ChunkProviderCRWG implements IChunkProvider
 	}
 
 	@Override
-	public int getLoadedChunkCount()
-	{
+	public int getLoadedChunkCount() {
 		return 0;
 	}
 
 	@Override
-	public void recreateStructures(int chunk_x, int chunk_z)
-	{
+	public void recreateStructures(final int chunk_x, final int chunk_z) {
 		if (this.map_features_enabled) {
-			this.mapgen_mineshaft.func_151539_a(this, this.world, chunk_x, chunk_z, (Block[]) null);
-			this.mapgen_village.func_151539_a(this, this.world, chunk_x, chunk_z, (Block[]) null);
-			this.mapgen_stronghold.func_151539_a(this, this.world, chunk_x, chunk_z, (Block[]) null);
-			this.mapgen_scattered_feature.func_151539_a(this, this.world, chunk_x, chunk_z, (Block[]) null);
+			this.mapgen_mineshaft.func_151539_a(this, this.world, chunk_x, chunk_z, null);
+			this.mapgen_village.func_151539_a(this, this.world, chunk_x, chunk_z, null);
+			this.mapgen_stronghold.func_151539_a(this, this.world, chunk_x, chunk_z, null);
+			this.mapgen_scattered_feature.func_151539_a(this, this.world, chunk_x, chunk_z, null);
 		}
 	}
 
 	@Override
-	public void saveExtraData()
-	{
+	public void saveExtraData() {
 	}
 }

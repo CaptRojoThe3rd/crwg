@@ -5,17 +5,14 @@ import com.captrojo.crwg.world.gen.data.GConst;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerShoresCRWG extends GenLayer
-{
-	public GenLayerShoresCRWG(long base_seed, GenLayer parent)
-	{
+public class GenLayerShoresCRWG extends GenLayer {
+	public GenLayerShoresCRWG(final long base_seed, final GenLayer parent) {
 		super(base_seed);
 		this.parent = parent;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;
@@ -40,16 +37,15 @@ public class GenLayerShoresCRWG extends GenLayer
 				int px2y2 = p_arr[p_idx + p_aw + 1];
 
 				if (
-					px1y1 < GConst.BEACH && 
-					(
-						px0y0 > GConst.BEACH ||
-						px1y0 > GConst.BEACH ||
-						px2y0 > GConst.BEACH ||
-						px0y1 > GConst.BEACH ||
-						px2y1 > GConst.BEACH ||
-						px0y2 > GConst.BEACH ||
-						px1y2 > GConst.BEACH ||
-						px2y2 > GConst.BEACH
+					px1y1 < GConst.BEACH && (
+						px0y0 > GConst.BEACH
+						|| px1y0 > GConst.BEACH
+						|| px2y0 > GConst.BEACH
+						|| px0y1 > GConst.BEACH
+						|| px2y1 > GConst.BEACH
+						|| px0y2 > GConst.BEACH
+						|| px1y2 > GConst.BEACH
+						|| px2y2 > GConst.BEACH
 					)
 				) {
 					n_arr[n_idx] = GConst.BEACH;

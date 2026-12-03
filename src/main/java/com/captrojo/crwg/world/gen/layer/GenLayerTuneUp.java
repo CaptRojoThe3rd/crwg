@@ -5,19 +5,16 @@ import com.captrojo.crwg.world.gen.data.GConst;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerTuneUp extends GenLayer
-{
+public class GenLayerTuneUp extends GenLayer {
 	private int[] pvals = new int[9];
-	
-	public GenLayerTuneUp(long base_seed, GenLayer parent)
-	{
+
+	public GenLayerTuneUp(final long base_seed, final GenLayer parent) {
 		super(base_seed);
 		this.parent = parent;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

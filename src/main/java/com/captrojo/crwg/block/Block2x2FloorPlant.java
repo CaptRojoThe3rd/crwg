@@ -16,24 +16,22 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.EnumPlantType;
 
-public class Block2x2FloorPlant extends BlockBushCRWG
-{
+public class Block2x2FloorPlant extends BlockBushCRWG {
 	private static final Random RAND = new Random();
 
-	public Block2x2FloorPlant(String name)
-	{
+	public Block2x2FloorPlant(final String name) {
 		this(name, Material.plants, EnumPlantType.Plains);
 	}
 
-	public Block2x2FloorPlant(String name, Material material, EnumPlantType type)
-	{
+	public Block2x2FloorPlant(
+		final String name, final Material material, final EnumPlantType type
+	) {
 		super(name, material, type);
 		this.setSize(1.0F, 0.03125F);
 	}
 
 	@SideOnly(Side.CLIENT)
-	public IIcon getIconFromRNG(int corner, int rng)
-	{
+	public IIcon getIconFromRNG(final int corner, final int rng) {
 		int v = (rng >>> 8) % this.variants;
 		int c = (rng >> (corner * 2)) & 3;
 		return this.icons[(v << 2) | c];
@@ -41,8 +39,7 @@ public class Block2x2FloorPlant extends BlockBushCRWG
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.icons = new IIcon[4];
 		if (this.variants == 1) {
 			for (int i = 0; i < 4; i++) {
@@ -60,20 +57,17 @@ public class Block2x2FloorPlant extends BlockBushCRWG
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public String getItemIconName()
-	{
+	public String getItemIconName() {
 		return this.textureName;
 	}
 
 	@Override
-	public int getRenderType()
-	{
+	public int getRenderType() {
 		return BlockRenderIDs.FLOOR_PLANT_2X2.id;
 	}
 
 	@Override
-	public int quantityDropped(int meta, int fortune, Random rand)
-	{
+	public int quantityDropped(final int meta, final int fortune, final Random rand) {
 		int q = 0;
 		for (int m = meta; m != 0; m >>>= 1) {
 			if ((m & 1) != 0) {
@@ -84,14 +78,17 @@ public class Block2x2FloorPlant extends BlockBushCRWG
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(Block ground)
-	{
+	protected boolean canPlaceBlockOn(final Block ground) {
 		return ground == this;
 	}
 
 	@Override
-	public ArrayList<ItemStack> onSheared(ItemStack stack, IBlockAccess world, int x, int y, int z, int fortune)
-	{
+	public ArrayList<ItemStack> onSheared(
+		final ItemStack stack,
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final int fortune
+	) {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 		for (int i = 0; i < this.quantityDropped(fortune, world.getBlockMetadata(x, y, z), RAND); i++) {
 			ret.add(new ItemStack(this));

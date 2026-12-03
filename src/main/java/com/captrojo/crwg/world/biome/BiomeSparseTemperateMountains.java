@@ -23,15 +23,15 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class BiomeSparseTemperateMountains extends BiomeCRWGBase
-{
+public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	private static final SoilIdx[] TOP_BLOCKS = {SoilIdx.GRASS, SoilIdx.GRASS, SoilIdx.COARSE_DIRT, null};
 	private static final SoilIdx[] FILL_BLOCKS = {SoilIdx.DIRT, SoilIdx.DIRT, SoilIdx.COARSE_DIRT, null};
 
 	private final GenLayer genlayer_soil;
 
-	public BiomeSparseTemperateMountains(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+	public BiomeSparseTemperateMountains(
+		final BiomeInfo info, final float temperature, final float rainfall
+	) {
 		super(info, temperature, rainfall);
 
 		GenLayer layer = new GenLayerRand(100L, TOP_BLOCKS.length);
@@ -41,8 +41,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 5;
@@ -58,21 +57,18 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void addAdditionalDecorators(final long world_seed)
-	{
+	protected void addAdditionalDecorators(final long world_seed) {
 		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed)
-	{
+	protected void initWithWorldSeed(final long world_seed) {
 		super.initWithWorldSeed(world_seed);
 		this.genlayer_soil.initWorldGenSeed(world_seed);
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
 		if (a <= 1 && vals.pos.y > (YVals.SEA_LVL_Y + 192)) {
@@ -87,8 +83,9 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public BlockState getFillerBlock(final World world, final Random rand, final GenVals vals, final boolean low)
-	{
+	public BlockState getFillerBlock(
+		final World world, final Random rand, final GenVals vals, final boolean low
+	) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
 		if (a <= 1 && vals.pos.y > (YVals.SEA_LVL_Y + 192)) {
@@ -106,8 +103,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		return rand.nextBoolean() ? TreeGens.spruce : TreeGens.oak_big;
 	}
 }

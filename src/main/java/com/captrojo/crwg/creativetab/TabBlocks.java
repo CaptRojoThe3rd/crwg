@@ -13,23 +13,19 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-public class TabBlocks extends CreativeTabs
-{
-	public TabBlocks()
-	{
+public class TabBlocks extends CreativeTabs {
+	public TabBlocks() {
 		super("crwg_blocks");
 	}
 
 	@SideOnly(Side.CLIENT)
-	public void addBlock(Block block, List<ItemStack> list)
-	{
+	public void addBlock(final Block block, final List<ItemStack> list) {
 		block.getSubBlocks(Item.getItemFromBlock(block), this, list);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void displayAllReleventItems(List<ItemStack> list)
-	{
+	public void displayAllReleventItems(final List<ItemStack> list) {
 		/* We add blocks manually because new blocks/items will have effectively scrambled
 		 * IDs when loading an existing world, and that makes the creative tab look ugly.
 		 */
@@ -53,8 +49,7 @@ public class TabBlocks extends CreativeTabs
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public Item getTabIconItem()
-	{
+	public Item getTabIconItem() {
 		return Item.getItemFromBlock(WoodBlocks.PALM.planks);
 	}
 }

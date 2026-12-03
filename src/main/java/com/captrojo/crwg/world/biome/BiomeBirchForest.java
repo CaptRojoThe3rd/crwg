@@ -15,16 +15,16 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeBirchForest extends BiomeCRWGBase
-{
+public class BiomeBirchForest extends BiomeCRWGBase {
 	static final byte NORMAL = 0;
 	static final byte CHAPARRAL = 1;
 	static final byte OLD_GROWTH = 2;
 
 	private final int type;
 
-	public BiomeBirchForest(final BiomeInfo info, final float temperature, final float rainfall, final byte type)
-	{
+	public BiomeBirchForest(
+		final BiomeInfo info, final float temperature, final float rainfall, final byte type
+	) {
 		super(info, temperature, rainfall);
 		this.type = type;
 
@@ -34,8 +34,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.boulders = 1;
@@ -55,8 +54,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (this.type == OLD_GROWTH) {
 			return rand.nextBoolean() ? TreeGens.birch : TreeGens.birch_tall;
 		}
@@ -64,8 +62,7 @@ public class BiomeBirchForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0)
-	{
+	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		int tall_flowers = rand.nextInt(5) - 2;
 		for (int i = 0; i < tall_flowers; i++) {
 			WorldGenFeature gen = rand.nextBoolean() ? FeatureGens.dplant_lilac : FeatureGens.dplant_peony;

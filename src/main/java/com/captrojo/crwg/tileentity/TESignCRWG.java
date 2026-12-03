@@ -9,10 +9,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.ResourceLocation;
 
-public class TESignCRWG extends TileEntitySign
-{
-	public static enum Sign
-	{
+public class TESignCRWG extends TileEntitySign {
+	public static enum Sign {
 		BALD_CYPRESS("bald_cypress_sign"),
 		WILLOW("black_willow_sign"),
 		CEDAR("cedar_sign"),
@@ -28,26 +26,22 @@ public class TESignCRWG extends TileEntitySign
 
 		public final ResourceLocation resource;
 
-		Sign(String texture_name)
-		{
+		Sign(final String texture_name) {
 			this.resource = CRWG.resource("textures/tile_entities/" + texture_name + ".png");
 		}
 	}
 
 	public Sign sign;
 
-	public TESignCRWG()
-	{
+	public TESignCRWG() {
 	}
 
-	public TESignCRWG(Sign sign)
-	{
+	public TESignCRWG(final Sign sign) {
 		this.sign = sign;
 	}
 
 	@Override
-	public Block getBlockType()
-	{
+	public Block getBlockType() {
 		if (this.blockType == null) {
 			this.blockType = super.getBlockType();
 			if (this.blockType instanceof BlockSign) {
@@ -59,16 +53,14 @@ public class TESignCRWG extends TileEntitySign
 	}
 
 	@Override
-	public void writeToNBT(NBTTagCompound nbt)
-	{
+	public void writeToNBT(final NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 
 		nbt.setByte("S", (byte) this.sign.ordinal());
 	}
 
 	@Override
-	public void readFromNBT(NBTTagCompound nbt)
-	{
+	public void readFromNBT(final NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 
 		byte b = nbt.getByte("S");

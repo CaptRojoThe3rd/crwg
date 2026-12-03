@@ -11,18 +11,15 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public class FeatureBlockBlob extends WorldGenFeature
-{
+public class FeatureBlockBlob extends WorldGenFeature {
 	private final Block block;
 
-	public FeatureBlockBlob(final Block block)
-	{
+	public FeatureBlockBlob(final Block block) {
 		this.block = block;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		final int min_y = YVals.MIN_Y_LVL + 3;
 
 		while (y > min_y) {

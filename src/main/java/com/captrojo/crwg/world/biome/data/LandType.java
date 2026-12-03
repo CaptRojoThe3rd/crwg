@@ -1,7 +1,6 @@
 package com.captrojo.crwg.world.biome.data;
 
-public enum LandType
-{
+public enum LandType {
 	NULL("Null"),
 
 	DEEP_OCEAN("Deep Ocean"),
@@ -29,8 +28,7 @@ public enum LandType
 
 	public final String name;
 
-	LandType(String name)
-	{
+	LandType(final String name) {
 		this.name = name;
 	}
 }

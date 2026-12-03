@@ -11,10 +11,8 @@ import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
-public abstract class ModOreDict
-{
-	public static void registerModOres()
-	{
+public abstract class ModOreDict {
+	public static void registerModOres() {
 		final int WILD = OreDictionary.WILDCARD_VALUE;
 
 		for (WoodBlocks wood : WoodBlocks.values()) {

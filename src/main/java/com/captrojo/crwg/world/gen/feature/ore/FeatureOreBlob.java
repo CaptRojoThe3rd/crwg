@@ -9,8 +9,7 @@ import com.captrojo.crwg.util.block.BlockReplacer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-public class FeatureOreBlob extends FeatureAbstractOre
-{
+public class FeatureOreBlob extends FeatureAbstractOre {
 	protected FeatureOreBlob(
 		final BlockReplacer block_replacer,
 		final int size,
@@ -20,8 +19,9 @@ public class FeatureOreBlob extends FeatureAbstractOre
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, final int ox, final int oy, final int oz)
-	{
+	public boolean generate(
+		final World world, final Random rand, final int ox, final int oy, final int oz
+	) {
 		float α = rand.nextFloat() * (float) Math.PI;
 		double x_max = (double) ((float) ox + MathHelper.sin(α) * (float) this.size / 8.0F);
 		double x_min = (double) ((float) ox - MathHelper.sin(α) * (float) this.size / 8.0F);

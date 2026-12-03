@@ -12,8 +12,7 @@ import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class OreDecoration extends Decoration
-{
+public class OreDecoration extends Decoration {
 	private final WorldGenerator gen;
 	private final HeightProvider height_prov;
 	private final TriArgIntProvider<World, Random, DecoCoords> count;
@@ -35,8 +34,7 @@ public class OreDecoration extends Decoration
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final DecoCoords dpos)
-	{
+	public void decorate(final World world, final Random rand, final DecoCoords dpos) {
 		final BlockPos pos = new BlockPos();
 		final int count = this.count.getInt(world, rand, dpos);
 		final float chance = this.chance.getFloat(world, rand, dpos);
@@ -51,8 +49,7 @@ public class OreDecoration extends Decoration
 	}
 
 	@Override
-	protected WorldGenerator getConstantGenerator()
-	{
+	protected WorldGenerator getConstantGenerator() {
 		return this.gen;
 	}
 }

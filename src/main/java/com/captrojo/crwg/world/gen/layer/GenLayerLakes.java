@@ -5,17 +5,14 @@ import com.captrojo.crwg.world.gen.data.GConst;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLakes extends GenLayer
-{
-	public GenLayerLakes(long base_seed, GenLayer parent)
-	{
+public class GenLayerLakes extends GenLayer {
+	public GenLayerLakes(final long base_seed, final GenLayer parent) {
 		super(base_seed);
 		this.parent = parent;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		final int asize = aw * ah;
 		int[] p_arr = this.parent.getInts(ax, ay, aw, ah);
 		int[] n_arr = IntCache.getIntCache(asize);

@@ -8,13 +8,11 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockFenceGateCRWG extends BlockFenceGate
-{
+public class BlockFenceGateCRWG extends BlockFenceGate {
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockFenceGateCRWG(String name, BlockCRWG parent)
-	{
+	public BlockFenceGateCRWG(final String name, final BlockCRWG parent) {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 
@@ -28,27 +26,27 @@ public class BlockFenceGateCRWG extends BlockFenceGate
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		return this.blockIcon;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.textureName);
 	}
 
 	@Override
-	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFlammability(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFireSpreadSpeed(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.fire_spread_speed;
 	}
 }

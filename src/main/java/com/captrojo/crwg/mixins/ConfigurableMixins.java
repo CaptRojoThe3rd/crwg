@@ -6,24 +6,20 @@ import java.util.List;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraftforge.common.config.Configuration;
 
-public abstract class ConfigurableMixins
-{
+public abstract class ConfigurableMixins {
 	private Configuration config;
 
-	void loadConfig(final String name)
-	{
+	void loadConfig(final String name) {
 		File config_dir = new File(Launch.minecraftHome, "config" + File.separator + "crwg");
 		File config_file = new File(config_dir, name + ".cfg");
 		this.config = new Configuration(config_file);
 	}
 
-	void saveConfig()
-	{
+	void saveConfig() {
 		this.config.save();
 	}
 
-	void addMixin(final List<String> mixins, final String name)
-	{
+	void addMixin(final List<String> mixins, final String name) {
 		String category = "";
 		String setting_name = "";
 		String[] split = name.split("\\.");

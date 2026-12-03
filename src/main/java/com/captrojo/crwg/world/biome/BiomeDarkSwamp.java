@@ -17,10 +17,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeDarkSwamp extends BiomeAbstractSwamp
-{
-	public BiomeDarkSwamp(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+public class BiomeDarkSwamp extends BiomeAbstractSwamp {
+	public BiomeDarkSwamp(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 
 		this.spawnableMonsterList.add(new BiomeGenBase.SpawnListEntry(EntitySlime.class, 1, 1, 1));
@@ -30,29 +28,25 @@ public class BiomeDarkSwamp extends BiomeAbstractSwamp
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		return TreeGens.oak_swamp;
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
 		return FeatureGens.flower_blue_orchid;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z)
-	{
+	public int getBiomeGrassColor(final int x, final int y, final int z) {
 		double d0 = BiomeGenBase.plantNoise.func_151601_a((double) x * 0.0225, (double) z * 0.0225);
 		return (d0 < -0.1) ? 0x4c763c : 0x6a7039;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeFoliageColor(final int x, final int y, final int z)
-	{
+	public int getBiomeFoliageColor(final int x, final int y, final int z) {
 		return 0x6a7039;
 	}
 }

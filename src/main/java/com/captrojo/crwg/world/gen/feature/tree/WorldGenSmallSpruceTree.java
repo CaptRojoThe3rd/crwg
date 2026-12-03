@@ -11,20 +11,19 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenSmallSpruceTree extends WorldGenerator
-{
+public class WorldGenSmallSpruceTree extends WorldGenerator {
 	private final Block log_block;
 	private final int log_meta;
 	private final Block leaf_block;
 	private final int leaf_meta;
 
-	public WorldGenSmallSpruceTree(boolean notify, Block log, Block leaf)
-	{
+	public WorldGenSmallSpruceTree(final boolean notify, final Block log, final Block leaf) {
 		this(notify, log, 0, leaf, 0);
 	}
 
-	public WorldGenSmallSpruceTree(boolean notify, Block log, int log_meta, Block leaf, int leaf_meta)
-	{
+	public WorldGenSmallSpruceTree(
+		final boolean notify, final Block log, final int log_meta, final Block leaf, final int leaf_meta
+	) {
 		super(notify);
 		this.log_block = log;
 		this.log_meta = log_meta;
@@ -33,8 +32,7 @@ public class WorldGenSmallSpruceTree extends WorldGenerator
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		int height = rand.nextInt(4) + 6;
 		int adj = 1 + rand.nextInt(2);
 		int adj_height = height - adj;

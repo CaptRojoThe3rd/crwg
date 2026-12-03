@@ -4,8 +4,7 @@ import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
-public interface WorldCRWG
-{
+public interface WorldCRWG {
 	ChunkCRWG crwg$getChunk(int chunk_x, int chunk_z);
 
 	ChunkCRWG crwg$getChunkFromBlockCoords(int x, int z);

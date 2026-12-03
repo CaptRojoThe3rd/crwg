@@ -2,23 +2,19 @@ package com.captrojo.crwg.world.gen.layer;
 
 import net.minecraft.world.gen.layer.GenLayer;
 
-public class GenLayerInsert extends GenLayer
-{
+public class GenLayerInsert extends GenLayer {
 	private int[] array;
-	
-	public GenLayerInsert()
-	{
+
+	public GenLayerInsert() {
 		super(0L);
 	}
-	
-	public void insert(int[] array)
-	{
+
+	public void insert(final int[] array) {
 		this.array = array;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		return this.array;
 	}
 }

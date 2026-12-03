@@ -11,17 +11,14 @@ import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeAbstractSwamp extends BiomeCRWGBase
-{
-	public BiomeAbstractSwamp(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+public class BiomeAbstractSwamp extends BiomeCRWGBase {
+	public BiomeAbstractSwamp(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 		this.waterColorMultiplier = 0xcbfc7b;
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.underwater_gravel = 0;
@@ -44,8 +41,7 @@ public class BiomeAbstractSwamp extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos pos)
-	{
+	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(5) >= 3) {
 			return FeatureGens.waterlily;
 		}

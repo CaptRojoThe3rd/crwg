@@ -5,17 +5,14 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeOcean extends BiomeCRWGBase
-{
-	public BiomeOcean(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+public class BiomeOcean extends BiomeCRWGBase {
+	public BiomeOcean(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 0;
@@ -27,8 +24,7 @@ public class BiomeOcean extends BiomeCRWGBase
 	}
 
 	@Override
-	public BiomeGenBase.TempCategory getTempCategory()
-	{
+	public BiomeGenBase.TempCategory getTempCategory() {
 		return BiomeGenBase.TempCategory.OCEAN;
 	}
 }

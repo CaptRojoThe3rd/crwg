@@ -7,14 +7,12 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.Direction;
 import net.minecraft.world.World;
 
-public class FeatureShallowPond extends WorldGenFeature
-{
+public class FeatureShallowPond extends WorldGenFeature {
 	private final int radius = 4;
 	private final int radius_variance = 3;
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		final int max_rad = this.radius + this.radius_variance;
 
 		for (int xo = -max_rad; xo <= max_rad; xo++) {

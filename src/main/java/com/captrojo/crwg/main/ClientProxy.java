@@ -19,11 +19,9 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.client.ClientCommandHandler;
 import net.minecraftforge.common.MinecraftForge;
 
-public class ClientProxy extends CommonProxy
-{
+public class ClientProxy extends CommonProxy {
 	@Override
-	public void preInit(FMLPreInitializationEvent event)
-	{
+	public void preInit(final FMLPreInitializationEvent event) {
 		super.preInit(event);
 
 		ModConfig.load(new File(CRWG.dir_config + File.separator + "client.cfg"));
@@ -35,8 +33,7 @@ public class ClientProxy extends CommonProxy
 	}
 
 	@Override
-	public void init(FMLInitializationEvent event)
-	{
+	public void init(final FMLInitializationEvent event) {
 		super.init(event);
 
 		if (ClientConfig.cmd_flight_speed) {

@@ -16,12 +16,12 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeJungle extends BiomeCRWGBase
-{
+public class BiomeJungle extends BiomeCRWGBase {
 	private final byte sparseness;
 
-	public BiomeJungle(final BiomeInfo info, final float temperature, final float rainfall, final int sparseness)
-	{
+	public BiomeJungle(
+		final BiomeInfo info, final float temperature, final float rainfall, final int sparseness
+	) {
 		super(info, temperature, rainfall);
 		this.sparseness = (byte) sparseness;
 
@@ -32,8 +32,7 @@ public class BiomeJungle extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.sparseness == 0) {
@@ -55,8 +54,7 @@ public class BiomeJungle extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.oak_big;
 		}
@@ -70,14 +68,12 @@ public class BiomeJungle extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin) {
 		return FeatureGens.melon;
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0)
-	{
+	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		super.decorate(world, rand, cx0, cz0);
 
 		final int y = YVals.SEA_LVL_Y + 64;

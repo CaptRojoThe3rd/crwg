@@ -2,35 +2,32 @@ package com.captrojo.crwg.world.gen.noise.layer;
 
 import net.minecraft.world.gen.layer.GenLayer;
 
-public class NLayerGDiv extends NLayer
-{
-	final GenLayer parent;
-	double[] array;
+public class NLayerGDiv extends NLayer {
+	private final GenLayer parent;
+	private double[] array;
 
-	final double divider;
+	private final double divider;
 
 	/* for optimization purposes */
 	public double total_encountered;
 
-	public NLayerGDiv(GenLayer parent, double divider)
-	{
+	public NLayerGDiv(final GenLayer parent, final double divider) {
 		this.parent = parent;
 		this.divider = divider;
 	}
 
-	public void resetEncountered()
-	{
+	public void resetEncountered() {
 		this.total_encountered = 0.0;
 	}
 
-	public boolean didWeEncounterAnything()
-	{
+	public boolean didWeEncounterAnything() {
 		return (this.total_encountered > 0.0);
 	}
 
 	@Override
-	public double[] generate(int ax, int ay, int aw, int ah, int asize, double[] selector)
-	{
+	public double[] generate(
+		final int ax, final int ay, final int aw, final int ah, final int asize, final double[] selector
+	) {
 		int[] i_arr = this.parent.getInts(ax, ay, aw, ah);
 
 		if (this.array == null || this.array.length < asize) {

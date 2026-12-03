@@ -1,7 +1,6 @@
 package com.captrojo.crwg.block.data;
 
-public enum ColorType
-{
+public enum ColorType {
 	BIOME_FOLIAGE,
 	BIOME_FOLIAGE_AVERAGED,
 	BIOME_GRASS,

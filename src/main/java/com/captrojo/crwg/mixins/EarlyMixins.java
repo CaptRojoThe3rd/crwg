@@ -14,48 +14,40 @@ import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.MCVersion("1.7.10")
-public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin, IEarlyMixinLoader
-{
+public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin, IEarlyMixinLoader {
 	private static final MixinEnvironment.Side SIDE = MixinEnvironment.getCurrentEnvironment().getSide();
 
 	@Override
-	public String[] getASMTransformerClass()
-	{
+	public String[] getASMTransformerClass() {
 		return null;
 	}
 
 	@Override
-	public String getModContainerClass()
-	{
+	public String getModContainerClass() {
 		return null;
 	}
 
 	@Override
-	public String getSetupClass()
-	{
+	public String getSetupClass() {
 		return null;
 	}
 
 	@Override
-	public void injectData(final Map<String, Object> data)
-	{
+	public void injectData(final Map<String, Object> data) {
 	}
 
 	@Override
-	public String getAccessTransformerClass()
-	{
+	public String getAccessTransformerClass() {
 		return null;
 	}
 
 	@Override
-	public String getMixinConfig()
-	{
+	public String getMixinConfig() {
 		return "mixins.crwg.early.json";
 	}
 
 	@Override
-	public @Nonnull List<String> getMixins(final Set<String> loaded_core_mods)
-	{
+	public @Nonnull List<String> getMixins(final Set<String> loaded_core_mods) {
 		this.loadConfig("early_mixins");
 		final List<String> mixins = new ArrayList<>();
 

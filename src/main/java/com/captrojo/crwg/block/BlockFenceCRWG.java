@@ -7,13 +7,11 @@ import net.minecraft.block.material.Material;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockFenceCRWG extends BlockFence
-{
+public class BlockFenceCRWG extends BlockFence {
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockFenceCRWG(String name, BlockCRWG parent)
-	{
+	public BlockFenceCRWG(final String name, final BlockCRWG parent) {
 		super(parent.textureName, parent.getMaterial());
 		this.setBlockName(name);
 		this.setCreativeTab(null);
@@ -27,8 +25,7 @@ public class BlockFenceCRWG extends BlockFence
 	}
 
 	@Override
-	public boolean canConnectFenceTo(IBlockAccess world, int x, int y, int z)
-	{
+	public boolean canConnectFenceTo(final IBlockAccess world, final int x, final int y, final int z) {
 		Block block = world.getBlock(x, y, z);
 		if (block instanceof BlockFence || block instanceof BlockFenceGate) {
 			return true;
@@ -40,14 +37,16 @@ public class BlockFenceCRWG extends BlockFence
 	}
 
 	@Override
-	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFlammability(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFireSpreadSpeed(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.fire_spread_speed;
 	}
 }

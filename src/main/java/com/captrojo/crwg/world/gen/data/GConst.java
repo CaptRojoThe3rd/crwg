@@ -2,8 +2,7 @@ package com.captrojo.crwg.world.gen.data;
 
 import com.captrojo.crwg.world.biome.data.LandType;
 
-public abstract class GConst
-{
+public abstract class GConst {
 	/* Land/water */
 	public static final int WATER = 0;
 	public static final int LAND = 1;

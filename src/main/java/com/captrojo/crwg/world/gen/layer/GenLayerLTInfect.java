@@ -3,14 +3,14 @@ package com.captrojo.crwg.world.gen.layer;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLTInfect extends GenLayer
-{
+public class GenLayerLTInfect extends GenLayer {
 	private final int type;
 	private final int rnum;
 	private final int rden;
 
-	public GenLayerLTInfect(long base_seed, GenLayer parent, int type, int rnum, int rden)
-	{
+	public GenLayerLTInfect(
+		final long base_seed, final GenLayer parent, final int type, final int rnum, final int rden
+	) {
 		super(base_seed);
 		this.parent = parent;
 		this.type = type;
@@ -19,8 +19,7 @@ public class GenLayerLTInfect extends GenLayer
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

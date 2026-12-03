@@ -15,8 +15,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenTallTree extends WorldGenerator
-{
+public class WorldGenTallTree extends WorldGenerator {
 	/* log metadata */
 	private static final int NORTHSOUTH = 8;
 	private static final int EASTWEST = 4;
@@ -101,8 +100,7 @@ public class WorldGenTallTree extends WorldGenerator
 	private final Block leaf;
 	private final int leaf_meta;
 
-	public WorldGenTallTree(final boolean notify)
-	{
+	public WorldGenTallTree(final boolean notify) {
 		this(notify, 10, 20, false, false, Blocks.log, 1, Blocks.leaves, 1);
 	}
 
@@ -114,8 +112,7 @@ public class WorldGenTallTree extends WorldGenerator
 		final boolean podzol,
 		final Block log,
 		final Block leaf
-	)
-	{
+	) {
 		this(notify, min_height, max_height, thick, podzol, log, 0, leaf, 0);
 	}
 
@@ -129,8 +126,7 @@ public class WorldGenTallTree extends WorldGenerator
 		final int log_meta,
 		final Block leaf,
 		final int leaf_meta
-	)
-	{
+	) {
 		super(notify);
 
 		this.min_height = min_height;
@@ -144,15 +140,15 @@ public class WorldGenTallTree extends WorldGenerator
 		this.leaf_meta = leaf_meta;
 	}
 
-	private void placeBlock(final World world, final int x, final int y, final int z, final Block block, final int meta)
-	{
+	private void placeBlock(
+		final World world, final int x, final int y, final int z, final Block block, final int meta
+	) {
 		if (PlacementChecks.isReplaceableByLeaves(world, x, y, z)) {
 			this.setBlockAndNotifyAdequately(world, x, y, z, block, meta);
 		}
 	}
 
-	private void placeLeavesAround(final World world, final int x, final int y, final int z)
-	{
+	private void placeLeavesAround(final World world, final int x, final int y, final int z) {
 		this.placeBlock(world, x - 1, y, z, this.leaf, this.leaf_meta);
 		this.placeBlock(world, x + 1, y, z, this.leaf, this.leaf_meta);
 		this.placeBlock(world, x, y - 1, z, this.leaf, this.leaf_meta);
@@ -161,27 +157,25 @@ public class WorldGenTallTree extends WorldGenerator
 		this.placeBlock(world, x, y, z + 1, this.leaf, this.leaf_meta);
 	}
 
-	private void placeLogAndLeaves(final World world, final int x, final int y, final int z, final int facing)
-	{
+	private void placeLogAndLeaves(
+		final World world, final int x, final int y, final int z, final int facing
+	) {
 		this.placeBlock(world, x, y, z, this.log, this.log_meta | facing);
 		this.placeLeavesAround(world, x, y, z);
 	}
 
-	private int switchDir(final int i)
-	{
+	private int switchDir(final int i) {
 		return ((i & 1) == 0) ? NORTHSOUTH : EASTWEST;
 	}
 
-	private void buildBranch_N(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_N(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			z--;
 			this.placeLogAndLeaves(world, x, y, z, NORTHSOUTH);
 		}
 	}
 
-	private void buildBranch_NNE(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_NNE(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			if ((i & 1) == 0) {
 				x++;
@@ -191,8 +185,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_NE(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_NE(final World world, int x, int y, int z, int r) {
 		r -= (r / 3);
 		for (int i = 0; i < r; i++) {
 			x++;
@@ -201,8 +194,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_ENE(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_ENE(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			x++;
 			if ((i & 1) == 0) {
@@ -212,16 +204,14 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_E(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_E(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			x++;
 			this.placeLogAndLeaves(world, x, y, z, EASTWEST);
 		}
 	}
 
-	private void buildBranch_ESE(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_ESE(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			x++;
 			if ((i & 1) == 0) {
@@ -231,8 +221,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_SE(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_SE(final World world, int x, int y, int z, int r) {
 		r -= (r / 3);
 		for (int i = 0; i < r; i++) {
 			x++;
@@ -241,8 +230,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_SSE(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_SSE(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			if ((i & 1) == 0) {
 				x++;
@@ -252,16 +240,14 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_S(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_S(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			z++;
 			this.placeLogAndLeaves(world, x, y, z, NORTHSOUTH);
 		}
 	}
 
-	private void buildBranch_SSW(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_SSW(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			if ((i & 1) == 0) {
 				x--;
@@ -271,8 +257,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_SW(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_SW(final World world, int x, int y, int z, int r) {
 		r -= (r / 3);
 		for (int i = 0; i < r; i++) {
 			x--;
@@ -281,8 +266,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_WSW(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_WSW(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			x--;
 			if ((i & 1) == 0) {
@@ -292,16 +276,14 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_W(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_W(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			x--;
 			this.placeLogAndLeaves(world, x, y, z, EASTWEST);
 		}
 	}
 
-	private void buildBranch_WNW(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_WNW(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			x--;
 			if ((i & 1) == 0) {
@@ -311,8 +293,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_NW(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_NW(final World world, int x, int y, int z, int r) {
 		r -= (r / 3);
 		for (int i = 0; i < r; i++) {
 			x--;
@@ -321,8 +302,7 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void buildBranch_NNW(final World world, int x, int y, int z, int r)
-	{
+	private void buildBranch_NNW(final World world, int x, int y, int z, int r) {
 		for (int i = 0; i < r; i++) {
 			if ((i & 1) == 0) {
 				x--;
@@ -332,8 +312,9 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	public void generatePodzol(final World world, final Random rand, final int x, final int y, final int z)
-	{
+	public void generatePodzol(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		this.placePodzolBlob(world, rand, x - 1, y, z - 1);
 		this.placePodzolBlob(world, rand, x + 2, y, z - 1);
 		this.placePodzolBlob(world, rand, x - 1, y, z + 2);
@@ -350,8 +331,9 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void placePodzolBlob(final World world, final Random rand, final int x, final int y, final int z)
-	{
+	private void placePodzolBlob(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		for (int x1 = -2; x1 <= 2; ++x1) {
 			for (int z1 = -2; z1 <= 2; ++z1) {
 				if (Math.abs(x1) != 2 || Math.abs(z1) != 2) {
@@ -361,14 +343,17 @@ public class WorldGenTallTree extends WorldGenerator
 		}
 	}
 
-	private void placePodzolBlock(final World world, final int x, final int y, final int z)
-	{
+	private void placePodzolBlock(final World world, final int x, final int y, final int z) {
 		for (int ya = y + 2; ya >= y - 3; --ya) {
 			Block existing = world.getBlock(x, ya, z);
 
-			if (existing.canSustainPlant(world, x, ya, z, ForgeDirection.UP, (IPlantable) Blocks.sapling)) {
+			if (existing.canSustainPlant(
+					world, x, ya, z, ForgeDirection.UP, (IPlantable) Blocks.sapling
+			)) {
 				BlockState podzol = SoilType.getPodzolFor(existing);
-				this.setBlockAndNotifyAdequately(world, x, ya, z, podzol.getBlock(), podzol.getBlockMeta(0));
+				this.setBlockAndNotifyAdequately(
+					world, x, ya, z, podzol.getBlock(), podzol.getBlockMeta(0)
+				);
 				break;
 			}
 
@@ -379,8 +364,7 @@ public class WorldGenTallTree extends WorldGenerator
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		Block ground = world.getBlock(x, y - 1, z);
 		if (!ground.canSustainPlant(world, x, y, z, ForgeDirection.UP, (IPlantable) Blocks.sapling)) {
 			return false;

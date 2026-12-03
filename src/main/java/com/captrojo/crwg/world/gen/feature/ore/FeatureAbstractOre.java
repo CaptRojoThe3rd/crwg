@@ -8,8 +8,7 @@ import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
 import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
-public abstract class FeatureAbstractOre extends WorldGenFeature
-{
+public abstract class FeatureAbstractOre extends WorldGenFeature {
 	protected final BlockReplacer block_replacer;
 	protected final int size;
 	protected final float discard_on_exposure_chance;
@@ -25,8 +24,9 @@ public abstract class FeatureAbstractOre extends WorldGenFeature
 		this.discard_on_exposure_chance = discard_on_exposure_chance;
 	}
 
-	protected boolean shouldDiscard(final World world, final Random rand, final int x, final int y, final int z)
-	{
+	protected boolean shouldDiscard(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		if (this.discard_on_exposure_chance <= 0.0F) {
 			return false;
 		}

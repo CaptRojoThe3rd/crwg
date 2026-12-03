@@ -2,8 +2,7 @@ package com.captrojo.crwg.render.block;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 
-public enum BlockRenderIDs
-{
+public enum BlockRenderIDs {
 	DOUBLE_PLANT,
 	GRASS_BLOCK,
 	FLOOR_PLANT,
@@ -11,8 +10,7 @@ public enum BlockRenderIDs
 
 	public final int id;
 
-	BlockRenderIDs()
-	{
+	BlockRenderIDs() {
 		this.id = RenderingRegistry.getNextAvailableRenderId();
 	}
 }

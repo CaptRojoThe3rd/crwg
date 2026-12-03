@@ -22,8 +22,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeOakForest extends BiomeCRWGBase
-{
+public class BiomeOakForest extends BiomeCRWGBase {
 	private static final FeatureFlowers[] FLOWER_FOREST_FLOWERS_A = {
 		FeatureGens.flower_poppy,
 		FeatureGens.flower_allium,
@@ -67,8 +66,9 @@ public class BiomeOakForest extends BiomeCRWGBase
 	final boolean chaparral;
 	final boolean flower_forest;
 
-	public BiomeOakForest(final BiomeInfo info, final float temperature, final float rainfall, final byte type)
-	{
+	public BiomeOakForest(
+		final BiomeInfo info, final float temperature, final float rainfall, final byte type
+	) {
 		super(info, temperature, rainfall);
 		this.type = type;
 
@@ -90,16 +90,14 @@ public class BiomeOakForest extends BiomeCRWGBase
 		}
 	}
 
-	private FeatureFlowers[] getFlowerArray(final World world, final int x, final int y, final int z)
-	{
+	private FeatureFlowers[] getFlowerArray(final World world, final int x, final int y, final int z) {
 		WorldCRWG world_crwg = (WorldCRWG) (Object) world;
 		int s = world_crwg.crwg$getSubspeciesVal(x, z);
 		return ((s & 1) == 0) ? FLOWER_FOREST_FLOWERS_A : FLOWER_FOREST_FLOWERS_B;
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.boulders = 1;
@@ -127,8 +125,7 @@ public class BiomeOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (this.chaparral) {
 			return (rand.nextInt(10) == 0) ? TreeGens.oak_big : TreeGens.oak;
 		}
@@ -136,11 +133,12 @@ public class BiomeOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
 		if (this.flower_forest) {
 			WorldGenFeature[] flower_arr = this.getFlowerArray(world, origin.x, origin.y, origin.z);
-			double d = BiomeGenBase.plantNoise.func_151601_a((double) origin.x / 96.0, (double) origin.z / 96.0);
+			double d = BiomeGenBase.plantNoise.func_151601_a(
+				(double) origin.x / 96.0, (double) origin.z / 96.0
+			);
 			d = (d + 1.0) / 2.0;
 			d = MathHelper.clamp_double(d, 0.0, 0.9999);
 			int i = (int) (d * (double) flower_arr.length);
@@ -153,8 +151,7 @@ public class BiomeOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextInt(4) == 0) {
 			return FeatureGens.tall_grass;
 		}
@@ -165,8 +162,7 @@ public class BiomeOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public void decorate(World world, Random rand, int cx0, int cz0)
-	{
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		final int cx8 = cx0 + 8;
 		final int cz8 = cz0 + 8;
 		final int y = world.getHeightValue(cx8, cz8);
@@ -182,8 +178,7 @@ public class BiomeOakForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public void plantFlower(World world, Random rand, int x, int y, int z)
-	{
+	public void plantFlower(World world, Random rand, int x, int y, int z) {
 		if (!this.flower_forest) {
 			super.plantFlower(world, rand, x, y, z);
 			return;

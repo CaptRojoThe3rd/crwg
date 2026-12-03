@@ -1,7 +1,6 @@
 package com.captrojo.crwg.main;
 
-public abstract class PerformanceInfo
-{
+public abstract class PerformanceInfo {
 	public static boolean available = false;
 
 	public static long tick_time_start;
@@ -12,20 +11,17 @@ public abstract class PerformanceInfo
 	public static long mspt_last;
 	public static long mspt_worst;
 
-	public static void resetInfo()
-	{
+	public static void resetInfo() {
 		mspt_avg_arr = new long[20];
 		mspt_worst = 0;
 	}
 
-	public static void onTickStart(long time_ms)
-	{
+	public static void onTickStart(final long time_ms) {
 		available = true;
 		tick_time_start = time_ms;
 	}
 
-	public static void onTickEnd(long time_ms)
-	{
+	public static void onTickEnd(final long time_ms) {
 		tick_time_end = time_ms;
 
 		mspt_last = tick_time_end - tick_time_start;

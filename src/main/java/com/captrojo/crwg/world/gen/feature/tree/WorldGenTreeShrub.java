@@ -13,25 +13,21 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenTreeShrub extends WorldGenerator
-{
+public class WorldGenTreeShrub extends WorldGenerator {
 	private final Block log_block;
 	private final int log_meta;
 	private final Block leaf_block;
 	private final int leaf_meta;
 
-	public WorldGenTreeShrub(final Block log, final Block leaf)
-	{
+	public WorldGenTreeShrub(final Block log, final Block leaf) {
 		this(log, 0, leaf, 0);
 	}
 
-	public WorldGenTreeShrub(final int log_meta, final int leaf_meta)
-	{
+	public WorldGenTreeShrub(final int log_meta, final int leaf_meta) {
 		this(Blocks.log, log_meta, Blocks.leaves, leaf_meta);
 	}
 
-	public WorldGenTreeShrub(final Block log, final int log_meta, final Block leaf, final int leaf_meta)
-	{
+	public WorldGenTreeShrub(final Block log, final int log_meta, final Block leaf, final int leaf_meta) {
 		super(false);
 		this.log_block = log;
 		this.log_meta = log_meta;
@@ -40,8 +36,7 @@ public class WorldGenTreeShrub extends WorldGenerator
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		y = ((WorldCRWG) (Object) world).crwg$getGndHeight(x, z);
 		if (y <= YVals.SEA_LVL_Y) {
 			return false;
@@ -70,7 +65,9 @@ public class WorldGenTreeShrub extends WorldGenerator
 					if (!PlacementChecks.isReplaceableByLeaves(world, x1, y1, z1)) {
 						continue;
 					}
-					this.setBlockAndNotifyAdequately(world, x1, y1, z1, this.leaf_block, this.leaf_meta);
+					this.setBlockAndNotifyAdequately(
+						world, x1, y1, z1, this.leaf_block, this.leaf_meta
+					);
 				}
 			}
 		}

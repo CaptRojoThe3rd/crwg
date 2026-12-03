@@ -3,13 +3,13 @@ package com.captrojo.crwg.world.gen.layer;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLTValueDouble extends GenLayer
-{
+public class GenLayerLTValueDouble extends GenLayer {
 	final int land_type_1, land_type_2;
 	final int value;
 
-	public GenLayerLTValueDouble(long base_seed, GenLayer parent, int lt1, int lt2, int value)
-	{
+	public GenLayerLTValueDouble(
+		final long base_seed, final GenLayer parent, final int lt1, final int lt2, final int value
+	) {
 		super(base_seed);
 		this.parent = parent;
 		this.land_type_1 = lt1;
@@ -18,8 +18,7 @@ public class GenLayerLTValueDouble extends GenLayer
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int[] p_arr = this.parent.getInts(ax, ay, aw, ah);
 
 		final int asize = aw * ah;

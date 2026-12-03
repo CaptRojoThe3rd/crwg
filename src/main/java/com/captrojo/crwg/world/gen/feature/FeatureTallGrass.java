@@ -5,27 +5,23 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class FeatureTallGrass extends WorldGenFeature
-{
+public class FeatureTallGrass extends WorldGenFeature {
 	private final Block block;
 	private final int meta;
 	private final int rng_min_meta;
 
-	public FeatureTallGrass(final Block block, final int meta)
-	{
+	public FeatureTallGrass(final Block block, final int meta) {
 		this(block, meta, -1);
 	}
 
-	public FeatureTallGrass(final Block block, final int meta, final int rng_min_meta)
-	{
+	public FeatureTallGrass(final Block block, final int meta, final int rng_min_meta) {
 		this.block = block;
 		this.meta = meta;
 		this.rng_min_meta = rng_min_meta;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		for (int l = 0; l < 128; l++) {
 			if (rand.nextInt(7) != 0) {
 				continue;

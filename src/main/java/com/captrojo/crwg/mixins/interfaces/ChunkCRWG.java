@@ -4,8 +4,7 @@ import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
-public interface ChunkCRWG
-{
+public interface ChunkCRWG {
 	/* SURFACE DATA */
 
 	int[] crwg$getSurfDataMapA();

@@ -8,12 +8,43 @@ import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.block.Block;
 
-public enum SoilType
-{
-	NORMAL("Normal", BlockStates.DIRT, BlockStates.COARSE_DIRT, BlockStates.GRASS, BlockStates.MYCELIUM, BlockStates.PODZOL, BlockStates.FARMLAND),
-	SILTY("Silty", BlockStates.SILTY_DIRT, BlockStates.COARSE_SILTY_DIRT, BlockStates.SILTY_GRASS, BlockStates.SILTY_MYCELIUM, BlockStates.SILTY_PODZOL, BlockStates.SILTY_FARMLAND),
-	LOAMY("Loamy", BlockStates.LOAMY_DIRT, BlockStates.COARSE_LOAMY_DIRT, BlockStates.LOAMY_GRASS, BlockStates.LOAMY_MYCELIUM, BlockStates.LOAMY_PODZOL, BlockStates.LOAMY_FARMLAND),
-	CLAY("Clay", BlockStates.CLAY_DIRT, BlockStates.COARSE_CLAY_DIRT, BlockStates.CLAY_GRASS, BlockStates.CLAY_MYCELIUM, BlockStates.CLAY_PODZOL, BlockStates.CLAY_FARMLAND);
+public enum SoilType {
+	NORMAL(
+		"Normal",
+		BlockStates.DIRT,
+		BlockStates.COARSE_DIRT,
+		BlockStates.GRASS,
+		BlockStates.MYCELIUM,
+		BlockStates.PODZOL,
+		BlockStates.FARMLAND
+	),
+	SILTY(
+		"Silty",
+		BlockStates.SILTY_DIRT,
+		BlockStates.COARSE_SILTY_DIRT,
+		BlockStates.SILTY_GRASS,
+		BlockStates.SILTY_MYCELIUM,
+		BlockStates.SILTY_PODZOL,
+		BlockStates.SILTY_FARMLAND
+	),
+	LOAMY(
+		"Loamy",
+		BlockStates.LOAMY_DIRT,
+		BlockStates.COARSE_LOAMY_DIRT,
+		BlockStates.LOAMY_GRASS,
+		BlockStates.LOAMY_MYCELIUM,
+		BlockStates.LOAMY_PODZOL,
+		BlockStates.LOAMY_FARMLAND
+	),
+	CLAY(
+		"Clay",
+		BlockStates.CLAY_DIRT,
+		BlockStates.COARSE_CLAY_DIRT,
+		BlockStates.CLAY_GRASS,
+		BlockStates.CLAY_MYCELIUM,
+		BlockStates.CLAY_PODZOL,
+		BlockStates.CLAY_FARMLAND
+	);
 
 	/**
 	 * [s_temp][s_rain][species]
@@ -46,15 +77,29 @@ public enum SoilType
 		}
 	};
 
-	public static BlockState getPodzolFor(Block block)
-	{
-		if (block == ModBlocks.silty_dirt || block == ModBlocks.coarse_silty_dirt || block == ModBlocks.silty_grass || block == ModBlocks.silty_farmland) {
+	public static BlockState getPodzolFor(final Block block) {
+		if (
+			block == ModBlocks.silty_dirt
+			|| block == ModBlocks.coarse_silty_dirt
+			|| block == ModBlocks.silty_grass
+			|| block == ModBlocks.silty_farmland
+		) {
 			return BlockStates.SILTY_PODZOL;
 		}
-		if (block == ModBlocks.loamy_dirt || block == ModBlocks.coarse_loamy_dirt || block == ModBlocks.loamy_grass || block == ModBlocks.loamy_farmland) {
+		if (
+			block == ModBlocks.loamy_dirt
+			|| block == ModBlocks.coarse_loamy_dirt
+			|| block == ModBlocks.loamy_grass
+			|| block == ModBlocks.loamy_farmland
+		) {
 			return BlockStates.LOAMY_PODZOL;
 		}
-		if (block == ModBlocks.clay_dirt || block == ModBlocks.coarse_clay_dirt || block == ModBlocks.clay_grass || block == ModBlocks.clay_farmland) {
+		if (
+			block == ModBlocks.clay_dirt
+			|| block == ModBlocks.coarse_clay_dirt
+			|| block == ModBlocks.clay_grass
+			|| block == ModBlocks.clay_farmland
+		) {
 			return BlockStates.CLAY_PODZOL;
 		}
 		return BlockStates.PODZOL;
@@ -70,15 +115,14 @@ public enum SoilType
 	public final BlockState farmland;
 
 	private SoilType(
-		String name,
-		BlockState dirt,
-		BlockState coarse_dirt,
-		BlockState grass,
-		BlockState mycelium,
-		BlockState podzol,
-		BlockState farmland
-	)
-	{
+		final String name,
+		final BlockState dirt,
+		final BlockState coarse_dirt,
+		final BlockState grass,
+		final BlockState mycelium,
+		final BlockState podzol,
+		final BlockState farmland
+	) {
 		this.name = name;
 
 		this.dirt = dirt;
@@ -89,8 +133,7 @@ public enum SoilType
 		this.farmland = farmland;
 	}
 
-	public @Nullable BlockState get(@Nullable SoilIdx idx)
-	{
+	public @Nullable BlockState get(final @Nullable SoilIdx idx) {
 		if (idx == null) {
 			return null;
 		}

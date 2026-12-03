@@ -1,8 +1,7 @@
 package com.captrojo.crwg.util;
 
 /* Initialized for E.H.L. or Cubic Chunks at startup, depending on what is installed. */
-public abstract class YVals
-{
+public abstract class YVals {
 	public static int MIN_Y_LVL = 0;
 	public static int MAX_Y_LVL = 511;
 	public static int SEA_LVL_Y = 127;

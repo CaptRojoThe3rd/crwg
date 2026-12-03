@@ -9,8 +9,7 @@ import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public abstract class BlockStates
-{
+public abstract class BlockStates {
 	public static BlockState DIRT;
 	public static BlockState COARSE_DIRT;
 	public static BlockState GRASS;
@@ -54,8 +53,7 @@ public abstract class BlockStates
 	public static BlockState PACKED_ICE;
 	public static BlockState SNOW_BLOCK;
 
-	public static void init()
-	{
+	public static void init() {
 		DIRT = BlockPropertyRegistry.getBlockState(Blocks.dirt, 0);
 		COARSE_DIRT = BlockPropertyRegistry.getBlockState(Blocks.dirt, 1);
 		GRASS = BlockPropertyRegistry.getBlockState(Blocks.grass, 0);
@@ -100,13 +98,13 @@ public abstract class BlockStates
 		SNOW_BLOCK = BlockPropertyRegistry.getBlockState(Blocks.snow, 0);
 	}
 
-	public static BlockState getState(final BlockStatePool pool, final World world, final int x, final int y, final int z)
-	{
+	public static BlockState getState(
+		final BlockStatePool pool, final World world, final int x, final int y, final int z
+	) {
 		return BlockPropertyRegistry.getBlockState(pool, world, x, y, z);
 	}
 
-	public static void fixGTNHLib()
-	{
+	public static void fixGTNHLib() {
 		/* GTNH forgot about podzol and coarse dirt... */
 		BlockPropertyRegistry.registerProperty(Blocks.dirt, IntegerBlockProperty.meta("type", 0b11, 0));
 	}

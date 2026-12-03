@@ -3,8 +3,7 @@ package com.captrojo.crwg.world.chunk;
 /**
  * Because SpongePowered wouldn't let me but public static final ints inside a mixin...
  */
-public abstract class ChnkConst
-{
+public abstract class ChnkConst {
 	/* ChunkMixin.crwg$surf_data_map_a */
 
 	public static final int SHIFT_BIOMETYPE = 6;

@@ -12,12 +12,12 @@ import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeMushroomField extends BiomeCRWGBase
-{
+public class BiomeMushroomField extends BiomeCRWGBase {
 	private final byte mushrooms;
 
-	public BiomeMushroomField(final BiomeInfo info, final float temperature, final float rainfall, final int mushrooms)
-	{
+	public BiomeMushroomField(
+		final BiomeInfo info, final float temperature, final float rainfall, final int mushrooms
+	) {
 		super(info, temperature, rainfall);
 
 		this.mushrooms = (byte) mushrooms;
@@ -30,8 +30,7 @@ public class BiomeMushroomField extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.big_mushrooms = this.mushrooms;
@@ -41,8 +40,7 @@ public class BiomeMushroomField extends BiomeCRWGBase
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		return this.getSoilType(world, rand, vals).mycelium;
 	}
 }

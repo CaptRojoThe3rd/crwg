@@ -15,12 +15,15 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
 
-public class CommonEvents
-{
+public class CommonEvents {
 	public static CommonEvents instance;
 
-	private void makeFarmland(World world, int x, int y, int z, Block farmland, int meta)
-	{
+	private void makeFarmland(
+		final World world,
+		final int x, final int y, final int z,
+		final Block farmland,
+		final int meta
+	) {
 		world.playSoundEffect(
 			(double) x + 0.5,
 			(double) y + 0.5,
@@ -35,8 +38,7 @@ public class CommonEvents
 	}
 
 	@SubscribeEvent
-	public void onHoeUse(UseHoeEvent event)
-	{
+	public void onHoeUse(final UseHoeEvent event) {
 		final World world = event.world;
 		final int x = event.x, y = event.y, z = event.z;
 
@@ -80,8 +82,7 @@ public class CommonEvents
 	}
 
 	@SubscribeEvent
-	public void onPlayerLoggedInEvent(PlayerEvent.PlayerLoggedInEvent event)
-	{
+	public void onPlayerLoggedInEvent(final PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.player.worldObj.isRemote) {
 			return;
 		}
@@ -99,8 +100,7 @@ public class CommonEvents
 	}
 
 	@SubscribeEvent
-	public void onServerTickEvent(TickEvent.ServerTickEvent event)
-	{
+	public void onServerTickEvent(final TickEvent.ServerTickEvent event) {
 		long time_ms = MinecraftServer.getSystemTimeMillis();
 		if (event.phase == TickEvent.Phase.START) {
 			PerformanceInfo.onTickStart(time_ms);

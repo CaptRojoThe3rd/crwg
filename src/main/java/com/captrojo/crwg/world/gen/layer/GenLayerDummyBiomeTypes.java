@@ -5,16 +5,13 @@ import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerDummyBiomeTypes extends GenLayer
-{
-	public GenLayerDummyBiomeTypes()
-	{
+public class GenLayerDummyBiomeTypes extends GenLayer {
+	public GenLayerDummyBiomeTypes() {
 		super(1L);
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int asize = aw * ah;
 		int[] n_arr = IntCache.getIntCache(asize);
 

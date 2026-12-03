@@ -14,8 +14,7 @@ import net.minecraft.world.gen.feature.WorldGenSavannaTree;
 import net.minecraft.world.gen.feature.WorldGenTrees;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public abstract class TreeGens
-{
+public abstract class TreeGens {
 	public static WorldGenerator oak;
 	public static WorldGenerator oak_big;
 	public static WorldGenerator oak_swamp;
@@ -93,8 +92,7 @@ public abstract class TreeGens
 	public static WorldGenerator willow_white_n;
 	public static WorldGenerator willow_white;
 
-	public static void init()
-	{
+	public static void init() {
 		oak = new WorldGenTrees(false);
 		oak_big = new WorldGenBigTreeF(false, 7, 20);
 		oak_swamp = new WorldGenSwampTree(false, Blocks.log, Blocks.leaves);
@@ -173,68 +171,81 @@ public abstract class TreeGens
 		willow_white = new WorldGenSwampTree(false, WoodBlocks.WILLOW.log, ModBlocks.leaf_willow_white);
 	}
 
-	public static WorldGenerator getBaldCypressSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getBaldCypressSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return bald_cypress_n;
 	}
 
-	public static WorldGenerator getCedarSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getCedarSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return cedar_tiny_n;
 	}
 
-	public static WorldGenerator getChromaRedSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getChromaRedSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return chroma_red_small_n;
 	}
 
-	public static WorldGenerator getChromaGreenSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getChromaGreenSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return chroma_green_small_n;
 	}
 
-	public static WorldGenerator getChromaBlueSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getChromaBlueSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return chroma_blue_small_n;
 	}
 
-	public static WorldGenerator getChromaVioletSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getChromaVioletSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return chroma_violet_small_n;
 	}
 
-	public static WorldGenerator getEnchantedAshSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getEnchantedAshSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return enchanted_ash_n;
 	}
 
-	public static WorldGenerator getPalmSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getPalmSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return palm_n;
 	}
 
-	public static WorldGenerator getPineSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getPineSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return pine_tiny_n;
 	}
 
-	public static WorldGenerator getTamarackSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getTamarackSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return tamarack_tiny_n;
 	}
 
-	public static WorldGenerator getVioletSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getVioletSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return violet_tiny_n;
 	}
 
-	public static WorldGenerator getWillowBlackSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getWillowBlackSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return willow_black_n;
 	}
 
-	public static WorldGenerator getWillowWhiteSaplingGen(World world, Random rand, int x, int y, int z)
-	{
+	public static WorldGenerator getWillowWhiteSaplingGen(
+		final World world, final Random rand, final int x, final int y, final int z
+	) {
 		return willow_white_n;
 	}
 }

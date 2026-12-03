@@ -40,17 +40,16 @@ import net.minecraft.util.ResourceLocation;
 	acceptableRemoteVersions = CRWG.VERSIONS_ACCEPTED,
 	acceptedMinecraftVersions = "[1.7.10]"
 )
-public class CRWG
-{
+public class CRWG {
 	public static final String MOD_ID = "crwg";
 	public static final String NAME = "CaptRojo's World Gen";
 
 //	public static final String VERSION = "v1.0.0.0";
 //	public static final String VERSIONS_ACCEPTED = "v1.0.0.*";
-//	public static final String VERSION_NAME = "v1.0.0.0 (Build #0003) [" + GeneratedTags.VERSION + "]";
+//	public static final String VERSION_NAME = "v1.0.0.0 (Build #0003)";
 //	public static final String VERSION = "X0003";
 //	public static final String VERSIONS_ACCEPTED = "X0003";
-//	public static final String VERSION_NAME = "Build #0003 [" + GeneratedTags.VERSION + "]";
+//	public static final String VERSION_NAME = "Build #0003";
 	public static final String VERSION = GeneratedTags.VERSION;
 	public static final String VERSIONS_ACCEPTED = GeneratedTags.VERSION;
 	public static final String VERSION_NAME = GeneratedTags.VERSION;
@@ -74,28 +73,24 @@ public class CRWG
 
 	public static CreativeTabs tab_blocks = new TabBlocks();
 
-	public static String ident(String s)
-	{
+	public static String ident(final String s) {
 		if (s.contains(":")) {
 			return s;
 		}
 		return MOD_ID + ":" + s;
 	}
 
-	public static ResourceLocation resource(String s)
-	{
+	public static ResourceLocation resource(final String s) {
 		return new ResourceLocation(ident(s));
 	}
 
 	@Mod.EventHandler
-	public void preInit(FMLPreInitializationEvent event)
-	{
+	public void preInit(final FMLPreInitializationEvent event) {
 		proxy.preInit(event);
 	}
 
 	@Mod.EventHandler
-	public void init(FMLInitializationEvent event)
-	{
+	public void init(final FMLInitializationEvent event) {
 		proxy.init(event);
 	}
 }

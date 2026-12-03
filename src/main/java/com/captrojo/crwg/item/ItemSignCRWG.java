@@ -8,12 +8,12 @@ import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-public class ItemSignCRWG extends ItemBlockCRWG
-{
-	public final Block standing_sign, wall_sign;
+public class ItemSignCRWG extends ItemBlockCRWG {
+	private final Block standing_sign, wall_sign;
 
-	public ItemSignCRWG(String name, String texture_name, Block standing_sign, Block wall_sign)
-	{
+	public ItemSignCRWG(
+		final String name, final String texture_name, final Block standing_sign, final Block wall_sign
+	) {
 		super(standing_sign);
 
 		this.standing_sign = standing_sign;
@@ -25,20 +25,24 @@ public class ItemSignCRWG extends ItemBlockCRWG
 	}
 
 	@Override
-	public String getUnlocalizedName(ItemStack stack)
-	{
+	public String getUnlocalizedName(final ItemStack stack) {
 		return "tile." + this.unlocalizedName;
 	}
 
 	@Override
-	public String getUnlocalizedName()
-	{
+	public String getUnlocalizedName() {
 		return "tile." + this.unlocalizedName;
 	}
 
 	@Override
-	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx, float hy, float hz)
-	{
+	public boolean onItemUse(
+		final ItemStack stack,
+		final EntityPlayer player,
+		final World world,
+		int x, int y, int z,
+		final int side,
+		final float hx, final float hy, final float hz
+	) {
 		if (world.isRemote) {
 			return true;
 		}

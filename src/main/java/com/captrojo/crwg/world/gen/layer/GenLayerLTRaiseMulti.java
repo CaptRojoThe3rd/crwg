@@ -3,15 +3,20 @@ package com.captrojo.crwg.world.gen.layer;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLTRaiseMulti extends GenLayer
-{
+public class GenLayerLTRaiseMulti extends GenLayer {
 	private final int[] old_types;
 	private final int[] new_types;
 	private final int[] rdens;
 	private final int[] rnums;
 
-	public GenLayerLTRaiseMulti(long base_seed, GenLayer parent, int[] old_types, int[] new_types, int[] rnums, int[] rdens)
-	{
+	public GenLayerLTRaiseMulti(
+		final long base_seed,
+		final GenLayer parent,
+		final int[] old_types,
+		final int[] new_types,
+		final int[] rnums,
+		final int[] rdens
+	) {
 		super(base_seed);
 		this.parent = parent;
 		this.old_types = old_types;
@@ -21,8 +26,7 @@ public class GenLayerLTRaiseMulti extends GenLayer
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;
@@ -47,11 +51,11 @@ public class GenLayerLTRaiseMulti extends GenLayer
 				this.initChunkSeed((long) (x + ax), (long) (y + ay));
 				for (int i = 0; i < this.old_types.length; i++) {
 					if (
-						this.old_types[i] == top &&
-						top == bottom &&
-						bottom == left &&
-						left == right &&
-						right == center
+						this.old_types[i] == top
+						&& top == bottom
+						&& bottom == left
+						&& left == right
+						&& right == center
 					) {
 						if (this.nextInt(this.rdens[i]) < this.rnums[i]) {
 							n_arr[n_idx] = this.new_types[i];

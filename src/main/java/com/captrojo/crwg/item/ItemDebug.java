@@ -10,18 +10,22 @@ import net.minecraft.world.World;
 /**
  * Use this for whatever you are currently testing, it isn't meant to do any specific thing
  */
-public class ItemDebug extends Item
-{
-	public ItemDebug()
-	{
+public class ItemDebug extends Item {
+	public ItemDebug() {
 		this.setUnlocalizedName("debug_item");
 		this.setTextureName(CRWG.ident("debug_item"));
 		this.setMaxStackSize(1);
 	}
 
 	@Override
-	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx, float hy, float hz)
-	{
+	public boolean onItemUse(
+		final ItemStack stack,
+		final EntityPlayer player,
+		final World world,
+		int x, int y, int z,
+		final int side,
+		final float hx, final float hy, final float hz
+	) {
 		if (world.isRemote) {
 			return true;
 		}

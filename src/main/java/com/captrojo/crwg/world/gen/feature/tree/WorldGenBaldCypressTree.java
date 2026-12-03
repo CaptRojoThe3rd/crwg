@@ -16,8 +16,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenBaldCypressTree extends WorldGenerator
-{
+public class WorldGenBaldCypressTree extends WorldGenerator {
 	/* log metadata */
 	private static final int BARK = 12;
 	private static final int NORTHSOUTH = 8;
@@ -34,28 +33,27 @@ public class WorldGenBaldCypressTree extends WorldGenerator
 	private final int min_height = 8;
 	private final int add_height = 8;
 
-	public WorldGenBaldCypressTree(final boolean notify)
-	{
+	public WorldGenBaldCypressTree(final boolean notify) {
 		super(notify);
 	}
 
-	private void placeBlock(final World world, final int x, final int y, final int z, final Block block, final int meta)
-	{
+	private void placeBlock(
+		final World world, final int x, final int y, final int z, final Block block, final int meta
+	) {
 		Block existing = world.getBlock(x, y, z);
 		if (block == Blocks.air && existing.getMaterial() == Material.water) {
 			return;
 		}
 		if (
 			PlacementChecks.isReplaceableByLeaves(world, x, y, z)
-			|| existing == Blocks.waterlily
-			|| existing == ModBlocks.small_waterlily
+				|| existing == Blocks.waterlily
+				|| existing == ModBlocks.small_waterlily
 		) {
 			this.setBlockAndNotifyAdequately(world, x, y, z, block, meta);
 		}
 	}
 
-	private void placeBigBranchLeaves_A(final World world, final Random rand, int x, int y, int z)
-	{
+	private void placeBigBranchLeaves_A(final World world, final Random rand, int x, int y, int z) {
 		for (int xa = -2; xa <= 2; xa++) {
 			for (int za = -2; za <= 2; za++) {
 				int axa = Math.abs(xa);
@@ -71,8 +69,7 @@ public class WorldGenBaldCypressTree extends WorldGenerator
 		}
 	}
 
-	private void placeBigBranchLeaves_B(final World world, final Random rand, int x, int y, int z)
-	{
+	private void placeBigBranchLeaves_B(final World world, final Random rand, int x, int y, int z) {
 		for (int xa = -2; xa <= 2; xa++) {
 			for (int za = -2; za <= 2; za++) {
 				int axa = Math.abs(xa);
@@ -88,8 +85,7 @@ public class WorldGenBaldCypressTree extends WorldGenerator
 		}
 	}
 
-	private void placeBigBranch(final World world, final Random rand, int x, int y, int z, int dir)
-	{
+	private void placeBigBranch(final World world, final Random rand, int x, int y, int z, int dir) {
 		int xo = Direction.offsetX[dir];
 		int zo = Direction.offsetZ[dir];
 
@@ -112,8 +108,7 @@ public class WorldGenBaldCypressTree extends WorldGenerator
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		final int MIN_Y = YVals.SEA_LVL_Y - 10;
 
 		Block gnd = world.getBlock(x, y - 1, z);
@@ -122,14 +117,15 @@ public class WorldGenBaldCypressTree extends WorldGenerator
 			gnd = world.getBlock(x, y - 1, z);
 		}
 
-		if (!gnd.canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, (IPlantable) ModBlocks.sapling_bald_cypress)) {
+		final IPlantable iplantable = (IPlantable) ModBlocks.sapling_bald_cypress;
+		if (!gnd.canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, iplantable)) {
 			return false;
 		}
 		for (int i = 0; i < 4; i++) {
 			int x1 = x + SOIL_X_OFFS[i];
 			int z1 = z + SOIL_Z_OFFS[i];
 			gnd = world.getBlock(x1, y - 1, z1);
-			if (!gnd.canSustainPlant(world, x1, y - 1, z1, ForgeDirection.UP, (IPlantable) ModBlocks.sapling_bald_cypress)) {
+			if (!gnd.canSustainPlant(world, x1, y - 1, z1, ForgeDirection.UP, iplantable)) {
 				return false;
 			}
 		}

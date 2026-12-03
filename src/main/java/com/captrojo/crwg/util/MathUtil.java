@@ -2,14 +2,14 @@ package com.captrojo.crwg.util;
 
 import net.minecraft.util.MathHelper;
 
-public abstract class MathUtil
-{
+public abstract class MathUtil {
 	public static final float PI = (float) Math.PI;
 	public static final float PIx2 = PI * 2.0F;
 	public static final float PId2 = PI / 2.0F;
 
-	public static int averageColors(int color_1, int color_2, float weight_of_color_1)
-	{
+	public static int averageColors(
+		final int color_1, final int color_2, final float weight_of_color_1
+	) {
 		float weight_of_color_2 = 1.0F - weight_of_color_1;
 
 		int r1 = (color_1 >> 16) & 0xff;
@@ -27,25 +27,21 @@ public abstract class MathUtil
 		return (rf << 16) | (gf << 8) | (bf);
 	}
 
-	public static float sin_65536(int θ)
-	{
+	public static float sin_65536(final int θ) {
 		return MathHelper.SIN_TABLE[θ & 65535];
 	}
 
-	public static float cos_65536(int θ)
-	{
+	public static float cos_65536(final int θ) {
 		return MathHelper.SIN_TABLE[(θ + 16384) & 65535];
 	}
 
-	public static double lerp_d4_i(double a, double b, int l)
-	{
+	public static double lerp_d4_i(final double a, final double b, final int l) {
 		double la = (double) (4 - l);
 		double lb = (double) l;
 		return (a * la + b * lb) / 4.0;
 	}
 
-	public static double lerp_d8_i(double a, double b, int l)
-	{
+	public static double lerp_d8_i(final double a, final double b, final int l) {
 		double la = (double) (8 - l);
 		double lb = (double) l;
 		return (a * la + b * lb) / 8.0;

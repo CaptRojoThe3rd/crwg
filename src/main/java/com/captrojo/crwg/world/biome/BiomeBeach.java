@@ -14,8 +14,7 @@ import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeBeach extends BiomeCRWGBase
-{
+public class BiomeBeach extends BiomeCRWGBase {
 	static final byte TYPE_STONE = 0;
 	static final byte TYPE_GRAVEL = 1;
 	static final byte TYPE_NORMAL = 2;
@@ -34,8 +33,7 @@ public class BiomeBeach extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.type == TYPE_TROPICAL) {
@@ -47,8 +45,7 @@ public class BiomeBeach extends BiomeCRWGBase
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (this.type == TYPE_STONE) {
 			return BlockStates.STONE;
 		}
@@ -59,14 +56,14 @@ public class BiomeBeach extends BiomeCRWGBase
 	}
 
 	@Override
-	public BlockState getFillerBlock(final World world, final Random rand, final GenVals vals, final boolean low)
-	{
+	public BlockState getFillerBlock(
+		final World world, final Random rand, final GenVals vals, final boolean low
+	) {
 		return this.getTopBlock(world, rand, vals);
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		return TreeGens.palm;
 	}
 }

@@ -5,10 +5,10 @@ import net.minecraft.world.gen.layer.IntCache;
 
 public class GenLayerCached extends GenLayer
 {
-	int[] cached_array;
-	boolean available;
+	private int[] cached_array;
+	private boolean available;
 
-	public GenLayerCached(GenLayer parent)
+	public GenLayerCached(final GenLayer parent)
 	{
 		super(1L);
 		this.parent = parent;
@@ -20,7 +20,7 @@ public class GenLayerCached extends GenLayer
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah)
 	{
 		if (this.available) {
 			return this.cached_array;

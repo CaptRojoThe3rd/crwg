@@ -26,30 +26,29 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockDoublePlantCRWG extends BlockDoublePlant
-{
-	final EnumPlantType type;
-	final boolean is_grass;
+public class BlockDoublePlantCRWG extends BlockDoublePlant {
+	private final EnumPlantType type;
+	private final boolean is_grass;
 
-	public int variants = 1;
-	public boolean render_only_variants = false;
-	boolean shears_required = false;
+	private int variants = 1;
+	private boolean render_only_variants = false;
+	private boolean shears_required = false;
 
-	Colorizer colorizer = Colorizer.NONE;
+	private Colorizer colorizer = Colorizer.NONE;
 	public boolean non_colored_layer = false;
 
-	@SideOnly(Side.CLIENT) IIcon[] bottom_icons_layer_2;
-	@SideOnly(Side.CLIENT) IIcon[] top_icons_layer_2;
+	@SideOnly(Side.CLIENT) private IIcon[] bottom_icons_layer_2;
+	@SideOnly(Side.CLIENT) private IIcon[] top_icons_layer_2;
 
-	String item_texture_name = null;
+	private String item_texture_name = null;
 
-	public BlockDoublePlantCRWG(String name)
-	{
+	public BlockDoublePlantCRWG(final String name) {
 		this(name, EnumPlantType.Plains, false);
 	}
 
-	public BlockDoublePlantCRWG(String name, EnumPlantType type, boolean is_grass)
-	{
+	public BlockDoublePlantCRWG(
+		final String name, final EnumPlantType type, final boolean is_grass
+	) {
 		this.type = type;
 		this.is_grass = is_grass;
 
@@ -58,46 +57,49 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant
 		this.setStepSound(Block.soundTypeGrass);
 	}
 
-	public BlockDoublePlantCRWG setVariantCount(int variants, boolean render_only_variants)
-	{
+	public BlockDoublePlantCRWG setVariantCount(
+		final int variants, final boolean render_only_variants
+	) {
 		this.variants = variants;
 		this.render_only_variants = render_only_variants;
 		return this;
 	}
 
-	public BlockDoublePlantCRWG setShearsRequired()
-	{
+	public BlockDoublePlantCRWG setShearsRequired() {
 		this.shears_required = true;
 		return this;
 	}
 
-	public BlockDoublePlantCRWG setColorizer(Colorizer colorizer, boolean non_colored_layer)
-	{
+	public BlockDoublePlantCRWG setColorizer(
+		final Colorizer colorizer, final boolean non_colored_layer
+	) {
 		this.colorizer = colorizer;
 		this.non_colored_layer = non_colored_layer;
 		return this;
 	}
 
-	public BlockDoublePlantCRWG setItemTextureName(String item_texture_name)
-	{
+	public BlockDoublePlantCRWG setItemTextureName(final String item_texture_name) {
 		this.item_texture_name = item_texture_name;
 		return this;
 	}
 
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta, boolean second_pass)
-	{
+	public IIcon getIcon(final int side, final int meta, final boolean second_pass) {
 		boolean upper = BlockDoublePlant.func_149887_c(meta);
-		meta = (meta & 0x7) % this.variants;
+		int variant = (meta & 0x7) % this.variants;
 		if (second_pass) {
-			return upper ? this.top_icons_layer_2[meta] : this.bottom_icons_layer_2[meta];
+			return upper ? this.top_icons_layer_2[variant] : this.bottom_icons_layer_2[variant];
 		}
-		return upper ? this.doublePlantTopIcons[meta] : this.doublePlantBottomIcons[meta];
+		return upper ? this.doublePlantTopIcons[variant] : this.doublePlantBottomIcons[variant];
 	}
 
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side, boolean second_pass)
-	{
+	public IIcon getIcon(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final int side,
+		final boolean second_pass
+	) {
 		int meta = world.getBlockMetadata(x, y, z);
 		if (this.render_only_variants) {
 			meta &= ~0x7;
@@ -108,8 +110,9 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant
 	}
 
 	@SideOnly(Side.CLIENT)
-	private void registerTopBottomIcons(int idx, IIconRegister reg, String append)
-	{
+	private void registerTopBottomIcons(
+		final int idx, final IIconRegister reg, final String append
+	) {
 		if (this.non_colored_layer) {
 			this.doublePlantBottomIcons[idx] = reg.registerIcon(this.textureName + "_bottom_1" + append);
 			this.bottom_icons_layer_2[idx] = reg.registerIcon(this.textureName + "_bottom_2" + append);
@@ -123,15 +126,13 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public String getItemIconName()
-	{
+	public String getItemIconName() {
 		return this.item_texture_name;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.doublePlantBottomIcons = new IIcon[this.variants];
 		this.doublePlantTopIcons = new IIcon[this.variants];
 		if (this.non_colored_layer) {
@@ -150,36 +151,33 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		return this.getIcon(side, meta, false);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side)
-	{
+	public IIcon getIcon(
+		final IBlockAccess world, final int x, final int y, final int z, final int side
+	) {
 		return this.getIcon(world, x, y, z, side, false);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getRenderColor(int meta)
-	{
+	public int getRenderColor(final int meta) {
 		return this.colorizer.getRenderColor();
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int colorMultiplier(IBlockAccess world, int x, int y, int z)
-	{
+	public int colorMultiplier(final IBlockAccess world, final int x, final int y, final int z) {
 		return this.colorizer.colorMultipler(world, x, y, z);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list)
-	{
+	public void getSubBlocks(final Item item, final CreativeTabs tab, final List<ItemStack> list) {
 		final int v = this.render_only_variants ? 1 : this.variants;
 		for (int i = 0; i < v; i++) {
 			list.add(new ItemStack(item, 1, i));
@@ -187,20 +185,22 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant
 	}
 
 	@Override
-	public int getRenderType()
-	{
+	public int getRenderType() {
 		return BlockRenderIDs.DOUBLE_PLANT.id;
 	}
 
 	@Override
-	public Item getItemDropped(int meta, Random random, int fortune)
-	{
+	public Item getItemDropped(final int meta, final Random random, final int fortune) {
 		return this.shears_required ? null : Item.getItemFromBlock(this);
 	}
 
 	@Override
-	public void onBlockHarvested(World world, int x, int y, int z, int meta, EntityPlayer player)
-	{
+	public void onBlockHarvested(
+		final World world,
+		final int x, final int y, final int z,
+		final int meta,
+		final EntityPlayer player
+	) {
 		if (func_149887_c(meta)) {
 			if (world.getBlock(x, y - 1, z) == this) {
 				if (!player.capabilities.isCreativeMode) {
@@ -229,32 +229,38 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant
 	}
 
 	@Override
-	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFlammability(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return 100;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFireSpreadSpeed(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return 60;
 	}
 
 	@Override
-	public EnumPlantType getPlantType(IBlockAccess world, int x, int y, int z)
-	{
+	public EnumPlantType getPlantType(final IBlockAccess world, final int x, final int y, final int z) {
 		return this.type;
 	}
 
 	@Override
-	public boolean isShearable(ItemStack item, IBlockAccess world, int x, int y, int z)
-	{
+	public boolean isShearable(
+		final ItemStack item, final IBlockAccess world, final int x, final int y, final int z
+	) {
 		return this.shears_required;
 	}
 
 	@Override
-	public ArrayList<ItemStack> onSheared(ItemStack stack, IBlockAccess world, int x, int y, int z, int fortune)
-	{
+	public ArrayList<ItemStack> onSheared(
+		final ItemStack stack,
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final int fortune
+	) {
 		return ItemUtil.createListWithStack(new ItemStack(this));
 	}
 }

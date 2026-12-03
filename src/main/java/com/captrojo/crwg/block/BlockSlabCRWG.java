@@ -18,10 +18,10 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockSlabCRWG extends BlockSlab
-{
-	public static boolean isSingleSlab(IBlockAccess world, int x, int y, int z)
-	{
+public class BlockSlabCRWG extends BlockSlab {
+	public static boolean isSingleSlab(
+		final IBlockAccess world, final int x, final int y, final int z
+	) {
 		Block block = world.getBlock(x, y, z);
 		if (!(block instanceof BlockSlab blockslab)) {
 			return false;
@@ -38,14 +38,12 @@ public class BlockSlabCRWG extends BlockSlab
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockSlabCRWG(String name, Material material)
-	{
+	public BlockSlabCRWG(final String name, final Material material) {
 		super(false, material);
 		this.setBlockName(name);
 	}
 
-	public BlockSlabCRWG(String name, BlockCRWG parent_block)
-	{
+	public BlockSlabCRWG(final String name, final BlockCRWG parent_block) {
 		super(false, parent_block.getMaterial());
 		this.setBlockName(name);
 
@@ -60,8 +58,7 @@ public class BlockSlabCRWG extends BlockSlab
 		this.stepSound = parent_block.stepSound;
 	}
 
-	public BlockSlabCRWG(String name, BlockSlabCRWG single_slab)
-	{
+	public BlockSlabCRWG(final String name, final BlockSlabCRWG single_slab) {
 		super(true, single_slab.getMaterial());
 		this.setBlockName(name);
 
@@ -78,8 +75,7 @@ public class BlockSlabCRWG extends BlockSlab
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		if (this.single_slab == null && this.parent_block == null) {
 			super.registerBlockIcons(reg);
 		}
@@ -87,8 +83,7 @@ public class BlockSlabCRWG extends BlockSlab
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		if (this.single_slab != null) {
 			return this.single_slab.getIcon(side, meta);
 		}
@@ -100,28 +95,9 @@ public class BlockSlabCRWG extends BlockSlab
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list)
-	{
-		if (this.single_slab != null) {
-			return;
-		}
-		super.getSubBlocks(item, tab, list);
-	}
-
-	@Override
-	@SideOnly(Side.CLIENT)
-	public Item getItem(World world, int x, int y, int z)
-	{
-		if (this.single_slab != null) {
-			return Item.getItemFromBlock(this.single_slab);
-		}
-		return Item.getItemFromBlock(this);
-	}
-
-	@Override
-	@SideOnly(Side.CLIENT)
-	public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side)
-	{
+	public boolean shouldSideBeRendered(
+		final IBlockAccess world, final int x, final int y, final int z, final int side
+	) {
 		if (this.field_150004_a) {
 			return super.shouldSideBeRendered(world, x, y, z, side);
 		}
@@ -157,8 +133,27 @@ public class BlockSlabCRWG extends BlockSlab
 	}
 
 	@Override
-	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z)
-	{
+	@SideOnly(Side.CLIENT)
+	public void getSubBlocks(final Item item, final CreativeTabs tab, final List<ItemStack> list) {
+		if (this.single_slab != null) {
+			return;
+		}
+		super.getSubBlocks(item, tab, list);
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public Item getItem(final World world, final int x, final int y, final int z) {
+		if (this.single_slab != null) {
+			return Item.getItemFromBlock(this.single_slab);
+		}
+		return Item.getItemFromBlock(this);
+	}
+
+	@Override
+	public void setBlockBoundsBasedOnState(
+		final IBlockAccess world, final int x, final int y, final int z
+	) {
 		int meta = world.getBlockMetadata(x, y, z);
 		if ((meta & 0x4) != 0) {
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
@@ -170,8 +165,7 @@ public class BlockSlabCRWG extends BlockSlab
 	}
 
 	@Override
-	public Item getItemDropped(int meta, Random random, int fortune)
-	{
+	public Item getItemDropped(final int meta, final Random rand, final int fortune) {
 		if (this.single_slab != null) {
 			return Item.getItemFromBlock(this.single_slab);
 		}
@@ -179,8 +173,7 @@ public class BlockSlabCRWG extends BlockSlab
 	}
 
 	@Override
-	public String func_150002_b(int meta)
-	{
+	public String func_150002_b(final int meta) {
 		if (this.single_slab != null) {
 			return this.single_slab.getUnlocalizedName();
 		}
@@ -188,14 +181,16 @@ public class BlockSlabCRWG extends BlockSlab
 	}
 
 	@Override
-	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFlammability(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face)
-	{
+	public int getFireSpreadSpeed(
+		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
+	) {
 		return this.fire_spread_speed;
 	}
 }

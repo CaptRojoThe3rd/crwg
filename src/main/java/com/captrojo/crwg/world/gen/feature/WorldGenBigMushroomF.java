@@ -10,16 +10,13 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class WorldGenBigMushroom extends WorldGenerator
-{
-	public WorldGenBigMushroom()
-	{
+public class WorldGenBigMushroomF extends WorldGenerator {
+	public WorldGenBigMushroomF() {
 		super(false);
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		int height = rand.nextInt(3) + 4;
 
 		if (!(y >= (YVals.MIN_Y_LVL + 1) && y + height + 1 < YVals.MAX_Y_LVL)) {
@@ -137,7 +134,9 @@ public class WorldGenBigMushroom extends WorldGenerator
 						continue;
 					}
 					if (world.getBlock(x1, y1, z1).canBeReplacedByLeaves(world, x1, y1, z1)) {
-						this.setBlockAndNotifyAdequately(world, x1, y1, z1, mushroom_block, meta);
+						this.setBlockAndNotifyAdequately(
+							world, x1, y1, z1, mushroom_block, meta
+						);
 					}
 				}
 			}

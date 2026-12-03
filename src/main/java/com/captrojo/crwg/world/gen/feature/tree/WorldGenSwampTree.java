@@ -14,25 +14,20 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenSwampTree extends WorldGenerator
-{
+public class WorldGenSwampTree extends WorldGenerator {
 	private final Block log_block;
 	private final Block leaf_block;
 
-	public WorldGenSwampTree(final boolean notify, final Block log, final Block leaf)
-	{
+	public WorldGenSwampTree(final boolean notify, final Block log, final Block leaf) {
 		super(notify);
 		this.log_block = log;
 		this.leaf_block = leaf;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		int height;
-		for (height = rand.nextInt(4) + 5; world.getBlock(x, y - 1, z).getMaterial() == Material.water; y--) {
-			;
-		}
+		for (height = rand.nextInt(4) + 5; world.getBlock(x, y - 1, z).getMaterial() == Material.water; y--);
 
 		if (y < (YVals.MIN_Y_LVL + 1) || (y + height + 1) > YVals.MAX_Y_LVL) {
 			return false;
@@ -118,9 +113,9 @@ public class WorldGenSwampTree extends WorldGenerator
 
 			if (
 				block.isAir(world, x, y + ya, z)
-				|| block.isLeaves(world, x, y + ya, z)
-				|| block == Blocks.flowing_water
-				|| block == Blocks.water
+					|| block.isLeaves(world, x, y + ya, z)
+					|| block == Blocks.flowing_water
+					|| block == Blocks.water
 			) {
 				this.setBlockAndNotifyAdequately(world, x, y + ya, z, this.log_block, 0);
 			}
@@ -155,8 +150,7 @@ public class WorldGenSwampTree extends WorldGenerator
 		return true;
 	}
 
-	private void generateVines(World world, int x, int y, int z, int meta)
-	{
+	private void generateVines(World world, int x, int y, int z, int meta) {
 		this.setBlockAndNotifyAdequately(world, x, y, z, Blocks.vine, meta);
 		int i1 = 4;
 

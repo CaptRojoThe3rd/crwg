@@ -10,17 +10,20 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLongBiomes extends GenLayerLong
-{
+public class GenLayerLongBiomes extends GenLayerLong {
 	public static BiomeCRWGBase[][] ocean_biomes;
 	public static BiomeCRWGBase[][] beach_biomes;
 
-	final GenLayer species;
-	final GenLayer biome_types;
-	final GenLayer land_types;
+	private final GenLayer species;
+	private final GenLayer biome_types;
+	private final GenLayer land_types;
 
-	public GenLayerLongBiomes(long base_seed, GenLayer species, GenLayer biome_types, GenLayer land_types)
-	{
+	public GenLayerLongBiomes(
+		final long base_seed,
+		final GenLayer species,
+		final GenLayer biome_types,
+		final GenLayer land_types
+	) {
 		super(base_seed);
 		this.species = species;
 		this.biome_types = biome_types;
@@ -28,8 +31,7 @@ public class GenLayerLongBiomes extends GenLayerLong
 	}
 
 	@Override
-	public long[] getLongs(int ax, int ay, int aw, int ah)
-	{
+	public long[] getLongs(final int ax, final int ay, final int aw, final int ah) {
 		int[] sp_arr = this.species.getInts(ax, ay, aw, ah);
 		int[] bt_arr = this.biome_types.getInts(ax, ay, aw, ah);
 		int[] lt_arr = this.land_types.getInts(ax, ay, aw, ah);
@@ -152,8 +154,7 @@ public class GenLayerLongBiomes extends GenLayerLong
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		long[] l_arr = this.getLongs(ax, ay, aw, ah);
 		final int asize = aw * ah;
 		int[] i_arr = IntCache.getIntCache(asize);
@@ -164,8 +165,7 @@ public class GenLayerLongBiomes extends GenLayerLong
 	}
 
 	@Override
-	public void initWorldGenSeed(long seed)
-	{
+	public void initWorldGenSeed(final long seed) {
 		this.species.initWorldGenSeed(seed);
 		this.biome_types.initWorldGenSeed(seed);
 		this.land_types.initWorldGenSeed(seed);

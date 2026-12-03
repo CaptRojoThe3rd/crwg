@@ -13,17 +13,14 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeSavanna extends BiomeCRWGBase
-{
-	public BiomeSavanna(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+public class BiomeSavanna extends BiomeCRWGBase {
+	public BiomeSavanna(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.add(new BiomeGenBase.SpawnListEntry(EntityHorse.class, 1, 2, 6));
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 4;
@@ -37,8 +34,7 @@ public class BiomeSavanna extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextInt(5) == 0) {
 			return TreeGens.oak;
 		}

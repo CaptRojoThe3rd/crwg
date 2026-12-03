@@ -10,8 +10,7 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.common.BiomeManager;
 import net.minecraftforge.common.BiomeManager.BiomeType;
 
-public abstract class ModBiomes
-{
+public abstract class ModBiomes {
 	/* BASIC BIOMES */
 
 	public static BiomeCRWGBase ocean;
@@ -136,8 +135,7 @@ public abstract class ModBiomes
 	public static BiomeCRWGBase snowy_violet_forest;
 	public static BiomeCRWGBase snowy_old_growth_violet_forest;
 
-	public static void registerBiomes()
-	{
+	public static void registerBiomes() {
 		/**** BIOME INITIALIZATION / REGISTRATION ****/
 
 		/* BASIC BIOMES */
@@ -394,14 +392,12 @@ public abstract class ModBiomes
 		};
 	}
 
-	private static void addOcean(BiomeGenBase biome, BiomeDictionary.Type... types)
-	{
+	private static void addOcean(BiomeGenBase biome, BiomeDictionary.Type... types) {
 		add(biome, types);
 		BiomeManager.oceanBiomes.add(biome);
 	}
 
-	private static void add(BiomeGenBase biome, BiomeDictionary.Type... types)
-	{
+	private static void add(BiomeGenBase biome, BiomeDictionary.Type... types) {
 		add(biome, null, false, false, false, types);
 	}
 
@@ -412,8 +408,7 @@ public abstract class ModBiomes
 		boolean village,
 		boolean stronghold,
 		BiomeDictionary.Type... types
-	)
-	{
+	) {
 		if (vtype != null) {
 //			BiomeEntry entry = new BiomeEntry(biome, 5);
 //			BiomeManager.addBiome(vtype, entry);
@@ -430,8 +425,7 @@ public abstract class ModBiomes
 		BiomeDictionary.registerBiomeType(biome, types);
 	}
 
-	public static void initBiomeTypes()
-	{
+	public static void initBiomeTypes() {
 		/* IMPORTANT NOTES:
 		 * 
 		 * The order in which biome groups are added matters. It particularly matters

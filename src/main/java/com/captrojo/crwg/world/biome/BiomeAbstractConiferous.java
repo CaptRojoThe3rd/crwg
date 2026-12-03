@@ -19,8 +19,7 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
 
-public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
-{
+public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	private static final SoilIdx[] TOP_BLOCKS = {
 		SoilIdx.GRASS,
 		SoilIdx.GRASS,
@@ -60,8 +59,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.boulders = 1;
@@ -73,8 +71,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed)
-	{
+	protected void initWithWorldSeed(final long world_seed) {
 		super.initWithWorldSeed(world_seed);
 		if (this.genlayer_soil != null) {
 			this.genlayer_soil.initWorldGenSeed(world_seed);
@@ -82,8 +79,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
 	}
 
 	@Override
-	protected BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	protected BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (!this.old_growth) {
 			return super.getTopBlock(world, rand, vals);
 		}
@@ -95,8 +91,9 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase
 	}
 
 	@Override
-	protected BlockState getFillerBlock(final World world, final Random rand, final GenVals vals, final boolean low)
-	{
+	protected BlockState getFillerBlock(
+		final World world, final Random rand, final GenVals vals, final boolean low
+	) {
 		if (!this.old_growth) {
 			return super.getFillerBlock(world, rand, vals, low);
 		}

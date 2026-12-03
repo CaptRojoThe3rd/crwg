@@ -6,16 +6,12 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BiomeBog extends BiomeAbstractSwamp
-{
+public class BiomeBog extends BiomeAbstractSwamp {
 	private final int grass_color;
 	private final int foliage_color;
 
 	public BiomeBog(
-		final BiomeInfo info,
-		final float temperature,
-		final float rainfall,
-		final int type
+		final BiomeInfo info, final float temperature, final float rainfall, final int type
 	) {
 		super(info, temperature, rainfall);
 
@@ -29,8 +25,7 @@ public class BiomeBog extends BiomeAbstractSwamp
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
 
@@ -45,15 +40,13 @@ public class BiomeBog extends BiomeAbstractSwamp
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z)
-	{
+	public int getBiomeGrassColor(final int x, final int y, final int z) {
 		return this.grass_color;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeFoliageColor(final int x, final int y, final int z)
-	{
+	public int getBiomeFoliageColor(final int x, final int y, final int z) {
 		return this.foliage_color;
 	}
 }

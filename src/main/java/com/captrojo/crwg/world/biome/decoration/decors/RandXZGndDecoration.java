@@ -16,8 +16,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType;
 
-public class RandXZGndDecoration extends Decoration
-{
+public class RandXZGndDecoration extends Decoration {
 	private final TriArgProvider<World, Random, BlockPos, WorldGenerator> gen;
 	private final TriArgIntProvider<World, Random, DecoCoords> count;
 	private final TriArgFloatProvider<World, Random, DecoCoords> chance;
@@ -36,8 +35,7 @@ public class RandXZGndDecoration extends Decoration
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final DecoCoords dpos)
-	{
+	public void decorate(final World world, final Random rand, final DecoCoords dpos) {
 		final WorldCRWG world_crwg = (WorldCRWG) world;
 		final BlockPos pos = new BlockPos();
 		final int count = this.count.getInt(world, rand, dpos);

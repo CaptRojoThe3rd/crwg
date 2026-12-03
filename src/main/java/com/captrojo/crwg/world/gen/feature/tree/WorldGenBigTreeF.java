@@ -7,47 +7,42 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenBigTree;
 
-public class WorldGenBigTreeF extends WorldGenBigTree
-{
+public class WorldGenBigTreeF extends WorldGenBigTree {
 	private int min_height;
 
 	private Block log_block = Blocks.log;
 	private Block leaf_block = Blocks.leaves;
 
-	public WorldGenBigTreeF(final boolean notify)
-	{
+	public WorldGenBigTreeF(final boolean notify) {
 		this(notify, 5, 17);
 	}
 
-	public WorldGenBigTreeF(boolean notify, int min_height, int max_height)
-	{
+	public WorldGenBigTreeF(final boolean notify, final int min_height, final int max_height) {
 		super(notify);
 		this.min_height = min_height;
 		this.heightLimitLimit = max_height - min_height + 1;
 	}
 
-	public WorldGenBigTreeF(boolean notify, int min_height, int max_height, Block log, Block leaf)
-	{
+	public WorldGenBigTreeF(
+		final boolean notify, final int min_height, final int max_height, final Block log, final Block leaf
+	) {
 		this(notify, min_height, max_height);
 		this.log_block = log;
 		this.leaf_block = leaf;
 	}
 
-	public WorldGenBigTreeF big()
-	{
+	public WorldGenBigTreeF big() {
 		this.trunkSize = 2;
 		return this;
 	}
 
-	public WorldGenBigTreeF tweak()
-	{
+	public WorldGenBigTreeF tweak() {
 		this.leafDistanceLimit = 3;
 		return this;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, final int x, final int y, final int z)
-	{
+	public boolean generate(final World world, final Random rand, final int x, final int y, final int z) {
 		if (this.worldObj != null) {
 			return false; /* because for some reason Mojang wrote it this way */
 		}
@@ -57,8 +52,9 @@ public class WorldGenBigTreeF extends WorldGenBigTree
 	}
 
 	@Override
-	protected void setBlockAndNotifyAdequately(final World world, final int x, final int y, final int z, Block block, int meta)
-	{
+	protected void setBlockAndNotifyAdequately(
+		final World world, final int x, final int y, final int z, Block block, int meta
+	) {
 		if (block == Blocks.log) {
 			block = this.log_block;
 		} else if (block == Blocks.leaves) {

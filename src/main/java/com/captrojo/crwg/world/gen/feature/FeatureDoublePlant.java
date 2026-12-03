@@ -7,26 +7,22 @@ import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-public class FeatureDoublePlant extends WorldGenFeature
-{
+public class FeatureDoublePlant extends WorldGenFeature {
 	protected final BlockDoublePlant block;
 	protected final int meta;
 
-	public FeatureDoublePlant(int meta)
-	{
+	public FeatureDoublePlant(final int meta) {
 		this.block = Blocks.double_plant;
 		this.meta = meta;
 	}
 
-	public FeatureDoublePlant(Block block, int meta)
-	{
+	public FeatureDoublePlant(final Block block, final int meta) {
 		this.block = (BlockDoublePlant) block;
 		this.meta = meta;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz)
-	{
+	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		boolean flag = false;
 
 		for (int i = 0; i < 64; i++) {

@@ -8,17 +8,13 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-public class BlockPodzol extends BlockCRWG
-{
-	@SideOnly(Side.CLIENT)
-	private IIcon side_icon;
-	@SideOnly(Side.CLIENT)
-	private IIcon top_icon;
+public class BlockPodzol extends BlockCRWG {
+	@SideOnly(Side.CLIENT) private IIcon side_icon;
+	@SideOnly(Side.CLIENT) private IIcon top_icon;
 
 	private final Block grass_block;
 
-	public BlockPodzol(String name, Block grass_block)
-	{
+	public BlockPodzol(final String name, final Block grass_block) {
 		super(name, Material.ground);
 		this.setHarvestLevel("shovel", 0);
 		this.grass_block = grass_block;
@@ -26,8 +22,7 @@ public class BlockPodzol extends BlockCRWG
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.textureName + "_dirt");
 		this.side_icon = reg.registerIcon(this.textureName + "_podzol_side");
 		this.top_icon = reg.registerIcon(this.textureName + "_podzol_top");
@@ -35,8 +30,7 @@ public class BlockPodzol extends BlockCRWG
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		if (side == 1) {
 			return this.top_icon;
 		}
@@ -48,8 +42,9 @@ public class BlockPodzol extends BlockCRWG
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side)
-	{
+	public IIcon getIcon(
+		final IBlockAccess world, final int x, final int y, final int z, final int side
+	) {
 		if (side == 1) {
 			return this.top_icon;
 		}

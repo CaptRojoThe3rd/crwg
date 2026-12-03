@@ -11,20 +11,19 @@ import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeRiver extends BiomeCRWGBase
-{
+public class BiomeRiver extends BiomeCRWGBase {
 	private final boolean swampy;
 
-	public BiomeRiver(final BiomeInfo info, final float temperature, final float rainfall, final boolean swampy)
-	{
+	public BiomeRiver(
+		final BiomeInfo info, final float temperature, final float rainfall, final boolean swampy
+	) {
 		super(info, temperature, rainfall);
 		this.swampy = swampy;
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 		if (this.swampy) {
 			optns.waterlilies = 2;
@@ -33,8 +32,7 @@ public class BiomeRiver extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getWaterlilyGen(final World world, final Random rand, final BlockPos origin) {
 		return rand.nextBoolean() ? FeatureGens.waterlily : FeatureGens.waterlily_small;
 	}
 }

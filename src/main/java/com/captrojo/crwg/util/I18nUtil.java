@@ -8,11 +8,9 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 
-public abstract class I18nUtil
-{
+public abstract class I18nUtil {
 	@SideOnly(Side.CLIENT)
-	public static void addItemDesc(ItemStack stack, List<String> list)
-	{
+	public static void addItemDesc(final ItemStack stack, final List<String> list) {
 		String key = stack.getUnlocalizedName() + ".desc";
 		String val = I18nUtil.get(key);
 
@@ -27,24 +25,20 @@ public abstract class I18nUtil
 	}
 
 	@SideOnly(Side.CLIENT)
-	public static String get(String key)
-	{
+	public static String get(final String key) {
 		return I18n.format(key);
 	}
 
 	@SideOnly(Side.CLIENT)
-	public static String getf(String key, Object... data)
-	{
+	public static String getf(final String key, final Object... data) {
 		return I18n.format(key, data);
 	}
 
-	public static ChatComponentTranslation chat(String key)
-	{
+	public static ChatComponentTranslation chat(final String key) {
 		return new ChatComponentTranslation(key);
 	}
 
-	public static ChatComponentTranslation chatf(String key, Object... data)
-	{
+	public static ChatComponentTranslation chatf(final String key, final Object... data) {
 		return new ChatComponentTranslation(key, data);
 	}
 }

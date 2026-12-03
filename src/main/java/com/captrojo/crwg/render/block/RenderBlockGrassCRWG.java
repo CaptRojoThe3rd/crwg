@@ -8,11 +8,11 @@ import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.world.IBlockAccess;
 
-public class RenderBlockGrassCRWG implements ISimpleBlockRenderingHandler
-{
+public class RenderBlockGrassCRWG implements ISimpleBlockRenderingHandler {
 	@Override
-	public void renderInventoryBlock(Block block, int meta, int model_id, RenderBlocks rb)
-	{
+	public void renderInventoryBlock(
+		final Block block, final int meta, final int model_id, final RenderBlocks rb
+	) {
 		if (!(block instanceof BlockGrassCRWG grass)) {
 			return;
 		}
@@ -24,8 +24,13 @@ public class RenderBlockGrassCRWG implements ISimpleBlockRenderingHandler
 	}
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb)
-	{
+	public boolean renderWorldBlock(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final Block block,
+		final int model_id,
+		final RenderBlocks rb
+	) {
 		if (!(block instanceof BlockGrassCRWG grass)) {
 			return false;
 		}
@@ -35,14 +40,12 @@ public class RenderBlockGrassCRWG implements ISimpleBlockRenderingHandler
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int model_id)
-	{
+	public boolean shouldRender3DInInventory(final int model_id) {
 		return true;
 	}
 
 	@Override
-	public int getRenderId()
-	{
+	public int getRenderId() {
 		return BlockRenderIDs.GRASS_BLOCK.id;
 	}
 }

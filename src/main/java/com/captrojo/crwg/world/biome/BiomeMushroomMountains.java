@@ -15,12 +15,10 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class BiomeMushroomMountains extends BiomeMushroomField
-{
+public class BiomeMushroomMountains extends BiomeMushroomField {
 	private final GenLayer genlayer_soil;
 
-	public BiomeMushroomMountains(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+	public BiomeMushroomMountains(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall, 1);
 
 		GenLayer layer = new GenLayerRand(100L, 2);
@@ -30,15 +28,13 @@ public class BiomeMushroomMountains extends BiomeMushroomField
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed)
-	{
+	protected void initWithWorldSeed(final long world_seed) {
 		super.initWithWorldSeed(world_seed);
 		this.genlayer_soil.initWorldGenSeed(world_seed);
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals)
-	{
+	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
 		if (a == 0) {
@@ -48,8 +44,9 @@ public class BiomeMushroomMountains extends BiomeMushroomField
 	}
 
 	@Override
-	public BlockState getFillerBlock(final World world, final Random rand, final GenVals vals, final boolean low)
-	{
+	public BlockState getFillerBlock(
+		final World world, final Random rand, final GenVals vals, final boolean low
+	) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
 		if (a == 0) {

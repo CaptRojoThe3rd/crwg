@@ -5,17 +5,14 @@ import com.captrojo.crwg.world.gen.data.GConst;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerWetlands extends GenLayer
-{
-	public GenLayerWetlands(long base_seed, GenLayer parent)
-	{
+public class GenLayerWetlands extends GenLayer {
+	public GenLayerWetlands(final long base_seed, final GenLayer parent) {
 		super(base_seed);
 		this.parent = parent;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;
@@ -40,7 +37,12 @@ public class GenLayerWetlands extends GenLayer
 				if (p < GConst.HILLS) {
 					continue;
 				}
-				if (top == GConst.LAKES || bottom == GConst.LAKES || left == GConst.LAKES || right == GConst.LAKES) {
+				if (
+					top == GConst.LAKES
+					|| bottom == GConst.LAKES
+					|| left == GConst.LAKES
+					|| right == GConst.LAKES
+				) {
 					this.initChunkSeed((long) (ax + x), (long) (ay + y));
 					if (this.nextInt(5) == 0) {
 						n_arr[n_idx] = GConst.WETLANDS;

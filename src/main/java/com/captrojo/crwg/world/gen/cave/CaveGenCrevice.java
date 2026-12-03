@@ -10,8 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
-public class CaveGenCrevice extends CaveGenBase
-{
+public class CaveGenCrevice extends CaveGenBase {
 	{
 		this.use_mapgen = false;
 	}
@@ -22,15 +21,20 @@ public class CaveGenCrevice extends CaveGenBase
 	private double[] arr_crevice;
 	private double[] arr_select;
 
-	public CaveGenCrevice(final Random rand)
-	{
+	public CaveGenCrevice(final Random rand) {
 		this.noise_crevice = new NoiseGeneratorOctaves(rand, 4);
 		this.noise_select = new NoiseGeneratorOctaves(rand, 3);
 	}
 
 	@Override
-	public void generate(World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, GenArrays arrays)
-	{
+	public void generate(
+		final World world,
+		final int r_chunk_x,
+		final int r_chunk_z,
+		final int chunk_x,
+		final int chunk_z,
+		final GenArrays arrays
+	) {
 		int nx0_crv = chunk_x << 2;
 		int nz0_crv = chunk_z << 2;
 		int nx0_sel = chunk_x << 1;

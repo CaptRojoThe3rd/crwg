@@ -2,10 +2,8 @@ package com.captrojo.crwg.config;
 
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 
-public abstract class BiomeConfig
-{
-	public static void init()
-	{
+public abstract class BiomeConfig {
+	public static void init() {
 		ModConfig._category = "Biome_IDs";
 
 		for (BiomeInfo biome_info : BiomeInfo.getInfoList()) {

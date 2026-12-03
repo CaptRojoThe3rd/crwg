@@ -24,15 +24,13 @@ import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
-public class ClientEvents
-{
+public class ClientEvents {
 	public static ClientEvents instance;
 
 	private static Pattern biome_str_pattern = Pattern.compile("(?<=b: )(.*)(?= bl: )");
 
 	@SubscribeEvent(priority = EventPriority.LOW)
-	public void renderOverlayText(RenderGameOverlayEvent.Text event)
-	{
+	public void renderOverlayText(final RenderGameOverlayEvent.Text event) {
 		Minecraft mc = Minecraft.getMinecraft();
 		if (!mc.gameSettings.showDebugInfo) {
 			return;

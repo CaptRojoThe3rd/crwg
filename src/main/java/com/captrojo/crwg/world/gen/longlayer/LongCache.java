@@ -3,8 +3,7 @@ package com.captrojo.crwg.world.gen.longlayer;
 import java.util.ArrayList;
 
 /* It's the IntCache, but for longs! */
-public class LongCache
-{
+public class LongCache {
 	private static ArrayList<long[]> free_small_arrays = new ArrayList<long[]>();
 	private static ArrayList<long[]> used_small_arrays = new ArrayList<long[]>();
 
@@ -12,8 +11,7 @@ public class LongCache
 	private static ArrayList<long[]> used_large_arrays = new ArrayList<long[]>();
 	private static int large_array_size = 0;
 
-	public static synchronized long[] getLongCache(int size)
-	{
+	public static synchronized long[] getLongCache(final int size) {
 		if (size <= 256) {
 			if (free_small_arrays.isEmpty()) {
 				long[] arr = new long[256];
@@ -41,8 +39,7 @@ public class LongCache
 		return arr;
 	}
 
-	public static synchronized void resetLongCache()
-	{
+	public static synchronized void resetLongCache() {
 		if (!free_small_arrays.isEmpty()) {
 			free_small_arrays.remove(free_small_arrays.size() - 1);
 		}

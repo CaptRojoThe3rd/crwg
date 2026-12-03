@@ -11,8 +11,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenTallThinPineTree extends WorldGenerator
-{
+public class WorldGenTallThinPineTree extends WorldGenerator {
 	private final Block log_block;
 	private final Block leaf_block;
 
@@ -25,8 +24,7 @@ public class WorldGenTallThinPineTree extends WorldGenerator
 		final Block leaf,
 		final int min_height,
 		final int max_height
-	)
-	{
+	) {
 		super(notify);
 
 		this.log_block = log;
@@ -36,16 +34,16 @@ public class WorldGenTallThinPineTree extends WorldGenerator
 		this.max_height = max_height;
 	}
 
-	public void placeBlock(final World world, final int x, final int y, final int z, final Block block, final int meta)
-	{
+	public void placeBlock(
+		final World world, final int x, final int y, final int z, final Block block, final int meta
+	) {
 		if (PlacementChecks.isReplaceableByLeaves(world, x, y, z)) {
 			this.setBlockAndNotifyAdequately(world, x, y, z, block, meta);
 		}
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, final int x, final int y, final int z)
-	{
+	public boolean generate(final World world, final Random rand, final int x, final int y, final int z) {
 		int height = this.min_height + rand.nextInt(this.max_height - this.min_height + 1);
 		int current_len = (height - 10) / 5;
 		int current_step = 8;

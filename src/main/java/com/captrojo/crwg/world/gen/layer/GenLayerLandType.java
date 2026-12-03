@@ -5,19 +5,16 @@ import com.captrojo.crwg.world.gen.data.GConst;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLandType extends GenLayer
-{
+public class GenLayerLandType extends GenLayer {
 	private static final int[] LUT = {GConst.SHALLOWOCEAN, GConst.LOWLANDS};
 
-	public GenLayerLandType(long base_seed, GenLayer parent)
-	{
+	public GenLayerLandType(final long base_seed, final GenLayer parent) {
 		super(base_seed);
 		this.parent = parent;
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int[] p_arr = this.parent.getInts(ax, ay, aw, ah);
 
 		int asize = aw * ah;

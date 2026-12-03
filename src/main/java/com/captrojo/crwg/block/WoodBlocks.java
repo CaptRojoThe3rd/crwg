@@ -18,8 +18,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemSlab;
 import net.minecraft.item.ItemStack;
 
-public enum WoodBlocks
-{
+public enum WoodBlocks {
 	BALD_CYPRESS("bald_cypress", Sign.BALD_CYPRESS),
 	CEDAR("cedar", Sign.CEDAR),
 	CHROMA_RED("red_chromaticus", Sign.CHROMATICUS_RED),
@@ -50,10 +49,9 @@ public enum WoodBlocks
 	public BlockSignCRWG sign_wall;
 
 	WoodBlocks(
-		String name,
-		TESignCRWG.Sign sign
-	)
-	{
+		final String name,
+		final TESignCRWG.Sign sign
+	) {
 		this.name = name;
 
 		this.log = (BlockLogCRWG) (new BlockLogCRWG(name + "_log"))
@@ -104,8 +102,7 @@ public enum WoodBlocks
 		this.sign_wall.setHarvestLevel("axe", 0);
 	}
 
-	void registerBlocks()
-	{
+	void registerBlocks() {
 		GameRegistry.registerBlock(this.log, ItemLogCRWG.class, this.log.getUnlocalizedName());
 		GameRegistry.registerBlock(this.planks, this.planks.getUnlocalizedName());
 		GameRegistry2.registerBlock(this.slab, new ItemSlab(this.slab, this.slab, this.double_slab, false), this.slab.getUnlocalizedName());
@@ -122,8 +119,7 @@ public enum WoodBlocks
 		GameRegistry2.registerBlock(this.sign_wall, null, this.sign_wall.getUnlocalizedName());
 	}
 
-	public void addWoodBlocksToList(List<ItemStack> list)
-	{
+	public void addWoodBlocksToList(final List<ItemStack> list) {
 		list.add(new ItemStack(this.log, 1, 0x0));
 		list.add(new ItemStack(this.log, 1, 0x1));
 		list.add(new ItemStack(this.log, 1, 0xc));

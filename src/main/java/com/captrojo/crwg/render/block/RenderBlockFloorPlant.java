@@ -7,16 +7,21 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-public class RenderBlockFloorPlant implements ISimpleBlockRenderingHandler
-{
+public class RenderBlockFloorPlant implements ISimpleBlockRenderingHandler {
 	@Override
-	public void renderInventoryBlock(Block block, int metadata, int model_id, RenderBlocks rb)
-	{
+	public void renderInventoryBlock(
+		final Block block, final int meta, final int model_id, final RenderBlocks rb
+	) {
 	}
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb)
-	{
+	public boolean renderWorldBlock(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final Block block,
+		final int model_id,
+		final RenderBlocks rb
+	) {
 		long rng = ((long) x * 3129871L) ^ ((long) z * 116129781L) ^ (long) y;
 		rng = (rng * rng * 42317861L) + (rng * 11L);
 		int rng0 = (int) rng;
@@ -96,14 +101,12 @@ public class RenderBlockFloorPlant implements ISimpleBlockRenderingHandler
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int model_id)
-	{
+	public boolean shouldRender3DInInventory(final int model_id) {
 		return false;
 	}
 
 	@Override
-	public int getRenderId()
-	{
+	public int getRenderId() {
 		return BlockRenderIDs.FLOOR_PLANT.id;
 	}
 }

@@ -7,12 +7,12 @@ import net.minecraftforge.common.EnumPlantType;
 
 public class BlockFloorPlant extends BlockBushCRWG
 {
-	public BlockFloorPlant(String name)
+	public BlockFloorPlant(final String name)
 	{
 		this(name, Material.plants, EnumPlantType.Plains);
 	}
 
-	public BlockFloorPlant(String name, Material material, EnumPlantType type)
+	public BlockFloorPlant(final String name, final Material material, final EnumPlantType type)
 	{
 		super(name, material, type);
 		this.setSize(1.0F, 0.03125F);

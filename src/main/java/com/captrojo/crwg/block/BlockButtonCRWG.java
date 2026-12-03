@@ -6,10 +6,8 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockButton;
 import net.minecraft.client.renderer.texture.IIconRegister;
 
-public class BlockButtonCRWG extends BlockButton
-{
-	public BlockButtonCRWG(String name, Block parent, boolean wooden)
-	{
+public class BlockButtonCRWG extends BlockButton {
+	public BlockButtonCRWG(final String name, final Block parent, final boolean wooden) {
 		super(wooden);
 		this.setBlockName(name);
 		this.setCreativeTab(null);
@@ -22,8 +20,7 @@ public class BlockButtonCRWG extends BlockButton
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.textureName);
 	}
 }

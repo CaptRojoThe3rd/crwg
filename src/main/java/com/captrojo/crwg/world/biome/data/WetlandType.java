@@ -1,7 +1,6 @@
 package com.captrojo.crwg.world.biome.data;
 
-public enum WetlandType
-{
+public enum WetlandType {
 	OASIS,
 	SWAMP,
 	MARSH,

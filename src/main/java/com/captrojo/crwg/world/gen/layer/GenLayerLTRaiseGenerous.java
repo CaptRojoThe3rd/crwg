@@ -3,15 +3,20 @@ package com.captrojo.crwg.world.gen.layer;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerLTRaiseGenerous extends GenLayer
-{
+public class GenLayerLTRaiseGenerous extends GenLayer {
 	private final int old_type;
 	private final int new_type;
 	private final int rnum;
 	private final int rden;
 
-	public GenLayerLTRaiseGenerous(long base_seed, GenLayer parent, int old_type, int new_type, int rnum, int rden)
-	{
+	public GenLayerLTRaiseGenerous(
+		final long base_seed,
+		final GenLayer parent,
+		final int old_type,
+		final int new_type,
+		final int rnum,
+		final int rden
+	) {
 		super(base_seed);
 		this.parent = parent;
 		this.old_type = old_type;
@@ -21,8 +26,7 @@ public class GenLayerLTRaiseGenerous extends GenLayer
 	}
 
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

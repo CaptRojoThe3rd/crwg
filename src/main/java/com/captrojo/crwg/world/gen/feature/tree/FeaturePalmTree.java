@@ -16,17 +16,14 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class FeaturePalmTree extends WorldGenFeature
-{
+public class FeaturePalmTree extends WorldGenFeature {
 	private final byte min_height, add_height;
 
-	public FeaturePalmTree(final boolean notify)
-	{
+	public FeaturePalmTree(final boolean notify) {
 		this(notify, (byte) 9, (byte) 5);
 	}
 
-	public FeaturePalmTree(final boolean notify, final byte min_height, final byte add_height)
-	{
+	public FeaturePalmTree(final boolean notify, final byte min_height, final byte add_height) {
 		super(notify);
 		this.initBlockPlacementTest(PlacementChecks::isReplaceableByLeaves);
 
@@ -35,8 +32,7 @@ public class FeaturePalmTree extends WorldGenFeature
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z)
-	{
+	public boolean generate(final World world, final Random rand, int x, int y, int z) {
 		final int height = this.min_height + rand.nextInt(this.add_height);
 		final int top_y = height + y;
 
@@ -51,7 +47,9 @@ public class FeaturePalmTree extends WorldGenFeature
 		}
 
 		final Block gnd = world.getBlock(x, y - 1, z);
-		if (!gnd.canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, (IPlantable) ModBlocks.sapling_palm)) {
+		if (!gnd.canSustainPlant(
+				world, x, y - 1, z, ForgeDirection.UP, (IPlantable) ModBlocks.sapling_palm
+		)) {
 			return false;
 		}
 		gnd.onPlantGrow(world, x, y - 1, z, x, y, z);

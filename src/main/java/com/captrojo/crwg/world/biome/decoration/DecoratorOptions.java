@@ -15,8 +15,7 @@ import net.minecraft.world.World;
 
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType;
 
-public class DecoratorOptions
-{
+public class DecoratorOptions {
 	public int underwater_sand = 6;
 	public int underwater_gravel = 2;
 	public int underwater_clay = 2;
@@ -89,8 +88,7 @@ public class DecoratorOptions
 	public int liquid_waters = 50;
 	public int liquid_lavas = 20;
 
-	public void copyFrom(final DecoratorOptions that)
-	{
+	public void copyFrom(final DecoratorOptions that) {
 		for (Field field : DecoratorOptions.class.getFields()) {
 			try {
 				Object obj = field.get(this);
@@ -101,8 +99,7 @@ public class DecoratorOptions
 		}
 	}
 
-	public List<Decoration> compileDecorations(final BiomeCRWGBase biome)
-	{
+	public List<Decoration> compileDecorations(final BiomeCRWGBase biome) {
 		List<Decoration> decorations = new ArrayList<>();
 		Decoration d;
 

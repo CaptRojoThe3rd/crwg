@@ -12,11 +12,9 @@ import net.minecraftforge.oredict.OreDictionary;
 /**
  * NEI will automatically load this due to the name "NEIConfig"
  */
-public class NEIConfig implements IConfigureNEI
-{
+public class NEIConfig implements IConfigureNEI {
 	@Override
-	public void loadConfig()
-	{
+	public void loadConfig() {
 		final int WILD = OreDictionary.WILDCARD_VALUE;
 
 		for (WoodBlocks wood : WoodBlocks.values()) {
@@ -28,14 +26,12 @@ public class NEIConfig implements IConfigureNEI
 	}
 
 	@Override
-	public String getName()
-	{
+	public String getName() {
 		return CRWG.NAME;
 	}
 
 	@Override
-	public String getVersion()
-	{
+	public String getVersion() {
 		return null;
 	}
 }

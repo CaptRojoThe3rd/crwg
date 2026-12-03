@@ -10,8 +10,7 @@ import com.captrojo.crwg.world.gen.noise.NoisePerlinFractal;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
-public class CaveGenDensity extends CaveGenBase
-{
+public class CaveGenDensity extends CaveGenBase {
 	private final NoiseGeneratorOctaves noise_big;
 	private final NoiseGeneratorOctaves noise_medium;
 	private final NoiseGeneratorOctaves noise_small;
@@ -35,8 +34,7 @@ public class CaveGenDensity extends CaveGenBase
 		this.use_mapgen = false;
 	}
 
-	public CaveGenDensity(final Random rand)
-	{
+	public CaveGenDensity(final Random rand) {
 		this.noise_big = new NoiseGeneratorOctaves(rand, 3);
 		this.noise_medium = new NoiseGeneratorOctaves(rand, 3);
 		this.noise_small = new NoiseGeneratorOctaves(rand, 3);

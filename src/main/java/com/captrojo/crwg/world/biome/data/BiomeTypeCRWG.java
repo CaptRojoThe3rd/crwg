@@ -10,8 +10,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 /**
  * Vanilla's four types are far too limiting.
  */
-public enum BiomeTypeCRWG
-{
+public enum BiomeTypeCRWG {
 	NULL("Null", GConst.TEMPERATE, GConst.MODERATE, GConst.BASIC, WetlandType.SWAMP),
 
 	/* BASIC BIOME TYPES */
@@ -71,10 +70,15 @@ public enum BiomeTypeCRWG
 	public final int s_awesome;
 	public final WetlandType wetland_type;
 
-	BiomeGroup[] biomes_groups;
+	private BiomeGroup[] biomes_groups;
 
-	BiomeTypeCRWG(String name, int simple_temp, int simple_rain, int simple_awesome, WetlandType wetland_type)
-	{
+	BiomeTypeCRWG(
+		final String name,
+		final int simple_temp,
+		final int simple_rain,
+		final int simple_awesome,
+		final WetlandType wetland_type
+	) {
 		this.name = name;
 		this.s_temp = simple_temp;
 		this.s_rain = simple_rain;
@@ -82,8 +86,7 @@ public enum BiomeTypeCRWG
 		this.wetland_type = wetland_type;
 	}
 
-	public BiomeGenBase getBiome(LandType land_type, int species)
-	{
+	public BiomeGenBase getBiome(final LandType land_type, final int species) {
 		if (this.biomes_groups == null) {
 			return ModBiomes.ocean;
 		}
@@ -91,8 +94,7 @@ public enum BiomeTypeCRWG
 		return group.getFromLandType(land_type);
 	}
 
-	public void add(BiomeGroup group)
-	{
+	public void add(final BiomeGroup group) {
 		if (this.biomes_groups == null) {
 			this.biomes_groups = new BiomeGroup[1];
 		} else {
@@ -101,8 +103,9 @@ public enum BiomeTypeCRWG
 		this.biomes_groups[this.biomes_groups.length - 1] = group;
 	}
 
-	public void addGroupOf(BiomeGenBase plains, BiomeGenBase mountains, BiomeGenBase plateau)
-	{
+	public void addGroupOf(
+		final BiomeGenBase plains, final BiomeGenBase mountains, final BiomeGenBase plateau
+	) {
 		this.add(new BiomeGroup(plains, mountains, plateau));
 	}
 }

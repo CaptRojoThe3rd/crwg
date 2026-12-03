@@ -11,18 +11,15 @@ import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeOasis extends BiomeDesert
-{
-	public BiomeOasis(final BiomeInfo info, final float temperature, final float rainfall)
-	{
+public class BiomeOasis extends BiomeDesert {
+	public BiomeOasis(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 		this.waterColorMultiplier = 0xa1fcf0;
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.underwater_gravel = 0;
@@ -39,8 +36,7 @@ public class BiomeOasis extends BiomeDesert
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		return TreeGens.palm;
 	}
 }

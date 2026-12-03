@@ -7,8 +7,7 @@ import com.captrojo.crwg.world.gen.noise.NoisePerlinFractal;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerBiomeTypes extends GenLayer
-{
+public class GenLayerBiomeTypes extends GenLayer {
 	private static final BiomeTypeCRWG[][] BIOME_TYPE_MAP;
 
 	static {
@@ -126,8 +125,9 @@ public class GenLayerBiomeTypes extends GenLayer
 		/* @formatter:on */
 	}
 
-	static int getType(double temperature, double rainfall, double awesomeness)
-	{
+	private static int getType(
+		final double temperature, final double rainfall, final double awesomeness
+	) {
 		double td = temperature * 15.0;
 		int t = (int) td;
 		double rd = rainfall * 10.0;
@@ -139,42 +139,45 @@ public class GenLayerBiomeTypes extends GenLayer
 		return BIOME_TYPE_MAP[a][idx].ordinal();
 	}
 
-	final NoisePerlinFractal temp_noise;
-	final NoisePerlinFractal rain_noise;
-	final NoisePerlinFractal awesome_noise;
+	private static double fade(final double t) {
+		return ((6.0 * t - 15.0) * t + 10.0) * t * t * t;
+	}
 
-	double[] temperature;
-	double[] rainfall;
-	double[] awesomeness;
+	private final NoisePerlinFractal temp_noise;
+	private final NoisePerlinFractal rain_noise;
+	private final NoisePerlinFractal awesome_noise;
+
+	private double[] temperature;
+	private double[] rainfall;
+	private double[] awesomeness;
 
 	public GenLayerBiomeTypes(
-		long base_seed,
-		NoisePerlinFractal temp_noise,
-		NoisePerlinFractal rain_noise,
-		NoisePerlinFractal awesome_noise
-	)
-	{
+		final long base_seed,
+		final NoisePerlinFractal temp_noise,
+		final NoisePerlinFractal rain_noise,
+		final NoisePerlinFractal awesome_noise
+	) {
 		super(base_seed);
 		this.temp_noise = temp_noise;
 		this.rain_noise = rain_noise;
 		this.awesome_noise = awesome_noise;
 	}
 
-	private double fade(double t)
-	{
-		return ((6.0 * t - 15.0) * t + 10.0) * t * t * t;
-	}
-
 	@Override
-	public int[] getInts(int ax, int ay, int aw, int ah)
-	{
+	public int[] getInts(final int ax, final int ay, final int aw, final int ah) {
 		final double temp_scale = WorldChunkManagerCRWG.temp_scale_64;
 		final double rain_scale = WorldChunkManagerCRWG.rain_scale_64;
 		final double awesome_scale = WorldChunkManagerCRWG.awesome_scale_64;
 
-		this.temperature = this.temp_noise.calcArray(this.temperature, ax, ay, aw, ah, temp_scale, temp_scale);
-		this.rainfall = this.rain_noise.calcArray(this.rainfall, ax, ay, aw, ah, rain_scale, rain_scale);
-		this.awesomeness = this.awesome_noise.calcArray(this.awesomeness, ax, ay, aw, ah, awesome_scale, awesome_scale);
+		this.temperature = this.temp_noise.calcArray(
+			this.temperature, ax, ay, aw, ah, temp_scale, temp_scale
+		);
+		this.rainfall = this.rain_noise.calcArray(
+			this.rainfall, ax, ay, aw, ah, rain_scale, rain_scale
+		);
+		this.awesomeness = this.awesome_noise.calcArray(
+			this.awesomeness, ax, ay, aw, ah, awesome_scale, awesome_scale
+		);
 
 		int[] array = IntCache.getIntCache(aw * ah);
 
@@ -185,9 +188,9 @@ public class GenLayerBiomeTypes extends GenLayer
 				double r = this.rainfall[idx];
 				double a = this.awesomeness[idx];
 
-				t = this.fade(t);
-				r = this.fade(r);
-				a = this.fade(a);
+				t = fade(t);
+				r = fade(r);
+				a = fade(a);
 
 				array[idx] = GenLayerBiomeTypes.getType(t, r, a);
 			}

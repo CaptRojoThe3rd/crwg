@@ -1,17 +1,16 @@
 package com.captrojo.crwg.world.gen.noise.layer;
 
-public class NLayerRidge extends NLayer
-{
-	final NLayer parent;
+public class NLayerRidge extends NLayer {
+	private final NLayer parent;
 
-	public NLayerRidge(NLayer parent)
-	{
+	public NLayerRidge(final NLayer parent) {
 		this.parent = parent;
 	}
 
 	@Override
-	public double[] generate(int ax, int ay, int aw, int ah, int asize, double[] selector)
-	{
+	public double[] generate(
+		final int ax, final int ay, final int aw, final int ah, final int asize, final double[] selector
+	) {
 		double[] array = this.parent.generate(ax, ay, aw, ah, asize, selector);
 
 		for (int i = 0; i < asize; i++) {

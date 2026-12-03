@@ -15,8 +15,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class BiomeRainbowForest extends BiomeCRWGBase
-{
+public class BiomeRainbowForest extends BiomeCRWGBase {
 	private static final WorldGenerator[] FLOWERS = {
 		FeatureGens.flower_allium,
 		FeatureGens.flower_houstonia,
@@ -35,16 +34,16 @@ public class BiomeRainbowForest extends BiomeCRWGBase
 
 	private final boolean jungle;
 
-	public BiomeRainbowForest(final BiomeInfo info, final float temperature, final float rainfall, final boolean jungle)
-	{
+	public BiomeRainbowForest(
+		final BiomeInfo info, final float temperature, final float rainfall, final boolean jungle
+	) {
 		super(info, temperature, rainfall);
 		this.jungle = jungle;
 		this.spawnableCreatureList.add(new SpawnListEntry(EntityChicken.class, 5, 7, 14));
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed)
-	{
+	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 20;
@@ -58,8 +57,7 @@ public class BiomeRainbowForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
 		if (rand.nextBoolean()) {
 			switch (rand.nextInt(5)) {
 			case 0:
@@ -102,17 +100,17 @@ public class BiomeRainbowForest extends BiomeCRWGBase
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin)
-	{
-		double d0 = (1.0 + BiomeGenBase.plantNoise.func_151601_a((double) origin.x / 96.0, (double) origin.z / 96.0)) / 2.0;
+	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
+		double d0 = (1.0 + BiomeGenBase.plantNoise.func_151601_a(
+			(double) origin.x / 96.0, (double) origin.z / 96.0
+		)) / 2.0;
 		d0 = MathHelper.clamp_double(d0, 0.0, 0.9999);
 		int i0 = (int) (d0 * (double) FLOWERS.length);
 		return FLOWERS[i0];
 	}
 
 	@Override
-	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin)
-	{
+	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin) {
 		return FeatureGens.melon;
 	}
 }

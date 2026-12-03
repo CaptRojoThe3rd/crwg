@@ -6,49 +6,42 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 
-public class BlockWTopBottom extends BlockCRWG
-{
+public class BlockWTopBottom extends BlockCRWG {
 	protected IIcon top_icon;
 	protected IIcon bottom_icon;
 
 	private String top_icon_name;
 	private String bottom_icon_name;
 
-	public BlockWTopBottom(String name, Material material)
-	{
+	public BlockWTopBottom(final String name, final Material material) {
 		super(name, material);
 	}
 
-	public BlockWTopBottom setTopIconName(String name)
-	{
+	public BlockWTopBottom setTopIconName(final String name) {
 		this.top_icon_name = name;
 		return this;
 	}
 
-	public BlockWTopBottom setBottomIconName(String name)
-	{
+	public BlockWTopBottom setBottomIconName(final String name) {
 		this.bottom_icon_name = name;
 		return this;
 	}
 
 	@Override
-	public BlockWTopBottom setHarvestTool(String tool, int level)
-	{
+	public BlockWTopBottom setHarvestTool(final String tool, final int level) {
 		super.setHarvestTool(tool, level);
 		return this;
 	}
 
 	@Override
-	public BlockWTopBottom setHardness(float hardness)
-	{
+	public BlockWTopBottom setHardness(final float hardness) {
 		super.setHardness(hardness);
 		return this;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int meta)
-	{
+	public IIcon getIcon(final int side, final int meta) {
 		if (side == 0) {
 			return this.bottom_icon;
 		}
@@ -60,8 +53,7 @@ public class BlockWTopBottom extends BlockCRWG
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister reg)
-	{
+	public void registerBlockIcons(final IIconRegister reg) {
 		super.registerBlockIcons(reg);
 		if (this.top_icon_name == null || this.bottom_icon_name == null) {
 			this.top_icon = reg.registerIcon(this.textureName + "_top");

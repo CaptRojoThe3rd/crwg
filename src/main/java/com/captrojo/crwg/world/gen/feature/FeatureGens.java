@@ -10,8 +10,7 @@ import net.minecraft.world.gen.feature.WorldGenReed;
 import net.minecraft.world.gen.feature.WorldGenVines;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public abstract class FeatureGens
-{
+public abstract class FeatureGens {
 	public static WorldGenerator big_mushroom;
 
 	public static WorldGenerator boulder_mossy_cobble;
@@ -87,12 +86,11 @@ public abstract class FeatureGens
 	public static WorldGenerator waterlily;
 	public static WorldGenerator waterlily_small;
 
-	public static void init()
-	{
+	public static void init() {
 		OreGens.init();
 		TreeGens.init();
 
-		big_mushroom = new WorldGenBigMushroom();
+		big_mushroom = new WorldGenBigMushroomF();
 
 		boulder_mossy_cobble = new FeatureBlockBlob(Blocks.mossy_cobblestone);
 
