@@ -2,11 +2,10 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.block.BlockStates;
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 
@@ -16,23 +15,23 @@ public class BiomeFrozenWasteland extends BiomeWasteland {
 	}
 
 	@Override
-	public BlockState getTopBlock(
+	public BlockMeta getTopBlock(
 		final World world, final Random rand, final GenVals vals
 	) {
-		return BlockStates.SNOW_BLOCK;
+		return BlockMetas.snow;
 	}
 
 	@Override
-	public BlockState getFillerBlock(
+	public BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
-		return BlockStates.SNOW_BLOCK;
+		return BlockMetas.snow;
 	}
 
 	@Override
-	public BlockState getExtFillerBlock(
-		final World world, final Random rand, final GenVals vals, final BlockState filler
+	public BlockMeta getExtFillerBlock(
+		final World world, final Random rand, final GenVals vals, final BlockMeta filler
 	) {
-		return BlockStates.GRAVEL;
+		return BlockMetas.gravel;
 	}
 }

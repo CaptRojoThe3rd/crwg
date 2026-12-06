@@ -2,12 +2,11 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.block.BlockStates;
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 
@@ -30,14 +29,14 @@ public class BiomeWasteland extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
-		return BlockStates.GRAVEL;
+	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
+		return BlockMetas.gravel;
 	}
 
 	@Override
-	public BlockState getFillerBlock(
+	public BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
-		return BlockStates.GRAVEL;
+		return BlockMetas.gravel;
 	}
 }

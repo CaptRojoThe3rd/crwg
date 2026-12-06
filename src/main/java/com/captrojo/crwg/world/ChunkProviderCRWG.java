@@ -59,7 +59,11 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 	private WorldGenDungeons worldgen_dungeons = new WorldGenDungeons();
 
-	{
+	public ChunkProviderCRWG(final World world, final long seed, final boolean map_features_enabled) {
+		this.world = world;
+		this.rand = new Random(seed);
+		this.map_features_enabled = map_features_enabled;
+		
 		this.mapgen_stronghold = new MapGenStronghold();
 		this.mapgen_stronghold = (MapGenStronghold) TerrainGen.getModdedMapGen(
 			this.mapgen_stronghold, InitMapGenEvent.EventType.STRONGHOLD
@@ -83,12 +87,6 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		this.mapgen_scattered_feature = (MapGenScatteredFeature) TerrainGen.getModdedMapGen(
 			this.mapgen_scattered_feature, InitMapGenEvent.EventType.SCATTERED_FEATURE
 		);
-	}
-
-	public ChunkProviderCRWG(final World world, final long seed, final boolean map_features_enabled) {
-		this.world = world;
-		this.rand = new Random(seed);
-		this.map_features_enabled = map_features_enabled;
 
 		this.cavegen_worm = new CaveGenWorm();
 		this.cavegen_density = new CaveGenDensity(this.rand);

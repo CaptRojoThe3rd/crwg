@@ -49,27 +49,6 @@ public abstract class ModBlocks {
 	public static Block leaf_willow_black;
 	public static Block leaf_willow_white;
 
-	public static Block silty_dirt;
-	public static Block coarse_silty_dirt;
-	public static Block silty_grass;
-	public static Block silty_mycelium;
-	public static Block silty_podzol;
-	public static Block silty_farmland;
-
-	public static Block loamy_dirt;
-	public static Block coarse_loamy_dirt;
-	public static Block loamy_grass;
-	public static Block loamy_mycelium;
-	public static Block loamy_podzol;
-	public static Block loamy_farmland;
-
-	public static Block clay_dirt;
-	public static Block coarse_clay_dirt;
-	public static Block clay_grass;
-	public static Block clay_mycelium;
-	public static Block clay_podzol;
-	public static Block clay_farmland;
-
 	public static Block dry_short_grass;
 
 	public static Block bush;
@@ -120,6 +99,7 @@ public abstract class ModBlocks {
 	public static Block orange_smooth_sandstone_stairs;
 
 	public static void initBlocks() {
+		SoilBlocks.values();
 		WoodBlocks.values();
 
 		sapling_bald_cypress = (new BlockSaplingCRWG("bald_cypress_sapling", TreeGens::getBaldCypressSaplingGen))
@@ -189,89 +169,6 @@ public abstract class ModBlocks {
 		leaf_willow_white = (new BlockLeavesCRWG("white_willow_leaves", sapling_willow_white))
 			.setColorizer(Colorizer.BIOME_FOLIAGE)
 			.setBlockTextureName(CRWG.ident("leaves/white_willow"));
-
-		/* SOILS */
-
-		silty_dirt = (new BlockDirtCRWG("silty_dirt", Material.ground))
-			.setHarvestTool("shovel", 0)
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/silty_dirt"))
-			.setStepSound(Block.soundTypeGravel);
-		coarse_silty_dirt = (new BlockDirtCRWG("coarse_silty_dirt", Material.ground))
-			.setHarvestTool("shovel", 0)
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/coarse_silty_dirt"))
-			.setStepSound(Block.soundTypeGravel);
-		silty_grass = (new BlockGrassCRWG("silty_grass", silty_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/silty_grass"))
-			.setStepSound(Block.soundTypeGrass);
-		silty_mycelium = (new BlockMyceliumCRWG("silty_mycelium", silty_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/silty_mycelium"))
-			.setStepSound(Block.soundTypeGrass);
-		silty_podzol = (new BlockPodzol("silty_podzol", silty_grass))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/silty"))
-			.setStepSound(Block.soundTypeGravel);
-		silty_farmland = (new BlockFarmlandCRWG("silty_farmland", silty_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/silty_farmland"))
-			.setStepSound(Block.soundTypeGravel);
-
-		loamy_dirt = (new BlockDirtCRWG("loamy_dirt", Material.ground))
-			.setHarvestTool("shovel", 0)
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/loamy_dirt"))
-			.setStepSound(Block.soundTypeGravel);
-		coarse_loamy_dirt = (new BlockDirtCRWG("coarse_loamy_dirt", Material.ground))
-			.setHarvestTool("shovel", 0)
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/coarse_loamy_dirt"))
-			.setStepSound(Block.soundTypeGravel);
-		loamy_grass = (new BlockGrassCRWG("loamy_grass", loamy_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/loamy_grass"))
-			.setStepSound(Block.soundTypeGrass);
-		loamy_mycelium = (new BlockMyceliumCRWG("loamy_mycelium", silty_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/loamy_mycelium"))
-			.setStepSound(Block.soundTypeGrass);
-		loamy_podzol = (new BlockPodzol("loamy_podzol", loamy_grass))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/loamy"))
-			.setStepSound(Block.soundTypeGravel);
-		loamy_farmland = (new BlockFarmlandCRWG("loamy_farmland", loamy_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/loamy_farmland"))
-			.setStepSound(Block.soundTypeGravel);
-
-		clay_dirt = (new BlockDirtCRWG("clay_dirt", Material.ground))
-			.setHarvestTool("shovel", 0)
-			.setHardness(0.7F)
-			.setBlockTextureName(CRWG.ident("soil/clay_dirt"))
-			.setStepSound(Block.soundTypeGravel);
-		coarse_clay_dirt = (new BlockDirtCRWG("coarse_clay_dirt", Material.ground))
-			.setHarvestTool("shovel", 0)
-			.setHardness(0.7F)
-			.setBlockTextureName(CRWG.ident("soil/coarse_clay_dirt"))
-			.setStepSound(Block.soundTypeGravel);
-		clay_grass = (new BlockGrassCRWG("clay_grass", clay_dirt))
-			.setHardness(0.7F)
-			.setBlockTextureName(CRWG.ident("soil/clay_grass"))
-			.setStepSound(Block.soundTypeGrass);
-		clay_mycelium = (new BlockMyceliumCRWG("clay_mycelium", silty_dirt))
-			.setHardness(0.5F)
-			.setBlockTextureName(CRWG.ident("soil/clay_mycelium"))
-			.setStepSound(Block.soundTypeGrass);
-		clay_podzol = (new BlockPodzol("clay_podzol", clay_grass))
-			.setHardness(0.7F)
-			.setBlockTextureName(CRWG.ident("soil/clay"))
-			.setStepSound(Block.soundTypeGravel);
-		clay_farmland = (new BlockFarmlandCRWG("clay_farmland", clay_dirt))
-			.setHardness(0.7F)
-			.setBlockTextureName(CRWG.ident("soil/clay_farmland"))
-			.setStepSound(Block.soundTypeGravel);
 
 		/* PLANTS */
 
@@ -394,6 +291,9 @@ public abstract class ModBlocks {
 	}
 
 	public static void registerBlocks() {
+		for (SoilBlocks type : SoilBlocks.values()) {
+			type.registerBlocks();
+		}
 		for (WoodBlocks type : WoodBlocks.values()) {
 			type.registerBlocks();
 		}
@@ -425,27 +325,6 @@ public abstract class ModBlocks {
 		registerBlock(leaf_violet, new ItemLeavesCRWG(leaf_violet));
 		registerBlock(leaf_willow_black, new ItemLeavesCRWG(leaf_willow_black));
 		registerBlock(leaf_willow_white, new ItemLeavesCRWG(leaf_willow_white));
-
-		registerBlock(silty_dirt);
-		registerBlock(coarse_silty_dirt);
-		registerBlock(silty_grass);
-		registerBlock(silty_mycelium);
-		registerBlock(silty_podzol);
-		registerBlock(silty_farmland);
-
-		registerBlock(loamy_dirt);
-		registerBlock(coarse_loamy_dirt);
-		registerBlock(loamy_grass);
-		registerBlock(loamy_mycelium);
-		registerBlock(loamy_podzol);
-		registerBlock(loamy_farmland);
-
-		registerBlock(clay_dirt);
-		registerBlock(coarse_clay_dirt);
-		registerBlock(clay_grass);
-		registerBlock(clay_mycelium);
-		registerBlock(clay_podzol);
-		registerBlock(clay_farmland);
 
 		registerBlock(dry_short_grass, new ItemBlockWithMetadata(dry_short_grass, dry_short_grass));
 
@@ -528,15 +407,7 @@ public abstract class ModBlocks {
 		 */
 
 		/* @formatter:off */
-		return (
-			block instanceof BlockPodzol
-			|| block == silty_dirt
-			|| block == coarse_silty_dirt
-			|| block == loamy_dirt
-			|| block == coarse_loamy_dirt
-			|| block == clay_dirt
-			|| block == coarse_clay_dirt
-		);
+		return false;
 		/* @formatter:on */
 	}
 

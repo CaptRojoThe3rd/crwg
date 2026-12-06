@@ -33,10 +33,6 @@ import javax.annotation.Nullable;
 
 import org.joml.Vector3ic;
 
-import com.captrojo.crwg.main.CRWG;
-import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.world.ChunkProviderCRWG;
-import com.cardinalstar.cubicchunks.CubicChunks;
 import com.cardinalstar.cubicchunks.api.ICube;
 import com.cardinalstar.cubicchunks.api.util.Box;
 import com.cardinalstar.cubicchunks.api.worldgen.GenerationResult;
@@ -50,6 +46,11 @@ import com.cardinalstar.cubicchunks.world.core.IColumnInternal;
 import com.cardinalstar.cubicchunks.world.cube.Cube;
 import com.cardinalstar.cubicchunks.world.cube.blockview.UniformBlockView;
 import com.cardinalstar.cubicchunks.worldgen.WorldgenHangWatchdog;
+
+import com.captrojo.crwg.main.CRWG;
+import com.captrojo.crwg.util.YVals;
+import com.captrojo.crwg.world.ChunkProviderCRWG;
+
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 
 import net.minecraft.block.Block;
@@ -138,7 +139,8 @@ public class CubicWorldGenerator implements IWorldGenerator {
 				chunk_x, chunk_z, this.world, this.chunk_gen, this.world.getChunkProvider()
 			);
 		} catch (Throwable t) {
-			CubicChunks.LOGGER.error("Could not populate column {},{}", chunk_x, chunk_z, t);
+			CRWG.log.error("Could not populate column ({}, {})", chunk_x, chunk_z, t);
+			t.printStackTrace();
 		} finally {
 			((ICubicWorldInternal.Server) this.world).fakeWorldHeight(YVals.MIN_Y_LVL);
 		}
@@ -289,6 +291,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 			}
 		} catch (Throwable t) {
 			CRWG.log.error("Failed to decorate cube ({}, {}, {})", chunk_x, chunk_y, chunk_z);
+			t.printStackTrace();
 		} finally {
 			WorldgenHangWatchdog.endWorldGen();
 			loader.uncacheCubes();

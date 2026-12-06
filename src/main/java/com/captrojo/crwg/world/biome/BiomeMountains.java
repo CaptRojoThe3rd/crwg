@@ -3,14 +3,13 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.util.block.BlockStates;
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.noise.NoisePerlin;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 
@@ -75,9 +74,9 @@ public class BiomeMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
+	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (this.type == TYPE_STONY) {
-			return BlockStates.STONE;
+			return BlockMetas.stone;
 		}
 
 		double sn = this.snow_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
@@ -87,29 +86,29 @@ public class BiomeMountains extends BiomeCRWGBase {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);
 			if (vals.pos.y > (YVals.SEA_LVL_Y + 180 + inb)) {
-				return BlockStates.PACKED_ICE;
+				return BlockMetas.packed_ice;
 			}
-			return BlockStates.SNOW_BLOCK;
+			return BlockMetas.snow;
 		}
 
 		if (vals.pos.y > (YVals.SEA_LVL_Y + 156 + snb)) {
-			return BlockStates.SNOW_BLOCK;
+			return BlockMetas.snow;
 		}
-		return BlockStates.STONE;
+		return BlockMetas.stone;
 	}
 
 	@Override
-	public BlockState getFillerBlock(
+	public BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
 		if (this.type == TYPE_FROZEN && !low) {
 			double in = this.ice_noise.calcPoint((double) vals.pos.x / 50.0, (double) vals.pos.z / 50.0);
 			double inb = (int) (in * 20.0);
 			if (vals.pos.y > (YVals.SEA_LVL_Y + 180 + inb)) {
-				return BlockStates.PACKED_ICE;
+				return BlockMetas.packed_ice;
 			}
-			return BlockStates.SNOW_BLOCK;
+			return BlockMetas.snow;
 		}
-		return BlockStates.STONE;
+		return BlockMetas.stone;
 	}
 }

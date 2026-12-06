@@ -1,24 +1,27 @@
 package com.captrojo.crwg.main;
 
-import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.compat.EHLFuncs;
 import com.captrojo.crwg.world.WorldChunkManagerCRWG;
+import com.captrojo.crwg.world.biome.data.SoilMaps;
+import com.captrojo.crwg.world.biome.data.SoilType;
 
 import cpw.mods.fml.common.eventhandler.Event.Result;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+
 import net.minecraft.block.Block;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.WorldChunkManager;
+
 import net.minecraftforge.event.entity.player.UseHoeEvent;
 
 public class CommonEvents {
 	public static CommonEvents instance;
 
-	private void makeFarmland(
+	private static void makeFarmland(
 		final World world,
 		final int x, final int y, final int z,
 		final Block farmland,
@@ -43,42 +46,22 @@ public class CommonEvents {
 		final int x = event.x, y = event.y, z = event.z;
 
 		final Block block = world.getBlock(event.x, event.y, event.z);
+		
+		SoilType st = SoilMaps.BLOCK_TO_SOIL_MAP.get(block);
+		if (st == null || st == SoilType.CLAY_LOAM) {
+			return;
+		}
 
-		if (block == ModBlocks.silty_dirt || block == ModBlocks.silty_grass || block == ModBlocks.silty_podzol) {
-			this.makeFarmland(world, x, y, z, ModBlocks.silty_farmland, 0);
+		if (block == st.farmland.block) {
+			return;
+		}
+		if (block == st.coarse_dirt.block) {
+			makeFarmland(world, x, y, z, st.dirt.block, 0);
 			event.setResult(Result.ALLOW);
 			return;
 		}
-		if (block == ModBlocks.coarse_silty_dirt) {
-			this.makeFarmland(world, x, y, z, ModBlocks.silty_dirt, 0);
-			event.setResult(Result.ALLOW);
-			return;
-		}
-		if (block == ModBlocks.loamy_dirt || block == ModBlocks.loamy_grass || block == ModBlocks.loamy_podzol) {
-			this.makeFarmland(world, x, y, z, ModBlocks.loamy_farmland, 0);
-			event.setResult(Result.ALLOW);
-			return;
-		}
-		if (block == ModBlocks.coarse_loamy_dirt) {
-			this.makeFarmland(world, x, y, z, ModBlocks.loamy_dirt, 0);
-			event.setResult(Result.ALLOW);
-			return;
-		}
-		if (block == ModBlocks.clay_dirt || block == ModBlocks.clay_grass || block == ModBlocks.clay_podzol) {
-			int meta = world.getBlockMetadata(x, y, z);
-			if (meta == 0) {
-				this.makeFarmland(world, x, y, z, block, 1);
-			} else {
-				this.makeFarmland(world, x, y, z, ModBlocks.clay_farmland, 0);
-			}
-			event.setResult(Result.ALLOW);
-			return;
-		}
-		if (block == ModBlocks.coarse_clay_dirt) {
-			this.makeFarmland(world, x, y, z, ModBlocks.clay_dirt, 0);
-			event.setResult(Result.ALLOW);
-			return;
-		}
+		makeFarmland(world, x, y, z, st.farmland.block, 0);
+		event.setResult(Result.ALLOW);
 	}
 
 	@SubscribeEvent

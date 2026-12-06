@@ -2,6 +2,7 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.world.biome.data.SoilIdx;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
@@ -10,7 +11,6 @@ import com.captrojo.crwg.world.gen.data.GenVals;
 import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -79,19 +79,19 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	}
 
 	@Override
-	protected BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
+	protected BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (!this.old_growth) {
 			return super.getTopBlock(world, rand, vals);
 		}
 		SoilType soil = this.getSoilType(world, rand, vals);
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
-		BlockState block = soil.get(TOP_BLOCKS[a]);
+		BlockMeta block = soil.get(TOP_BLOCKS[a]);
 		return block;
 	}
 
 	@Override
-	protected BlockState getFillerBlock(
+	protected BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
 		if (!this.old_growth) {
@@ -103,7 +103,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 		}
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
-		BlockState block = soil.get(FILL_BLOCKS[a]);
+		BlockMeta block = soil.get(FILL_BLOCKS[a]);
 		return block;
 	}
 

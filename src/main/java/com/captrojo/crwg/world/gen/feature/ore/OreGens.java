@@ -7,6 +7,7 @@ import com.google.common.collect.Lists;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockReplacement;
 import com.captrojo.crwg.util.block.BlockReplacer;
+import com.captrojo.crwg.util.block.BlockReplacerForDirt;
 import com.captrojo.crwg.world.biome.decoration.decors.Decoration;
 import com.captrojo.crwg.world.gen.placement.HeightProvTrapezoid;
 import com.captrojo.crwg.world.gen.placement.HeightProvUniform;
@@ -17,6 +18,9 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable.EventType;
 
 public abstract class OreGens {
+	private static Decoration deco_dirt;
+	private static Decoration deco_gravel;
+
 	private static Decoration deco_coal_upper;
 	private static Decoration deco_coal_lower;
 
@@ -41,14 +45,36 @@ public abstract class OreGens {
 	private static Decoration deco_diamond_buried;
 
 	public static void init() {
-		BlockReplacer coal_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.coal_ore));
-		BlockReplacer iron_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.iron_ore));
-		BlockReplacer gold_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.gold_ore));
-		BlockReplacer redstone_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.redstone_ore));
-		BlockReplacer lapis_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.lapis_ore));
-		BlockReplacer emerald_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.emerald_ore));
-		BlockReplacer diamond_replacer = new BlockReplacer(new BlockReplacement(Blocks.stone, Blocks.diamond_ore));
+		BlockReplacer dirt_replacer = new BlockReplacerForDirt(
+			new BlockReplacement(Blocks.stone, Blocks.dirt)
+		);
+		BlockReplacer gravel_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.gravel)
+		);
+		BlockReplacer coal_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.coal_ore)
+		);
+		BlockReplacer iron_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.iron_ore)
+		);
+		BlockReplacer gold_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.gold_ore)
+		);
+		BlockReplacer redstone_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.redstone_ore)
+		);
+		BlockReplacer lapis_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.lapis_ore)
+		);
+		BlockReplacer emerald_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.emerald_ore)
+		);
+		BlockReplacer diamond_replacer = new BlockReplacer(
+			new BlockReplacement(Blocks.stone, Blocks.diamond_ore)
+		);
 
+		WorldGenerator gen_dirt = new FeatureOreBlob(dirt_replacer, 33, 0.0F);
+		WorldGenerator gen_gravel = new FeatureOreBlob(gravel_replacer, 33, 0.0F);
 		WorldGenerator gen_coal = new FeatureOreBlob(coal_replacer, 17, 0.0F);
 		WorldGenerator gen_coal_buried = new FeatureOreBlob(coal_replacer, 17, 0.5F);
 		WorldGenerator gen_iron = new FeatureOreBlob(iron_replacer, 9, 0.0F);
@@ -63,6 +89,15 @@ public abstract class OreGens {
 		WorldGenerator gen_diamond_medium = new FeatureOreBlob(diamond_replacer, 8, 0.5F);
 		WorldGenerator gen_diamond_large = new FeatureOreBlob(diamond_replacer, 12, 0.7F);
 		WorldGenerator gen_diamond_buried = new FeatureOreBlob(diamond_replacer, 8, 1.0F);
+
+		deco_dirt = Decoration.newOre(
+			EventType.DIRT, null, gen_dirt,
+			new HeightProvUniform(YVals.SEA_LVL_Y - 64, YVals.SEA_LVL_Y + 96), 7, 1.0F
+		);
+		deco_gravel = Decoration.newOre(
+			EventType.GRAVEL, null, gen_gravel,
+			new HeightProvUniform(YVals.MIN_Y_LVL, YVals.MAX_Y_LVL), 14, 1.0F
+		);
 
 		deco_coal_upper = Decoration.newOre(
 			EventType.COAL, "Coal Upper", gen_coal,
@@ -138,6 +173,9 @@ public abstract class OreGens {
 
 	public static List<Decoration> getDefaultOreGens() {
 		return Lists.newArrayList(
+			deco_dirt,
+			deco_gravel,
+
 			deco_coal_upper,
 			deco_coal_lower,
 

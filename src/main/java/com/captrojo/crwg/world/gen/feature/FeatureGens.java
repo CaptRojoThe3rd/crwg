@@ -140,8 +140,8 @@ public abstract class FeatureGens {
 
 		melon = new FeatureMelon(Blocks.melon_block);
 
-		mushroom_brown = new FeatureFlowers(Blocks.brown_mushroom, 0);
-		mushroom_red = new FeatureFlowers(Blocks.red_mushroom, 0);
+		mushroom_brown = new FeatureMushrooms(Blocks.brown_mushroom, 0);
+		mushroom_red = new FeatureMushrooms(Blocks.red_mushroom, 0);
 
 		plant_purple_bush = new FeatureFlowers(ModBlocks.purple_bush, 0);
 

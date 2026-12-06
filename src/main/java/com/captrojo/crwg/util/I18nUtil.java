@@ -4,6 +4,7 @@ import java.util.List;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
@@ -18,7 +19,7 @@ public abstract class I18nUtil {
 			return;
 		}
 
-		String[] lines = val.split("\\\\n"); /* thanks Java */
+		String[] lines = val.split("\\\\n"); /* thanks, Java */
 		for (String str : lines) {
 			list.add(str);
 		}

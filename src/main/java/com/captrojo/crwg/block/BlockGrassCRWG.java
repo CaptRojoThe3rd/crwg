@@ -33,6 +33,7 @@ public class BlockGrassCRWG extends BlockGrass {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setHarvestLevel("shovel", 0);
+		this.setStepSound(Block.soundTypeGrass);
 
 		this.dirt_block = dirt_block;
 	}

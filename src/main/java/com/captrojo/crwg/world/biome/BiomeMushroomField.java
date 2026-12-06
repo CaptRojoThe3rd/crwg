@@ -2,11 +2,10 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.world.World;
@@ -40,7 +39,7 @@ public class BiomeMushroomField extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
+	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
 		return this.getSoilType(world, rand, vals).mycelium;
 	}
 }

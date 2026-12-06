@@ -1,13 +1,17 @@
 package com.captrojo.crwg.block;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.IBlockAccess;
+
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockDirtCRWG extends BlockCRWG {
 	public BlockDirtCRWG(final String name, final Material material) {
 		super(name, material);
+		this.setHarvestTool("shovel", 0);
+		this.setStepSound(Block.soundTypeGravel);
 	}
 
 	@Override

@@ -5,7 +5,9 @@ import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.util.block.BlockStates;
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.Decorator;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
@@ -15,7 +17,6 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -71,7 +72,7 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 		final GenArrays arrays,
 		final GenVals vals
 	) {
-		BlockState tmp;
+		BlockMeta tmp;
 
 		final Block[] ablock = arrays.ablock;
 		final short[] ameta = arrays.ameta;
@@ -128,14 +129,14 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 					sea_gnd_lockout = true;
 					tmp = this.getFillerBlock(world, rand, vals, false);
 					if (tmp != null) {
-						ablock[idx] = tmp.getBlock();
-						ameta[idx] = (short) tmp.getBlockMeta(0);
+						ablock[idx] = tmp.block;
+						ameta[idx] = (short) tmp.meta;
 					}
 				} else {
 					tmp = this.getTopBlock(world, rand, vals);
 					if (tmp != null) {
-						ablock[idx] = tmp.getBlock();
-						ameta[idx] = (short) tmp.getBlockMeta(0);
+						ablock[idx] = tmp.block;
+						ameta[idx] = (short) tmp.meta;
 					}
 				}
 				forced_blocks_to_place = 1;
@@ -148,15 +149,15 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 				} else {
 					tmp = this.getFillerBlock(world, rand, vals, low);
 					if (tmp != null) {
-						ablock[idx] = tmp.getBlock();
-						ameta[idx] = (short) tmp.getBlockMeta(0);
+						ablock[idx] = tmp.block;
+						ameta[idx] = (short) tmp.meta;
 					}
 
 					if (fill_remain == 0) {
 						tmp = this.getExtFillerBlock(world, rand, vals, tmp);
 						if (tmp != null) {
-							ext_fill_blk = tmp.getBlock();
-							ext_fill_meta = (short) tmp.getBlockMeta(0);
+							ext_fill_blk = tmp.block;
+							ext_fill_meta = (short) tmp.meta;
 							ext_fill_remain = rand.nextInt(4) + 1;
 						}
 					}
@@ -172,29 +173,29 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 		}
 	}
 
-	protected SoilType getSoilType(final World world, final Random rand, final GenVals vals) {
-		return SoilType.Soil_Map[vals.s_temp][vals.s_rain][(vals.species >> 16) & 0x3];
+	public SoilType getSoilType(final World world, final Random rand, final GenVals vals) {
+		return SoilMaps.SOIL_TYPE_MAP[vals.s_temp][vals.s_rain][(vals.species >> 16) & 0x7];
 	}
 
-	protected BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
+	protected BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
 		return this.getSoilType(world, rand, vals).grass;
 	}
 
-	protected BlockState getFillerBlock(
+	protected BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
 		SoilType soil = this.getSoilType(world, rand, vals);
 		return low ? soil.coarse_dirt : soil.dirt;
 	}
 
-	protected BlockState getExtFillerBlock(
-		final World world, final Random rand, final GenVals vals, final BlockState filler
+	protected BlockMeta getExtFillerBlock(
+		final World world, final Random rand, final GenVals vals, final BlockMeta filler
 	) {
-		if (filler.getBlock() == Blocks.sand) {
-			return BlockStates.SANDSTONE;
+		if (filler.block == Blocks.sand) {
+			return BlockMetas.sandstone;
 		}
-		if (filler.getBlock() == ModBlocks.orange_sand) {
-			return BlockStates.ORANGE_SANDSTONE;
+		if (filler.block == ModBlocks.orange_sand) {
+			return BlockMetas.orange_sandstone;
 		}
 		return null;
 	}

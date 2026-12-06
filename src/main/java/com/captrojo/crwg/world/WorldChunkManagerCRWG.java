@@ -42,6 +42,7 @@ import com.captrojo.crwg.world.gen.noise.layer.NLayer;
 import com.captrojo.crwg.world.gen.noise.layer.NLayer2DNoise;
 import com.captrojo.crwg.world.gen.noise.layer.NLayerAdd;
 import com.captrojo.crwg.world.gen.noise.layer.NLayerGDiv;
+import com.captrojo.crwg.world.gen.noise.layer.NLayerLerp4x;
 import com.captrojo.crwg.world.gen.noise.layer.NLayerMax;
 import com.captrojo.crwg.world.gen.noise.layer.NLayerMultiplyAdd;
 import com.captrojo.crwg.world.gen.noise.layer.NLayerRidge;
@@ -316,94 +317,96 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 		glayerl_biomes.initWorldGenSeed(seed);
 
 		/* Deep Ocean */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 33.0, 1.0 / 33.0);
+		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.00 / 33.0, 1.00 / 33.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.2, 0.3);
 		this.n_gen_deepocean = nlayer1;
 
 		/* Ocean */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 25.0, 1.0 / 25.0);
+		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.00 / 25.0, 1.00 / 25.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.20, 0.60);
 		this.n_gen_ocean = nlayer1;
 
 		/* Shallow Ocean */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 25.0, 1.0 / 25.0);
+		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.00 / 25.0, 1.00 / 25.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.15, 0.95);
 		this.n_gen_shallowocean = nlayer1;
 
 		/* Beach */
-		nlayer1 = new NLayer2DNoise(rand, 3, true, 1.0 / 32.0, 1.0 / 32.0);
+		nlayer1 = new NLayer2DNoise(rand, 2, true, 1.00 / 22.0, 1.00 / 22.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.15, 1.20);
 		this.n_gen_beach = nlayer1;
 
 		/* Lowlands */
-		nlayer1 = new NLayer2DNoise(rand, 6, true, 1.0 / 35.0, 1.0 / 35.0);
+		nlayer1 = new NLayer2DNoise(rand, 6, true, 1.00 / 35.0, 1.00 / 35.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.25, 1.20);
 		this.n_gen_lowlands = nlayer1;
 
 		/* Hills */
-		nlayer1 = new NLayer2DNoise(rand, 5, true, 1.0 / 40.0, 1.0 / 40.0);
+		nlayer1 = new NLayer2DNoise(rand, 5, true, 1.00 / 40.0, 1.00 / 40.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.55, 1.25);
 		this.n_gen_hills = nlayer1;
 
 		/* Highlands */
-		nlayer1 = new NLayer2DNoise(rand, 5, true, 1.0 / 55.0, 1.0 / 55.0);
+		nlayer1 = new NLayer2DNoise(rand, 5, true, 1.00 / 55.0, 1.00 / 55.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.50, 1.55);
 		this.n_gen_highlands = nlayer1;
 
 		/* Mountains */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 200.0, 1.0 / 200.0);
+		nlayer1 = new NLayer2DNoise(rand, 4, true, 4.00 / 200.0, 4.00 / 200.0);
 		nlayer1 = new NLayerRidge(nlayer1);
-		nlayer2 = new NLayer2DNoise(rand, 4, true, 1.0 / 200.0, 1.0 / 200.0);
+		nlayer2 = new NLayer2DNoise(rand, 4, true, 4.00 / 200.0, 4.00 / 200.0);
 		nlayer2 = new NLayerRidge(nlayer2);
 		nlayer1 = new NLayerMax(nlayer1, nlayer2);
-		nlayer2 = new NLayer2DNoise(rand, 4, true, 1.0 / 200.0, 1.0 / 200.0);
+		nlayer2 = new NLayer2DNoise(rand, 4, true, 4.00 / 200.0, 4.00 / 200.0);
 		nlayer2 = new NLayerRidge(nlayer2);
 		nlayer1 = new NLayerMax(nlayer1, nlayer2);
 
-		nlayer2 = new NLayer2DNoise(rand, 5, true, 1.0 / 40.0, 1.0 / 40.0);
+		nlayer2 = new NLayer2DNoise(rand, 5, true, 4.00 / 40.0, 4.00 / 40.0);
 		nlayer2 = new NLayerMultiplyAdd(nlayer2, 1.0, -0.7);
 		nlayer1 = new NLayerAdd(nlayer1, nlayer2);
 
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 1.70, 2.00);
+		nlayer1 = new NLayerLerp4x(nlayer1);
 		this.n_gen_mountains = nlayer1;
 
 		/* Plateaus */
-		nlayer1 = new NLayer2DNoise(rand, 5, true, 1.0 / 80.0, 1.0 / 80.0);
+		nlayer1 = new NLayer2DNoise(rand, 5, true, 1.00 / 80.0, 1.00 / 80.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.20, 1.90);
-		nlayer2 = new NLayer2DNoise(rand, 4, true, 1.0 / 40.0, 1.0 / 40.0);
+		nlayer2 = new NLayer2DNoise(rand, 4, true, 1.00 / 40.0, 1.00 / 40.0);
 		nlayer2 = new NLayerMultiplyAdd(nlayer2, 0.40, 0.00);
 		nlayer1 = new NLayerAdd(nlayer1, nlayer2);
 		this.n_gen_plateaus = nlayer1;
 
 		/* Foothills */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 100.0, 1.0 / 100.0);
+		nlayer1 = new NLayer2DNoise(rand, 4, true, 4.00 / 100.0, 4.00 / 100.0);
 		nlayer1 = new NLayerRidge(nlayer1);
-		nlayer2 = new NLayer2DNoise(rand, 4, true, 1.0 / 125.0, 1.0 / 125.0);
+		nlayer2 = new NLayer2DNoise(rand, 4, true, 4.00 / 125.0, 4.00 / 125.0);
 		nlayer2 = new NLayerRidge(nlayer2);
 		nlayer1 = new NLayerMax(nlayer1, nlayer2);
-		nlayer2 = new NLayer2DNoise(rand, 4, true, 1.0 / 133.0, 1.0 / 133.0);
+		nlayer2 = new NLayer2DNoise(rand, 4, true, 4.00 / 133.0, 4.00 / 133.0);
 		nlayer2 = new NLayerRidge(nlayer2);
 		nlayer1 = new NLayerMax(nlayer1, nlayer2);
 
-		nlayer2 = new NLayer2DNoise(rand, 5, true, 1.0 / 25.0, 1.0 / 25.0);
+		nlayer2 = new NLayer2DNoise(rand, 5, true, 4.00 / 25.0, 4.00 / 25.0);
 		nlayer2 = new NLayerMultiplyAdd(nlayer2, 1.0, -0.7);
 		nlayer1 = new NLayerAdd(nlayer1, nlayer2);
 
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.90, 1.00);
+		nlayer1 = new NLayerLerp4x(nlayer1);
 		this.n_gen_foothills = nlayer1;
 
 		/* Rivers */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 75.0, 1.0 / 75.0);
+		nlayer1 = new NLayer2DNoise(rand, 1, true, 1.00 / 20.0, 1.00 / 20.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.05, 1.00);
 		this.n_gen_rivers = nlayer1;
 
 		/* Lakes */
-		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.0 / 25.0, 1.0 / 25.0);
+		nlayer1 = new NLayer2DNoise(rand, 4, true, 1.00 / 25.0, 1.00 / 25.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.15, 0.90);
 		this.n_gen_lakes = nlayer1;
 
 		/* Wetlands */
-		nlayer1 = new NLayer2DNoise(rand, 3, true, 1.0 / 24.0, 1.0 / 24.0);
+		nlayer1 = new NLayer2DNoise(rand, 3, true, 1.00 / 24.0, 1.00 / 24.0);
 		nlayer1 = new NLayerMultiplyAdd(nlayer1, 0.24, 1.16);
 		this.n_gen_wetlands = nlayer1;
 
@@ -459,11 +462,27 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 	}
 
 	public GenArrays calcArrays(final int chunk_x, final int chunk_z) {
-		return this.generateArrays(chunk_x << 4, chunk_z << 4, 16, 16);
+		return this.generateArrays(chunk_x, chunk_z);
 	}
 
-	public GenArrays generateArrays(final int ax, final int ay, final int aw, final int ah) {
+	public GenArrays generateArrays(final int chunk_x, final int chunk_z) {
+		final int ax = chunk_x << 4;
+		final int ay = chunk_z << 4;
+		final int aw = 16;
+		final int ah = 16;
 		final int asize = aw * ah;
+
+		final int n_ax = ax;
+		final int n_ay = ay;
+		final int n_aw = aw;
+		final int n_ah = ah;
+		final int n_asize = n_aw * n_ah;
+
+		final int s_ax = ax;
+		final int s_ay = ay;
+		final int s_aw = aw;
+		final int s_ah = ah;
+		final int s_asize = asize;
 
 		this.resetArrays();
 
@@ -499,75 +518,75 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 		}
 
 		/* selectors */
-		this.calcSelectors(arrays, ax, ay, aw, ah, asize);
+		this.calcSelectors(arrays, s_ax, s_ay, s_aw, s_ah, s_asize);
 
 		/* noise */
 		if (this.n_sel_deepocean.didWeEncounterAnything()) {
 			arrays.deep_ocean_noise = this.n_gen_deepocean.generate(
-				ax, ay, aw, ah, asize, arrays.deep_ocean_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.deep_ocean_sel
 			);
 		}
 		if (this.n_sel_ocean.didWeEncounterAnything()) {
 			arrays.ocean_noise = this.n_gen_ocean.generate(
-				ax, ay, aw, ah, asize, arrays.ocean_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.ocean_sel
 			);
 		}
 		if (this.n_sel_shallowocean.didWeEncounterAnything()) {
 			arrays.shallow_ocean_noise = this.n_gen_shallowocean.generate(
-				ax, ay, aw, ah, asize, arrays.shallow_ocean_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.shallow_ocean_sel
 			);
 		}
 		if (this.n_sel_beach.didWeEncounterAnything()) {
 			arrays.beach_noise = this.n_gen_beach.generate(
-				ax, ay, aw, ah, asize, arrays.beach_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.beach_sel
 			);
 		}
 
 		if (this.n_sel_lowlands.didWeEncounterAnything()) {
 			arrays.lowland_noise = this.n_gen_lowlands.generate(
-				ax, ay, aw, ah, asize, arrays.lowland_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.lowland_sel
 			);
 		}
 		if (this.n_sel_hills.didWeEncounterAnything()) {
 			arrays.hill_noise = this.n_gen_hills.generate(
-				ax, ay, aw, ah, asize, arrays.hill_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.hill_sel
 			);
 		}
 		if (this.n_sel_highlands.didWeEncounterAnything()) {
 			arrays.highland_noise = this.n_gen_highlands.generate(
-				ax, ay, aw, ah, asize, arrays.highland_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.highland_sel
 			);
 		}
 		if (this.n_sel_mountains.didWeEncounterAnything()) {
 			arrays.mountain_noise = this.n_gen_mountains.generate(
-				ax, ay, aw, ah, asize, arrays.mountain_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.mountain_sel
 			);
 		}
 
 		if (this.n_sel_plateaus.didWeEncounterAnything()) {
 			arrays.plateau_noise = this.n_gen_plateaus.generate(
-				ax, ay, aw, ah, asize, arrays.plateau_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.plateau_sel
 			);
 		}
 		if (this.n_sel_foothills.didWeEncounterAnything()) {
 			arrays.foothill_noise = this.n_gen_foothills.generate(
-				ax, ay, aw, ah, asize, arrays.foothill_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.foothill_sel
 			);
 		}
 
 		if (this.n_sel_rivers.didWeEncounterAnything()) {
 			arrays.river_noise = this.n_gen_rivers.generate(
-				ax, ay, aw, ah, asize, arrays.river_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.river_sel
 			);
 		}
 		if (this.n_sel_lakes.didWeEncounterAnything()) {
 			arrays.lake_noise = this.n_gen_lakes.generate(
-				ax, ay, aw, ah, asize, arrays.lake_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.lake_sel
 			);
 		}
 		if (this.n_sel_wetlands.didWeEncounterAnything()) {
 			arrays.wetlands_noise = this.n_gen_wetlands.generate(
-				ax, ay, aw, ah, asize, arrays.wetlands_sel
+				n_ax, n_ay, n_aw, n_ah, n_asize, arrays.wetlands_sel
 			);
 		}
 

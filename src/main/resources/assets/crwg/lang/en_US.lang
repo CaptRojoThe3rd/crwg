@@ -4,6 +4,71 @@ generator.CRWGIslands=CRWG [Islands]
 
 itemGroup.crwg_blocks=CRWG - Blocks
 
+soil.sandy_loam.item_desc=§7Sandy loam
+soil.sandy_clay.item_desc=§7Sandy clay
+soil.sandy_clay_loam.item_desc=§7Sandy clay loam
+soil.loam.item_desc=§7Loam
+soil.silty_loam.item_desc=§7Silty loam
+soil.silty_clay_loam.item_desc=§7Silty clay loam
+soil.silty_clay.item_desc=§7Silty clay
+soil.clay_loam.item_desc=§7Clay loam
+
+tile.sandy_loam_dirt.name=Dirt
+tile.sandy_loam_coarse_dirt.name=Coarse Dirt
+tile.sandy_loam_grass.name=Grass Block
+tile.sandy_loam_mycelium.name=Mycelium
+tile.sandy_loam_podzol.name=Podzol
+tile.sandy_loam_farmland.name=Farmland
+tile.sandy_loam_path.name=Dirt Path
+
+tile.sandy_clay_dirt.name=Dirt
+tile.sandy_clay_coarse_dirt.name=Coarse Dirt
+tile.sandy_clay_grass.name=Grass Block
+tile.sandy_clay_mycelium.name=Mycelium
+tile.sandy_clay_podzol.name=Podzol
+tile.sandy_clay_farmland.name=Farmland
+tile.sandy_clay_path.name=Dirt Path
+
+tile.sandy_clay_loam_dirt.name=Dirt
+tile.sandy_clay_loam_coarse_dirt.name=Coarse Dirt
+tile.sandy_clay_loam_grass.name=Grass Block
+tile.sandy_clay_loam_mycelium.name=Mycelium
+tile.sandy_clay_loam_podzol.name=Podzol
+tile.sandy_clay_loam_farmland.name=Farmland
+tile.sandy_clay_loam_path.name=Dirt Path
+
+tile.loam_dirt.name=Dirt
+tile.loam_coarse_dirt.name=Coarse Dirt
+tile.loam_grass.name=Grass Block
+tile.loam_mycelium.name=Mycelium
+tile.loam_podzol.name=Podzol
+tile.loam_farmland.name=Farmland
+tile.loam_path.name=Dirt Path
+
+tile.silty_loam_dirt.name=Dirt
+tile.silty_loam_coarse_dirt.name=Coarse Dirt
+tile.silty_loam_grass.name=Grass Block
+tile.silty_loam_mycelium.name=Mycelium
+tile.silty_loam_podzol.name=Podzol
+tile.silty_loam_farmland.name=Farmland
+tile.silty_loam_path.name=Dirt Path
+
+tile.silty_clay_loam_dirt.name=Dirt
+tile.silty_clay_loam_coarse_dirt.name=Coarse Dirt
+tile.silty_clay_loam_grass.name=Grass Block
+tile.silty_clay_loam_mycelium.name=Mycelium
+tile.silty_clay_loam_podzol.name=Podzol
+tile.silty_clay_loam_farmland.name=Farmland
+tile.silty_clay_loam_path.name=Dirt Path
+
+tile.silty_clay_dirt.name=Dirt
+tile.silty_clay_coarse_dirt.name=Coarse Dirt
+tile.silty_clay_grass.name=Grass Block
+tile.silty_clay_mycelium.name=Mycelium
+tile.silty_clay_podzol.name=Podzol
+tile.silty_clay_farmland.name=Farmland
+tile.silty_clay_path.name=Dirt Path
+
 tile.bald_cypress_log.regular.name=Bald Cypress Log
 tile.bald_cypress_log.regular_stripped.name=Stripped Bald Cypress Log
 tile.bald_cypress_log.fullbark.name=Bald Cypress Wood
@@ -213,27 +278,6 @@ tile.black_willow_leaves.name=Black Willow Leaves
 tile.white_willow_sapling.name=White Willow Sapling
 tile.white_willow_sapling.desc=§7§oSalix alba
 tile.white_willow_leaves.name=White Willow Leaves
-
-tile.silty_dirt.name=Silty Dirt
-tile.coarse_silty_dirt.name=Coarse Silty Dirt
-tile.silty_grass.name=Silty Grass Block
-tile.silty_mycelium.name=Silty Mycelium
-tile.silty_podzol.name=Silty Podzol
-tile.silty_farmland.name=Silty Farmland
-
-tile.loamy_dirt.name=Loamy Dirt
-tile.coarse_loamy_dirt.name=Coarse Loamy Dirt
-tile.loamy_grass.name=Loamy Grass Block
-tile.loamy_mycelium.name=Loamy Mycelium
-tile.loamy_podzol.name=Loamy Podzol
-tile.loamy_farmland.name=Loamy Farmland
-
-tile.clay_dirt.name=Clay Dirt
-tile.coarse_clay_dirt.name=Coarse Clay Dirt
-tile.clay_grass.name=Clay Grass Block
-tile.clay_mycelium.name=Clay Mycelium
-tile.clay_podzol.name=Clay Podzol
-tile.clay_farmland.name=Clay Farmland
 
 tile.dry_short_grass.name=Dry Short Grass
 

@@ -57,7 +57,8 @@ public class CaveGenWorm extends CaveGenBase {
 		int worm_length = rand.nextInt(80) + 80;
 //		int remaining_forks = 3;
 
-		move_loop: for (int head_pos = 0; head_pos < worm_length; head_pos++) {
+	move_loop:
+		for (int head_pos = 0; head_pos < worm_length; head_pos++) {
 			head_α += rand.nextInt(5000) - rand.nextInt(5000);
 			if (head_β > max_β) {
 				head_β -= rand.nextInt(3000);

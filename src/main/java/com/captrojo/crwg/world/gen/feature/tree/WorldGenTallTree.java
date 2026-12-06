@@ -2,16 +2,17 @@ package com.captrojo.crwg.world.gen.feature.tree;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.func.World1IFunction;
+import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
+
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -334,8 +335,8 @@ public class WorldGenTallTree extends WorldGenerator {
 	private void placePodzolBlob(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
-		for (int x1 = -2; x1 <= 2; ++x1) {
-			for (int z1 = -2; z1 <= 2; ++z1) {
+		for (int x1 = -2; x1 <= 2; x1++) {
+			for (int z1 = -2; z1 <= 2; z1++) {
 				if (Math.abs(x1) != 2 || Math.abs(z1) != 2) {
 					this.placePodzolBlock(world, x + x1, y, z + z1);
 				}
@@ -344,15 +345,19 @@ public class WorldGenTallTree extends WorldGenerator {
 	}
 
 	private void placePodzolBlock(final World world, final int x, final int y, final int z) {
-		for (int ya = y + 2; ya >= y - 3; --ya) {
+		for (int ya = y + 2; ya >= y - 3; ya--) {
 			Block existing = world.getBlock(x, ya, z);
 
 			if (existing.canSustainPlant(
 					world, x, ya, z, ForgeDirection.UP, (IPlantable) Blocks.sapling
 			)) {
-				BlockState podzol = SoilType.getPodzolFor(existing);
+				SoilType st = SoilMaps.BLOCK_TO_SOIL_MAP.get(existing);
+				if (st == null) {
+					break;
+				}
+				BlockMeta podzol = st.podzol;
 				this.setBlockAndNotifyAdequately(
-					world, x, ya, z, podzol.getBlock(), podzol.getBlockMeta(0)
+					world, x, ya, z, podzol.block, podzol.meta
 				);
 				break;
 			}

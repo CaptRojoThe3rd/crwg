@@ -2,14 +2,14 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.block.BlockStates;
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -45,18 +45,18 @@ public class BiomeBeach extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
+	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (this.type == TYPE_STONE) {
-			return BlockStates.STONE;
+			return BlockMetas.stone;
 		}
 		if (this.type == TYPE_GRAVEL) {
-			return BlockStates.GRAVEL;
+			return BlockMetas.gravel;
 		}
-		return BlockStates.SAND;
+		return BlockMetas.sand;
 	}
 
 	@Override
-	public BlockState getFillerBlock(
+	public BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
 		return this.getTopBlock(world, rand, vals);

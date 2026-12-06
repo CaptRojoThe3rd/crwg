@@ -6,6 +6,7 @@ import com.captrojo.crwg.util.WorldUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.material.Material;
@@ -15,16 +16,24 @@ import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockFarmlandCRWG extends BlockFarmland {
 	private final Block dirt;
+	private final float fertility;
 
-	public BlockFarmlandCRWG(final String name, final Block dirt) {
+	public BlockFarmlandCRWG(final String name, final Block dirt, final float fertility) {
 		this.setBlockName(name);
 		this.setHarvestLevel("shovel", 0);
+		this.setStepSound(Block.soundTypeGravel);
 		this.dirt = dirt;
+		this.fertility = fertility;
+	}
+
+	public float getFertility() {
+		return this.fertility;
 	}
 
 	@Override

@@ -8,7 +8,7 @@ import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
 public class BlockReplacer {
-	private final BlockReplacement[] replacements;
+	protected final BlockReplacement[] replacements;
 
 	public BlockReplacer(final BlockReplacement... replacements) {
 		this.replacements = replacements;

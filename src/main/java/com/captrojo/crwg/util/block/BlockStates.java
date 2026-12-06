@@ -17,27 +17,6 @@ public abstract class BlockStates {
 	public static BlockState PODZOL;
 	public static BlockState FARMLAND;
 
-	public static BlockState SILTY_DIRT;
-	public static BlockState COARSE_SILTY_DIRT;
-	public static BlockState SILTY_GRASS;
-	public static BlockState SILTY_MYCELIUM;
-	public static BlockState SILTY_PODZOL;
-	public static BlockState SILTY_FARMLAND;
-
-	public static BlockState LOAMY_DIRT;
-	public static BlockState COARSE_LOAMY_DIRT;
-	public static BlockState LOAMY_GRASS;
-	public static BlockState LOAMY_MYCELIUM;
-	public static BlockState LOAMY_PODZOL;
-	public static BlockState LOAMY_FARMLAND;
-
-	public static BlockState CLAY_DIRT;
-	public static BlockState COARSE_CLAY_DIRT;
-	public static BlockState CLAY_GRASS;
-	public static BlockState CLAY_MYCELIUM;
-	public static BlockState CLAY_PODZOL;
-	public static BlockState CLAY_FARMLAND;
-
 	public static BlockState STONE;
 	public static BlockState GRAVEL;
 
@@ -60,27 +39,6 @@ public abstract class BlockStates {
 		MYCELIUM = BlockPropertyRegistry.getBlockState(Blocks.mycelium, 0);
 		PODZOL = BlockPropertyRegistry.getBlockState(Blocks.dirt, 2);
 		FARMLAND = BlockPropertyRegistry.getBlockState(Blocks.farmland, 0);
-
-		SILTY_DIRT = BlockPropertyRegistry.getBlockState(ModBlocks.silty_dirt, 0);
-		COARSE_SILTY_DIRT = BlockPropertyRegistry.getBlockState(ModBlocks.coarse_silty_dirt, 0);
-		SILTY_GRASS = BlockPropertyRegistry.getBlockState(ModBlocks.silty_grass, 0);
-		SILTY_MYCELIUM = BlockPropertyRegistry.getBlockState(ModBlocks.silty_mycelium, 0);
-		SILTY_PODZOL = BlockPropertyRegistry.getBlockState(ModBlocks.silty_podzol, 0);
-		SILTY_FARMLAND = BlockPropertyRegistry.getBlockState(ModBlocks.silty_farmland, 0);
-
-		LOAMY_DIRT = BlockPropertyRegistry.getBlockState(ModBlocks.loamy_dirt, 0);
-		COARSE_LOAMY_DIRT = BlockPropertyRegistry.getBlockState(ModBlocks.coarse_loamy_dirt, 0);
-		LOAMY_GRASS = BlockPropertyRegistry.getBlockState(ModBlocks.loamy_grass, 0);
-		LOAMY_MYCELIUM = BlockPropertyRegistry.getBlockState(ModBlocks.loamy_mycelium, 0);
-		LOAMY_PODZOL = BlockPropertyRegistry.getBlockState(ModBlocks.loamy_podzol, 0);
-		LOAMY_FARMLAND = BlockPropertyRegistry.getBlockState(ModBlocks.loamy_farmland, 0);
-
-		CLAY_DIRT = BlockPropertyRegistry.getBlockState(ModBlocks.clay_dirt, 0);
-		COARSE_CLAY_DIRT = BlockPropertyRegistry.getBlockState(ModBlocks.coarse_clay_dirt, 0);
-		CLAY_GRASS = BlockPropertyRegistry.getBlockState(ModBlocks.clay_grass, 0);
-		CLAY_MYCELIUM = BlockPropertyRegistry.getBlockState(ModBlocks.clay_mycelium, 0);
-		CLAY_PODZOL = BlockPropertyRegistry.getBlockState(ModBlocks.clay_podzol, 0);
-		CLAY_FARMLAND = BlockPropertyRegistry.getBlockState(ModBlocks.clay_farmland, 0);
 
 		STONE = BlockPropertyRegistry.getBlockState(Blocks.stone, 0);
 		GRAVEL = BlockPropertyRegistry.getBlockState(Blocks.gravel, 0);

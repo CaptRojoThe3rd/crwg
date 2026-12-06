@@ -23,6 +23,7 @@ import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate;
 import net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable;
 
 public abstract class Decoration {
+	@SuppressWarnings("unchecked")
 	public static Decoration newRandXZ(
 		final Decorate.EventType type,
 		final String desc,
@@ -32,19 +33,12 @@ public abstract class Decoration {
 		TriArgIntProvider<World, Random, DecoCoords> p_count,
 		TriArgFloatProvider<World, Random, DecoCoords> p_chance
 	) {
-		if (p_count == null) {
-			p_count = (final World w, final Random r, final DecoCoords d) -> {
-				return count;
-			};
-		}
-		if (p_chance == null) {
-			p_chance = (final World w, final Random r, final DecoCoords d) -> {
-				return chance;
-			};
-		}
+		p_count = TriArgIntProvider.createDefaultIfNecessary(count, p_count);
+		p_chance = TriArgFloatProvider.createDefaultIfNecessary(chance, p_chance);
 		return new RandXZDecoration(type, desc, p_gen, p_count, p_chance);
 	}
 
+	@SuppressWarnings("unchecked")
 	public static Decoration newRandXZGnd(
 		final Decorate.EventType type,
 		final String desc,
@@ -54,19 +48,27 @@ public abstract class Decoration {
 		TriArgIntProvider<World, Random, DecoCoords> p_count,
 		TriArgFloatProvider<World, Random, DecoCoords> p_chance
 	) {
-		if (p_count == null) {
-			p_count = (final World w, final Random r, final DecoCoords d) -> {
-				return count;
-			};
-		}
-		if (p_chance == null) {
-			p_chance = (final World w, final Random r, final DecoCoords d) -> {
-				return chance;
-			};
-		}
+		p_count = TriArgIntProvider.createDefaultIfNecessary(count, p_count);
+		p_chance = TriArgFloatProvider.createDefaultIfNecessary(chance, p_chance);
 		return new RandXZGndDecoration(type, desc, p_gen, p_count, p_chance);
 	}
 
+	@SuppressWarnings("unchecked")
+	public static Decoration newRandXZSeafloor(
+		final Decorate.EventType type,
+		final String desc,
+		final TriArgProvider<World, Random, BlockPos, WorldGenerator> p_gen,
+		final int count,
+		final float chance,
+		TriArgIntProvider<World, Random, DecoCoords> p_count,
+		TriArgFloatProvider<World, Random, DecoCoords> p_chance
+	) {
+		p_count = TriArgIntProvider.createDefaultIfNecessary(count, p_count);
+		p_chance = TriArgFloatProvider.createDefaultIfNecessary(chance, p_chance);
+		return new RandXZSeafloorDecoration(type, desc, p_gen, p_count, p_chance);
+	}
+
+	@SuppressWarnings("unchecked")
 	public static Decoration newRandXYZ(
 		final Decorate.EventType type,
 		final String desc,
@@ -76,16 +78,8 @@ public abstract class Decoration {
 		TriArgIntProvider<World, Random, DecoCoords> p_count,
 		TriArgFloatProvider<World, Random, DecoCoords> p_chance
 	) {
-		if (p_count == null) {
-			p_count = (final World w, final Random r, final DecoCoords d) -> {
-				return count;
-			};
-		}
-		if (p_chance == null) {
-			p_chance = (final World w, final Random r, final DecoCoords d) -> {
-				return chance;
-			};
-		}
+		p_count = TriArgIntProvider.createDefaultIfNecessary(count, p_count);
+		p_chance = TriArgFloatProvider.createDefaultIfNecessary(chance, p_chance);
 		return new RandXYZDecoration(type, desc, p_gen, p_count, p_chance);
 	}
 
@@ -100,6 +94,7 @@ public abstract class Decoration {
 		return newOre(type, desc, gen, height_prov, count, chance, null, null);
 	}
 
+	@SuppressWarnings("unchecked")
 	public static Decoration newOre(
 		final GenerateMinable.EventType type,
 		final String desc,
@@ -110,16 +105,8 @@ public abstract class Decoration {
 		TriArgIntProvider<World, Random, DecoCoords> p_count,
 		TriArgFloatProvider<World, Random, DecoCoords> p_chance
 	) {
-		if (p_count == null) {
-			p_count = (final World w, final Random r, final DecoCoords d) -> {
-				return count;
-			};
-		}
-		if (p_chance == null) {
-			p_chance = (final World w, final Random r, final DecoCoords d) -> {
-				return chance;
-			};
-		}
+		p_count = TriArgIntProvider.createDefaultIfNecessary(count, p_count);
+		p_chance = TriArgFloatProvider.createDefaultIfNecessary(chance, p_chance);
 		return new OreDecoration(type, desc, gen, height_prov, p_count, p_chance);
 	}
 

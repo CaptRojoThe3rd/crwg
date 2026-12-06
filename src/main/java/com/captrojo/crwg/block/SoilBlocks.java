@@ -1,0 +1,59 @@
+package com.captrojo.crwg.block;
+
+import com.captrojo.crwg.item.ItemSoilBlock;
+import com.captrojo.crwg.main.CRWG;
+import com.captrojo.crwg.world.biome.data.SoilType;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+
+public enum SoilBlocks {
+	/* Vanilla dirt is clay loam */
+	SANDY_LOAM("sandy_loam", 0.5F, 0.25F),
+	SANDY_CLAY("sandy_clay", 0.55F, 0.3F),
+	SANDY_CLAY_LOAM("sandy_clay_loam", 0.5F, 0.75F),
+	LOAM("loam", 0.5F, 1.0F),
+	SILTY_LOAM("silty_loam", 0.5F, 0.8F),
+	SILTY_CLAY_LOAM("silty_clay_loam", 0.55F, 0.75F),
+	SILTY_CLAY("silty_clay", 0.55F, 0.6F);
+
+	public final Block dirt;
+	public final Block coarse_dirt;
+	public final Block grass;
+	public final Block mycelium;
+	public final Block podzol;
+	public final Block farmland;
+
+	public SoilType soil_type;
+
+	SoilBlocks(final String name, final float hardness, final float fertility) {
+		this.dirt = (new BlockDirtCRWG(name + "_dirt", Material.ground))
+			.setHardness(hardness)
+			.setBlockTextureName(CRWG.ident("soil/" + name + "_dirt"));
+		this.coarse_dirt = (new BlockDirtCRWG(name + "_coarse_dirt", Material.ground))
+			.setHardness(hardness)
+			.setBlockTextureName(CRWG.ident("soil/" + name + "_coarse_dirt"));
+		this.grass = (new BlockGrassCRWG(name + "_grass", this.dirt))
+			.setHardness(hardness)
+			.setBlockTextureName(CRWG.ident("soil/" + name + "_grass"));
+		this.mycelium = (new BlockMyceliumCRWG(name + "_mycelium", this.dirt))
+			.setHardness(hardness)
+			.setBlockTextureName(CRWG.ident("soil/" + name + "_mycelium"));
+		this.podzol = (new BlockPodzol(name + "_podzol", this.grass))
+			.setHardness(hardness)
+			.setBlockTextureName(CRWG.ident("soil/" + name + "_podzol"));
+		this.farmland = (new BlockFarmlandCRWG(name + "_farmland", this.dirt, fertility))
+			.setHardness(hardness)
+			.setBlockTextureName(CRWG.ident("soil/" + name + "_farmland"));
+	}
+
+	void registerBlocks() {
+		SoilType.values();
+		ModBlocks.registerBlock(this.dirt, new ItemSoilBlock(this.dirt, this.soil_type));
+		ModBlocks.registerBlock(this.coarse_dirt, new ItemSoilBlock(this.coarse_dirt, this.soil_type));
+		ModBlocks.registerBlock(this.grass, new ItemSoilBlock(this.grass, this.soil_type));
+		ModBlocks.registerBlock(this.mycelium, new ItemSoilBlock(this.mycelium, this.soil_type));
+		ModBlocks.registerBlock(this.podzol, new ItemSoilBlock(this.podzol, this.soil_type));
+		ModBlocks.registerBlock(this.farmland, new ItemSoilBlock(this.farmland, this.soil_type));
+	}
+}

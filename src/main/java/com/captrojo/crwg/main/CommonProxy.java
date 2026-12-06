@@ -15,9 +15,11 @@ import com.captrojo.crwg.item.ModItems;
 import com.captrojo.crwg.recipe.ModCraftingRecipes;
 import com.captrojo.crwg.recipe.ModSmeltingRecipes;
 import com.captrojo.crwg.tileentity.ModTileEntities;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.ModBiomes;
+import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.chunk.ChunkDataMgr;
 import com.captrojo.crwg.world.gen.WorldGenEvents;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
@@ -67,11 +69,13 @@ public class CommonProxy {
 	public void init(final FMLInitializationEvent event) {
 		BlockStates.fixGTNHLib();
 		BlockStates.init();
+		BlockMetas.init();
 
 		ModCraftingRecipes.registerRecipes();
 		ModSmeltingRecipes.registerRecipes();
 
 		FeatureGens.init();
+		SoilMaps.init();
 
 		ModBiomes.registerBiomes();
 		ModBiomes.initBiomeTypes();

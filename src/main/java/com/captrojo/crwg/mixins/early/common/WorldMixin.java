@@ -109,7 +109,7 @@ public abstract class WorldMixin implements WorldCRWG {
 	@Unique
 	public SoilType crwg$getSoilType(final int x, final int z) {
 		if (!CRWG.funcs.isWithinWorld(x, z)) {
-			return SoilType.NORMAL;
+			return SoilType.CLAY_LOAM;
 		}
 		ChunkCRWG chunk = null;
 		try {

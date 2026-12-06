@@ -1,8 +1,10 @@
 package com.captrojo.crwg.world.gen.data;
 
 import com.captrojo.crwg.mixins.interfaces.ChunkCRWG;
+import com.captrojo.crwg.world.biome.BiomeCRWGBase;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
+import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.chunk.ChnkConst;
 
@@ -78,6 +80,7 @@ public class GenArrays {
 			return;
 		}
 		this.asize = asize;
+
 		this.biome_id_array = new int[asize];
 		this.biome_array = new BiomeGenBase[asize];
 		this.biome_type_id_array = new int[asize];
@@ -137,13 +140,16 @@ public class GenArrays {
 		int[] surf_data_map_a = chunk.crwg$getSurfDataMapA();
 		int[] gnd_height_map = chunk.crwg$getGndHeightMap();
 		for (int i = 0; i < 256; i++) {
+			GenVals vals = this.getVals(i);
+			
 			int v = this.land_type_id_array[i];
 			v |= (this.biome_type_id_array[i] << ChnkConst.SHIFT_BIOMETYPE);
-
-			int s_temp = this.s_temperatures[i];
-			int s_rain = this.s_rainfalls[i];
-			int soil = SoilType.Soil_Map[s_temp][s_rain][(this.species_array[i] >> 16) & 3].ordinal();
-			v |= (soil << ChnkConst.SHIFT_SOILTYPE);
+			
+			BiomeGenBase b = this.biome_array[i];
+			if (b instanceof BiomeCRWGBase biome) {
+				SoilType st = biome.getSoilType(null, null, vals);
+				v |= (st.ordinal() << ChnkConst.SHIFT_SOILTYPE);
+			}
 
 			v |= (((this.species_array[i] >> 24) & 0xff) << ChnkConst.SHIFT_SUBSPECIES);
 

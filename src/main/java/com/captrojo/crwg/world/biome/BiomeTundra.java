@@ -2,12 +2,11 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.block.BlockStates;
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenVals;
-
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenIcePath;
@@ -44,9 +43,9 @@ public class BiomeTundra extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockState getTopBlock(final World world, final Random rand, final GenVals vals) {
+	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
 		if (this.is_very_snowy) {
-			return BlockStates.SNOW_BLOCK;
+			return BlockMetas.snow;
 		}
 		return super.getTopBlock(world, rand, vals);
 	}

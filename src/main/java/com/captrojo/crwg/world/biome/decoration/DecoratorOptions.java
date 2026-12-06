@@ -104,7 +104,7 @@ public class DecoratorOptions {
 		Decoration d;
 
 		if (this.underwater_sand > 0) {
-			d = Decoration.newRandXZGnd(
+			d = Decoration.newRandXZSeafloor(
 				EventType.SAND,
 				null,
 				biome::getUnderwaterSandGen,
@@ -117,7 +117,7 @@ public class DecoratorOptions {
 		}
 
 		if (this.underwater_clay > 0) {
-			d = Decoration.newRandXZGnd(
+			d = Decoration.newRandXZSeafloor(
 				EventType.CLAY,
 				null,
 				biome::getUnderwaterClayGen,
@@ -130,7 +130,7 @@ public class DecoratorOptions {
 		}
 
 		if (this.underwater_gravel > 0) {
-			d = Decoration.newRandXZGnd(
+			d = Decoration.newRandXZSeafloor(
 				EventType.SAND_PASS2,
 				null,
 				biome::getUnderwaterGravelGen,

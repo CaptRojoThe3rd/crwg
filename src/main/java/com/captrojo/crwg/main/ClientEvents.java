@@ -15,6 +15,8 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumSkyBlock;
@@ -22,12 +24,31 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.chunk.Chunk;
+
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 public class ClientEvents {
 	public static ClientEvents instance;
 
 	private static Pattern biome_str_pattern = Pattern.compile("(?<=b: )(.*)(?= bl: )");
+
+	@SubscribeEvent
+	public void displayItemTooltip(final ItemTooltipEvent event) {
+		final Item[] VANILLA_DIRT = {
+			Item.getItemFromBlock(Blocks.dirt),
+			Item.getItemFromBlock(Blocks.grass),
+			Item.getItemFromBlock(Blocks.mycelium),
+			Item.getItemFromBlock(Blocks.farmland)
+		};
+		
+		Item item = event.itemStack.getItem();
+		for (Item t : VANILLA_DIRT) {
+			if (t == item) {
+				event.toolTip.add(SoilType.CLAY_LOAM.getItemDesc());
+			}
+		}
+	}
 
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public void renderOverlayText(final RenderGameOverlayEvent.Text event) {

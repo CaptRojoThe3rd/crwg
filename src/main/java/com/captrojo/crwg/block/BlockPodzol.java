@@ -2,6 +2,7 @@ package com.captrojo.crwg.block;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -17,15 +18,16 @@ public class BlockPodzol extends BlockCRWG {
 	public BlockPodzol(final String name, final Block grass_block) {
 		super(name, Material.ground);
 		this.setHarvestLevel("shovel", 0);
+		this.setStepSound(Block.soundTypeGravel);
 		this.grass_block = grass_block;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(final IIconRegister reg) {
-		this.blockIcon = reg.registerIcon(this.textureName + "_dirt");
-		this.side_icon = reg.registerIcon(this.textureName + "_podzol_side");
-		this.top_icon = reg.registerIcon(this.textureName + "_podzol_top");
+		this.blockIcon = this.grass_block.getIcon(0, 0);
+		this.side_icon = reg.registerIcon(this.textureName + "_side");
+		this.top_icon = reg.registerIcon(this.textureName + "_top");
 	}
 
 	@Override

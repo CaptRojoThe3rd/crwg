@@ -19,6 +19,6 @@ public abstract class BlockMyceliumMixin {
 	)
 	private void changeSnowySideIcon(final IIconRegister reg, final CallbackInfo ci) {
 		BlockMycelium b = (BlockMycelium) (Object) this;
-		b.field_150199_b = reg.registerIcon(CRWG.ident("soil/normal_mycelium_side_snowed"));
+		b.field_150199_b = reg.registerIcon(CRWG.ident("soil/mycelium_side_snowed"));
 	}
 }

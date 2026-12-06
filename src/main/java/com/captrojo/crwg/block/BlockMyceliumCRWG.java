@@ -22,6 +22,7 @@ public class BlockMyceliumCRWG extends BlockMycelium {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setHarvestLevel("shovel", 0);
+		this.setStepSound(Block.soundTypeGrass);
 	}
 
 	@Override
