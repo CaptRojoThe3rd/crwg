@@ -1,7 +1,12 @@
 package com.captrojo.crwg.world.biome;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
+
+import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.util.YVals;
@@ -16,18 +21,21 @@ import com.captrojo.crwg.world.gen.data.GenVals;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.crash.CrashReport;
+import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.ReportedException;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeDecorator;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
 public abstract class BiomeCRWGBase extends BiomeGenBase {
-	public static final ArrayList<BiomeCRWGBase> BIOMES = new ArrayList<BiomeCRWGBase>();
+	public static final ArrayList<BiomeCRWGBase> BIOMES = new ArrayList<>();
+
+	private static Map<Integer, BiomeIDConflict> biome_id_conflicts = new HashMap<>();
 
 	public static void initAllBiomesWithWorldSeed(final long world_seed) {
 		for (BiomeCRWGBase biome : BIOMES) {
@@ -35,12 +43,45 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 		}
 	}
 
+	static void reportBiomeIDConflicts() {
+		if (biome_id_conflicts.size() == 0) {
+			return;
+		}
+		String s = "Biome ID conflicts!";
+		CrashReport crash = new CrashReport(s, new RuntimeException(s));
+		CrashReportCategory cat = crash.makeCategory("Conflicts");
+		for (BiomeIDConflict c : biome_id_conflicts.values()) {
+			s = "";
+			for (String biome : c.biomes) {
+				s += biome + " ";
+			}
+			cat.addCrashSection(Integer.toString(c.id), s);
+		}
+		throw new ReportedException(crash);
+	}
+
+	private static int checkBiomeID(BiomeInfo info) {
+		BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
+		if (biomes[info.id] != null) {
+			BiomeIDConflict c = biome_id_conflicts.get(info.id);
+			if (c == null) {
+				c = new BiomeIDConflict(
+					info.id, biomes[info.id].biomeName, info.unlocalized_name
+				);
+				biome_id_conflicts.put(info.id, c);
+			} else {
+				c.add(info.unlocalized_name);
+			}
+		}
+		return info.id;
+	}
+
 	public final BiomeInfo info;
 
 	public Decorator decorator;
 
 	public BiomeCRWGBase(final BiomeInfo info, final float temperature, final float rainfall) {
-		super(info.id);
+		super(checkBiomeID(info));
 		this.info = info;
 		BiomeCRWGBase.BIOMES.add(this);
 
@@ -178,14 +219,14 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 	}
 
 	protected BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
-		return this.getSoilType(world, rand, vals).grass;
+		return this.getSoilType(world, rand, vals).grass();
 	}
 
 	protected BlockMeta getFillerBlock(
 		final World world, final Random rand, final GenVals vals, final boolean low
 	) {
 		SoilType soil = this.getSoilType(world, rand, vals);
-		return low ? soil.coarse_dirt : soil.dirt;
+		return low ? soil.coarse_dirt() : soil.dirt();
 	}
 
 	protected BlockMeta getExtFillerBlock(
@@ -319,5 +360,20 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 	@Override
 	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		this.decorator.decorate(world, rand, cx0, cz0);
+	}
+
+	private static class BiomeIDConflict {
+		private final int id;
+		private final List<String> biomes = new ArrayList<>();
+
+		private BiomeIDConflict(final int id, final String a, final String b) {
+			this.id = id;
+			this.biomes.add(a);
+			this.biomes.add(b);
+		}
+
+		private void add(final String a) {
+			this.biomes.add(a);
+		}
 	}
 }

@@ -10,7 +10,6 @@ import com.captrojo.crwg.main.CRWG;
 import com.captrojo.crwg.main.GameRegistry2;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
-import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.material.Material;
@@ -18,7 +17,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemBlockWithMetadata;
 import net.minecraft.item.ItemSlab;
+
 import net.minecraftforge.common.EnumPlantType;
+
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public abstract class ModBlocks {
 	public static Block sapling_bald_cypress;
@@ -97,6 +99,8 @@ public abstract class ModBlocks {
 
 	public static Block orange_sandstone_stairs;
 	public static Block orange_smooth_sandstone_stairs;
+
+	public static BlockSoilCauldron soil_cauldron;
 
 	public static void initBlocks() {
 		SoilBlocks.values();
@@ -288,6 +292,8 @@ public abstract class ModBlocks {
 
 		orange_sandstone_stairs = new BlockStairsCRWG("orange_sandstone_stairs", (BlockCRWG) orange_sandstone, 0);
 		orange_smooth_sandstone_stairs = new BlockStairsCRWG("smooth_orange_sandstone_stairs", (BlockCRWG) orange_smooth_sandstone, 0);
+
+		soil_cauldron = new BlockSoilCauldron();
 	}
 
 	public static void registerBlocks() {
@@ -371,6 +377,8 @@ public abstract class ModBlocks {
 
 		registerBlock(orange_sandstone_stairs);
 		registerBlock(orange_smooth_sandstone_stairs);
+
+		registerBlock(soil_cauldron, (ItemBlock) null);
 	}
 
 	static void registerBlock(Block block) {
@@ -407,7 +415,11 @@ public abstract class ModBlocks {
 		 */
 
 		/* @formatter:off */
-		return false;
+		return (
+			block instanceof BlockDirtCRWG
+			|| block instanceof BlockPodzol
+			|| block instanceof BlockFarmlandCRWG
+		);
 		/* @formatter:on */
 	}
 

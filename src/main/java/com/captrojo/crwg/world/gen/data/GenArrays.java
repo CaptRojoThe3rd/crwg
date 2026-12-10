@@ -4,7 +4,6 @@ import com.captrojo.crwg.mixins.interfaces.ChunkCRWG;
 import com.captrojo.crwg.world.biome.BiomeCRWGBase;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
-import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.chunk.ChnkConst;
 

@@ -24,14 +24,15 @@ import org.apache.logging.log4j.Logger;
 import com.captrojo.crwg.GeneratedTags;
 import com.captrojo.crwg.compat.ICRWGFuncs;
 import com.captrojo.crwg.creativetab.TabBlocks;
+import com.captrojo.crwg.creativetab.TabItems;
+
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.util.ResourceLocation;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.util.ResourceLocation;
 
 @Mod(
 	modid = CRWG.MOD_ID,
@@ -72,6 +73,7 @@ public class CRWG {
 	public static String dir_config;
 
 	public static CreativeTabs tab_blocks = new TabBlocks();
+	public static CreativeTabs tab_items = new TabItems();
 
 	public static String ident(final String s) {
 		if (s.contains(":")) {

@@ -18,7 +18,7 @@ public class FeatureBush extends WorldGenFeature {
 	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
 		WorldCRWG world_crwg = (WorldCRWG) (Object) world;
 
-		for (int l = 0; l < 4; l++) {
+		for (int l = 0; l < 32; l++) {
 			if (rand.nextInt(7) != 0) {
 				continue;
 			}

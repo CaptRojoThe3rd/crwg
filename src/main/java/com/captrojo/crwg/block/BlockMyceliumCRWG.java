@@ -2,8 +2,9 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.block.data.SoilBlock;
+import com.captrojo.crwg.world.biome.data.SoilType;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockMycelium;
 import net.minecraft.block.material.Material;
@@ -13,11 +14,16 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-public class BlockMyceliumCRWG extends BlockMycelium {
-	private final Block dirt_block;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
-	public BlockMyceliumCRWG(final String name, final Block dirt_block) {
+public class BlockMyceliumCRWG extends BlockMycelium implements SoilBlock {
+	private final Block dirt_block;
+	private final SoilType soil_type;
+
+	public BlockMyceliumCRWG(final String name, final Block dirt_block, final SoilType soil_type) {
 		this.dirt_block = dirt_block;
+		this.soil_type = soil_type;
 
 		this.setBlockName(name);
 		this.setCreativeTab(null);
@@ -94,5 +100,10 @@ public class BlockMyceliumCRWG extends BlockMycelium {
 	@Override
 	public Item getItemDropped(final int meta, final Random rand, final int fortune) {
 		return this.dirt_block.getItemDropped(0, rand, fortune);
+	}
+
+	@Override
+	public SoilType getSoilType() {
+		return this.soil_type;
 	}
 }

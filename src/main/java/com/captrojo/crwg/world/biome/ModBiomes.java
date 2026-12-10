@@ -5,6 +5,7 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.longlayer.GenLayerLongBiomes;
 
 import net.minecraft.world.biome.BiomeGenBase;
+
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.common.BiomeManager;
@@ -111,6 +112,8 @@ public abstract class ModBiomes {
 	public static BiomeCRWGBase savanna;
 	public static BiomeCRWGBase savanna_plateau;
 
+	public static BiomeCRWGBase scrubland;
+
 	/* MUSHROOM BIOMES */
 
 	public static BiomeCRWGBase mushroom_shore;
@@ -139,126 +142,130 @@ public abstract class ModBiomes {
 		/**** BIOME INITIALIZATION / REGISTRATION ****/
 
 		/* BASIC BIOMES */
-		ocean = new BiomeOcean(BiomeInfo.ocean, 0.5F, 0.5F);
-		ocean_lukewarm = new BiomeOcean(BiomeInfo.ocean_lukewarm, 0.6F, 0.5F);
-		ocean_warm = new BiomeOcean(BiomeInfo.ocean_warm, 0.8F, 0.5F);
-		ocean_cold = new BiomeOcean(BiomeInfo.ocean_cold, 0.3F, 0.5F);
-		ocean_frozen = (new BiomeOcean(BiomeInfo.ocean_frozen, 0.1F, 0.5F)).setEnableSnow();
+		ocean = new BiomeOcean(BiomeInfo.OCEAN, 0.5F, 0.5F);
+		ocean_lukewarm = new BiomeOcean(BiomeInfo.OCEAN_LUKEWARM, 0.6F, 0.5F);
+		ocean_warm = new BiomeOcean(BiomeInfo.OCEAN_WARM, 0.8F, 0.5F);
+		ocean_cold = new BiomeOcean(BiomeInfo.OCEAN_COLD, 0.3F, 0.5F);
+		ocean_frozen = (new BiomeOcean(BiomeInfo.OCEAN_FROZEN, 0.1F, 0.5F)).setEnableSnow();
 
-		beach_frozen = new BiomeBeach(BiomeInfo.beach_frozen, 0.0F, 0.4F, BiomeBeach.TYPE_STONE);
-		beach_gravel = new BiomeBeach(BiomeInfo.beach_gravel, 0.2F, 0.4F, BiomeBeach.TYPE_GRAVEL);
-		beach = new BiomeBeach(BiomeInfo.beach, 0.8F, 0.4F, BiomeBeach.TYPE_NORMAL);
-		beach_tropical = new BiomeBeach(BiomeInfo.beach_tropical, 1.2F, 0.3F, BiomeBeach.TYPE_TROPICAL);
+		beach_frozen = new BiomeBeach(BiomeInfo.BEACH_FROZEN, 0.0F, 0.4F, BiomeBeach.TYPE_STONE);
+		beach_gravel = new BiomeBeach(BiomeInfo.BEACH_GRAVEL, 0.2F, 0.4F, BiomeBeach.TYPE_GRAVEL);
+		beach = new BiomeBeach(BiomeInfo.BEACH, 0.8F, 0.4F, BiomeBeach.TYPE_NORMAL);
+		beach_tropical = new BiomeBeach(BiomeInfo.BEACH_TROPICAL, 1.2F, 0.3F, BiomeBeach.TYPE_TROPICAL);
 
-		river = new BiomeRiver(BiomeInfo.river, 0.5F, 0.5F, false);
-		river_frozen = (new BiomeRiver(BiomeInfo.river_frozen, 0.0F, 0.5F, false)).setEnableSnow();
-		river_swampy = new BiomeRiver(BiomeInfo.river_swampy, 0.6F, 0.7F, true);
+		river = new BiomeRiver(BiomeInfo.RIVER, 0.5F, 0.5F, false);
+		river_frozen = (new BiomeRiver(BiomeInfo.RIVER_FROZEN, 0.0F, 0.5F, false)).setEnableSnow();
+		river_swampy = new BiomeRiver(BiomeInfo.RIVER_SWAMPY, 0.6F, 0.7F, true);
 
-		lake = new BiomeRiver(BiomeInfo.lake, 0.5F, 0.5F, false);
-		lake_frozen = (new BiomeRiver(BiomeInfo.lake_frozen, 0.0F, 0.5F, false)).setEnableSnow();
+		lake = new BiomeRiver(BiomeInfo.LAKE, 0.5F, 0.5F, false);
+		lake_frozen = (new BiomeRiver(BiomeInfo.LAKE_FROZEN, 0.0F, 0.5F, false)).setEnableSnow();
 
-		oasis = new BiomeOasis(BiomeInfo.oasis, 1.5F, 0.5F);
+		oasis = new BiomeOasis(BiomeInfo.OASIS, 1.5F, 0.5F);
 
-		dark_swamp = new BiomeDarkSwamp(BiomeInfo.dark_swamp, 0.8F, 0.9F);
+		dark_swamp = new BiomeDarkSwamp(BiomeInfo.DARK_SWAMP, 0.8F, 0.9F);
 		/* reserved: mangrove swamp (010) */
-		cypress_swamp = new BiomeCypressSwamp(BiomeInfo.cypress_swamp, 0.8F, 0.9F);
+		cypress_swamp = new BiomeCypressSwamp(BiomeInfo.CYPRESS_SWAMP, 0.8F, 0.9F);
 
-		marsh_green = new BiomeMarsh(BiomeInfo.marsh_green, 0.45F, 0.7F, 0);
-		marsh_yellow = new BiomeMarsh(BiomeInfo.marsh_yellow, 0.45F, 0.65F, 1);
+		marsh_green = new BiomeMarsh(BiomeInfo.MARSH_G, 0.45F, 0.7F, 0);
+		marsh_yellow = new BiomeMarsh(BiomeInfo.MARSH_Y, 0.45F, 0.65F, 1);
 
-		bog_green = new BiomeBog(BiomeInfo.bog_green, 0.35F, 0.5F, 0);
-		bog_yellow = new BiomeBog(BiomeInfo.bog_yellow, 0.35F, 0.45F, 1);
+		bog_green = new BiomeBog(BiomeInfo.BOG_G, 0.35F, 0.5F, 0);
+		bog_yellow = new BiomeBog(BiomeInfo.BOG_Y, 0.35F, 0.45F, 1);
 		/* reserved: peat bog (016) */
 
-		fen_green = new BiomeFen(BiomeInfo.fen_green, 0.55F, 0.8F, 0);
-		fen_yellow = new BiomeFen(BiomeInfo.fen_yellow, 0.55F, 0.75F, 1);
+		fen_green = new BiomeFen(BiomeInfo.FEN_G, 0.55F, 0.8F, 0);
+		fen_yellow = new BiomeFen(BiomeInfo.FEN_Y, 0.55F, 0.75F, 1);
 
-		grassland = new BiomeGrassland(BiomeInfo.grassland, 0.8F, 0.4F, BiomeGrassland.TYPE_PLAIN);
-		sunflower_plains = new BiomeGrassland(BiomeInfo.sunflower_plains, 0.8F, 0.4F, BiomeGrassland.TYPE_SUNFLOWER);
-		dry_grassland = new BiomeGrassland(BiomeInfo.dry_grassland, 0.8F, 0.25F, BiomeGrassland.TYPE_DRY);
-		cold_grassland = new BiomeGrassland(BiomeInfo.cold_grassland, 0.4F, 0.4F, BiomeGrassland.TYPE_COLD);
+		grassland = new BiomeGrassland(BiomeInfo.GRASSLAND, 0.8F, 0.4F, BiomeGrassland.TYPE_PLAIN);
+		sunflower_plains = new BiomeGrassland(BiomeInfo.SUNFLOWER_PLAINS, 0.8F, 0.4F, BiomeGrassland.TYPE_SUNFLOWER);
+		dry_grassland = new BiomeDryGrassland(BiomeInfo.DRY_GRASSLAND, 0.8F, 0.25F, BiomeGrassland.TYPE_DRY);
+		cold_grassland = new BiomeGrassland(BiomeInfo.COLD_GRASSLAND, 0.4F, 0.4F, BiomeGrassland.TYPE_COLD);
 
-		sparse_temperate_mountains = new BiomeSparseTemperateMountains(BiomeInfo.sparse_temperate_mountains, 0.6F, 0.5F);
-		sparse_plateau = new BiomeSparseTemperateMountains(BiomeInfo.sparse_plateau, 0.6F, 0.5F);
+		sparse_temperate_mountains = new BiomeSparseTemperateMountains(BiomeInfo.SPARSE_MOUNTAINS, 0.6F, 0.5F);
+		sparse_plateau = new BiomeSparseTemperateMountains(BiomeInfo.SPARSE_PLATEAU, 0.6F, 0.5F);
 
-		oak_chaparral = new BiomeOakForest(BiomeInfo.oak_chaparral, 0.7F, 0.6F, BiomeOakForest.CHAPARRAL);
-		oak_forest = new BiomeOakForest(BiomeInfo.oak_forest, 0.7F, 0.8F, BiomeOakForest.NORMAL);
-		flower_chaparral = new BiomeOakForest(BiomeInfo.flower_chaparral, 0.7F, 0.633F, BiomeOakForest.FLOWER_CHAPARRAL);
-		flower_forest = new BiomeOakForest(BiomeInfo.flower_forest, 0.7F, 0.833F, BiomeOakForest.FLOWER);
+		oak_chaparral = new BiomeOakForest(BiomeInfo.OAK_CHAPARRAL, 0.7F, 0.6F, BiomeOakForest.CHAPARRAL);
+		oak_forest = new BiomeOakForest(BiomeInfo.OAK_FOREST, 0.7F, 0.8F, BiomeOakForest.NORMAL);
+		flower_chaparral = new BiomeOakForest(BiomeInfo.FLOWER_CHAPARRAL, 0.7F, 0.633F, BiomeOakForest.FLOWER_CHAPARRAL);
+		flower_forest = new BiomeOakForest(BiomeInfo.FLOWER_FOREST, 0.7F, 0.833F, BiomeOakForest.FLOWER);
 
-		dark_oak_forest = new BiomeDarkOakForest(BiomeInfo.dark_oak_forest, 0.7F, 0.8F);
+		dark_oak_forest = new BiomeDarkOakForest(BiomeInfo.DARK_OAK_FOREST, 0.7F, 0.8F);
 
-		birch_chaparral = new BiomeBirchForest(BiomeInfo.birch_chaparral, 0.6F, 0.55F, BiomeBirchForest.CHAPARRAL);
-		birch_forest = new BiomeBirchForest(BiomeInfo.birch_forest, 0.6F, 0.65F, BiomeBirchForest.NORMAL);
-		old_growth_birch_forest = new BiomeBirchForest(BiomeInfo.old_growth_birch_forest, 0.6F, 0.65F, BiomeBirchForest.OLD_GROWTH);
+		birch_chaparral = new BiomeBirchForest(BiomeInfo.BIRCH_CHAPARRAL, 0.6F, 0.55F, BiomeBirchForest.CHAPARRAL);
+		birch_forest = new BiomeBirchForest(BiomeInfo.BIRCH_FOREST, 0.6F, 0.65F, BiomeBirchForest.NORMAL);
+		old_growth_birch_forest = new BiomeBirchForest(BiomeInfo.OLD_GROWTH_BIRCH_FOREST, 0.6F, 0.65F, BiomeBirchForest.OLD_GROWTH);
 
 		/* reserved: maple (027, 028, 029) */
 		/* reserved: yellow autumn maple (030, 031, 032) */
 		/* reserved: red autumn maple (033, 034, 035) */
 
-		stony_peaks = new BiomeMountains(BiomeInfo.stony_peaks, 0.45F, 0.35F);
-		mountains = new BiomeMountains(BiomeInfo.mountains, 0.25F, 0.55F);
-		frozen_mountains = (new BiomeMountains(BiomeInfo.frozen_mountains, -0.55F, 0.55F)).setEnableSnow();
+		stony_peaks = new BiomeMountains(BiomeInfo.STONY_PEAKS, 0.45F, 0.35F);
+		mountains = new BiomeMountains(BiomeInfo.MOUNTAINS, 0.25F, 0.55F);
+		frozen_mountains = (new BiomeMountains(BiomeInfo.FROZEN_MOUNTAINS, -0.55F, 0.55F)).setEnableSnow();
 
-		gravel_plateau = new BiomeWasteland(BiomeInfo.gravel_plateau, 0.3F, 0.3F);
-		snowy_plateau = (new BiomeTundra(BiomeInfo.snowy_plateau, -0.45F, 0.4F, false)).setEnableSnow();
+		gravel_plateau = new BiomeWasteland(BiomeInfo.GRAVEL_PLATEAU, 0.3F, 0.3F);
+		snowy_plateau = (new BiomeTundra(BiomeInfo.SNOWY_PLATEAU, -0.45F, 0.4F, false)).setEnableSnow();
 
-		wasteland = new BiomeWasteland(BiomeInfo.wasteland, 0.4F, 0.0F);
-		frozen_wasteland = (new BiomeFrozenWasteland(BiomeInfo.frozen_wasteland, -0.7F, 0.0F)).setEnableSnow();
-		tundra = (new BiomeTundra(BiomeInfo.tundra, -0.15F, 0.4F, false)).setEnableSnow();
-		ice_spikes = (new BiomeTundra(BiomeInfo.ice_spikes, -0.25F, 0.6F, true)).setEnableSnow();
+		wasteland = new BiomeWasteland(BiomeInfo.WASTELAND, 0.4F, 0.0F);
+		frozen_wasteland = (new BiomeFrozenWasteland(BiomeInfo.FROZEN_WASTELAND, -0.7F, 0.0F)).setEnableSnow();
+		tundra = (new BiomeTundra(BiomeInfo.TUNDRA, -0.15F, 0.4F, false)).setEnableSnow();
+		ice_spikes = (new BiomeTundra(BiomeInfo.ICE_SPIKES, -0.25F, 0.6F, true)).setEnableSnow();
 
-		spruce_forest = new BiomeSpruceForest(BiomeInfo.spruce_forest, 0.35F, 0.7F, false);
-		old_growth_spruce_forest = new BiomeSpruceForest(BiomeInfo.old_growth_spruce_forest, 0.35F, 0.85F, true);
-		snowy_spruce_forest = (new BiomeSpruceForest(BiomeInfo.snowy_spruce_forest, -0.25F, 0.7F, false)).setEnableSnow();
-		snowy_old_growth_spruce_forest = (new BiomeSpruceForest(BiomeInfo.snowy_old_growth_spruce_forest, -0.25F, 0.85F, true)).setEnableSnow();
+		spruce_forest = new BiomeSpruceForest(BiomeInfo.SPRUCE_FOREST, 0.35F, 0.7F, false);
+		old_growth_spruce_forest = new BiomeSpruceForest(BiomeInfo.OLD_GROWTH_SPRUCE_FOREST, 0.35F, 0.85F, true);
+		snowy_spruce_forest = (new BiomeSpruceForest(BiomeInfo.SNOWY_SPRUCE_FOREST, -0.25F, 0.7F, false)).setEnableSnow();
+		snowy_old_growth_spruce_forest = (new BiomeSpruceForest(BiomeInfo.SNOWY_OLD_GROWTH_SPRUCE_FOREST, -0.25F, 0.85F, true)).setEnableSnow();
 
-		pine_forest = new BiomePineForest(BiomeInfo.pine_forest, 0.35F, 0.7F, false);
-		old_growth_pine_forest = new BiomePineForest(BiomeInfo.old_growth_pine_forest, 0.35F, 0.85F, true);
-		snowy_pine_forest = (new BiomePineForest(BiomeInfo.snowy_pine_forest, -0.25F, 0.7F, false)).setEnableSnow();
-		snowy_old_growth_pine_forest = (new BiomePineForest(BiomeInfo.snowy_old_growth_pine_forest, -0.25F, 0.85F, true)).setEnableSnow();
+		pine_forest = new BiomePineForest(BiomeInfo.PINE_FOREST, 0.35F, 0.7F, false);
+		old_growth_pine_forest = new BiomePineForest(BiomeInfo.OLD_GROWTH_PINE_FOREST, 0.35F, 0.85F, true);
+		snowy_pine_forest = (new BiomePineForest(BiomeInfo.SNOWY_PINE_FOREST, -0.25F, 0.7F, false)).setEnableSnow();
+		snowy_old_growth_pine_forest = (new BiomePineForest(BiomeInfo.SNOWY_OLD_GROWTH_PINE_FOREST, -0.25F, 0.85F, true)).setEnableSnow();
 
-		cedar_forest = new BiomeCedarForest(BiomeInfo.cedar_forest, 0.35F, 0.7F, false);
-		old_growth_cedar_forest = new BiomeCedarForest(BiomeInfo.old_growth_cedar_forest, 0.35F, 0.85F, true);
-		snowy_cedar_forest = (new BiomeCedarForest(BiomeInfo.snowy_cedar_forest, -0.25F, 0.7F, false)).setEnableSnow();
-		snowy_old_growth_cedar_forest = (new BiomeCedarForest(BiomeInfo.snowy_old_growth_cedar_forest, -0.25F, 0.85F, true)).setEnableSnow();
+		cedar_forest = new BiomeCedarForest(BiomeInfo.CEDAR_FOREST, 0.35F, 0.7F, false);
+		old_growth_cedar_forest = new BiomeCedarForest(BiomeInfo.OLD_GROWTH_CEDAR_FOREST, 0.35F, 0.85F, true);
+		snowy_cedar_forest = (new BiomeCedarForest(BiomeInfo.SNOWY_CEDAR_FOREST, -0.25F, 0.7F, false)).setEnableSnow();
+		snowy_old_growth_cedar_forest = (new BiomeCedarForest(BiomeInfo.SNOWY_OLD_GROWTH_CEDAR_FOREST, -0.25F, 0.85F, true)).setEnableSnow();
 
 		/* reserved: redwood (04b, 04c, 04d, 04e) */
 		/* reserved: fir (04f, 050, 051, 052) */
 
-		desert = (new BiomeDesert(BiomeInfo.desert, 2.0F, 0.0F)).setDisableRain();
-		desert_mountains = (new BiomeDesertMountains(BiomeInfo.desert_mountains, 1.6F, 0.0F)).setDisableRain();
-		desert_plateau = (new BiomeDesertMountains(BiomeInfo.desert_plateau, 1.7F, 0.0F)).setDisableRain();
+		desert = (new BiomeDesert(BiomeInfo.DESERT, 2.0F, 0.0F)).setDisableRain();
+		desert_mountains = (new BiomeDesertMountains(BiomeInfo.DESERT_MOUNTAINS, 1.6F, 0.0F)).setDisableRain();
+		desert_plateau = (new BiomeDesertMountains(BiomeInfo.DESERT_PLATEAU, 1.7F, 0.0F)).setDisableRain();
 
-		jungle = new BiomeJungle(BiomeInfo.jungle, 0.95F, 0.9F, 0);
-		jungle_plateau = new BiomeJungle(BiomeInfo.jungle_plateau, 0.7F, 0.9F, 1);
+		jungle = new BiomeJungle(BiomeInfo.JUNGLE, 0.95F, 0.9F, 0);
+		jungle_plateau = new BiomeJungle(BiomeInfo.JUNGLE_PLATEAU, 0.7F, 0.9F, 1);
 
-		savanna = (new BiomeSavanna(BiomeInfo.savanna, 1.2F, 0.0F)).setDisableRain();
-		savanna_plateau = (new BiomeSavanna(BiomeInfo.savanna_plateau, 1.0F, 0.0F)).setDisableRain();
+		savanna = (new BiomeSavanna(BiomeInfo.SAVANNA, 1.2F, 0.0F)).setDisableRain();
+		savanna_plateau = (new BiomeSavanna(BiomeInfo.SAVANNA_PLATEAU, 1.0F, 0.0F)).setDisableRain();
+
+		scrubland = new BiomeScrubland(BiomeInfo.SCRUBLAND, 1.0F, 0.1F);
 
 		/* MUSHROOM BIOMES */
 
-		mushroom_shore = new BiomeMushroomField(BiomeInfo.mushroom_shore, 0.8F, 0.7F, 1);
-		mushroom_mountains = new BiomeMushroomMountains(BiomeInfo.mushroom_mountains, 0.45F, 0.7F);
-		mushroom_plateau = new BiomeMushroomMountains(BiomeInfo.mushroom_plateau, 0.6F, 0.7F);
+		mushroom_shore = new BiomeMushroomField(BiomeInfo.MUSHROOM_SHORE, 0.8F, 0.7F, 1);
+		mushroom_mountains = new BiomeMushroomMountains(BiomeInfo.MUSHROOM_MOUNTAINS, 0.45F, 0.7F);
+		mushroom_plateau = new BiomeMushroomMountains(BiomeInfo.MUSHROOM_PLATEAU, 0.6F, 0.7F);
 
-		mushroom_desert = new BiomeMushroomField(BiomeInfo.mushroom_desert, 1.5F, 0.5F, 0);
-		mushroom_field = new BiomeMushroomField(BiomeInfo.mushroom_field, 0.8F, 0.7F, 1);
-		mushroom_forest = new BiomeMushroomField(BiomeInfo.mushroom_forest, 0.8F, 1.0F, 2);
-		mushroom_tundra = (new BiomeMushroomField(BiomeInfo.mushroom_tundra, 0.0F, 1.0F, 0)).setEnableSnow();
+		mushroom_desert = new BiomeMushroomField(BiomeInfo.MUSHROOM_DESERT, 1.5F, 0.5F, 0);
+		mushroom_field = new BiomeMushroomField(BiomeInfo.MUSHROOM_FIELD, 0.8F, 0.7F, 1);
+		mushroom_forest = new BiomeMushroomField(BiomeInfo.MUSHROOM_FOREST, 0.8F, 1.0F, 2);
+		mushroom_tundra = (new BiomeMushroomField(BiomeInfo.MUSHROOM_TUNDRA, 0.0F, 1.0F, 0)).setEnableSnow();
 
 		/* MAGICAL BIOMES */
 
-		vibrant_forest = new BiomeVibrantForest(BiomeInfo.vibrant_forest, 0.7F, 0.8F);
-		enchanted_ash_forest = new BiomeEnchantedAshForest(BiomeInfo.enchanted_ash_forest, 0.5F, 0.7F);
+		vibrant_forest = new BiomeVibrantForest(BiomeInfo.VIBRANT_FOREST, 0.7F, 0.8F);
+		enchanted_ash_forest = new BiomeEnchantedAshForest(BiomeInfo.ENCHANTED_FOREST, 0.5F, 0.7F);
 
-		rainbow_forest = new BiomeRainbowForest(BiomeInfo.rainbow_forest, 0.9F, 0.9F, false);
-		rainbow_jungle = new BiomeRainbowForest(BiomeInfo.rainbow_jungle, 0.9F, 1.0F, true);
+		rainbow_forest = new BiomeRainbowForest(BiomeInfo.RAINBOW_FOREST, 0.9F, 0.9F, false);
+		rainbow_jungle = new BiomeRainbowForest(BiomeInfo.RAINBOW_JUNGLE, 0.9F, 1.0F, true);
 
-		violet_forest = new BiomeVioletForest(BiomeInfo.violet_forest, 0.3F, 0.7F, false);
-		old_growth_violet_forest = new BiomeVioletForest(BiomeInfo.old_growth_violet_forest, 0.3F, 0.85F, true);
-		snowy_violet_forest = (new BiomeVioletForest(BiomeInfo.snowy_violet_forest, 0.0F, 0.7F, false)).setEnableSnow();
-		snowy_old_growth_violet_forest = (new BiomeVioletForest(BiomeInfo.snowy_old_growth_violet_forest, 0.0F, 0.85F, true)).setEnableSnow();
+		violet_forest = new BiomeVioletForest(BiomeInfo.VIOLET_FOREST, 0.3F, 0.7F, false);
+		old_growth_violet_forest = new BiomeVioletForest(BiomeInfo.OLD_GROWTH_VIOLET_FOREST, 0.3F, 0.85F, true);
+		snowy_violet_forest = (new BiomeVioletForest(BiomeInfo.SNOWY_VIOLET_FOREST, 0.0F, 0.7F, false)).setEnableSnow();
+		snowy_old_growth_violet_forest = (new BiomeVioletForest(BiomeInfo.SNOWY_OLD_GROWTH_VIOLET_FOREST, 0.0F, 0.85F, true)).setEnableSnow();
+
+		BiomeCRWGBase.reportBiomeIDConflicts();
 
 		/**** BIOME DICTIONARY REGISTRATION ****/
 
@@ -453,11 +460,11 @@ public abstract class ModBiomes {
 
 		BiomeTypeCRWG.MESA.addGroupOf(desert, desert_mountains, desert_plateau);
 
-		BiomeTypeCRWG.DESERT.addGroupOf(desert, desert_mountains, desert_plateau);
+		BiomeTypeCRWG.HOT_DESERT.addGroupOf(desert, desert_mountains, desert_plateau);
 
 		BiomeTypeCRWG.SAVANNA.addGroupOf(savanna, stony_peaks, savanna_plateau);
 
-		BiomeTypeCRWG.SCRUBLAND.addGroupOf(dry_grassland, stony_peaks, savanna_plateau);
+		BiomeTypeCRWG.SCRUBLAND.addGroupOf(scrubland, stony_peaks, savanna_plateau);
 
 		BiomeTypeCRWG.TROPICAL_FOREST.addGroupOf(dark_oak_forest, sparse_temperate_mountains, sparse_plateau);
 
@@ -465,7 +472,7 @@ public abstract class ModBiomes {
 
 		BiomeTypeCRWG.WASTELAND.addGroupOf(wasteland, mountains, gravel_plateau);
 
-		BiomeTypeCRWG.COOLER_DESERT.addGroupOf(desert, desert_mountains, desert_plateau);
+		BiomeTypeCRWG.DESERT.addGroupOf(desert, desert_mountains, desert_plateau);
 
 		BiomeTypeCRWG.DRY_GRASSLAND.addGroupOf(dry_grassland, stony_peaks, gravel_plateau);
 

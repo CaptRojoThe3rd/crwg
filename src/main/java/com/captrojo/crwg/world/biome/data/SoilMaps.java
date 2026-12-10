@@ -174,12 +174,12 @@ public abstract class SoilMaps {
 
 	public static void init() {
 		for (SoilType st : SoilType.values()) {
-			BLOCK_TO_SOIL_MAP.put(st.dirt.block, st);
-			BLOCK_TO_SOIL_MAP.put(st.coarse_dirt.block, st);
-			BLOCK_TO_SOIL_MAP.put(st.grass.block, st);
-			BLOCK_TO_SOIL_MAP.put(st.mycelium.block, st);
-			BLOCK_TO_SOIL_MAP.put(st.podzol.block, st);
-			BLOCK_TO_SOIL_MAP.put(st.farmland.block, st);
+			BLOCK_TO_SOIL_MAP.put(st.dirt().block, st);
+			BLOCK_TO_SOIL_MAP.put(st.coarse_dirt().block, st);
+			BLOCK_TO_SOIL_MAP.put(st.grass().block, st);
+			BLOCK_TO_SOIL_MAP.put(st.mycelium().block, st);
+			BLOCK_TO_SOIL_MAP.put(st.podzol().block, st);
+			BLOCK_TO_SOIL_MAP.put(st.farmland().block, st);
 		}
 	}
 }

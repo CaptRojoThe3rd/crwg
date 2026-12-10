@@ -3,6 +3,7 @@ generator.CRWG=CRWG [Normal]
 generator.CRWGIslands=CRWG [Islands]
 
 itemGroup.crwg_blocks=CRWG - Blocks
+itemGroup.crwg_items=CRWG - Items
 
 soil.sandy_loam.item_desc=§7Sandy loam
 soil.sandy_clay.item_desc=§7Sandy clay

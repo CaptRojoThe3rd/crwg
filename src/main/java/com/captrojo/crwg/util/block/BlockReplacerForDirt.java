@@ -25,7 +25,7 @@ public class BlockReplacerForDirt extends BlockReplacer {
 				}
 				WorldCRWG world_crwg = (WorldCRWG) world;
 				SoilType st = world_crwg.crwg$getSoilType(x, z);
-				return st.dirt;
+				return st.dirt();
 			}
 		}
 		return null;

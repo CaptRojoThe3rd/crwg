@@ -5,11 +5,6 @@ import com.captrojo.crwg.world.WorldChunkManagerCRWG;
 import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
-import cpw.mods.fml.common.eventhandler.Event.Result;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
-
 import net.minecraft.block.Block;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentText;
@@ -17,6 +12,11 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.WorldChunkManager;
 
 import net.minecraftforge.event.entity.player.UseHoeEvent;
+
+import cpw.mods.fml.common.eventhandler.Event.Result;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 
 public class CommonEvents {
 	public static CommonEvents instance;
@@ -52,15 +52,15 @@ public class CommonEvents {
 			return;
 		}
 
-		if (block == st.farmland.block) {
+		if (block == st.farmland().block) {
 			return;
 		}
-		if (block == st.coarse_dirt.block) {
-			makeFarmland(world, x, y, z, st.dirt.block, 0);
+		if (block == st.coarse_dirt().block) {
+			makeFarmland(world, x, y, z, st.dirt().block, 0);
 			event.setResult(Result.ALLOW);
 			return;
 		}
-		makeFarmland(world, x, y, z, st.farmland.block, 0);
+		makeFarmland(world, x, y, z, st.farmland().block, 0);
 		event.setResult(Result.ALLOW);
 	}
 

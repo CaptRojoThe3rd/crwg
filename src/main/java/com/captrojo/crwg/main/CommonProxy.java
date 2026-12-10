@@ -20,15 +20,16 @@ import com.captrojo.crwg.util.block.BlockStates;
 import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.biome.data.SoilMaps;
+import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.chunk.ChunkDataMgr;
 import com.captrojo.crwg.world.gen.WorldGenEvents;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
+import net.minecraftforge.common.MinecraftForge;
+
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-
-import net.minecraftforge.common.MinecraftForge;
 
 public class CommonProxy {
 	public void preInit(final FMLPreInitializationEvent event) {
@@ -75,6 +76,8 @@ public class CommonProxy {
 		ModSmeltingRecipes.registerRecipes();
 
 		FeatureGens.init();
+
+		SoilType.initAll();
 		SoilMaps.init();
 
 		ModBiomes.registerBiomes();

@@ -2,10 +2,9 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
+import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.util.WorldUtil;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.world.biome.data.SoilType;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFarmland;
@@ -20,20 +19,19 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockFarmlandCRWG extends BlockFarmland {
-	private final Block dirt;
-	private final float fertility;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
-	public BlockFarmlandCRWG(final String name, final Block dirt, final float fertility) {
+public class BlockFarmlandCRWG extends BlockFarmland implements SoilBlock {
+	private final Block dirt;
+	private final SoilType soil_type;
+
+	public BlockFarmlandCRWG(final String name, final Block dirt, final SoilType soil_type) {
 		this.setBlockName(name);
 		this.setHarvestLevel("shovel", 0);
 		this.setStepSound(Block.soundTypeGravel);
 		this.dirt = dirt;
-		this.fertility = fertility;
-	}
-
-	public float getFertility() {
-		return this.fertility;
+		this.soil_type = soil_type;
 	}
 
 	@Override
@@ -118,5 +116,10 @@ public class BlockFarmlandCRWG extends BlockFarmland {
 			return (meta > 0) ? this.field_149824_a : this.field_149823_b;
 		}
 		return this.dirt.getIcon(side, meta);
+	}
+
+	@Override
+	public SoilType getSoilType() {
+		return this.soil_type;
 	}
 }

@@ -40,6 +40,6 @@ public class BiomeMushroomField extends BiomeCRWGBase {
 
 	@Override
 	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
-		return this.getSoilType(world, rand, vals).mycelium;
+		return this.getSoilType(world, rand, vals).mycelium();
 	}
 }

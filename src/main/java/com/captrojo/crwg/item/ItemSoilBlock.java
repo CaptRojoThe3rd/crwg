@@ -4,15 +4,15 @@ import java.util.List;
 
 import com.captrojo.crwg.world.biome.data.SoilType;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class ItemSoilBlock extends ItemBlockCRWG {
-	private final SoilType soil_type;
+	public final SoilType soil_type;
 
 	public ItemSoilBlock(final Block block, final SoilType soil_type) {
 		super(block);

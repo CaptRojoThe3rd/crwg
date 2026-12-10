@@ -2,10 +2,9 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
+import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.render.block.BlockRenderIDs;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.world.biome.data.SoilType;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockGrass;
@@ -22,20 +21,25 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class BlockGrassCRWG extends BlockGrass {
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 	private final Block dirt_block;
+	private final SoilType soil_type;
 
 	@SideOnly(Side.CLIENT) private Block render_hack_inner;
 	@SideOnly(Side.CLIENT) private Block render_hack_outer;
 	@SideOnly(Side.CLIENT) private Block render_hack_item;
 
-	public BlockGrassCRWG(final String name, final Block dirt_block) {
+	public BlockGrassCRWG(final String name, final Block dirt_block, final SoilType soil_type) {
+		this.dirt_block = dirt_block;
+		this.soil_type = soil_type;
+
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setHarvestLevel("shovel", 0);
 		this.setStepSound(Block.soundTypeGrass);
-
-		this.dirt_block = dirt_block;
 	}
 
 	@SideOnly(Side.CLIENT)
@@ -129,9 +133,9 @@ public class BlockGrassCRWG extends BlockGrass {
 				int z1 = z + rand.nextInt(3) - 1;
 				if (
 					world.getBlock(x1, y1, z1) == this.dirt_block
-					&& world.getBlockMetadata(x1, y1, z1) == 0
-					&& world.getBlockLightValue(x1, y1 + 1, z1) >= 4
-					&& world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
+						&& world.getBlockMetadata(x1, y1, z1) == 0
+						&& world.getBlockLightValue(x1, y1 + 1, z1) >= 4
+						&& world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
 				) {
 					world.setBlock(x1, y1, z1, this);
 				}
@@ -175,6 +179,11 @@ public class BlockGrassCRWG extends BlockGrass {
 				break;
 			}
 		}
+	}
+
+	@Override
+	public SoilType getSoilType() {
+		return this.soil_type;
 	}
 
 	private static class RenderHackInner extends Block {

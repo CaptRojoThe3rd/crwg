@@ -1,7 +1,7 @@
 package com.captrojo.crwg.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.block.data.SoilBlock;
+import com.captrojo.crwg.world.biome.data.SoilType;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -9,17 +9,23 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-public class BlockPodzol extends BlockCRWG {
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+public class BlockPodzol extends BlockCRWG implements SoilBlock {
 	@SideOnly(Side.CLIENT) private IIcon side_icon;
 	@SideOnly(Side.CLIENT) private IIcon top_icon;
 
 	private final Block grass_block;
+	private final SoilType soil_type;
 
-	public BlockPodzol(final String name, final Block grass_block) {
+	public BlockPodzol(final String name, final Block grass_block, final SoilType soil_type) {
 		super(name, Material.ground);
+		this.grass_block = grass_block;
+		this.soil_type = soil_type;
+
 		this.setHarvestLevel("shovel", 0);
 		this.setStepSound(Block.soundTypeGravel);
-		this.grass_block = grass_block;
 	}
 
 	@Override
@@ -58,5 +64,10 @@ public class BlockPodzol extends BlockCRWG {
 			return this.side_icon;
 		}
 		return this.blockIcon;
+	}
+
+	@Override
+	public SoilType getSoilType() {
+		return this.soil_type;
 	}
 }

@@ -17,7 +17,7 @@ public enum BiomeTypeCRWG {
 
 	MESA("Mesa", GConst.HOT, GConst.DRY, GConst.BASIC, WetlandType.OASIS),
 
-	DESERT("Desert", GConst.HOT, GConst.DRY, GConst.BASIC, WetlandType.OASIS),
+	HOT_DESERT("Hot Desert", GConst.HOT, GConst.DRY, GConst.BASIC, WetlandType.OASIS),
 	SAVANNA("Savanna", GConst.HOT, GConst.DRY, GConst.BASIC, WetlandType.MARSH),
 	SCRUBLAND("Scrubland", GConst.WARM, GConst.MODERATE, GConst.BASIC, WetlandType.MARSH),
 	TROPICAL_FOREST("Tropical Forest", GConst.WARM, GConst.WET, GConst.BASIC, WetlandType.SWAMP),
@@ -25,7 +25,7 @@ public enum BiomeTypeCRWG {
 
 	WASTELAND("Wasteland", GConst.TEMPERATE, GConst.DRY, GConst.BASIC, WetlandType.MARSH),
 
-	COOLER_DESERT("Cooler Desert", GConst.WARM, GConst.DRY, GConst.BASIC, WetlandType.MARSH),
+	DESERT("Desert", GConst.WARM, GConst.DRY, GConst.BASIC, WetlandType.MARSH),
 	DRY_GRASSLAND("Dry Grassland", GConst.TEMPERATE, GConst.DRY, GConst.BASIC, WetlandType.MARSH),
 	GRASSLAND("Grassland", GConst.TEMPERATE, GConst.MODERATE, GConst.BASIC, WetlandType.SWAMP),
 	CHAPARRAL("Chaparral", GConst.TEMPERATE, GConst.MODERATE, GConst.BASIC, WetlandType.SWAMP),

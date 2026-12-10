@@ -235,8 +235,8 @@ public class DecoratorOptions {
 
 		if (this.shrubs > 0 || this.p_shrubs != null) {
 			d = Decoration.newRandXZ(
-				EventType.GRASS,
-				null,
+				EventType.CUSTOM,
+				"Shrub",
 				biome::getBushGen,
 				this.shrubs,
 				this.shrub_chance,

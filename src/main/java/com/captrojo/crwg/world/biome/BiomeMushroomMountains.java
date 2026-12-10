@@ -39,7 +39,7 @@ public class BiomeMushroomMountains extends BiomeMushroomField {
 		if (a == 0) {
 			return BlockMetas.stone;
 		}
-		return this.getSoilType(world, rand, vals).mycelium;
+		return this.getSoilType(world, rand, vals).mycelium();
 	}
 
 	@Override

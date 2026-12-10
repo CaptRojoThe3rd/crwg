@@ -15,7 +15,7 @@ public class GenLayerBiomeTypes extends GenLayer {
 
 		BiomeTypeCRWG Mesa = BiomeTypeCRWG.MESA;
 
-		BiomeTypeCRWG Dsrt = BiomeTypeCRWG.DESERT;
+		BiomeTypeCRWG HtDs = BiomeTypeCRWG.HOT_DESERT;
 		BiomeTypeCRWG Svnh = BiomeTypeCRWG.SAVANNA;
 		BiomeTypeCRWG Scrb = BiomeTypeCRWG.SCRUBLAND;
 		BiomeTypeCRWG TrFr = BiomeTypeCRWG.TROPICAL_FOREST;
@@ -23,7 +23,7 @@ public class GenLayerBiomeTypes extends GenLayer {
 
 		BiomeTypeCRWG WstL = BiomeTypeCRWG.WASTELAND;
 
-		BiomeTypeCRWG ClDs = BiomeTypeCRWG.COOLER_DESERT;
+		BiomeTypeCRWG Dsrt = BiomeTypeCRWG.DESERT;
 		BiomeTypeCRWG DrGr = BiomeTypeCRWG.DRY_GRASSLAND;
 		BiomeTypeCRWG GrsL = BiomeTypeCRWG.GRASSLAND;
 		BiomeTypeCRWG Chpl = BiomeTypeCRWG.CHAPARRAL;
@@ -68,12 +68,12 @@ public class GenLayerBiomeTypes extends GenLayer {
 			WstL, DrGr, GrsL, GrsL, Chpl, BrFr, BrFr, BrFr, DBFr, DBFr, /* +0.3 E */
 			WstL, DrGr, GrsL, GrsL, Chpl, DcFr, DcFr, DcFr, DDFr, DDFr, /* +0.5 R */
 			WstL, DrGr, GrsL, GrsL, Chpl, DcFr, DcFr, DcFr, DDFr, DDFr, /* +0.7 A */
-			Dsrt, ClDs, Scrb, GrsL, Chpl, Chpl, DcFr, DcFr, DDFr, DDFr, /* +0.9 T */
-			Dsrt, ClDs, Svnh, Scrb, Scrb, TrFr, TrFr, DcFr, DDFr, RnFr, /* +1.1 U */
-			Dsrt, Dsrt, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, RnFr, /* +1.3 R */
-			Dsrt, Dsrt, Svnh, Svnh, Scrb, Scrb, TrFr, TrFr, RnFr, RnFr, /* +1.5 E */
-			Mesa, Dsrt, Svnh, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, /* +1.7   */
-			Mesa, Dsrt, Dsrt, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, /* +1.9   */
+			HtDs, Dsrt, Scrb, GrsL, Chpl, Chpl, DcFr, DcFr, DDFr, DDFr, /* +0.9 T */
+			HtDs, Dsrt, Svnh, Scrb, Scrb, TrFr, TrFr, DcFr, DDFr, RnFr, /* +1.1 U */
+			HtDs, HtDs, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, RnFr, /* +1.3 R */
+			HtDs, HtDs, Svnh, Svnh, Scrb, Scrb, TrFr, TrFr, RnFr, RnFr, /* +1.5 E */
+			Mesa, HtDs, Svnh, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, /* +1.7   */
+			Mesa, HtDs, HtDs, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, /* +1.9   */
 		};
 
 		final BiomeTypeCRWG[] SMagc = new BiomeTypeCRWG[] {
@@ -88,12 +88,12 @@ public class GenLayerBiomeTypes extends GenLayer {
 			WstL, DrGr, GrsL, GrsL, Chpl, BrFr, BrFr, BrFr, DBFr, DBFr, /* +0.3 E */
 			WstL, DrGr, GrsL, GrsL, Chpl, DcFr, DcFr, DcFr, DDFr, DDFr, /* +0.5 R */
 			WstL, DrGr, GrsL, GrsL, Chpl, VbFr, VbFr, VbFr, DDFr, DDFr, /* +0.7 A */
-			Dsrt, ClDs, Scrb, GrsL, Chpl, Chpl, VbFr, VbFr, DDFr, DDFr, /* +0.9 T */
-			Dsrt, ClDs, Svnh, Scrb, Scrb, TrFr, TrFr, VbFr, DDFr, RnFr, /* +1.1 U */
-			Mesa, Dsrt, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, RnFr, /* +1.3 R */
-			Mesa, Dsrt, Svnh, Svnh, Scrb, Scrb, TrFr, TrFr, RnFr, RnFr, /* +1.5 E */
-			Mesa, Dsrt, Svnh, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, CRFr, /* +1.7   */
-			Mesa, Mesa, Dsrt, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, CRFr, /* +1.9   */
+			HtDs, Dsrt, Scrb, GrsL, Chpl, Chpl, VbFr, VbFr, DDFr, DDFr, /* +0.9 T */
+			HtDs, Dsrt, Svnh, Scrb, Scrb, TrFr, TrFr, VbFr, DDFr, RnFr, /* +1.1 U */
+			Mesa, HtDs, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, RnFr, RnFr, /* +1.3 R */
+			Mesa, HtDs, Svnh, Svnh, Scrb, Scrb, TrFr, TrFr, RnFr, RnFr, /* +1.5 E */
+			Mesa, HtDs, Svnh, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, CRFr, /* +1.7   */
+			Mesa, Mesa, HtDs, Svnh, Svnh, Scrb, Scrb, TrFr, RnFr, CRFr, /* +1.9   */
 		};
 
 		final BiomeTypeCRWG[] Magic = new BiomeTypeCRWG[] {
@@ -108,9 +108,9 @@ public class GenLayerBiomeTypes extends GenLayer {
 			WstL, DrGr, GrsL, GrsL, Chpl, CBFr, CBFr, CBFr, CDBF, CDBF, /* +0.3 E */
 			WstL, DrGr, GrsL, GrsL, Chpl, DcFr, DcFr, DcFr, DDFr, DDFr, /* +0.5 R */
 			WstL, DrGr, GrsL, GrsL, Chpl, VbFr, VbFr, VbFr, DDFr, DDFr, /* +0.7 A */
-			Dsrt, ClDs, Scrb, GrsL, Chpl, Chpl, VbFr, VbFr, DDFr, DDFr, /* +0.9 T */
-			Dsrt, ClDs, Svnh, Scrb, Scrb, Lnyu, Lnyu, VbFr, DDFr, CRFr, /* +1.1 U */
-			Mesa, Dsrt, Svnh, Svnh, Scrb, Scrb, Lnyu, CRFr, CRFr, CRFr, /* +1.3 R */
+			HtDs, Dsrt, Scrb, GrsL, Chpl, Chpl, VbFr, VbFr, DDFr, DDFr, /* +0.9 T */
+			HtDs, Dsrt, Svnh, Scrb, Scrb, Lnyu, Lnyu, VbFr, DDFr, CRFr, /* +1.1 U */
+			Mesa, HtDs, Svnh, Svnh, Scrb, Scrb, Lnyu, CRFr, CRFr, CRFr, /* +1.3 R */
 			Mesa, Mesa, Svnh, Svnh, Scrb, Scrb, Lnyu, CRFr, CRFr, CRFr, /* +1.5 E */
 			Mesa, Mesa, Svnh, Svnh, Svnh, Scrb, Scrb, CRFr, CRFr, CRFr, /* +1.7   */
 			Mesa, Mesa, Mesa, Svnh, Svnh, Scrb, Scrb, CRFr, CRFr, CRFr, /* +1.9   */

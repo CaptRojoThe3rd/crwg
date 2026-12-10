@@ -6,7 +6,8 @@ public enum BlockRenderIDs {
 	DOUBLE_PLANT,
 	GRASS_BLOCK,
 	FLOOR_PLANT,
-	FLOOR_PLANT_2X2;
+	FLOOR_PLANT_2X2,
+	SOIL_CAULDRON;
 
 	public final int id;
 

@@ -36,12 +36,12 @@ public class TabBlocks extends CreativeTabs {
 			if (type == SoilType.CLAY_LOAM) {
 				continue;
 			}
-			list.add(type.dirt.createItemStack(1));
-			list.add(type.coarse_dirt.createItemStack(1));
-			list.add(type.grass.createItemStack(1));
-			list.add(type.mycelium.createItemStack(1));
-			list.add(type.podzol.createItemStack(1));
-			list.add(type.farmland.createItemStack(1));
+			list.add(type.dirt().createItemStack(1));
+			list.add(type.coarse_dirt().createItemStack(1));
+			list.add(type.grass().createItemStack(1));
+			list.add(type.mycelium().createItemStack(1));
+			list.add(type.podzol().createItemStack(1));
+			list.add(type.farmland().createItemStack(1));
 		}
 		for (WoodBlocks type : WoodBlocks.values()) {
 			type.addWoodBlocksToList(list);
@@ -54,8 +54,11 @@ public class TabBlocks extends CreativeTabs {
 			} catch (Throwable t) {
 				continue;
 			}
-			if (obj instanceof Block) {
-				this.addBlock((Block) obj, list);
+			if (obj instanceof Block block) {
+				if (Item.getItemFromBlock(block) == null) {
+					continue;
+				}
+				this.addBlock(block, list);
 			}
 		}
 	}

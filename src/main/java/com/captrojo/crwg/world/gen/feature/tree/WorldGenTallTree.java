@@ -355,7 +355,7 @@ public class WorldGenTallTree extends WorldGenerator {
 				if (st == null) {
 					break;
 				}
-				BlockMeta podzol = st.podzol;
+				BlockMeta podzol = st.podzol();
 				this.setBlockAndNotifyAdequately(
 					world, x, ya, z, podzol.block, podzol.meta
 				);
