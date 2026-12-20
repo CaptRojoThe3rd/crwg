@@ -4,9 +4,10 @@ import java.util.Random;
 
 import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.world.gen.data.GenArrays;
-import com.captrojo.crwg.world.gen.noise.NoisePerlinFractal;
+import com.captrojo.crwg.world.gen.data.PreChunkData;
+import com.captrojo.crwg.world.gen.noise.LegacyOctaveNoise;
 
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
@@ -16,8 +17,8 @@ public class CaveGenDensity extends CaveGenBase {
 	private final NoiseGeneratorOctaves noise_small;
 	private final NoiseGeneratorOctaves noise_barrier;
 
-	private final NoisePerlinFractal noise_ceiling_a;
-	private final NoisePerlinFractal noise_ceiling_b;
+	private final LegacyOctaveNoise noise_ceiling_a;
+	private final LegacyOctaveNoise noise_ceiling_b;
 
 	private double[] arr_big;
 	private double[] arr_medium;
@@ -40,8 +41,8 @@ public class CaveGenDensity extends CaveGenBase {
 		this.noise_small = new NoiseGeneratorOctaves(rand, 3);
 		this.noise_barrier = new NoiseGeneratorOctaves(rand, 3);
 
-		this.noise_ceiling_a = new NoisePerlinFractal(4, true, rand);
-		this.noise_ceiling_b = new NoisePerlinFractal(3, true, rand);
+		this.noise_ceiling_a = new LegacyOctaveNoise(4, true, rand);
+		this.noise_ceiling_b = new LegacyOctaveNoise(3, true, rand);
 	}
 
 	@Override
@@ -51,7 +52,7 @@ public class CaveGenDensity extends CaveGenBase {
 		final int r_chunk_z,
 		final int chunk_x,
 		final int chunk_z,
-		final GenArrays arrays
+		final PreChunkData data
 	) {
 		int nx0 = chunk_x << 2;
 		int nz0 = chunk_z << 2;
@@ -107,25 +108,25 @@ public class CaveGenDensity extends CaveGenBase {
 				int interp_x = cx & 3;
 				int interp_z = cz & 3;
 
-				int max_height = arrays.gnd_height_map[idx] - YVals.MIN_Y_LVL;
+				int max_height = data.getGndHeight(cx, cz) - YVals.MIN_Y_LVL;
 				max_height = Math.min(max_height, 127);
 
 				dx0z0 = this.arr_ceiling_a[n_idx];
 				dx0z1 = this.arr_ceiling_a[n_idx + 5];
 				dx1z0 = this.arr_ceiling_a[n_idx + 1];
 				dx1z1 = this.arr_ceiling_a[n_idx + 1 + 5];
-				dx0 = MathUtil.lerp_d4_i(dx0z0, dx0z1, interp_z);
-				dx1 = MathUtil.lerp_d4_i(dx1z0, dx1z1, interp_z);
-				d = MathUtil.lerp_d4_i(dx0, dx1, interp_x);
+				dx0 = MathUtil.lerp_i4(dx0z0, dx0z1, interp_z);
+				dx1 = MathUtil.lerp_i4(dx1z0, dx1z1, interp_z);
+				d = MathUtil.lerp_i4(dx0, dx1, interp_x);
 				max_height -= (int) (d * 16.0);
 
 				dx0z0 = this.arr_ceiling_b[n_idx];
 				dx0z1 = this.arr_ceiling_b[n_idx + 5];
 				dx1z0 = this.arr_ceiling_b[n_idx + 1];
 				dx1z1 = this.arr_ceiling_b[n_idx + 1 + 5];
-				dx0 = MathUtil.lerp_d4_i(dx0z0, dx0z1, interp_z);
-				dx1 = MathUtil.lerp_d4_i(dx1z0, dx1z1, interp_z);
-				d = MathUtil.lerp_d4_i(dx0, dx1, interp_x);
+				dx0 = MathUtil.lerp_i4(dx0z0, dx0z1, interp_z);
+				dx1 = MathUtil.lerp_i4(dx1z0, dx1z1, interp_z);
+				d = MathUtil.lerp_i4(dx0, dx1, interp_x);
 				max_height -= (int) (d * 8.0);
 
 				this.arr_max_height[idx] = max_height;
@@ -139,8 +140,6 @@ public class CaveGenDensity extends CaveGenBase {
 					if (cy > this.arr_max_height[xz_idx]) {
 						continue;
 					}
-
-					int idx = xz_idx | (cy << 8);
 
 					int nx = cx >> 2;
 					int ny = cy >> 2;
@@ -160,18 +159,18 @@ public class CaveGenDensity extends CaveGenBase {
 					double dx1z1y0 = this.final_arr[n_idx + 165 + 33];
 					double dx1z1y1 = this.final_arr[n_idx + 165 + 33 + 1];
 
-					double dx0z0 = MathUtil.lerp_d4_i(dx0z0y0, dx0z0y1, interp_y);
-					double dx0z1 = MathUtil.lerp_d4_i(dx0z1y0, dx0z1y1, interp_y);
-					double dx1z0 = MathUtil.lerp_d4_i(dx1z0y0, dx1z0y1, interp_y);
-					double dx1z1 = MathUtil.lerp_d4_i(dx1z1y0, dx1z1y1, interp_y);
+					double dx0z0 = MathUtil.lerp_i4(dx0z0y0, dx0z0y1, interp_y);
+					double dx0z1 = MathUtil.lerp_i4(dx0z1y0, dx0z1y1, interp_y);
+					double dx1z0 = MathUtil.lerp_i4(dx1z0y0, dx1z0y1, interp_y);
+					double dx1z1 = MathUtil.lerp_i4(dx1z1y0, dx1z1y1, interp_y);
 
-					double dx0 = MathUtil.lerp_d4_i(dx0z0, dx0z1, interp_z);
-					double dx1 = MathUtil.lerp_d4_i(dx1z0, dx1z1, interp_z);
+					double dx0 = MathUtil.lerp_i4(dx0z0, dx0z1, interp_z);
+					double dx1 = MathUtil.lerp_i4(dx1z0, dx1z1, interp_z);
 
-					double d = MathUtil.lerp_d4_i(dx0, dx1, interp_x);
+					double d = MathUtil.lerp_i4(dx0, dx1, interp_x);
 
 					if (d > 0.0) {
-						this.dig(arrays, idx, cy);
+						data.setBlock(cx, cy, cz, Blocks.air);
 					}
 				}
 			}

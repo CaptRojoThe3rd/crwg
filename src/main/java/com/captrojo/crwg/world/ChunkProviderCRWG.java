@@ -6,22 +6,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import com.captrojo.crwg.main.CRWG;
+import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.biome.BiomeCRWGBase;
 import com.captrojo.crwg.world.biome.ModBiomes;
+import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
+import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.gen.cave.CaveGenCrevice;
 import com.captrojo.crwg.world.gen.cave.CaveGenDensity;
 import com.captrojo.crwg.world.gen.cave.CaveGenFloor;
 import com.captrojo.crwg.world.gen.cave.CaveGenWorm;
-import com.captrojo.crwg.world.gen.data.GenArrays;
-import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.data.PreChunkData;
+import com.captrojo.crwg.world.gen.noise.NoiseBuffer;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IProgressUpdate;
+import net.minecraft.util.MathHelper;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.SpawnerAnimals;
 import net.minecraft.world.World;
@@ -41,10 +45,33 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate;
 import net.minecraftforge.event.terraingen.TerrainGen;
 
 public class ChunkProviderCRWG implements IChunkProvider {
+	private static final float[] GRADIENT_FIELD;
+
+	static {
+		GRADIENT_FIELD = new float[7 * 7];
+		float total = 0.0F;
+		for (int x = -3; x <= 3; x++) {
+			for (int y = -3; y <= 3; y++) {
+				int idx = (x + 3) + (y + 3) * 7;
+				int dx = 3 - x;
+				int dy = 3 - y;
+				float dist = MathHelper.sqrt_float(dx * dx + dy * dy);
+				float val = 1.0F / (dist + 1.0F);
+				GRADIENT_FIELD[idx] = val;
+				total += val;
+			}
+		}
+		for (int i = 0; i < 49; i++) {
+			GRADIENT_FIELD[i] /= total;
+		}
+	}
+
 	private World world;
 	private WorldChunkManagerCRWG wcm;
 	private Random rand;
 	private final boolean map_features_enabled;
+
+	private PreChunkData prechunkdata = new PreChunkData();
 
 	private CaveGenWorm cavegen_worm;
 	private CaveGenDensity cavegen_density;
@@ -63,7 +90,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		this.world = world;
 		this.rand = new Random(seed);
 		this.map_features_enabled = map_features_enabled;
-		
+
 		this.mapgen_stronghold = new MapGenStronghold();
 		this.mapgen_stronghold = (MapGenStronghold) TerrainGen.getModdedMapGen(
 			this.mapgen_stronghold, InitMapGenEvent.EventType.STRONGHOLD
@@ -96,9 +123,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		BiomeCRWGBase.initAllBiomesWithWorldSeed(seed);
 	}
 
-	private Block[] initBlockArray(final Random rand) {
-		Block[] ablock = new Block[16 * 16 * YVals.CHUNK_HEIGHT];
-
+	private Block[] initBlockArray(final Random rand, final Block[] ablock) {
 		Arrays.fill(ablock, 0, 256, Blocks.bedrock);
 
 		for (int y = 1; y < 5; y++) {
@@ -128,101 +153,140 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	}
 
 	private void genTerrain(
-		final int chunk_x, final int chunk_z, final Block[] ablock, final GenArrays arrays
+		final int chunk_x, final int chunk_z, final PreChunkData data
 	) {
-		final double[][] noise_arrays = {
-			arrays.deep_ocean_noise,
-			arrays.ocean_noise,
-			arrays.shallow_ocean_noise,
-			arrays.beach_noise,
-
-			arrays.lowland_noise,
-			arrays.hill_noise,
-			arrays.highland_noise,
-			arrays.mountain_noise,
-
-			arrays.plateau_noise,
-			arrays.foothill_noise,
-
-			arrays.river_noise,
-			arrays.lake_noise,
-			arrays.wetlands_noise
-		};
-
-		final double[][] sel_arrays = {
-			arrays.deep_ocean_sel,
-			arrays.ocean_sel,
-			arrays.shallow_ocean_sel,
-			arrays.beach_sel,
-
-			arrays.lowland_sel,
-			arrays.hill_sel,
-			arrays.highland_sel,
-			arrays.mountain_sel,
-
-			arrays.plateau_sel,
-			arrays.foothill_sel,
-
-			arrays.river_sel,
-			arrays.lake_sel,
-			arrays.wetlands_sel
-		};
-
-		arrays.gnd_height_avg = 0;
-
-		for (int xz = 0; xz < 256; xz++) {
-			/* calculate height */
-			double noise_sum = 0.0;
-			double sel_sum = 0.0;
-			for (int j = 0; j < noise_arrays.length; j++) {
-				double n = noise_arrays[j][xz];
-				double s = sel_arrays[j][xz];
-				noise_sum += (n * s);
-				sel_sum += s;
-			}
-			noise_sum /= sel_sum;
-			int h = (int) (noise_sum * 100.0) + YVals.BOTTOM_H_LVL;
-
-			int gnd_height = h + 1 + YVals.MIN_Y_LVL;
-			arrays.gnd_height_map[xz] = gnd_height;
-			arrays.gnd_height_avg += gnd_height;
-
-			/* fill in blocks */
-			for (int y = 20; y <= h; y++) {
-				int i = xz | ((y + YVals.BOTTOM_H_LVL) << 8);
-				ablock[i] = Blocks.stone;
+		for (int ax = 0; ax < 5; ax++) {
+			for (int az = 0; az < 5; az++) {
+				float base_height = 0.0F;
+				float height_var = 0.0F;
+				int lidx = ax + 3 + (az + 3) * 11;
+				for (int gx = -3; gx <= 3; gx++) {
+					for (int gz = -3; gz <= 3; gz++) {
+						float g = GRADIENT_FIELD[gx + 3 + (gz + 3) * 7];
+						int lidx2 = lidx + gx + (gz * 11);
+						LandType lt = data.lt_4x_arr()[lidx2];
+						base_height += g * lt.base_height;
+						height_var += g * lt.height_var;
+					}
+				}
+				int idx = ax + az * 5;
+				data.lt_bh_tmp()[idx] = base_height;
+				data.lt_hv_tmp()[idx] = height_var;
 			}
 		}
 
-		arrays.gnd_height_avg /= 256;
-	}
+		NoiseBuffer tbuf = data.terrain_noise_buf();
+		final double tscale = 1 / 25.0;
+		tbuf.setPosAndClear(chunk_x << 4, chunk_z << 4);
+		this.wcm.gen_objs.terrain_noise().addToBuf(tbuf, tscale, tscale, tscale, 1.0F);
+		for (int ax = 0; ax < 4; ax++) {
+			for (int az = 0; az < 4; az++) {
+				for (int ay = 0; ay < 64; ay++) {
+					int tidx = ax + (az * 5) + (ay * 25);
+					float t000 = tbuf.get(tidx);
+					float t100 = tbuf.get(tidx + 1);
+					float t010 = tbuf.get(tidx + 25);
+					float t110 = tbuf.get(tidx + 1 + 25);
+					float t001 = tbuf.get(tidx + 5);
+					float t101 = tbuf.get(tidx + 1 + 5);
+					float t011 = tbuf.get(tidx + 25 + 5);
+					float t111 = tbuf.get(tidx + 1 + 25 + 5);
 
-	public GenArrays provideArrays(final int chunk_x, final int chunk_z) {
-		this.rand.setSeed((long) chunk_x * 341873128712L + (long) chunk_z * 132897987541L);
-		final int cx0 = chunk_x << 4;
-		final int cz0 = chunk_z << 4;
+					int hidx = ax + (az * 5);
+					float bh00 = data.lt_bh_tmp()[hidx];
+					float bh10 = data.lt_bh_tmp()[hidx + 1];
+					float bh01 = data.lt_bh_tmp()[hidx + 5];
+					float bh11 = data.lt_bh_tmp()[hidx + 1 + 5];
+					float hv00 = data.lt_hv_tmp()[hidx];
+					float hv10 = data.lt_hv_tmp()[hidx + 1];
+					float hv01 = data.lt_hv_tmp()[hidx + 5];
+					float hv11 = data.lt_hv_tmp()[hidx + 1 + 5];
 
-		this.wcm = (WorldChunkManagerCRWG) this.world.getWorldChunkManager();
-		GenArrays arrays = this.wcm.calcArrays(chunk_x, chunk_z);
+					for (int bx = 0; bx < 4; bx++) {
+						int cx = (ax << 2) | bx;
 
-		BiomeGenBase[] abiome = arrays.biome_array;
+						float tyz00 = MathUtil.lerp_i4(bx, t000, t100);
+						float tyz10 = MathUtil.lerp_i4(bx, t010, t110);
+						float tyz01 = MathUtil.lerp_i4(bx, t001, t101);
+						float tyz11 = MathUtil.lerp_i4(bx, t011, t111);
 
-		arrays.ablock = this.initBlockArray(rand);
-		arrays.ameta = new short[16 * 16 * 512];
+						float bhz0 = MathUtil.lerp_i4(bx, bh00, bh10);
+						float bhz1 = MathUtil.lerp_i4(bx, bh01, bh11);
+						float hvz0 = MathUtil.lerp_i4(bx, hv00, hv10);
+						float hvz1 = MathUtil.lerp_i4(bx, hv01, hv11);
 
-		this.genTerrain(chunk_x, chunk_z, arrays.ablock, arrays);
+						for (int bz = 0; bz < 4; bz++) {
+							int cz = (az << 2) | bz;
 
-		this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, arrays);
-		this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, arrays);
-		this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, arrays);
-		this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, arrays);
+							float ty0 = MathUtil.lerp_i4(bz, tyz00, tyz01);
+							float ty1 = MathUtil.lerp_i4(bz, tyz10, tyz11);
 
+							float base_height = MathUtil.lerp_i4(bz, bhz0, bhz1);
+							float height_var = MathUtil.lerp_i4(bz, hvz0, hvz1);
+
+							for (int by = 0; by < 8; by++) {
+								int cy = (ay << 3) | by;
+
+								float t = MathUtil.lerp_i8(by, ty0, ty1);
+
+								float f = (float) (cy - 128) / 100.0F;
+								f -= base_height;
+								float density_req = f / height_var;
+
+								if (t > density_req) {
+									data.setBlock(cx, cy, cz, Blocks.stone);
+								} else {
+									if (cy < 127) {
+										data.setBlock(cx, cy, cz, Blocks.water);
+									} else {
+										data.setBlock(cx, cy, cz, Blocks.air);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		data.gnd_height_avg = 0;
 		for (int x = 0; x < 16; x++) {
 			for (int z = 0; z < 16; z++) {
-				int xz = x | (z << 4);
-				BiomeGenBase biome = abiome[xz];
-				GenVals gen_vals = arrays.getVals(xz);
+				for (int y = 511; y >= 0; y--) {
+					if (data.getBlock(x, y, z) == Blocks.stone) {
+						int gnd_height = y + 1 + YVals.MIN_Y_LVL;
+						data.setGndHeight(x, z, gnd_height);
+						data.gnd_height_avg += gnd_height;
+						break;
+					}
+				}
+			}
+		}
+		data.gnd_height_avg /= 256;
+	}
 
+	public PreChunkData provideArrays(final int chunk_x, final int chunk_z) {
+		this.rand.setSeed((long) chunk_x * 341873128712L + (long) chunk_z * 132897987541L);
+		int cx0 = chunk_x << 4;
+		int cz0 = chunk_z << 4;
+
+		this.wcm = (WorldChunkManagerCRWG) this.world.getWorldChunkManager();
+		PreChunkData data = this.prechunkdata;
+		this.wcm.gen_objs.generate(data, chunk_x, chunk_z);
+
+		this.initBlockArray(this.rand, data.block_arr());
+		Arrays.fill(data.meta_arr(), 0);
+		this.genTerrain(chunk_x, chunk_z, data);
+
+		this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, data);
+		this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, data);
+		this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, data);
+		this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, data);
+
+		GenPillarData pdata = new GenPillarData();
+		for (int x = 0; x < 16; x++) {
+			for (int z = 0; z < 16; z++) {
+				BiomeGenBase biome = data.getBiome(x, z);
 				BiomeCRWGBase biome_crwg;
 				if (biome instanceof BiomeCRWGBase) {
 					biome_crwg = (BiomeCRWGBase) biome;
@@ -230,10 +294,12 @@ public class ChunkProviderCRWG implements IChunkProvider {
 					biome_crwg = ModBiomes.grassland;
 				}
 
-				gen_vals.pos.x = cx0 + x;
-				gen_vals.pos.z = cz0 + z;
+				BiomeTypeCRWG biome_type = data.getBiomeType(x, z);
+				int species = data.getSpecies(x, z);
+				data.setSoilType(x, z, biome_crwg.getSoilType(biome_type, species));
 
-				biome_crwg.genTerrainExt(this.world, this.rand, arrays, gen_vals);
+				data.getPillarData(pdata, cx0 + x, cz0 + z);
+				biome_crwg.genTerrainExt(this.world, this.rand, data, pdata);
 				continue;
 			}
 		}
@@ -245,7 +311,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 			this.mapgen_scattered_feature.func_151539_a(this, this.world, chunk_x, chunk_z, null);
 		}
 
-		return arrays;
+		return data;
 	}
 
 	@Override
@@ -255,13 +321,8 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 	@Override
 	public Chunk provideChunk(final int chunk_x, final int chunk_z) {
-		GenArrays arrays = this.provideArrays(chunk_x, chunk_z);
-		short[] abiome = new short[256];
-		for (int i = 0; i < 256; i++) {
-			abiome[i] = (short) arrays.biome_id_array[i];
-		}
-		Chunk chunk = CRWG.funcs.createChunkFromArrays(this.world, chunk_x, chunk_z, arrays.ablock, arrays.ameta, arrays.biome_array, abiome, arrays);
-		return chunk;
+		PreChunkData data = this.provideArrays(chunk_x, chunk_z);
+		return data.createChunk(this.world, chunk_x, chunk_z);
 	}
 
 	@Override

@@ -4,7 +4,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.world.gen.data.GenArrays;
+import com.captrojo.crwg.world.gen.data.PreChunkData;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -33,7 +33,7 @@ public class CaveGenCrevice extends CaveGenBase {
 		final int r_chunk_z,
 		final int chunk_x,
 		final int chunk_z,
-		final GenArrays arrays
+		final PreChunkData data
 	) {
 		int nx0_crv = chunk_x << 2;
 		int nz0_crv = chunk_z << 2;
@@ -55,8 +55,7 @@ public class CaveGenCrevice extends CaveGenBase {
 
 		for (int cx = 0; cx < 16; cx++) {
 			for (int cz = 0; cz < 16; cz++) {
-				int xz_idx = cx | (cz << 4);
-				int gnd_h = arrays.gnd_height_map[xz_idx];
+				int gnd_h = data.getGndHeight(cx, cz);
 				for (int cy = 5; cy < 512; cy++) {
 					double d_offs;
 					int a = cy - YVals.SEA_LVL_H;
@@ -97,15 +96,15 @@ public class CaveGenCrevice extends CaveGenBase {
 					dx1z1y0 = this.arr_select[sel_idx + 195 + 65];
 					dx1z1y1 = this.arr_select[sel_idx + 195 + 65 + 1];
 
-					dx0z0 = MathUtil.lerp_d8_i(dx0z0y0, dx0z0y1, interp_y);
-					dx0z1 = MathUtil.lerp_d8_i(dx0z1y0, dx0z1y1, interp_y);
-					dx1z0 = MathUtil.lerp_d8_i(dx1z0y0, dx1z0y1, interp_y);
-					dx1z1 = MathUtil.lerp_d8_i(dx1z1y0, dx1z1y1, interp_y);
+					dx0z0 = MathUtil.lerp_i8(dx0z0y0, dx0z0y1, interp_y);
+					dx0z1 = MathUtil.lerp_i8(dx0z1y0, dx0z1y1, interp_y);
+					dx1z0 = MathUtil.lerp_i8(dx1z0y0, dx1z0y1, interp_y);
+					dx1z1 = MathUtil.lerp_i8(dx1z1y0, dx1z1y1, interp_y);
 
-					dx0 = MathUtil.lerp_d8_i(dx0z0, dx0z1, interp_z_sel);
-					dx1 = MathUtil.lerp_d8_i(dx1z0, dx1z1, interp_z_sel);
+					dx0 = MathUtil.lerp_i8(dx0z0, dx0z1, interp_z_sel);
+					dx1 = MathUtil.lerp_i8(dx1z0, dx1z1, interp_z_sel);
 
-					d = MathUtil.lerp_d8_i(dx0, dx1, interp_x_sel);
+					d = MathUtil.lerp_i8(dx0, dx1, interp_x_sel);
 					boolean air = (d > 2.25);
 					boolean water = (d < -3.25);
 					boolean stone = (d >= -3.25 && d < -3.0);
@@ -129,35 +128,32 @@ public class CaveGenCrevice extends CaveGenBase {
 					dx1z1y0 = this.arr_crevice[crv_idx + 325 + 65];
 					dx1z1y1 = this.arr_crevice[crv_idx + 325 + 65 + 1];
 
-					dx0z0 = MathUtil.lerp_d8_i(dx0z0y0, dx0z0y1, interp_y);
-					dx0z1 = MathUtil.lerp_d8_i(dx0z1y0, dx0z1y1, interp_y);
-					dx1z0 = MathUtil.lerp_d8_i(dx1z0y0, dx1z0y1, interp_y);
-					dx1z1 = MathUtil.lerp_d8_i(dx1z1y0, dx1z1y1, interp_y);
+					dx0z0 = MathUtil.lerp_i8(dx0z0y0, dx0z0y1, interp_y);
+					dx0z1 = MathUtil.lerp_i8(dx0z1y0, dx0z1y1, interp_y);
+					dx1z0 = MathUtil.lerp_i8(dx1z0y0, dx1z0y1, interp_y);
+					dx1z1 = MathUtil.lerp_i8(dx1z1y0, dx1z1y1, interp_y);
 
-					dx0 = MathUtil.lerp_d4_i(dx0z0, dx0z1, interp_z_crv);
-					dx1 = MathUtil.lerp_d4_i(dx1z0, dx1z1, interp_z_crv);
+					dx0 = MathUtil.lerp_i4(dx0z0, dx0z1, interp_z_crv);
+					dx1 = MathUtil.lerp_i4(dx1z0, dx1z1, interp_z_crv);
 
-					d = MathUtil.lerp_d4_i(dx0, dx1, interp_x_crv);
-
-					int idx = xz_idx | (cy << 8);
-
+					d = MathUtil.lerp_i4(dx0, dx1, interp_x_crv);
 					if (d > d_req || d < -d_req) {
 						if ((d > d_req_lax || d < -d_req_lax) && water) {
-							arrays.ablock[idx] = Blocks.stone;
+							data.setBlock(cx, cy, cz, Blocks.stone);
 						}
 						continue;
 					}
 
 					if (air) {
-						this.dig(arrays, idx, cy);
+						data.setBlock(cx, cy, cz, Blocks.air);
 					} else if (water) {
-						if (arrays.ablock[idx] != Blocks.air) {
-							arrays.ablock[idx] = Blocks.water;
+						if (data.getBlock(cx, cy, cz) != Blocks.air) {
+							data.setBlock(cx, cy, cz, Blocks.water);
 						} else {
-							arrays.ablock[idx] = Blocks.stone;
+							data.setBlock(cx, cy, cz, Blocks.stone);
 						}
 					} else if (stone) {
-						arrays.ablock[idx] = Blocks.stone;
+						data.setBlock(cx, cy, cz, Blocks.stone);
 					}
 				}
 			}

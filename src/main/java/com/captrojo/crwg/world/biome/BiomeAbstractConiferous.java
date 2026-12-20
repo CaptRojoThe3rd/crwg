@@ -2,15 +2,15 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+
 import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.world.biome.data.SoilIdx;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
-import com.captrojo.crwg.world.gen.data.GenVals;
-import com.captrojo.crwg.world.gen.layer.GenLayerRand;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.oldlayer.GenLayerRand;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -79,30 +79,28 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	}
 
 	@Override
-	protected BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
+	protected BlockMeta getTopBlock(final GenPillarData pdata) {
 		if (!this.old_growth) {
-			return super.getTopBlock(world, rand, vals);
+			return super.getTopBlock(pdata);
 		}
-		SoilType soil = this.getSoilType(world, rand, vals);
+		SoilType soil = pdata.soil_type();
 		IntCache.resetIntCache();
-		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
+		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		BlockMeta block = soil.get(TOP_BLOCKS[a]);
 		return block;
 	}
 
 	@Override
-	protected BlockMeta getFillerBlock(
-		final World world, final Random rand, final GenVals vals, final boolean low
-	) {
+	protected BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		if (!this.old_growth) {
-			return super.getFillerBlock(world, rand, vals, low);
+			return super.getFillerBlock(pdata, low);
 		}
-		SoilType soil = this.getSoilType(world, rand, vals);
+		SoilType soil = pdata.soil_type();
 		if (low) {
 			return soil.get(SoilIdx.COARSE_DIRT);
 		}
 		IntCache.resetIntCache();
-		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
+		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		BlockMeta block = soil.get(FILL_BLOCKS[a]);
 		return block;
 	}

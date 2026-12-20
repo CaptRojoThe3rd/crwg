@@ -60,13 +60,13 @@ public class NLayerLerp4x extends NLayer {
 				double py0, py1;
 
 				for (int snx = 0; snx < 4; snx++) {
-					py0 = MathUtil.lerp_d4_i(px0y0, px1y0, snx);
-					py1 = MathUtil.lerp_d4_i(px0y1, px1y1, snx);
+					py0 = MathUtil.lerp_i4(px0y0, px1y0, snx);
+					py1 = MathUtil.lerp_i4(px0y1, px1y1, snx);
 					for (int sny = 0; sny < 4; sny++) {
 						int nx = (px << 2) | snx;
 						int ny = (py << 2) | sny;
 						int n_idx = nx + (ny * aw);
-						n_arr[n_idx] = MathUtil.lerp_d4_i(py0, py1, sny);
+						n_arr[n_idx] = MathUtil.lerp_i4(py0, py1, sny);
 					}
 				}
 			}

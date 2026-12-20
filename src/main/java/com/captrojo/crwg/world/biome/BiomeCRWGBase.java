@@ -6,18 +6,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import com.github.bsideup.jabel.Desugar;
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.Decorator;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
-import com.captrojo.crwg.world.gen.data.GenArrays;
-import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.data.PreChunkData;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
@@ -97,63 +99,57 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 
 	protected abstract void initDecorators(final long world_seed);
 
-	protected void addAdditionalDecorators(final long world_seed) {
+	protected void addAdditionalDecorations(final long world_seed) {
 	}
 
 	protected void initWithWorldSeed(final long world_seed) {
 		this.decorator = new Decorator(this, world_seed);
 		this.initDecorators(world_seed);
 		this.decorator.compileDecorations();
-		this.addAdditionalDecorators(world_seed);
+		this.addAdditionalDecorations(world_seed);
 	}
 
 	public void genTerrainExt(
 		final World world,
 		final Random rand,
-		final GenArrays arrays,
-		final GenVals vals
+		final PreChunkData data,
+		final GenPillarData pdata
 	) {
 		BlockMeta tmp;
 
-		final Block[] ablock = arrays.ablock;
-		final short[] ameta = arrays.ameta;
-
 		int forced_blocks_to_place = 0;
 
-		int fill_amount = (int) ((vals.soil_bumpiness_noise / 3.0) + 3.0 + (rand.nextDouble() * 0.25));
+		int fill_amount = (int) ((pdata.soil_lvl() / 3.0) + 3.0 + (rand.nextDouble() * 0.25));
 		int fill_remain = -1;
 
-		final float temperature = this.getFloatTemperature(vals.pos.x, YVals.SEA_LVL_Y, vals.pos.z);
+		final float temperature = this.getFloatTemperature(pdata.x(), YVals.SEA_LVL_Y, pdata.z());
 		int ice_remain = (temperature < 0.15F) ? 1 : -1;
 		for (float t = temperature; t < 0.0F; t += 0.15F) {
 			ice_remain++;
 		}
 
-		Block ext_fill_blk = null;
-		short ext_fill_meta = 0;
+		BlockMeta ext_fill = null;
 		int ext_fill_remain = 0;
 
 		boolean sea_gnd_lockout = false;
 
-		final int cx = vals.pos.x & 0xf;
-		final int cz = vals.pos.z & 0xf;
+		final int cx = pdata.cx();
+		final int cz = pdata.cz();
 
 		for (int ch = 511; ch >= 20; ch--) {
-			int idx = cx | (cz << 4) | ((ch + YVals.BOTTOM_H_LVL) << 8);
-
-			Block existing = ablock[idx];
+			Block existing = data.getBlock(cx, ch, cz);
 			if (existing == null || existing.getMaterial() == Material.air) {
 				if (forced_blocks_to_place == 0) {
 					continue;
 				}
 			}
 
-			final boolean below_sea_level = (ch < YVals.SEA_LVL_H);
+			final boolean below_sea_level = (ch < (YVals.SEA_LVL_H - 1));
 
 			if (existing != Blocks.stone && forced_blocks_to_place == 0) {
 				if (ice_remain > 0) {
 					ice_remain--;
-					ablock[idx] = Blocks.ice;
+					data.setBlock(cx, ch, cz, Blocks.ice);
 				}
 				continue;
 			}
@@ -165,19 +161,17 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 			if (fill_remain == -1) {
 				fill_remain = fill_amount;
 				if (below_sea_level && ch < 120 && !sea_gnd_lockout) {
-					ablock[idx] = Blocks.gravel;
+					data.setBlock(cx, ch, cz, Blocks.gravel);
 				} else if (below_sea_level) {
 					sea_gnd_lockout = true;
-					tmp = this.getFillerBlock(world, rand, vals, false);
+					tmp = this.getFillerBlock(pdata, false);
 					if (tmp != null) {
-						ablock[idx] = tmp.block;
-						ameta[idx] = (short) tmp.meta;
+						data.setBlock(cx, ch, cz, tmp);
 					}
 				} else {
-					tmp = this.getTopBlock(world, rand, vals);
+					tmp = this.getTopBlock(pdata);
 					if (tmp != null) {
-						ablock[idx] = tmp.block;
-						ameta[idx] = (short) tmp.meta;
+						data.setBlock(cx, ch, cz, tmp);
 					}
 				}
 				forced_blocks_to_place = 1;
@@ -186,19 +180,17 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 				fill_remain--;
 				boolean low = (fill_remain == 0);
 				if (below_sea_level && ch < 120 && !sea_gnd_lockout) {
-					ablock[idx] = Blocks.gravel;
+					data.setBlock(cx, ch, cz, Blocks.gravel);
 				} else {
-					tmp = this.getFillerBlock(world, rand, vals, low);
+					tmp = this.getFillerBlock(pdata, low);
 					if (tmp != null) {
-						ablock[idx] = tmp.block;
-						ameta[idx] = (short) tmp.meta;
+						data.setBlock(cx, ch, cz, tmp);
 					}
 
 					if (fill_remain == 0) {
-						tmp = this.getExtFillerBlock(world, rand, vals, tmp);
+						tmp = this.getExtFillerBlock(pdata, tmp);
 						if (tmp != null) {
-							ext_fill_blk = tmp.block;
-							ext_fill_meta = (short) tmp.meta;
+							ext_fill = tmp;
 							ext_fill_remain = rand.nextInt(4) + 1;
 						}
 					}
@@ -208,30 +200,24 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 
 			if (ext_fill_remain > 0) {
 				ext_fill_remain--;
-				ablock[idx] = ext_fill_blk;
-				ameta[idx] = ext_fill_meta;
+				data.setBlock(cx, ch, cz, ext_fill);
 			}
 		}
 	}
 
-	public SoilType getSoilType(final World world, final Random rand, final GenVals vals) {
-		return SoilMaps.SOIL_TYPE_MAP[vals.s_temp][vals.s_rain][(vals.species >> 16) & 0x7];
+	public SoilType getSoilType(final BiomeTypeCRWG bt, final int species) {
+		return SoilMaps.SOIL_TYPE_MAP[bt.s_temp][bt.s_rain][(species >> 16) & 0x7];
 	}
 
-	protected BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
-		return this.getSoilType(world, rand, vals).grass();
+	protected BlockMeta getTopBlock(final GenPillarData pdata) {
+		return pdata.soil_type().grass();
 	}
 
-	protected BlockMeta getFillerBlock(
-		final World world, final Random rand, final GenVals vals, final boolean low
-	) {
-		SoilType soil = this.getSoilType(world, rand, vals);
-		return low ? soil.coarse_dirt() : soil.dirt();
+	protected BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+		return low ? pdata.soil_type().coarse_dirt() : pdata.soil_type().dirt();
 	}
 
-	protected BlockMeta getExtFillerBlock(
-		final World world, final Random rand, final GenVals vals, final BlockMeta filler
-	) {
+	protected BlockMeta getExtFillerBlock(final GenPillarData pdata, final BlockMeta filler) {
 		if (filler.block == Blocks.sand) {
 			return BlockMetas.sandstone;
 		}
@@ -362,14 +348,12 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 		this.decorator.decorate(world, rand, cx0, cz0);
 	}
 
-	private static class BiomeIDConflict {
-		private final int id;
-		private final List<String> biomes = new ArrayList<>();
-
+	@Desugar
+	private static final record BiomeIDConflict(int id, List<String> biomes) {
 		private BiomeIDConflict(final int id, final String a, final String b) {
-			this.id = id;
-			this.biomes.add(a);
-			this.biomes.add(b);
+			this(id, new ArrayList<>());
+			this.add(a);
+			this.add(b);
 		}
 
 		private void add(final String a) {

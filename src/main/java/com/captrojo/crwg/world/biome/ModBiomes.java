@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.biome;
 
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
-import com.captrojo.crwg.world.gen.longlayer.GenLayerLongBiomes;
+import com.captrojo.crwg.world.gen.layer.LayerBiomes;
 
 import net.minecraft.world.biome.BiomeGenBase;
 
@@ -356,6 +356,8 @@ public abstract class ModBiomes {
 		add(savanna, BiomeType.WARM, true, true, true, Type.HOT, Type.SAVANNA, Type.PLAINS, Type.SPARSE);
 		add(savanna_plateau, BiomeType.WARM, true, false, true, Type.HOT, Type.SAVANNA, Type.PLAINS, Type.SPARSE, Type.HILLS);
 
+		add(scrubland, BiomeType.WARM, true, true, true, Type.HOT, Type.SAVANNA, Type.PLAINS, Type.SPARSE);
+
 		/* MUSHROOM BIOMES */
 
 		add(mushroom_shore, BiomeType.WARM, false, false, false, Type.MUSHROOM);
@@ -383,20 +385,22 @@ public abstract class ModBiomes {
 		/**** OTHER STUFF ****/
 
 		/* Init GenLayer stuff */
-		GenLayerLongBiomes.ocean_biomes = new BiomeCRWGBase[][] {
+		LayerBiomes.ocean_biomes = new BiomeCRWGBase[][] {
 			{ocean_frozen, ocean_frozen, ocean_frozen},
 			{ocean_cold, ocean_cold, ocean_cold},
 			{ocean, ocean, ocean},
 			{ocean_lukewarm, ocean_lukewarm, ocean_lukewarm},
 			{ocean_warm, ocean_warm, ocean_warm}
 		};
-		GenLayerLongBiomes.beach_biomes = new BiomeCRWGBase[][] {
+		LayerBiomes.beach_biomes = new BiomeCRWGBase[][] {
 			{beach_frozen, beach_frozen, beach_frozen},
 			{beach_gravel, beach_gravel, beach_gravel},
 			{beach, beach, beach},
 			{beach, beach, beach_tropical},
 			{beach_tropical, beach_tropical, beach_tropical}
 		};
+
+		
 	}
 
 	private static void addOcean(BiomeGenBase biome, BiomeDictionary.Type... types) {

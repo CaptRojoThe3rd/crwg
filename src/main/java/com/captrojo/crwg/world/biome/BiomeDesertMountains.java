@@ -2,14 +2,14 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+
 import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
-import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -36,14 +36,12 @@ public class BiomeDesertMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
+	public BlockMeta getTopBlock(final GenPillarData pdata) {
 		return BlockMetas.orange_sand;
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(
-		final World world, final Random rand, final GenVals vals, final boolean low
-	) {
+	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		return BlockMetas.orange_sandstone;
 	}
 

@@ -1,6 +1,6 @@
 package com.captrojo.crwg.world.gen.noise.layer;
 
-import com.captrojo.crwg.world.gen.noise.NoisePerlinFractal;
+import com.captrojo.crwg.world.gen.noise.LegacyOctaveNoise;
 
 import java.util.Random;
 
@@ -8,7 +8,7 @@ public class NLayer2DNoise extends NLayer {
 	private final boolean apply_multiplier;
 	private final double multiplier;
 
-	private final NoisePerlinFractal noise_gen;
+	private final LegacyOctaveNoise noise_gen;
 	private final double scale_x;
 	private final double scale_y;
 
@@ -35,15 +35,15 @@ public class NLayer2DNoise extends NLayer {
 		this.multiplier = multiplier;
 		this.apply_multiplier = (multiplier != 1.0);
 
-		this.noise_gen = (new NoisePerlinFractal(octaves, normalize)).initNoiseGens(rand);
+		this.noise_gen = (new LegacyOctaveNoise(octaves, normalize)).initNoiseGens(rand);
 		this.scale_x = scale_x;
 		this.scale_y = scale_y;
 	}
 
-	protected NoisePerlinFractal createNoiseGen(
+	protected LegacyOctaveNoise createNoiseGen(
 		final int octaves, final boolean normalize, final Random rand
 	) {
-		return (new NoisePerlinFractal(octaves, normalize)).initNoiseGens(rand);
+		return (new LegacyOctaveNoise(octaves, normalize)).initNoiseGens(rand);
 	}
 
 	@Override

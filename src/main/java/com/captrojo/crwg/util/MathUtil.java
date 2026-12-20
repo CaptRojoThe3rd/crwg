@@ -35,15 +35,98 @@ public abstract class MathUtil {
 		return MathHelper.SIN_TABLE[(θ + 16384) & 65535];
 	}
 
-	public static double lerp_d4_i(final double a, final double b, final int l) {
-		double la = (double) (4 - l);
-		double lb = (double) l;
+	public static float fade_lessSteep(final float x) {
+		return (3 - 2 * x) * x * x;
+	}
+
+	public static float fade(final float x) {
+		return ((6 * x - 15) * x + 10) * x * x * x;
+	}
+
+	public static double lerp(final double a, final double b, final double t) {
+		return a + t * (b - a);
+	}
+
+	public static float lerp(final float t, final float a0, final float a1) {
+		return a0 + t * (a1 - a0);
+	}
+
+	public static float lerp2(
+		final float tx,
+		final float ty,
+		final float a00,
+		final float a10,
+		final float a01,
+		final float a11
+	) {
+		return lerp(ty, lerp(tx, a00, a10), lerp(tx, a01, a11));
+	}
+
+	public static float lerp3(
+		final float tx,
+		final float ty,
+		final float tz,
+		final float a000,
+		final float a100,
+		final float a010,
+		final float a110,
+		final float a001,
+		final float a101,
+		final float a011,
+		final float a111
+	) {
+		return lerp(tz, lerp2(tx, ty, a000, a100, a010, a110), lerp2(tx, ty, a001, a101, a011, a111));
+	}
+
+	public static float lerp_i4(final int t, final float a0, final float a1) {
+		float t0 = (float) (4 - t);
+		return (a0 * t0 + a1 * t) / 4.0F;
+	}
+
+	public static float lerp2_i4(
+		final int tx,
+		final int ty,
+		final float a00,
+		final float a10,
+		final float a01,
+		final float a11
+	) {
+		return lerp_i4(ty, lerp_i4(tx, a00, a10), lerp_i4(tx, a01, a11));
+	}
+
+	public static float lerp3_i4(
+		final int tx,
+		final int ty,
+		final int tz,
+		final float a000,
+		final float a100,
+		final float a010,
+		final float a110,
+		final float a001,
+		final float a101,
+		final float a011,
+		final float a111
+	) {
+		return lerp_i4(
+			tz, lerp2_i4(tx, ty, a000, a100, a010, a110), lerp2_i4(tx, ty, a001, a101, a011, a111)
+		);
+	}
+
+	public static float lerp_i8(final int t, final float a, final float b) {
+		float la = (float) (8 - t);
+		float lb = (float) t;
+		return (a * la + b * lb) / 8.0F;
+	}
+
+	public static double lerp_i4(final double a, final double b, final int t) {
+		double la = (double) (4 - t);
+		double lb = (double) t;
 		return (a * la + b * lb) / 4.0;
 	}
 
-	public static double lerp_d8_i(final double a, final double b, final int l) {
-		double la = (double) (8 - l);
-		double lb = (double) l;
+	public static double lerp_i8(final double a, final double b, final int t) {
+		double la = (double) (8 - t);
+		double lb = (double) t;
 		return (a * la + b * lb) / 8.0;
 	}
 }

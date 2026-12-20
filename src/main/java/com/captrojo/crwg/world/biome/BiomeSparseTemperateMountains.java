@@ -2,6 +2,8 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
@@ -9,12 +11,10 @@ import com.captrojo.crwg.world.biome.data.SoilIdx;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
-import com.captrojo.crwg.world.gen.data.GenVals;
+import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-import com.captrojo.crwg.world.gen.layer.GenLayerRand;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.captrojo.crwg.world.gen.oldlayer.GenLayerRand;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -57,7 +57,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	protected void addAdditionalDecorators(final long world_seed) {
+	protected void addAdditionalDecorations(final long world_seed) {
 		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
 	}
 
@@ -68,13 +68,13 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final World world, final Random rand, final GenVals vals) {
+	public BlockMeta getTopBlock(final GenPillarData pdata) {
 		IntCache.resetIntCache();
-		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
-		if (a <= 1 && vals.pos.y > (YVals.SEA_LVL_Y + 192)) {
+		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
+		if (a <= 1 && pdata.gnd_height() > (YVals.SEA_LVL_Y + 192)) {
 			return BlockMetas.stone;
 		}
-		SoilType soil = this.getSoilType(world, rand, vals);
+		SoilType soil = pdata.soil_type();
 		BlockMeta block = soil.get(TOP_BLOCKS[a]);
 		if (block == null) {
 			return BlockMetas.stone;
@@ -83,15 +83,13 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(
-		final World world, final Random rand, final GenVals vals, final boolean low
-	) {
+	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		IntCache.resetIntCache();
-		int a = this.genlayer_soil.getInts(vals.pos.x, vals.pos.z, 1, 1)[0];
-		if (a <= 1 && vals.pos.y > (YVals.SEA_LVL_Y + 192)) {
+		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
+		if (a <= 1 && pdata.gnd_height() > (YVals.SEA_LVL_Y + 192)) {
 			return BlockMetas.stone;
 		}
-		SoilType soil = this.getSoilType(world, rand, vals);
+		SoilType soil = pdata.soil_type();
 		BlockMeta block = soil.get(FILL_BLOCKS[a]);
 		if (block == null) {
 			return BlockMetas.stone;
