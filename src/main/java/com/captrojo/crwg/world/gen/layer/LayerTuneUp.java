@@ -44,19 +44,7 @@ public final class LayerTuneUp extends Layer<int[], int[]> {
 
 				n_arr[n_idx] = px1y1;
 
-				if (px1y1 == GConst.MOUNTAINS) {
-					for (int i = 0; i < 9; i++) {
-						int p = pvals[i];
-						if (
-							p == GConst.LAKES
-							|| p == GConst.WETLANDS
-							|| p == GConst.RIVERS
-						) {
-							n_arr[n_idx] = GConst.FOOTHILLS;
-							break;
-						}
-					}
-				} else if (px1y1 == GConst.RIVERS) {
+				if (px1y1 == GConst.RIVERS) {
 					int b = 0;
 					for (int i = 0; i < 9; i++) {
 						if (pvals[i] == GConst.BEACH) {

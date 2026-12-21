@@ -18,7 +18,6 @@ import com.captrojo.crwg.world.gen.cave.CaveGenFloor;
 import com.captrojo.crwg.world.gen.cave.CaveGenWorm;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.data.PreChunkData;
-import com.captrojo.crwg.world.gen.noise.NoiseBuffer;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
@@ -155,10 +154,15 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	private void genTerrain(
 		final int chunk_x, final int chunk_z, final PreChunkData data
 	) {
+		float[] lt_bh_tmp = data.lt_bh_tmp();
+		float[] lt_hv_tmp = data.lt_hv_tmp();
+		float[] lt_pf_tmp = data.lt_pf_tmp();
+		
 		for (int ax = 0; ax < 5; ax++) {
 			for (int az = 0; az < 5; az++) {
 				float base_height = 0.0F;
 				float height_var = 0.0F;
+				float pv_factor = 0.0F;
 				int lidx = ax + 3 + (az + 3) * 11;
 				for (int gx = -3; gx <= 3; gx++) {
 					for (int gz = -3; gz <= 3; gz++) {
@@ -167,40 +171,45 @@ public class ChunkProviderCRWG implements IChunkProvider {
 						LandType lt = data.lt_4x_arr()[lidx2];
 						base_height += g * lt.base_height;
 						height_var += g * lt.height_var;
+						pv_factor += g * lt.pv_factor;
 					}
 				}
 				int idx = ax + az * 5;
-				data.lt_bh_tmp()[idx] = base_height;
-				data.lt_hv_tmp()[idx] = height_var;
+				lt_bh_tmp[idx] = base_height;
+				lt_hv_tmp[idx] = height_var;
+				lt_pf_tmp[idx] = pv_factor;
 			}
 		}
+		
+		float[] tbuf = data.terrain_noise_buf().array();
+		float[] pbuf = data.pv_noise_lerped();
 
-		NoiseBuffer tbuf = data.terrain_noise_buf();
-		final double tscale = 1 / 25.0;
-		tbuf.setPosAndClear(chunk_x << 4, chunk_z << 4);
-		this.wcm.gen_objs.terrain_noise().addToBuf(tbuf, tscale, tscale, tscale, 1.0F);
 		for (int ax = 0; ax < 4; ax++) {
 			for (int az = 0; az < 4; az++) {
-				for (int ay = 0; ay < 64; ay++) {
-					int tidx = ax + (az * 5) + (ay * 25);
-					float t000 = tbuf.get(tidx);
-					float t100 = tbuf.get(tidx + 1);
-					float t010 = tbuf.get(tidx + 25);
-					float t110 = tbuf.get(tidx + 1 + 25);
-					float t001 = tbuf.get(tidx + 5);
-					float t101 = tbuf.get(tidx + 1 + 5);
-					float t011 = tbuf.get(tidx + 25 + 5);
-					float t111 = tbuf.get(tidx + 1 + 25 + 5);
+				int hidx = ax + (az * 5);
+				float bh00 = lt_bh_tmp[hidx];
+				float bh10 = lt_bh_tmp[hidx + 1];
+				float bh01 = lt_bh_tmp[hidx + 5];
+				float bh11 = lt_bh_tmp[hidx + 6];
+				float hv00 = lt_hv_tmp[hidx];
+				float hv10 = lt_hv_tmp[hidx + 1];
+				float hv01 = lt_hv_tmp[hidx + 5];
+				float hv11 = lt_hv_tmp[hidx + 6];
+				float pf00 = lt_hv_tmp[hidx];
+				float pf10 = lt_hv_tmp[hidx + 1];
+				float pf01 = lt_hv_tmp[hidx + 5];
+				float pf11 = lt_hv_tmp[hidx + 6];
 
-					int hidx = ax + (az * 5);
-					float bh00 = data.lt_bh_tmp()[hidx];
-					float bh10 = data.lt_bh_tmp()[hidx + 1];
-					float bh01 = data.lt_bh_tmp()[hidx + 5];
-					float bh11 = data.lt_bh_tmp()[hidx + 1 + 5];
-					float hv00 = data.lt_hv_tmp()[hidx];
-					float hv10 = data.lt_hv_tmp()[hidx + 1];
-					float hv01 = data.lt_hv_tmp()[hidx + 5];
-					float hv11 = data.lt_hv_tmp()[hidx + 1 + 5];
+				for (int ay = 0; ay < 64; ay++) {
+					int tidx = hidx + (ay * 25);
+					float t000 = tbuf[tidx];
+					float t100 = tbuf[tidx + 1];
+					float t010 = tbuf[tidx + 25];
+					float t110 = tbuf[tidx + 26];
+					float t001 = tbuf[tidx + 5];
+					float t101 = tbuf[tidx + 6];
+					float t011 = tbuf[tidx + 30];
+					float t111 = tbuf[tidx + 31];
 
 					for (int bx = 0; bx < 4; bx++) {
 						int cx = (ax << 2) | bx;
@@ -214,6 +223,8 @@ public class ChunkProviderCRWG implements IChunkProvider {
 						float bhz1 = MathUtil.lerp_i4(bx, bh01, bh11);
 						float hvz0 = MathUtil.lerp_i4(bx, hv00, hv10);
 						float hvz1 = MathUtil.lerp_i4(bx, hv01, hv11);
+						float pfz0 = MathUtil.lerp_i4(bx, pf00, pf10);
+						float pfz1 = MathUtil.lerp_i4(bx, pf01, pf11);
 
 						for (int bz = 0; bz < 4; bz++) {
 							int cz = (az << 2) | bz;
@@ -223,11 +234,13 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 							float base_height = MathUtil.lerp_i4(bz, bhz0, bhz1);
 							float height_var = MathUtil.lerp_i4(bz, hvz0, hvz1);
+							float pv_factor = MathUtil.lerp_i4(bz, pfz0, pfz1);
+							float pv = pv_factor * pbuf[cx | (cz << 4)] * 8.0F;
 
 							for (int by = 0; by < 8; by++) {
 								int cy = (ay << 3) | by;
 
-								float t = MathUtil.lerp_i8(by, ty0, ty1);
+								float t = MathUtil.lerp_i8(by, ty0, ty1) + pv;
 
 								float f = (float) (cy - 128) / 100.0F;
 								f -= base_height;

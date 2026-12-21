@@ -5,25 +5,28 @@ import java.util.Random;
 import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.data.PreChunkData;
+import com.captrojo.crwg.world.gen.noise.NoiseBuffer;
+import com.captrojo.crwg.world.gen.noise.OctaveNoise;
 
+import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
-public class CaveGenCrevice extends CaveGenBase {
+public final class CaveGenCrevice extends CaveGenBase {
 	{
 		this.use_mapgen = false;
 	}
 
-	private final NoiseGeneratorOctaves noise_crevice;
-	private final NoiseGeneratorOctaves noise_select;
-
-	private double[] arr_crevice;
-	private double[] arr_select;
+	private final OctaveNoise noise_crevice;
+	private final OctaveNoise noise_select;
+	private final NoiseBuffer buf_crevice;
+	private final NoiseBuffer buf_select;
 
 	public CaveGenCrevice(final Random rand) {
-		this.noise_crevice = new NoiseGeneratorOctaves(rand, 4);
-		this.noise_select = new NoiseGeneratorOctaves(rand, 3);
+		this.noise_crevice = new OctaveNoise(rand, 4);
+		this.noise_select = new OctaveNoise(rand, 3);
+		this.buf_crevice = new NoiseBuffer(3, 65, 3, 8, 8, 8);
+		this.buf_select = new NoiseBuffer(3, 65, 3, 8, 8, 8);
 	}
 
 	@Override
@@ -35,125 +38,114 @@ public class CaveGenCrevice extends CaveGenBase {
 		final int chunk_z,
 		final PreChunkData data
 	) {
-		int nx0_crv = chunk_x << 2;
-		int nz0_crv = chunk_z << 2;
-		int nx0_sel = chunk_x << 1;
-		int nz0_sel = chunk_z << 1;
+		final Block[] ablock = data.block_arr();
+		int cx0 = chunk_x << 4;
+		int cz0 = chunk_z << 4;
 
-		this.arr_crevice = this.noise_crevice.generateNoiseOctaves(
-			this.arr_crevice,
-			nx0_crv, 1, nz0_crv,
-			5, 65, 5,
-			0.25, 0.5, 0.25
-		);
-		this.arr_select = this.noise_select.generateNoiseOctaves(
-			this.arr_select,
-			nx0_sel, 1, nz0_sel,
-			3, 65, 3,
-			0.3, 0.3, 0.3
-		);
+		this.buf_crevice.setPosAndClear(cx0, cz0);
+		this.buf_select.setPosAndClear(cx0, cz0);
+		this.noise_crevice.addToBuf(this.buf_crevice, 0.25, 0.5, 0.25, 1.0F);
+		this.noise_select.addToBuf(this.buf_select, 0.3, 0.3, 0.3, 3.5F);
 
-		for (int cx = 0; cx < 16; cx++) {
-			for (int cz = 0; cz < 16; cz++) {
-				int gnd_h = data.getGndHeight(cx, cz);
-				for (int cy = 5; cy < 512; cy++) {
-					double d_offs;
-					int a = cy - YVals.SEA_LVL_H;
-					if (a <= 0) {
-						d_offs = 0.0;
-					} else {
-						d_offs = (double) a / 384.0 * 0.333;
-					}
-					double d_req = 0.666 - d_offs;
-					double d_req_lax = d_req + 0.075;
+		for (int ucx = 0; ucx < 2; ucx++) {
+			for (int ucz = 0; ucz < 2; ucz++) {
+				int n_xz = ucx + ucz * 3;
+				for (int ucy = 0; ucy < 64; ucy++) {
+					int n_idx = n_xz + ucy * 9;
 
-					double dx0z0y0, dx0z0y1, dx0z1y0, dx0z1y1;
-					double dx1z0y0, dx1z0y1, dx1z1y0, dx1z1y1;
-					double dx0z0, dx0z1, dx1z0, dx1z1;
-					double dx0, dx1;
-					double d;
+					float c000 = this.buf_crevice.get(n_idx);
+					float c100 = this.buf_crevice.get(n_idx + 1);
+					float c010 = this.buf_crevice.get(n_idx + 9);
+					float c110 = this.buf_crevice.get(n_idx + 10);
+					float c001 = this.buf_crevice.get(n_idx + 3);
+					float c101 = this.buf_crevice.get(n_idx + 4);
+					float c011 = this.buf_crevice.get(n_idx + 12);
+					float c111 = this.buf_crevice.get(n_idx + 13);
 
-					int ny = cy >> 3;
-					int nx_crv = cx >> 2;
-					int nz_crv = cz >> 2;
-					int nx_sel = cx >> 3;
-					int nz_sel = cz >> 3;
-					int crv_idx = ny + (nz_crv * 65) + (nx_crv * 5 * 65);
-					int sel_idx = ny + (nz_sel * 65) + (nx_sel * 3 * 65);
+					float s000 = this.buf_select.get(n_idx);
+					float s100 = this.buf_select.get(n_idx + 1);
+					float s010 = this.buf_select.get(n_idx + 9);
+					float s110 = this.buf_select.get(n_idx + 10);
+					float s001 = this.buf_select.get(n_idx + 3);
+					float s101 = this.buf_select.get(n_idx + 4);
+					float s011 = this.buf_select.get(n_idx + 12);
+					float s111 = this.buf_select.get(n_idx + 13);
 
-					int interp_y = cy & 7;
-					int interp_x_crv = cx & 3;
-					int interp_z_crv = cz & 3;
-					int interp_x_sel = cx & 7;
-					int interp_z_sel = cz & 7;
+					for (int lcx = 0; lcx < 8; lcx++) {
+						int cx = lcx | (ucx << 3);
 
-					dx0z0y0 = this.arr_select[sel_idx];
-					dx0z0y1 = this.arr_select[sel_idx + 1];
-					dx0z1y0 = this.arr_select[sel_idx + 65];
-					dx0z1y1 = this.arr_select[sel_idx + 65 + 1];
-					dx1z0y0 = this.arr_select[sel_idx + 195];
-					dx1z0y1 = this.arr_select[sel_idx + 195 + 1];
-					dx1z1y0 = this.arr_select[sel_idx + 195 + 65];
-					dx1z1y1 = this.arr_select[sel_idx + 195 + 65 + 1];
+						float cyz00 = MathUtil.lerp_i8(lcx, c000, c100);
+						float cyz10 = MathUtil.lerp_i8(lcx, c010, c110);
+						float cyz01 = MathUtil.lerp_i8(lcx, c001, c101);
+						float cyz11 = MathUtil.lerp_i8(lcx, c011, c111);
 
-					dx0z0 = MathUtil.lerp_i8(dx0z0y0, dx0z0y1, interp_y);
-					dx0z1 = MathUtil.lerp_i8(dx0z1y0, dx0z1y1, interp_y);
-					dx1z0 = MathUtil.lerp_i8(dx1z0y0, dx1z0y1, interp_y);
-					dx1z1 = MathUtil.lerp_i8(dx1z1y0, dx1z1y1, interp_y);
+						float syz00 = MathUtil.lerp_i8(lcx, s000, s100);
+						float syz10 = MathUtil.lerp_i8(lcx, s010, s110);
+						float syz01 = MathUtil.lerp_i8(lcx, s001, s101);
+						float syz11 = MathUtil.lerp_i8(lcx, s011, s111);
 
-					dx0 = MathUtil.lerp_i8(dx0z0, dx0z1, interp_z_sel);
-					dx1 = MathUtil.lerp_i8(dx1z0, dx1z1, interp_z_sel);
+						for (int lcz = 0; lcz < 8; lcz++) {
+							int cz = lcz | (ucz << 3);
+							int gnd_h = data.getGndHeight(cx, cz);
 
-					d = MathUtil.lerp_i8(dx0, dx1, interp_x_sel);
-					boolean air = (d > 2.25);
-					boolean water = (d < -3.25);
-					boolean stone = (d >= -3.25 && d < -3.0);
+							float cy0 = MathUtil.lerp_i8(lcz, cyz00, cyz01);
+							float cy1 = MathUtil.lerp_i8(lcz, cyz10, cyz11);
 
-					if (!water && !air && !stone) {
-						continue;
-					} else if (water && cy > (gnd_h - 8)) {
-						continue;
-					} else if (air && gnd_h < 130 && cy > (gnd_h - 6)) {
-						continue;
-					} else if (stone && cy > gnd_h) {
-						continue;
-					}
+							float sy0 = MathUtil.lerp_i8(lcz, syz00, syz01);
+							float sy1 = MathUtil.lerp_i8(lcz, syz10, syz11);
 
-					dx0z0y0 = this.arr_crevice[crv_idx];
-					dx0z0y1 = this.arr_crevice[crv_idx + 1];
-					dx0z1y0 = this.arr_crevice[crv_idx + 65];
-					dx0z1y1 = this.arr_crevice[crv_idx + 65 + 1];
-					dx1z0y0 = this.arr_crevice[crv_idx + 325];
-					dx1z0y1 = this.arr_crevice[crv_idx + 325 + 1];
-					dx1z1y0 = this.arr_crevice[crv_idx + 325 + 65];
-					dx1z1y1 = this.arr_crevice[crv_idx + 325 + 65 + 1];
+							for (int lcy = 0; lcy < 8; lcy++) {
+								int cy = lcy | (ucy << 3);
 
-					dx0z0 = MathUtil.lerp_i8(dx0z0y0, dx0z0y1, interp_y);
-					dx0z1 = MathUtil.lerp_i8(dx0z1y0, dx0z1y1, interp_y);
-					dx1z0 = MathUtil.lerp_i8(dx1z0y0, dx1z0y1, interp_y);
-					dx1z1 = MathUtil.lerp_i8(dx1z1y0, dx1z1y1, interp_y);
+								float c_offs;
+								int a = cy - YVals.SEA_LVL_H;
+								if (a <= 0) {
+									c_offs = 0.0F;
+								} else {
+									c_offs = (float) a / 384.0F * 0.333F;
+								}
+								float c_req = 0.666F - c_offs;
+								float c_req_lax = c_req + 0.075F;
 
-					dx0 = MathUtil.lerp_i4(dx0z0, dx0z1, interp_z_crv);
-					dx1 = MathUtil.lerp_i4(dx1z0, dx1z1, interp_z_crv);
+								float c = MathUtil.lerp_i8(lcy, cy0, cy1);
+								float s = MathUtil.lerp_i8(lcy, sy0, sy1);
 
-					d = MathUtil.lerp_i4(dx0, dx1, interp_x_crv);
-					if (d > d_req || d < -d_req) {
-						if ((d > d_req_lax || d < -d_req_lax) && water) {
-							data.setBlock(cx, cy, cz, Blocks.stone);
+								boolean air = (s > 2.25F);
+								boolean water = (s < -3.25F);
+								boolean stone = (s >= -3.25F && s < -3.0F);
+
+								if (!water && !air && !stone) {
+									continue;
+								} else if (water && cy > (gnd_h - 8)) {
+									continue;
+								} else if (air && gnd_h < 130 && cy > (gnd_h - 6)) {
+									continue;
+								} else if (stone && cy > gnd_h) {
+									continue;
+								}
+
+								if (c > c_req || c < -c_req) {
+									if ((c > c_req_lax || c < -c_req_lax) && water) {
+										int idx = cx | (cz << 4) | (cy << 8);
+										ablock[idx] = Blocks.stone;
+									}
+									continue;
+								}
+
+								int idx = cx | (cz << 4) | (cy << 8);
+								if (air && ablock[idx] != Blocks.stone) {
+									ablock[idx] = Blocks.air;
+								} else if (water) {
+									if (ablock[idx] != Blocks.air) {
+										ablock[idx] = Blocks.water;
+									} else {
+										ablock[idx] = Blocks.stone;
+									}
+								} else if (stone) {
+									ablock[idx] = Blocks.stone;
+								}
+							}
 						}
-						continue;
-					}
-
-					if (air) {
-						data.setBlock(cx, cy, cz, Blocks.air);
-					} else if (water) {
-						if (data.getBlock(cx, cy, cz) != Blocks.air) {
-							data.setBlock(cx, cy, cz, Blocks.water);
-						} else {
-							data.setBlock(cx, cy, cz, Blocks.stone);
-						}
-					} else if (stone) {
-						data.setBlock(cx, cy, cz, Blocks.stone);
 					}
 				}
 			}

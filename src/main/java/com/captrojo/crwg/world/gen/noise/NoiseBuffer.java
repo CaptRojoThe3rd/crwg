@@ -60,6 +60,24 @@ public final class NoiseBuffer {
 		this.z_pos = z;
 		this.fill(0.0F);
 	}
+	
+	public void setPosAndFill(final int x, final int z, final float val) {
+		this.x_pos = x;
+		this.y_pos = 0;
+		this.z_pos = z;
+		this.fill(val);
+	}
+
+	public void setPosAndFill(final int x, final int y, final int z, final float val) {
+		this.x_pos = x;
+		this.y_pos = y;
+		this.z_pos = z;
+		this.fill(val);
+	}
+
+	public float[] array() {
+		return this.array;
+	}
 
 	public int x_pos(final int ix) {
 		return this.x_pos + ix * this.x_step;

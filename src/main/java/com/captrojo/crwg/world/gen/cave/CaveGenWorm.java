@@ -6,13 +6,13 @@ import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.gen.data.PreChunkData;
 
+import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-/* 80-160 block long "worms" carved into the underground.
- */
-public class CaveGenWorm extends CaveGenBase {
+/* 80-160 block long "worms" carved into the underground. */
+public final class CaveGenWorm extends CaveGenBase {
 	private void generateWorm(
 		final World world,
 		int head_α,
@@ -26,6 +26,7 @@ public class CaveGenWorm extends CaveGenBase {
 		final boolean is_root
 	) {
 		Random rand = this.rand;
+		Block[] ablock = data.block_arr();
 
 		int max_height = data.gnd_height_avg - YVals.MIN_Y_LVL;
 		if (rand.nextInt(3) == 0) {
@@ -56,7 +57,6 @@ public class CaveGenWorm extends CaveGenBase {
 		double actual_cur_radius_sq;
 
 		int worm_length = rand.nextInt(80) + 80;
-//		int remaining_forks = 3;
 
 		for (int head_pos = 0; head_pos < worm_length; head_pos++) {
 			head_α += rand.nextInt(5000) - rand.nextInt(5000);
@@ -101,8 +101,8 @@ public class CaveGenWorm extends CaveGenBase {
 				continue;
 			}
 
-			for (double u = -4.0; u <= 4.1; u += 0.5) {
-				for (double v = -4.0; v <= 4.1; v += 0.5) {
+			for (double u = -4.0; u <= 4.1; u += 0.75) {
+				for (double v = -4.0; v <= 4.1; v += 0.75) {
 					if ((u * u + v * v) > actual_cur_radius_sq) {
 						continue;
 					}
@@ -143,7 +143,7 @@ public class CaveGenWorm extends CaveGenBase {
 							continue;
 						}
 
-						data.setBlock(xa, ya, za, Blocks.air);
+						ablock[xa | (za << 4) | (ya << 8)] = Blocks.air;
 					}
 				}
 			}

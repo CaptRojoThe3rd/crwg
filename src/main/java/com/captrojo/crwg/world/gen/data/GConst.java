@@ -13,7 +13,9 @@ public abstract class GConst {
 	public static final int DEEPOCEAN = LandType.DEEP_OCEAN.ordinal();
 	public static final int OCEAN = LandType.OCEAN.ordinal();
 	public static final int SHALLOWOCEAN = LandType.SHALLOW_OCEAN.ordinal();
+
 	public static final int BEACH = LandType.BEACH.ordinal();
+	public static final int BEACH_CLIFFS = LandType.BEACH_CLIFFS.ordinal();
 
 	public static final int ISLAND = LandType.ISLAND.ordinal();
 	public static final int ISLAND_HILLS = LandType.ISLAND_HILLS.ordinal();
@@ -25,6 +27,7 @@ public abstract class GConst {
 	public static final int HIGHLANDS = LandType.HIGHLANDS.ordinal();
 
 	public static final int MOUNTAINS = LandType.MOUNTAINS.ordinal();
+	public static final int TALL_MOUNTAINS = LandType.TALL_MOUNTAINS.ordinal();
 	public static final int PLATEAUS = LandType.PLATEAUS.ordinal();
 	public static final int FOOTHILLS = LandType.FOOTHILLS.ordinal();
 	public static final int EXTREME_HILLS = LandType.EXTREME_HILLS.ordinal();

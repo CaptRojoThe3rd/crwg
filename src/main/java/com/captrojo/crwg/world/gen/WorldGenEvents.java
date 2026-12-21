@@ -138,7 +138,7 @@ public class WorldGenEvents {
 		if (event.biome == ModBiomes.savanna) {
 			event.setResult(Result.DENY);
 			if (event.original == Blocks.planks) {
-				event.replacement = 5; /* acacia (Blocks.planks) */
+				event.replacement = 4; /* acacia (Blocks.planks) */
 			} else {
 				event.replacement = event.type;
 			}

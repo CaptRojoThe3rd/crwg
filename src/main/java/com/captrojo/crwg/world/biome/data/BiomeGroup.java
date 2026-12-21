@@ -22,6 +22,7 @@ public class BiomeGroup {
 		default:
 			return this.plains;
 		case MOUNTAINS:
+		case TALL_MOUNTAINS:
 			return this.mountain;
 		case PLATEAUS:
 			return this.plateau;

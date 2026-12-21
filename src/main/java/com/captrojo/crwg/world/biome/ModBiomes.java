@@ -24,6 +24,7 @@ public abstract class ModBiomes {
 	public static BiomeCRWGBase beach_gravel;
 	public static BiomeCRWGBase beach;
 	public static BiomeCRWGBase beach_tropical;
+	public static BiomeCRWGBase beach_stone;
 
 	public static BiomeCRWGBase river;
 	public static BiomeCRWGBase river_frozen;
@@ -152,6 +153,7 @@ public abstract class ModBiomes {
 		beach_gravel = new BiomeBeach(BiomeInfo.BEACH_GRAVEL, 0.2F, 0.4F, BiomeBeach.TYPE_GRAVEL);
 		beach = new BiomeBeach(BiomeInfo.BEACH, 0.8F, 0.4F, BiomeBeach.TYPE_NORMAL);
 		beach_tropical = new BiomeBeach(BiomeInfo.BEACH_TROPICAL, 1.2F, 0.3F, BiomeBeach.TYPE_TROPICAL);
+		beach_stone = new BiomeBeach(BiomeInfo.BEACH_STONE, 0.8F, 0.4F, BiomeBeach.TYPE_STONE);
 
 		river = new BiomeRiver(BiomeInfo.RIVER, 0.5F, 0.5F, false);
 		river_frozen = (new BiomeRiver(BiomeInfo.RIVER_FROZEN, 0.0F, 0.5F, false)).setEnableSnow();
@@ -281,6 +283,7 @@ public abstract class ModBiomes {
 		add(beach_gravel, Type.BEACH, Type.COLD);
 		add(beach, Type.BEACH);
 		add(beach_tropical, Type.BEACH, Type.HOT);
+		add(beach_stone, Type.BEACH);
 
 		add(river, Type.RIVER);
 		add(river_frozen, Type.RIVER, Type.COLD, Type.SNOWY);

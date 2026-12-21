@@ -81,6 +81,14 @@ public final class LayerBiomes extends Layer<long[], int[]> {
 					biome = beach_biomes[biome_type.s_temp][biome_type.s_rain];
 				}
 				break;
+			
+			case BEACH_CLIFFS:
+				if (biome_type.s_rain == GConst.WET && biome_type.s_temp >= GConst.WARM) {
+					biome = biome_type.getBiome(LT_ENUM[land_type], species & 0xffff);
+				} else {
+					biome = ModBiomes.beach_stone;
+				}
+				break;
 
 			case LAKE:
 				if (biome_type.s_temp == GConst.FROZEN) {

@@ -46,12 +46,11 @@ import com.cardinalstar.cubicchunks.world.core.IColumnInternal;
 import com.cardinalstar.cubicchunks.world.cube.Cube;
 import com.cardinalstar.cubicchunks.world.cube.blockview.UniformBlockView;
 import com.cardinalstar.cubicchunks.worldgen.WorldgenHangWatchdog;
+import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 
 import com.captrojo.crwg.main.CRWG;
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.world.ChunkProviderCRWG;
-
-import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;

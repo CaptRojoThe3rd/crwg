@@ -32,8 +32,19 @@ public final class LayerShores extends Layer<int[], int[]> {
 				int px1y2 = p_arr[p_idx + p_aw];
 				int px2y2 = p_arr[p_idx + p_aw + 1];
 
-				if (
-					px1y1 < GConst.BEACH && (
+				if (px1y1 < GConst.BEACH) {
+					if (
+						px0y0 > GConst.HILLS
+						|| px1y0 > GConst.HILLS
+						|| px2y0 > GConst.HILLS
+						|| px0y1 > GConst.HILLS
+						|| px2y1 > GConst.HILLS
+						|| px0y2 > GConst.HILLS
+						|| px1y2 > GConst.HILLS
+						|| px2y2 > GConst.HILLS
+					) {
+						n_arr[n_idx] = GConst.BEACH_CLIFFS;
+					} else if (
 						px0y0 > GConst.BEACH
 						|| px1y0 > GConst.BEACH
 						|| px2y0 > GConst.BEACH
@@ -42,9 +53,11 @@ public final class LayerShores extends Layer<int[], int[]> {
 						|| px0y2 > GConst.BEACH
 						|| px1y2 > GConst.BEACH
 						|| px2y2 > GConst.BEACH
-					)
-				) {
-					n_arr[n_idx] = GConst.BEACH;
+					) {
+						n_arr[n_idx] = GConst.BEACH;
+					} else {
+						n_arr[n_idx] = px1y1;
+					}
 				} else {
 					n_arr[n_idx] = px1y1;
 				}

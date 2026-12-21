@@ -1,38 +1,45 @@
 package com.captrojo.crwg.world.biome.data;
 
 public enum LandType {
-	NULL("Null", 0.1F, 0.1F),
+	NULL("Null", 0.1F, 0.1F, 0.0F),
 
-	DEEP_OCEAN("Deep Ocean", -0.7F, 0.3F),
-	OCEAN("Ocean", -0.5F, 0.2F),
-	SHALLOW_OCEAN("Shallow Ocean", -0.2F, 0.1F),
-	BEACH("Beach", 0.0F, 0.05F),
+	DEEP_OCEAN("Deep Ocean", -0.7F, 0.1F, 0.0F),
+	OCEAN("Ocean", -0.5F, 0.075F, 0.0F),
+	SHALLOW_OCEAN("Shallow Ocean", -0.3F, 0.05F, 0.0F),
 
-	ISLAND("Island", 0.05F, 0.1F),
-	ISLAND_HILLS("Island Hills", 0.15F, 0.175F),
-	MUSHROOM_ISLAND("Mushroom Island", 0.05F, 0.1F),
-	MUSHROOM_ISLAND_HILLS("Mushroom Island Hills", 0.15F, 0.175F),
+	BEACH("Beach", 0.0F, 0.05F, 0.0F),
+	BEACH_CLIFFS("Beach Cliffs", 0.25F, 0.05F, 0.0F),
 
-	LOWLANDS("Lowlands", 0.05F, 0.075F),
-	HILLS("Hills", 0.15F, 0.175F),
-	HIGHLANDS("Highlands", 0.35F, 0.1F),
+	ISLAND("Island", 0.05F, 0.1F, 0.0F),
+	ISLAND_HILLS("Island Hills", 0.15F, 0.175F, 0.0F),
+	MUSHROOM_ISLAND("Mushroom Island", 0.05F, 0.1F, 0.0F),
+	MUSHROOM_ISLAND_HILLS("Mushroom Island Hills", 0.15F, 0.175F, 0.0F),
 
-	MOUNTAINS("Mountains", 1.5F, 0.5F),
-	PLATEAUS("Plateaus", 0.55F, 0.1F),
-	FOOTHILLS("Foothills", 1.0F, 0.4F),
-	EXTREME_HILLS("Extreme Hills", 0.6F, 0.3F),
+	LOWLANDS("Lowlands", 0.05F, 0.075F, 0.0F),
+	HILLS("Hills", 0.15F, 0.175F, 0.0F),
+	HIGHLANDS("Highlands", 0.35F, 0.1F, 0.0F),
 
-	RIVER("River", -0.1F, 0.05F),
-	LAKE("Lake", -0.2F, 0.05F),
-	WETLANDS("Wetlands", 0.0F, 0.1F);
+	MOUNTAINS("Mountains", 1.2F, 0.3F, 1.0F),
+	TALL_MOUNTAINS("Tall Mountains", 1.6F, 0.35F, 2.0F),
+	PLATEAUS("Plateaus", 0.7F, 0.1F, 0.0F),
+	FOOTHILLS("Foothills", 0.6F, 0.25F, 0.5F),
+	EXTREME_HILLS("Extreme Hills", 0.6F, 0.2F, 0.0F),
+
+	RIVER("River", -0.1F, 0.05F, 0.0F),
+	LAKE("Lake", -0.2F, 0.05F, 0.0F),
+	WETLANDS("Wetlands", -0.02F, 0.1F, 0.0F);
 
 	public final String name;
 	public final float base_height;
 	public final float height_var;
+	public final float pv_factor;
 
-	LandType(final String name, final float base_height, final float height_var) {
+	LandType(
+		final String name, final float base_height, final float height_var, final float pv_factor
+	) {
 		this.name = name;
 		this.base_height = base_height;
 		this.height_var = height_var;
+		this.pv_factor = pv_factor;
 	}
 }

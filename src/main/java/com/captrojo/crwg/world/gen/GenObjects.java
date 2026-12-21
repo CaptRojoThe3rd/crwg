@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.github.bsideup.jabel.Desugar;
 
+import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.cache.ArrayCaches;
 import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
@@ -22,8 +23,10 @@ import com.captrojo.crwg.world.gen.layer.LayerIsland;
 import com.captrojo.crwg.world.gen.layer.LayerIslandOceans;
 import com.captrojo.crwg.world.gen.layer.LayerLakes;
 import com.captrojo.crwg.world.gen.layer.LayerLandType;
+import com.captrojo.crwg.world.gen.layer.LayerRaiseAlways;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseGenerously;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseMulti;
+import com.captrojo.crwg.world.gen.layer.LayerRaiseMultiButFirstAllowsOceans;
 import com.captrojo.crwg.world.gen.layer.LayerRandUnbounded;
 import com.captrojo.crwg.world.gen.layer.LayerRareIsland;
 import com.captrojo.crwg.world.gen.layer.LayerRemoveTooMuchOcean;
@@ -32,7 +35,6 @@ import com.captrojo.crwg.world.gen.layer.LayerRiverMix;
 import com.captrojo.crwg.world.gen.layer.LayerShores;
 import com.captrojo.crwg.world.gen.layer.LayerSmoothI;
 import com.captrojo.crwg.world.gen.layer.LayerSmoothL;
-import com.captrojo.crwg.world.gen.layer.LayerTargetedInfect;
 import com.captrojo.crwg.world.gen.layer.LayerTuneUp;
 import com.captrojo.crwg.world.gen.layer.LayerWetlands;
 import com.captrojo.crwg.world.gen.layer.LayerZoomI;
@@ -46,6 +48,7 @@ import net.minecraft.world.gen.NoiseGeneratorPerlin;
 @Desugar
 public final record GenObjects(
 	Noise terrain_noise,
+	Noise pv_noise,
 
 	LegacyOctaveNoise temperature_noise,
 	LegacyOctaveNoise rainfall_noise,
@@ -67,6 +70,31 @@ public final record GenObjects(
 
 		data.terrain_noise_buf().setPosAndClear(cx0, cz0);
 		this.terrain_noise.addToBuf(data.terrain_noise_buf(), 0.04, 0.04, 0.04, 1.0F);
+
+		data.pv_noise_buf().setPosAndClear(cx0, cz0);
+		this.pv_noise.addToBuf(data.pv_noise_buf(), 0.08, 0.08, 0.08, 0.5F);
+		float[] pv_arr = data.pv_noise_buf().array();
+		for (int i = 0; i < 25; i++) {
+			pv_arr[i] = 1.0F - Math.abs(pv_arr[i]);
+		}
+		float[] pv_lerped = data.pv_noise_lerped();
+		for (int ax = 0; ax < 4; ax++) {
+			for (int az = 0; az < 4; az++) {
+				int i = ax + az * 5;
+				float p00 = pv_arr[i];
+				float p10 = pv_arr[i + 1];
+				float p01 = pv_arr[i + 5];
+				float p11 = pv_arr[i + 6];
+				for (int bx = 0; bx < 4; bx++) {
+					float pz0 = MathUtil.lerp_i4(bx, p00, p10);
+					float pz1 = MathUtil.lerp_i4(bx, p01, p11);
+					for (int bz = 0; bz < 4; bz++) {
+						int j = bx | (ax << 2) | (bz << 4) | (az << 6);
+						pv_lerped[j] = MathUtil.lerp_i4(bz, pz0, pz1);
+					}
+				}
+			}
+		}
 
 		long[] l_arr = this.layer_biomes.generate(cx0, cz0, 16, 16);
 		data.unpackLongArray(l_arr);
@@ -99,6 +127,7 @@ public final record GenObjects(
 
 		return new GenObjects(
 			new OctaveNoise(rand, 4),
+			new OctaveNoise(rand, 2),
 
 			temperature,
 			rainfall,
@@ -136,7 +165,7 @@ public final record GenObjects(
 
 		/* Land type */
 		layer1 = new LayerLandType(caches, 200L, layer1);
-		layer1 = new LayerRaiseMulti(
+		layer1 = new LayerRaiseMultiButFirstAllowsOceans(
 			caches, 210L, layer1,
 			new int[] {GConst.LOWLANDS, GConst.SHALLOWOCEAN},
 			new int[] {GConst.HILLS, GConst.OCEAN},
@@ -144,7 +173,7 @@ public final record GenObjects(
 			new int[] {5, 1}
 		);
 		layer1 = new LayerZoomI(caches, 220L, layer1);
-		layer1 = new LayerRaiseMulti(
+		layer1 = new LayerRaiseMultiButFirstAllowsOceans(
 			caches, 230L, layer1,
 			new int[] {GConst.HILLS, GConst.OCEAN},
 			new int[] {GConst.HIGHLANDS, GConst.DEEPOCEAN},
@@ -165,7 +194,7 @@ public final record GenObjects(
 		layer1 = new LayerRaiseMulti(
 			caches, 250L, layer1,
 			new int[] {GConst.HIGHLANDS, GConst.ISLAND, GConst.MUSHROOM_ISLAND},
-			new int[] {GConst.MOUNTAINS, GConst.ISLAND_HILLS, GConst.MUSHROOM_ISLAND_HILLS},
+			new int[] {GConst.FOOTHILLS, GConst.ISLAND_HILLS, GConst.MUSHROOM_ISLAND_HILLS},
 			new int[] {4, 4, 4},
 			new int[] {5, 5, 5}
 		);
@@ -177,12 +206,15 @@ public final record GenObjects(
 		layer1 = new LayerInfect(caches, 375L, layer1, GConst.LAKES, 2, 3);
 
 		layer1 = new LayerWetlands(caches, 1100L, layer1);
-		layer1 = new LayerIgnoreInfect(caches, 1110L, layer1, GConst.WET, 2, 3, GConst.LAKES);
+		layer1 = new LayerIgnoreInfect(caches, 1110L, layer1, GConst.WETLANDS, 2, 3, GConst.LAKES);
 
 		layer1 = new LayerFuzzyZoom(caches, 260L, layer1);
 		layer1 = new LayerIslandOceans(caches, layer1, GConst.OCEAN, GConst.SHALLOWOCEAN);
 		layer1 = new LayerZoomI(caches, 270L, layer1);
 		layer1 = new LayerSmoothI(caches, 280L, layer1);
+
+		layer1 = new LayerRaiseAlways(caches, layer1, GConst.FOOTHILLS, GConst.MOUNTAINS);
+		layer1 = new LayerRaiseAlways(caches, layer1, GConst.MOUNTAINS, GConst.TALL_MOUNTAINS);
 
 		/* Beaches */
 		layer1 = new LayerShores(caches, layer1);
@@ -202,8 +234,6 @@ public final record GenObjects(
 		layer1 = new LayerRiverMix(caches, layer1, layer2);
 
 		layer1 = new LayerTuneUp(caches, layer1);
-		layer1 = new LayerTargetedInfect(caches, layer1, GConst.FOOTHILLS, GConst.MOUNTAINS);
-		layer1 = new LayerTargetedInfect(caches, layer1, GConst.FOOTHILLS, GConst.MOUNTAINS);
 
 		layer_landtype_4x = layer1;
 		layer_landtype_4x = new LayerZoomI(caches, 600L, layer_landtype_4x);

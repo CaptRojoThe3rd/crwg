@@ -19,13 +19,18 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
 public final class PreChunkData {
+	/* generation working data */
 	private NoiseBuffer terrain_noise_buf;
+	private NoiseBuffer pv_noise_buf;
+	private float[] pv_noise_lerped;
 	private double[] soil_lvl_arr;
 	private LandType[] lt_4x_arr;
 
 	private float[] lt_bh_tmp;
 	private float[] lt_hv_tmp;
+	private float[] lt_pf_tmp;
 
+	/* data that actually ends up in the chunk */
 	private Block[] block_arr;
 	private int[] meta_arr;
 
@@ -41,11 +46,14 @@ public final class PreChunkData {
 
 	public PreChunkData() {
 		this.terrain_noise_buf = new NoiseBuffer(5, 65, 5, 4, 8, 4);
+		this.pv_noise_buf = new NoiseBuffer(5, 1, 5, 4, 1, 4);
+		this.pv_noise_lerped = new float[256];
 		this.soil_lvl_arr = new double[256];
 		this.lt_4x_arr = new LandType[11 * 11];
 
 		this.lt_bh_tmp = new float[5 * 5];
 		this.lt_hv_tmp = new float[5 * 5];
+		this.lt_pf_tmp = new float[5 * 5];
 
 		this.block_arr = new Block[16 * 16 * 512];
 		this.meta_arr = new int[16 * 16 * 512];
@@ -63,6 +71,14 @@ public final class PreChunkData {
 		return this.terrain_noise_buf;
 	}
 
+	public NoiseBuffer pv_noise_buf() {
+		return this.pv_noise_buf;
+	}
+
+	public float[] pv_noise_lerped() {
+		return this.pv_noise_lerped;
+	}
+
 	public double[] soil_lvl_arr() {
 		return this.soil_lvl_arr;
 	}
@@ -77,6 +93,10 @@ public final class PreChunkData {
 
 	public float[] lt_hv_tmp() {
 		return this.lt_hv_tmp;
+	}
+
+	public float[] lt_pf_tmp() {
+		return this.lt_pf_tmp;
 	}
 
 	public Block[] block_arr() {

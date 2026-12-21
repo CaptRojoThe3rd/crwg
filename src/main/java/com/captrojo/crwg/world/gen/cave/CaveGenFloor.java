@@ -10,7 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 /* Just fixes the caves hitting bedrock and creating a hard floor. */
-public class CaveGenFloor extends CaveGenBase {
+public final class CaveGenFloor extends CaveGenBase {
 	{
 		this.use_mapgen = false;
 	}
