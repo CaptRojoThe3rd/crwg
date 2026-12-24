@@ -2,12 +2,7 @@ package com.captrojo.crwg.world.gen.layer;
 
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
-public final class LayerRaiseGenerously extends Layer<int[], int[]> {
-	private final int old_type;
-	private final int new_type;
-	private final int rnum;
-	private final int rden;
-
+public class LayerRaiseGenerously extends LayerRaise {
 	public LayerRaiseGenerously(
 		final ArrayCaches caches,
 		final long base_seed,
@@ -17,12 +12,8 @@ public final class LayerRaiseGenerously extends Layer<int[], int[]> {
 		final int rnum,
 		final int rden
 	) {
-		super(caches, base_seed, parent);
+		super(caches, base_seed, parent, old_type, new_type, rnum, rden);
 		this.parent = parent;
-		this.old_type = old_type;
-		this.new_type = new_type;
-		this.rnum = rnum;
-		this.rden = rden;
 	}
 
 	@Override

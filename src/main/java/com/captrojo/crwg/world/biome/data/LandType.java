@@ -16,7 +16,8 @@ public enum LandType {
 	MUSHROOM_ISLAND_HILLS("Mushroom Island Hills", 0.15F, 0.175F, 0.0F),
 
 	LOWLANDS("Lowlands", 0.05F, 0.075F, 0.0F),
-	HILLS("Hills", 0.15F, 0.175F, 0.0F),
+	HILLS("Hills", 0.15F, 0.1F, 0.2F),
+	HILL_BUMP("Hill Bump", 0.15F, 0.3F, 0.2F),
 	HIGHLANDS("Highlands", 0.35F, 0.1F, 0.0F),
 
 	MOUNTAINS("Mountains", 1.2F, 0.3F, 1.0F),
@@ -25,9 +26,9 @@ public enum LandType {
 	FOOTHILLS("Foothills", 0.6F, 0.25F, 0.5F),
 	EXTREME_HILLS("Extreme Hills", 0.6F, 0.2F, 0.0F),
 
-	RIVER("River", -0.1F, 0.05F, 0.0F),
-	LAKE("Lake", -0.2F, 0.05F, 0.0F),
-	WETLANDS("Wetlands", -0.02F, 0.1F, 0.0F);
+	RIVER("River", -0.2F, 0.05F, 0.0F),
+	LAKE("Lake", -0.275F, 0.05F, 0.0F),
+	WETLANDS("Wetlands", 0.01F, 0.15F, 0.0F);
 
 	public final String name;
 	public final float base_height;
@@ -39,7 +40,7 @@ public enum LandType {
 	) {
 		this.name = name;
 		this.base_height = base_height;
-		this.height_var = height_var;
+		this.height_var = height_var * 0.5F;
 		this.pv_factor = pv_factor;
 	}
 }

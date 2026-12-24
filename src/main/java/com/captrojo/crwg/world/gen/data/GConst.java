@@ -24,6 +24,7 @@ public abstract class GConst {
 
 	public static final int LOWLANDS = LandType.LOWLANDS.ordinal();
 	public static final int HILLS = LandType.HILLS.ordinal();
+	public static final int HILL_BUMP = LandType.HILL_BUMP.ordinal();
 	public static final int HIGHLANDS = LandType.HIGHLANDS.ordinal();
 
 	public static final int MOUNTAINS = LandType.MOUNTAINS.ordinal();
@@ -31,7 +32,7 @@ public abstract class GConst {
 	public static final int PLATEAUS = LandType.PLATEAUS.ordinal();
 	public static final int FOOTHILLS = LandType.FOOTHILLS.ordinal();
 	public static final int EXTREME_HILLS = LandType.EXTREME_HILLS.ordinal();
-
+	
 	public static final int RIVERS = LandType.RIVER.ordinal();
 	public static final int LAKES = LandType.LAKE.ordinal();
 	public static final int WETLANDS = LandType.WETLANDS.ordinal();

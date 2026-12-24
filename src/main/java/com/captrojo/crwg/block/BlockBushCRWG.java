@@ -5,33 +5,46 @@ import java.util.List;
 import java.util.Random;
 
 import com.captrojo.crwg.block.data.Colorizer;
+import com.captrojo.crwg.main.CRWG;
 import com.captrojo.crwg.util.ItemUtil;
 import com.captrojo.crwg.util.RefStrs;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+
 import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockBushCRWG extends BlockBush implements IShearable {
 	public final EnumPlantType type;
 
-	public int variants = 1;
-	public boolean render_only_variants = false;
-	boolean shears_required = false;
-	Colorizer colorizer = Colorizer.NONE;
+	protected int variants = 1;
+	private boolean render_only_variants = false;
+	private boolean shears_required = false;
+	private Colorizer colorizer = Colorizer.NONE;
 
-	@SideOnly(Side.CLIENT) public IIcon[] icons;
+	private boolean slows_entities = false;
+	private double entity_slow_factor = 0.3405;
+	private boolean breaks_fall = false;
+
+	private int thorns_dmg_chance = 0;
+	private float thorns_dmg_amount = 1.0F;
+
+	@SideOnly(Side.CLIENT) protected IIcon[] icons;
 
 	public BlockBushCRWG(final String name) {
 		this(name, Material.plants, EnumPlantType.Plains);
@@ -67,6 +80,19 @@ public class BlockBushCRWG extends BlockBush implements IShearable {
 
 	public BlockBushCRWG setColorizer(final Colorizer colorizer) {
 		this.colorizer = colorizer;
+		return this;
+	}
+
+	public BlockBushCRWG setEntitySlowdown(final double slowdown_factor, final boolean breaks_fall) {
+		this.slows_entities = true;
+		this.entity_slow_factor = slowdown_factor;
+		this.breaks_fall = breaks_fall;
+		return this;
+	}
+
+	public BlockBushCRWG setThornsDamage(final int chance /* out of 1000 */, final float amount) {
+		this.thorns_dmg_chance = chance;
+		this.thorns_dmg_amount = amount;
 		return this;
 	}
 
@@ -126,6 +152,27 @@ public class BlockBushCRWG extends BlockBush implements IShearable {
 	@Override
 	public Item getItemDropped(final int fortune, final Random rand, final int meta) {
 		return this.shears_required ? null : super.getItemDropped(meta, rand, fortune);
+	}
+
+	@Override
+	public void onEntityCollidedWithBlock(
+		final World world, final int x, final int y, final int z, final Entity entity
+	) {
+		if (this.slows_entities && entity instanceof EntityLivingBase) {
+			entity.motionX *= this.entity_slow_factor;
+			entity.motionY *= this.entity_slow_factor;
+			entity.motionZ *= this.entity_slow_factor;
+			if (this.breaks_fall) {
+				entity.fallDistance = 0;
+			}
+			if (this.thorns_dmg_chance != 0 && this.thorns_dmg_chance > world.rand.nextInt(1000)) {
+				double dx = Math.abs(entity.posX - entity.lastTickPosX);
+				double dz = Math.abs(entity.posZ - entity.lastTickPosZ);
+				if (dx >= 0.003 || dz >= 0.003) {
+					entity.attackEntityFrom(CRWG.DMG_SRC_BUSH, this.thorns_dmg_amount);
+				}
+			}
+		}
 	}
 
 	@Override

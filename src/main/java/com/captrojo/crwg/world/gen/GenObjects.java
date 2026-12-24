@@ -24,9 +24,11 @@ import com.captrojo.crwg.world.gen.layer.LayerIslandOceans;
 import com.captrojo.crwg.world.gen.layer.LayerLakes;
 import com.captrojo.crwg.world.gen.layer.LayerLandType;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseAlways;
+import com.captrojo.crwg.world.gen.layer.LayerRaiseAlwaysKindaStrict;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseGenerously;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseMulti;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseMultiButFirstAllowsOceans;
+import com.captrojo.crwg.world.gen.layer.LayerRaiseStrict;
 import com.captrojo.crwg.world.gen.layer.LayerRandUnbounded;
 import com.captrojo.crwg.world.gen.layer.LayerRareIsland;
 import com.captrojo.crwg.world.gen.layer.LayerRemoveTooMuchOcean;
@@ -69,10 +71,10 @@ public final record GenObjects(
 		this.caches.resetCaches();
 
 		data.terrain_noise_buf().setPosAndClear(cx0, cz0);
-		this.terrain_noise.addToBuf(data.terrain_noise_buf(), 0.04, 0.04, 0.04, 1.0F);
+		this.terrain_noise.addToBuf(data.terrain_noise_buf(), 0.12, 0.12, 0.12, 1.0F);
 
 		data.pv_noise_buf().setPosAndClear(cx0, cz0);
-		this.pv_noise.addToBuf(data.pv_noise_buf(), 0.08, 0.08, 0.08, 0.5F);
+		this.pv_noise.addToBuf(data.pv_noise_buf(), 0.05, 0.05, 0.05, 0.5F);
 		float[] pv_arr = data.pv_noise_buf().array();
 		for (int i = 0; i < 25; i++) {
 			pv_arr[i] = 1.0F - Math.abs(pv_arr[i]);
@@ -199,7 +201,7 @@ public final record GenObjects(
 			new int[] {5, 5, 5}
 		);
 		layer1 = new LayerRaiseGenerously(
-			caches, 255L, layer1, GConst.HIGHLANDS, GConst.PLATEAUS, 1, 4
+			caches, 255L, layer1, GConst.HIGHLANDS, GConst.PLATEAUS, 1, 30
 		);
 
 		layer1 = new LayerLakes(caches, 370L, layer1);
@@ -214,11 +216,10 @@ public final record GenObjects(
 		layer1 = new LayerSmoothI(caches, 280L, layer1);
 
 		layer1 = new LayerRaiseAlways(caches, layer1, GConst.FOOTHILLS, GConst.MOUNTAINS);
-		layer1 = new LayerRaiseAlways(caches, layer1, GConst.MOUNTAINS, GConst.TALL_MOUNTAINS);
+		layer1 = new LayerRaiseAlwaysKindaStrict(caches, layer1, GConst.MOUNTAINS, GConst.TALL_MOUNTAINS);
 
 		/* Beaches */
 		layer1 = new LayerShores(caches, layer1);
-		layer1 = new LayerZoomI(caches, 310L, layer1);
 
 		/* Rivers */
 		layer2 = new LayerIsland(caches, 400L);
@@ -226,15 +227,19 @@ public final record GenObjects(
 		layer2 = new LayerAddIsland(caches, 420L, layer2);
 		layer2 = new LayerFuzzyZoom(caches, 430L, layer2);
 		layer2 = new LayerRemoveTooMuchOcean(caches, 440L, layer2);
-		layer2 = new LayerFuzzyZoom(caches, 450L, layer2);
+		layer2 = new LayerZoomI(caches, 450L, layer2);
 		layer2 = new LayerFuzzyZoom(caches, 451L, layer2);
-		layer2 = new LayerFuzzyZoom(caches, 452L, layer2);
-		layer2 = new LayerZoomI(caches, 470L, layer2);
+		layer2 = new LayerZoomI(caches, 452L, layer2);
+		layer2 = new LayerZoomI(caches, 453L, layer2);
+		layer2 = new LayerSmoothI(caches, 480L, layer2);
 		layer2 = new LayerRiver(caches, layer2);
 		layer1 = new LayerRiverMix(caches, layer1, layer2);
 
 		layer1 = new LayerTuneUp(caches, layer1);
+		layer1 = new LayerZoomI(caches, 310L, layer1);
 
+		layer1 = new LayerRaiseStrict(caches, 350L, layer1, GConst.HILLS, GConst.HILL_BUMP, 1, 75);
+		
 		layer_landtype_4x = layer1;
 		layer_landtype_4x = new LayerZoomI(caches, 600L, layer_landtype_4x);
 		layer_landtype_4x = new LayerZoomI(caches, 610L, layer_landtype_4x);

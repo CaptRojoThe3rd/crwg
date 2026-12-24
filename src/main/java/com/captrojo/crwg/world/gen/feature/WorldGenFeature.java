@@ -1,8 +1,9 @@
 package com.captrojo.crwg.world.gen.feature;
 
-import com.captrojo.crwg.util.func.WorldXYZPredicate;
-
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+
+import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.func.WorldXYZPredicate;
 
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
@@ -34,6 +35,16 @@ public abstract class WorldGenFeature extends WorldGenerator {
 	}
 
 	protected void setBlock(
+		final World world, final int x, final int y, final int z, final BlockMeta block
+	) {
+		if (this.doBlockNotify) {
+			block.place(world, x, y, z, 3);
+		} else {
+			block.place(world, x, y, z, 2);
+		}
+	}
+
+	protected void setBlock(
 		final World world, final int x, final int y, final int z, final Block block
 	) {
 		if (this.doBlockNotify) {
@@ -55,6 +66,14 @@ public abstract class WorldGenFeature extends WorldGenerator {
 
 	protected void setBlockChecked(
 		final World world, final int x, final int y, final int z, final BlockState block
+	) {
+		if (this.block_placement_test.test(world, x, y, z)) {
+			this.setBlock(world, x, y, z, block);
+		}
+	}
+
+	protected void setBlockChecked(
+		final World world, final int x, final int y, final int z, final BlockMeta block
 	) {
 		if (this.block_placement_test.test(world, x, y, z)) {
 			this.setBlock(world, x, y, z, block);

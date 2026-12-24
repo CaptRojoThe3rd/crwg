@@ -1,4 +1,4 @@
-package com.captrojo.crwg.world.gen.oldlayer;
+package com.captrojo.crwg.world.gen.layer;
 
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;

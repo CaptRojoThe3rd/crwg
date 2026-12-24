@@ -27,6 +27,7 @@ import com.captrojo.crwg.creativetab.TabBlocks;
 import com.captrojo.crwg.creativetab.TabItems;
 
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.ResourceLocation;
 
 import cpw.mods.fml.common.Mod;
@@ -45,9 +46,9 @@ public class CRWG {
 	public static final String MOD_ID = "crwg";
 	public static final String NAME = "CaptRojo's World Gen";
 
-//	public static final String VERSION = "v1.0.0.0";
-//	public static final String VERSIONS_ACCEPTED = "v1.0.0.*";
-//	public static final String VERSION_NAME = "v1.0.0.0 (Build #0003)";
+//	public static final String VERSION = "v1.0.0";
+//	public static final String VERSIONS_ACCEPTED = "v1.0.0*";
+//	public static final String VERSION_NAME = "v1.0.0 (Build #0003)";
 //	public static final String VERSION = "X0003";
 //	public static final String VERSIONS_ACCEPTED = "X0003";
 //	public static final String VERSION_NAME = "Build #0003";
@@ -60,7 +61,7 @@ public class CRWG {
 
 	public static final boolean TEST_MODE = true;
 
-	public static final Logger log = LogManager.getLogger(MOD_ID);
+	public static final Logger LOG = LogManager.getLogger(MOD_ID);
 
 	public static ICRWGFuncs funcs;
 
@@ -72,8 +73,10 @@ public class CRWG {
 
 	public static String dir_config;
 
-	public static CreativeTabs tab_blocks = new TabBlocks();
-	public static CreativeTabs tab_items = new TabItems();
+	public static final CreativeTabs TAB_BLOCKS = new TabBlocks();
+	public static final CreativeTabs TAB_ITEMS = new TabItems();
+
+	public static final DamageSource DMG_SRC_BUSH = new DamageSource("crwg.thornyBush");
 
 	public static String ident(final String s) {
 		if (s.contains(":")) {

@@ -15,6 +15,6 @@ public class BiomeDryGrassland extends BiomeGrassland {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public int getBiomeGrassColor(int x, int y, int z) {
-		return 0x898152;
+		return 0xccbd6a;
 	}
 }

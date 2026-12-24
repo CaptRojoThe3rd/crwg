@@ -31,7 +31,7 @@ public final class LayerSmoothI extends Layer<int[], int[]> {
 				if (xy01 == xy21 && xy10 == xy12) {
 					this.initChunkSeed(x + ax, y + ay);
 
-					if (this.randInt(2) == 0) {
+					if (this.randIntQL(2) == 0) {
 						xy11 = xy01;
 					} else {
 						xy11 = xy10;

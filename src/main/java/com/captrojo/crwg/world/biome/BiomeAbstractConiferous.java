@@ -10,7 +10,7 @@ import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
-import com.captrojo.crwg.world.gen.oldlayer.GenLayerRand;
+import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;

@@ -240,7 +240,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 							for (int by = 0; by < 8; by++) {
 								int cy = (ay << 3) | by;
 
-								float t = MathUtil.lerp_i8(by, ty0, ty1) + pv;
+								float t = MathUtil.lerp_i8(by, ty0, ty1) + pv - 0.7F;
 
 								float f = (float) (cy - 128) / 100.0F;
 								f -= base_height;
@@ -311,7 +311,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 				int species = data.getSpecies(x, z);
 				data.setSoilType(x, z, biome_crwg.getSoilType(biome_type, species));
 
-				data.getPillarData(pdata, cx0 + x, cz0 + z);
+				data.givePillarData(pdata, cx0 + x, cz0 + z);
 				biome_crwg.genTerrainExt(this.world, this.rand, data, pdata);
 				continue;
 			}

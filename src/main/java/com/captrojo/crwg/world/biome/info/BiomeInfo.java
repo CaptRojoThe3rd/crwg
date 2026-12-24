@@ -36,84 +36,85 @@ public class BiomeInfo {
 
 	public static final BiomeInfo MARSH_G = (new BiomeInfo(0x013, "marsh_g", 0x7b8440));
 	public static final BiomeInfo MARSH_Y = (new BiomeInfo(0x014, "marsh_y", 0x628440));
+	/* reserved: salt marsh (015) */
 
-	public static final BiomeInfo BOG_G = (new BiomeInfo(0x015, "bog_g", 0xc4d14f));
-	public static final BiomeInfo BOG_Y = (new BiomeInfo(0x016, "bog_y", 0x93852a));
-	/* reserved: peat bog (017) */
+	public static final BiomeInfo BOG_G = (new BiomeInfo(0x016, "bog_g", 0xc4d14f));
+	public static final BiomeInfo BOG_Y = (new BiomeInfo(0x017, "bog_y", 0x93852a));
+	/* reserved: peat bog (018) */
 
-	public static final BiomeInfo FEN_G = (new BiomeInfo(0x018, "fen_g", 0x88b759));
-	public static final BiomeInfo FEN_Y = (new BiomeInfo(0x019, "fen_y", 0xabb759));
+	public static final BiomeInfo FEN_G = (new BiomeInfo(0x019, "fen_g", 0x88b759));
+	public static final BiomeInfo FEN_Y = (new BiomeInfo(0x01a, "fen_y", 0xabb759));
 
-	public static final BiomeInfo GRASSLAND = (new BiomeInfo(0x01a, "grassland", 0x80ff50));
-	public static final BiomeInfo SUNFLOWER_PLAINS = (new BiomeInfo(0x01b, "sunflower_plains", 0x9aff68));
-	public static final BiomeInfo DRY_GRASSLAND = (new BiomeInfo(0x01c, "dry_grassland", 0xbde547));
-	public static final BiomeInfo COLD_GRASSLAND = (new BiomeInfo(0x01d, "cold_grassland", 0x5be572));
+	public static final BiomeInfo GRASSLAND = (new BiomeInfo(0x01b, "grassland", 0x80ff50));
+	public static final BiomeInfo SUNFLOWER_PLAINS = (new BiomeInfo(0x01c, "sunflower_plains", 0x9aff68));
+	public static final BiomeInfo DRY_GRASSLAND = (new BiomeInfo(0x01d, "dry_grassland", 0xbde547));
+	public static final BiomeInfo COLD_GRASSLAND = (new BiomeInfo(0x01e, "cold_grassland", 0x5be572));
 
-	public static final BiomeInfo SPARSE_MOUNTAINS = (new BiomeInfo(0x01e, "sparse_temperate_mountains", 0x607060));
-	public static final BiomeInfo SPARSE_PLATEAU = (new BiomeInfo(0x01f, "sparse_plateau", 0x607060));
+	public static final BiomeInfo SPARSE_MOUNTAINS = (new BiomeInfo(0x01f, "sparse_temperate_mountains", 0x607060));
+	public static final BiomeInfo SPARSE_PLATEAU = (new BiomeInfo(0x020, "sparse_plateau", 0x607060));
 
-	public static final BiomeInfo OAK_CHAPARRAL = (new BiomeInfo(0x020, "oak_chaparral", 0x056621));
-	public static final BiomeInfo OAK_FOREST = (new BiomeInfo(0x021, "oak_forest", 0x056621));
-	public static final BiomeInfo FLOWER_CHAPARRAL = (new BiomeInfo(0x022, "flower_chaparral", 0x056621));
-	public static final BiomeInfo FLOWER_FOREST = (new BiomeInfo(0x023, "flower_forest", 0x056621));
+	public static final BiomeInfo OAK_CHAPARRAL = (new BiomeInfo(0x021, "oak_chaparral", 0x056621));
+	public static final BiomeInfo OAK_FOREST = (new BiomeInfo(0x022, "oak_forest", 0x056621));
+	public static final BiomeInfo FLOWER_CHAPARRAL = (new BiomeInfo(0x023, "flower_chaparral", 0x056621));
+	public static final BiomeInfo FLOWER_FOREST = (new BiomeInfo(0x024, "flower_forest", 0x056621));
 
-	public static final BiomeInfo DARK_OAK_FOREST = (new BiomeInfo(0x024, "dark_oak_forest", 0x40511a));
-	/* reserved: pale oak (025) */
+	public static final BiomeInfo DARK_OAK_FOREST = (new BiomeInfo(0x025, "dark_oak_forest", 0x40511a));
+	/* reserved: pale oak (026) */
 
-	public static final BiomeInfo BIRCH_CHAPARRAL = (new BiomeInfo(0x026, "birch_chaparral", 0x307444));
-	public static final BiomeInfo BIRCH_FOREST = (new BiomeInfo(0x027, "birch_forest", 0x307444));
-	public static final BiomeInfo OLD_GROWTH_BIRCH_FOREST = (new BiomeInfo(0x028, "old_growth_birch_forest", 0x307444));
+	public static final BiomeInfo BIRCH_CHAPARRAL = (new BiomeInfo(0x027, "birch_chaparral", 0x307444));
+	public static final BiomeInfo BIRCH_FOREST = (new BiomeInfo(0x028, "birch_forest", 0x307444));
+	public static final BiomeInfo OLD_GROWTH_BIRCH_FOREST = (new BiomeInfo(0x029, "old_growth_birch_forest", 0x307444));
 
-	/* reserved: maple (029, 02a, 02b) */
-	/* reserved: ash (02c, 02d, 02e) */
-	/* reserved: chestnut (02f, 030, 031) */
-	/* reserved: beech (032, 033, 034) */
-	/* reserved: walnut (035, 036, 037) */
+	/* reserved: maple (02a, 02b, 02c) */
+	/* reserved: ash (02d, 02e, 02f) */
+	/* reserved: chestnut (030, 031, 032) */
+	/* reserved: beech (033, 034, 035) */
+	/* reserved: walnut (036, 037, 038) */
 
-	/* reserved: cherry grove (038, 039, 03a) */
-	/* reserved: grove (03b, 03c, 03d) */
+	/* reserved: cherry grove (039, 03a, 03b) */
+	/* reserved: grove (03c, 03d, 03e) */
 
-	public static final BiomeInfo STONY_PEAKS = (new BiomeInfo(0x03e, "stony_peaks", 0x606060));
-	public static final BiomeInfo MOUNTAINS = (new BiomeInfo(0x03f, "mountains", 0x808080));
-	public static final BiomeInfo FROZEN_MOUNTAINS = (new BiomeInfo(0x040, "frozen_mountains", 0xa0a0c0));
+	public static final BiomeInfo STONY_PEAKS = (new BiomeInfo(0x03f, "stony_peaks", 0x606060));
+	public static final BiomeInfo MOUNTAINS = (new BiomeInfo(0x040, "mountains", 0x808080));
+	public static final BiomeInfo FROZEN_MOUNTAINS = (new BiomeInfo(0x041, "frozen_mountains", 0xa0a0c0));
 
-	public static final BiomeInfo GRAVEL_PLATEAU = (new BiomeInfo(0x041, "gravel_plateau", 0xa0a0a0));
-	public static final BiomeInfo SNOWY_PLATEAU = (new BiomeInfo(0x042, "snowy_plateau", 0xdfffff));
+	public static final BiomeInfo GRAVEL_PLATEAU = (new BiomeInfo(0x042, "gravel_plateau", 0xa0a0a0));
+	public static final BiomeInfo SNOWY_PLATEAU = (new BiomeInfo(0x043, "snowy_plateau", 0xdfffff));
 
-	public static final BiomeInfo WASTELAND = (new BiomeInfo(0x043, "wasteland", 0x404040));
-	public static final BiomeInfo FROZEN_WASTELAND = (new BiomeInfo(0x044, "frozen_wasteland", 0xd7efef));
-	public static final BiomeInfo TUNDRA = (new BiomeInfo(0x045, "tundra", 0xc0f0f0));
-	public static final BiomeInfo ICE_SPIKES = (new BiomeInfo(0x046, "ice_spike_tundra", 0xb0e0f0));
+	public static final BiomeInfo WASTELAND = (new BiomeInfo(0x044, "wasteland", 0x404040));
+	public static final BiomeInfo FROZEN_WASTELAND = (new BiomeInfo(0x045, "frozen_wasteland", 0xd7efef));
+	public static final BiomeInfo TUNDRA = (new BiomeInfo(0x046, "tundra", 0xc0f0f0));
+	public static final BiomeInfo ICE_SPIKES = (new BiomeInfo(0x047, "ice_spike_tundra", 0xb0e0f0));
 
-	public static final BiomeInfo SPRUCE_FOREST = (new BiomeInfo(0x047, "spruce_forest", 0x0b6659));
-	public static final BiomeInfo OLD_GROWTH_SPRUCE_FOREST = (new BiomeInfo(0x048, "old_growth_spruce_forest", 0x596651));
-	public static final BiomeInfo SNOWY_SPRUCE_FOREST = (new BiomeInfo(0x049, "snowy_spruce_forest", 0x0b6659));
-	public static final BiomeInfo SNOWY_OLD_GROWTH_SPRUCE_FOREST = (new BiomeInfo(0x04a, "snowy_old_growth_spruce_forest", 0x596651));
+	public static final BiomeInfo SPRUCE_FOREST = (new BiomeInfo(0x048, "spruce_forest", 0x0b6659));
+	public static final BiomeInfo OLD_GROWTH_SPRUCE_FOREST = (new BiomeInfo(0x049, "old_growth_spruce_forest", 0x596651));
+	public static final BiomeInfo SNOWY_SPRUCE_FOREST = (new BiomeInfo(0x04a, "snowy_spruce_forest", 0x0b6659));
+	public static final BiomeInfo SNOWY_OLD_GROWTH_SPRUCE_FOREST = (new BiomeInfo(0x04b, "snowy_old_growth_spruce_forest", 0x596651));
 
-	public static final BiomeInfo PINE_FOREST = (new BiomeInfo(0x04b, "pine_forest", 0x0b663e));
-	public static final BiomeInfo OLD_GROWTH_PINE_FOREST = (new BiomeInfo(0x04c, "old_growth_pine_forest", 0x5e6650));
-	public static final BiomeInfo SNOWY_PINE_FOREST = (new BiomeInfo(0x04d, "snowy_pine_forest", 0x0b663e));
-	public static final BiomeInfo SNOWY_OLD_GROWTH_PINE_FOREST = (new BiomeInfo(0x04e, "snowy_old_growth_pine_forest", 0x5e6650));
+	public static final BiomeInfo PINE_FOREST = (new BiomeInfo(0x04c, "pine_forest", 0x0b663e));
+	public static final BiomeInfo OLD_GROWTH_PINE_FOREST = (new BiomeInfo(0x04d, "old_growth_pine_forest", 0x5e6650));
+	public static final BiomeInfo SNOWY_PINE_FOREST = (new BiomeInfo(0x04e, "snowy_pine_forest", 0x0b663e));
+	public static final BiomeInfo SNOWY_OLD_GROWTH_PINE_FOREST = (new BiomeInfo(0x04f, "snowy_old_growth_pine_forest", 0x5e6650));
 
-	public static final BiomeInfo CEDAR_FOREST = (new BiomeInfo(0x04f, "cedar_forest", 0x226035));
-	public static final BiomeInfo OLD_GROWTH_CEDAR_FOREST = (new BiomeInfo(0x050, "old_growth_cedar_forest", 0x52664f));
-	public static final BiomeInfo SNOWY_CEDAR_FOREST = (new BiomeInfo(0x051, "snowy_cedar_forest", 0x226035));
-	public static final BiomeInfo SNOWY_OLD_GROWTH_CEDAR_FOREST = (new BiomeInfo(0x052, "snowy_old_growth_cedar_forest", 0x52664f));
+	public static final BiomeInfo CEDAR_FOREST = (new BiomeInfo(0x050, "cedar_forest", 0x226035));
+	public static final BiomeInfo OLD_GROWTH_CEDAR_FOREST = (new BiomeInfo(0x051, "old_growth_cedar_forest", 0x52664f));
+	public static final BiomeInfo SNOWY_CEDAR_FOREST = (new BiomeInfo(0x052, "snowy_cedar_forest", 0x226035));
+	public static final BiomeInfo SNOWY_OLD_GROWTH_CEDAR_FOREST = (new BiomeInfo(0x053, "snowy_old_growth_cedar_forest", 0x52664f));
 
-	/* reserved: redwood (053, 054, 055, 056) */
-	/* reserved: fir (057, 058, 059, 05a) */
+	/* reserved: redwood (054, 055, 056, 057) */
+	/* reserved: fir (058, 059, 05a, 05b) */
 
-	public static final BiomeInfo DESERT = (new BiomeInfo(0x05b, "desert", 0xfa9418));
-	public static final BiomeInfo DESERT_MOUNTAINS = (new BiomeInfo(0x05c, "desert_mountains", 0xffd458));
-	public static final BiomeInfo DESERT_PLATEAU = (new BiomeInfo(0x05d, "desert_plateau", 0xffc448));
+	public static final BiomeInfo DESERT = (new BiomeInfo(0x05c, "desert", 0xfa9418));
+	public static final BiomeInfo DESERT_MOUNTAINS = (new BiomeInfo(0x05d, "desert_mountains", 0xffd458));
+	public static final BiomeInfo DESERT_PLATEAU = (new BiomeInfo(0x05e, "desert_plateau", 0xffc448));
 
-	public static final BiomeInfo JUNGLE = (new BiomeInfo(0x05e, "jungle", 0x537b09));
-	public static final BiomeInfo JUNGLE_PLATEAU = (new BiomeInfo(0x05f, "jungle_plateau", 0x93bb49));
+	public static final BiomeInfo JUNGLE = (new BiomeInfo(0x05f, "jungle", 0x537b09));
+	public static final BiomeInfo JUNGLE_PLATEAU = (new BiomeInfo(0x060, "jungle_plateau", 0x93bb49));
 
-	public static final BiomeInfo SAVANNA = (new BiomeInfo(0x060, "savanna", 0xbdb25f));
-	public static final BiomeInfo SAVANNA_PLATEAU = (new BiomeInfo(0x061, "savanna_plateau", 0xa79d64));
+	public static final BiomeInfo SAVANNA = (new BiomeInfo(0x061, "savanna", 0xbdb25f));
+	public static final BiomeInfo SAVANNA_PLATEAU = (new BiomeInfo(0x062, "savanna_plateau", 0xa79d64));
 
-	public static final BiomeInfo SCRUBLAND = (new BiomeInfo(0x062, "scrubland", 0x8e8648));
+	public static final BiomeInfo SCRUBLAND = (new BiomeInfo(0x063, "scrubland", 0x8e8648));
 
 	/* MUSHROOM BIOMES */
 

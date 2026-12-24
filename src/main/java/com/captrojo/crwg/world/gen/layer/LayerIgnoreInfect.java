@@ -2,10 +2,7 @@ package com.captrojo.crwg.world.gen.layer;
 
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
-public final class LayerIgnoreInfect extends Layer<int[], int[]> {
-	private final int type;
-	private final int rnum;
-	private final int rden;
+public class LayerIgnoreInfect extends LayerInfect {
 	private final int bad_type;
 
 	public LayerIgnoreInfect(
@@ -17,11 +14,7 @@ public final class LayerIgnoreInfect extends Layer<int[], int[]> {
 		final int rden,
 		final int bad_type
 	) {
-		super(caches, base_seed, parent);
-		this.parent = parent;
-		this.type = type;
-		this.rnum = rnum;
-		this.rden = rden;
+		super(caches, base_seed, parent, type, rnum, rden);
 		this.bad_type = bad_type;
 	}
 

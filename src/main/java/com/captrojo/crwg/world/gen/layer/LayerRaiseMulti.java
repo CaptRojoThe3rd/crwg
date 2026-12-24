@@ -2,11 +2,11 @@ package com.captrojo.crwg.world.gen.layer;
 
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
-public final class LayerRaiseMulti extends Layer<int[], int[]> {
-	private final int[] old_types;
-	private final int[] new_types;
-	private final int[] rdens;
-	private final int[] rnums;
+public class LayerRaiseMulti extends Layer<int[], int[]> {
+	protected final int[] old_types;
+	protected final int[] new_types;
+	protected final int[] rdens;
+	protected final int[] rnums;
 
 	public LayerRaiseMulti(
 		final ArrayCaches caches,

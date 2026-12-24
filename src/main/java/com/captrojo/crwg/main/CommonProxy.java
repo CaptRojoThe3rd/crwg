@@ -33,7 +33,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class CommonProxy {
 	public void preInit(final FMLPreInitializationEvent event) {
-		CRWG.log.info("CaptRojo's World Gen " + CRWG.VERSION_NAME);
+		CRWG.LOG.info("CaptRojo's World Gen " + CRWG.VERSION_NAME);
 
 		if (ModList.CUBIC_CHUNKS.isLoaded()) {
 			CRWG.funcs = new CubicFuncs();

@@ -22,15 +22,14 @@ public final class LayerRiver extends Layer<int[], int[]> {
 				int p_idx = (x + 1) + ((y + 1) * p_aw);
 				int n_idx = x + (y * aw);
 
-				int top = p_arr[p_idx - p_aw];
-				int bottom = p_arr[p_idx + p_aw];
-				int left = p_arr[p_idx - 1];
-				int right = p_arr[p_idx + 1];
-				int center = p_arr[p_idx];
+				int op = p_arr[p_idx] ^ 0x1;
 
-				int op = center ^ 0x1;
-
-				if (top == op || bottom == op || left == op || right == op) {
+				if (
+					p_arr[p_idx - 1] == op
+					|| p_arr[p_idx + 1] == op
+					|| p_arr[p_idx - p_aw] == op
+					|| p_arr[p_idx + p_aw] == op
+				) {
 					n_arr[n_idx] = GConst.WATER;
 				} else {
 					n_arr[n_idx] = GConst.LAND;

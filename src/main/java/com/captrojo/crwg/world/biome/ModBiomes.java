@@ -36,16 +36,13 @@ public abstract class ModBiomes {
 	public static BiomeCRWGBase oasis;
 
 	public static BiomeCRWGBase dark_swamp;
-	/* reserved: mangrove swamp (1) */
 	public static BiomeCRWGBase cypress_swamp;
 
 	public static BiomeCRWGBase marsh_green;
 	public static BiomeCRWGBase marsh_yellow;
-	/* reserved: salt marsh (1) */
 
 	public static BiomeCRWGBase bog_green;
 	public static BiomeCRWGBase bog_yellow;
-	/* reserved: peat bog (1) */
 
 	public static BiomeCRWGBase fen_green;
 	public static BiomeCRWGBase fen_yellow;
@@ -68,10 +65,6 @@ public abstract class ModBiomes {
 	public static BiomeCRWGBase birch_chaparral;
 	public static BiomeCRWGBase birch_forest;
 	public static BiomeCRWGBase old_growth_birch_forest;
-
-	/* reserved: maple (3) */
-	/* reserved: yellow autumn maple (3) */
-	/* reserved: red autumn maple (3) */
 
 	public static BiomeCRWGBase stony_peaks;
 	public static BiomeCRWGBase mountains;
@@ -99,9 +92,6 @@ public abstract class ModBiomes {
 	public static BiomeCRWGBase old_growth_cedar_forest;
 	public static BiomeCRWGBase snowy_cedar_forest;
 	public static BiomeCRWGBase snowy_old_growth_cedar_forest;
-
-	/* reserved: redwood (4) */
-	/* reserved: fir (4) */
 
 	public static BiomeCRWGBase desert;
 	public static BiomeCRWGBase desert_mountains;
@@ -141,6 +131,7 @@ public abstract class ModBiomes {
 
 	public static void registerBiomes() {
 		/**** BIOME INITIALIZATION / REGISTRATION ****/
+		/* (creating a new biome object automatically registers the biome) */
 
 		/* BASIC BIOMES */
 		ocean = new BiomeOcean(BiomeInfo.OCEAN, 0.5F, 0.5F);
@@ -165,7 +156,6 @@ public abstract class ModBiomes {
 		oasis = new BiomeOasis(BiomeInfo.OASIS, 1.5F, 0.5F);
 
 		dark_swamp = new BiomeDarkSwamp(BiomeInfo.DARK_SWAMP, 0.8F, 0.9F);
-		/* reserved: mangrove swamp (010) */
 		cypress_swamp = new BiomeCypressSwamp(BiomeInfo.CYPRESS_SWAMP, 0.8F, 0.9F);
 
 		marsh_green = new BiomeMarsh(BiomeInfo.MARSH_G, 0.45F, 0.7F, 0);
@@ -173,7 +163,6 @@ public abstract class ModBiomes {
 
 		bog_green = new BiomeBog(BiomeInfo.BOG_G, 0.35F, 0.5F, 0);
 		bog_yellow = new BiomeBog(BiomeInfo.BOG_Y, 0.35F, 0.45F, 1);
-		/* reserved: peat bog (016) */
 
 		fen_green = new BiomeFen(BiomeInfo.FEN_G, 0.55F, 0.8F, 0);
 		fen_yellow = new BiomeFen(BiomeInfo.FEN_Y, 0.55F, 0.75F, 1);
@@ -196,10 +185,6 @@ public abstract class ModBiomes {
 		birch_chaparral = new BiomeBirchForest(BiomeInfo.BIRCH_CHAPARRAL, 0.6F, 0.55F, BiomeBirchForest.CHAPARRAL);
 		birch_forest = new BiomeBirchForest(BiomeInfo.BIRCH_FOREST, 0.6F, 0.65F, BiomeBirchForest.NORMAL);
 		old_growth_birch_forest = new BiomeBirchForest(BiomeInfo.OLD_GROWTH_BIRCH_FOREST, 0.6F, 0.65F, BiomeBirchForest.OLD_GROWTH);
-
-		/* reserved: maple (027, 028, 029) */
-		/* reserved: yellow autumn maple (030, 031, 032) */
-		/* reserved: red autumn maple (033, 034, 035) */
 
 		stony_peaks = new BiomeMountains(BiomeInfo.STONY_PEAKS, 0.45F, 0.35F);
 		mountains = new BiomeMountains(BiomeInfo.MOUNTAINS, 0.25F, 0.55F);
@@ -227,9 +212,6 @@ public abstract class ModBiomes {
 		old_growth_cedar_forest = new BiomeCedarForest(BiomeInfo.OLD_GROWTH_CEDAR_FOREST, 0.35F, 0.85F, true);
 		snowy_cedar_forest = (new BiomeCedarForest(BiomeInfo.SNOWY_CEDAR_FOREST, -0.25F, 0.7F, false)).setEnableSnow();
 		snowy_old_growth_cedar_forest = (new BiomeCedarForest(BiomeInfo.SNOWY_OLD_GROWTH_CEDAR_FOREST, -0.25F, 0.85F, true)).setEnableSnow();
-
-		/* reserved: redwood (04b, 04c, 04d, 04e) */
-		/* reserved: fir (04f, 050, 051, 052) */
 
 		desert = (new BiomeDesert(BiomeInfo.DESERT, 2.0F, 0.0F)).setDisableRain();
 		desert_mountains = (new BiomeDesertMountains(BiomeInfo.DESERT_MOUNTAINS, 1.6F, 0.0F)).setDisableRain();

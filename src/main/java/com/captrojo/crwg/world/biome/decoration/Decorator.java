@@ -76,7 +76,7 @@ public class Decorator {
 
 	public void decorate(final World world, final Random rand, final int x0, final int z0) {
 		if (this._decorating) {
-			CRWG.log.error("Already decorating! Chunk: {}, {} (Pos: {}, {})", x0 >> 4, z0 >> 4, x0, z0);
+			CRWG.LOG.error("Already decorating! Chunk: {}, {} (Pos: {}, {})", x0 >> 4, z0 >> 4, x0, z0);
 			Thread.dumpStack();
 			if (!GeneralConfig.yeet_decorator_crash) {
 				throw this.crash(x0, z0, new RuntimeException("Already decorating!!"));
@@ -84,7 +84,12 @@ public class Decorator {
 			return;
 		}
 		this._decorating = true;
-		this.genDecorations(world, rand, x0, z0);
+		try {
+			this.genDecorations(world, rand, x0, z0);
+		} catch (Throwable t) {
+			CRWG.LOG.error("Failed to decorate chunk ({}, {})", x0 >> 4, z0 >> 4);
+			t.printStackTrace();
+		}
 		this._decorating = false;
 	}
 

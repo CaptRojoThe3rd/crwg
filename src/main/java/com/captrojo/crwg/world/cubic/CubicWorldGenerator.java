@@ -46,6 +46,7 @@ import com.cardinalstar.cubicchunks.world.core.IColumnInternal;
 import com.cardinalstar.cubicchunks.world.cube.Cube;
 import com.cardinalstar.cubicchunks.world.cube.blockview.UniformBlockView;
 import com.cardinalstar.cubicchunks.worldgen.WorldgenHangWatchdog;
+
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 
 import com.captrojo.crwg.main.CRWG;
@@ -138,7 +139,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 				chunk_x, chunk_z, this.world, this.chunk_gen, this.world.getChunkProvider()
 			);
 		} catch (Throwable t) {
-			CRWG.log.error("Could not populate column ({}, {})", chunk_x, chunk_z, t);
+			CRWG.LOG.error("Could not populate column ({}, {})", chunk_x, chunk_z, t);
 			t.printStackTrace();
 		} finally {
 			((ICubicWorldInternal.Server) this.world).fakeWorldHeight(YVals.MIN_Y_LVL);
@@ -189,31 +190,47 @@ public class CubicWorldGenerator implements IWorldGenerator {
 				return new GenerationResult<>(cube, gen_chunks, gen_cubes);
 			}
 
-			if (chunk == null) {
+			boolean new_chunk = (chunk == null);
+			if (new_chunk) {
 				chunk = this.chunk_gen.provideChunk(chunk_x, chunk_z);
 				gen_chunks.add(chunk);
+			} else {
+				CRWG.LOG.error(
+					"Needed to generate a cube for an already-existing chunk ({}, {}, {})",
+					chunk_x, chunk_y, chunk_z
+				);
+			}
 
-				ExtendedBlockStorage[] aebs = chunk.getBlockStorageArray();
-				for (int ebs_idx = 0; ebs_idx < YVals.SUBCHUNK_COUNT; ebs_idx++) {
-					ExtendedBlockStorage ebs = aebs[ebs_idx];
-					Cube cube = new Cube(chunk, ebs_idx - YVals.NEG_CHUNK_Y_OFFS, ebs);
+			Cube primary = null;
+			ExtendedBlockStorage[] ebs_arr = chunk.getBlockStorageArray();
+			if (ebs_arr.length < 32) {
+				ebs_arr = Arrays.copyOf(ebs_arr, 32);
+				CRWG.LOG.error(
+					"EBS array was not the correct size (new chunk: {}) ({}, {}, {})",
+					new_chunk, chunk_x, chunk_y, chunk_z
+				);
+			}
+			for (int chy = YVals.MIN_CHUNK_Y; chy <= YVals.MAX_CHUNK_Y; chy++) {
+				ExtendedBlockStorage ebs = ebs_arr[chy - YVals.MIN_CHUNK_Y];
+				Cube cube;
+				if (ebs == null) {
+					cube = new Cube(chunk, chy, EMPTY_CUBE);
+				} else {
+					cube = new Cube(chunk, chy, ebs);
+				}
+				if (chy == chunk_y) {
+					primary = cube;
+				} else {
 					gen_cubes.add(cube);
 				}
+			}
 
-				Arrays.fill(aebs, null);
+			if (new_chunk) {
+				Arrays.fill(ebs_arr, null);
 				((IColumnInternal) chunk).setColumn(true);
 			}
 
-			Cube cube = null;
-			for (int i = 0; i < YVals.SUBCHUNK_COUNT; i++) {
-				Cube c = gen_cubes.get(i);
-				if (c.getY() == chunk_y) {
-					cube = c;
-					gen_cubes.remove(i);
-					break;
-				}
-			}
-			return new GenerationResult<>(cube, gen_chunks, gen_cubes);
+			return new GenerationResult<>(primary, gen_chunks, gen_cubes);
 		} finally {
 			WorldgenHangWatchdog.endWorldGen();
 		}
@@ -229,14 +246,14 @@ public class CubicWorldGenerator implements IWorldGenerator {
 			Chunk chunk = this.chunk_gen.provideChunk(chunk_x, chunk_z);
 			List<Cube> gen_cubes = new ArrayList<>();
 
-			ExtendedBlockStorage[] aebs = chunk.getBlockStorageArray();
-			for (int ebs_idx = 0; ebs_idx < YVals.SUBCHUNK_COUNT; ebs_idx++) {
-				ExtendedBlockStorage ebs = aebs[ebs_idx];
-				Cube cube = new Cube(chunk, ebs_idx - YVals.NEG_CHUNK_Y_OFFS, ebs);
+			ExtendedBlockStorage[] ebs_arr = chunk.getBlockStorageArray();
+			for (int chy = 0; chy < YVals.SUBCHUNK_COUNT; chy++) {
+				ExtendedBlockStorage ebs = ebs_arr[chy];
+				Cube cube = new Cube(chunk, chy + YVals.MIN_CHUNK_Y, ebs);
 				gen_cubes.add(cube);
 			}
 
-			Arrays.fill(aebs, null);
+			Arrays.fill(ebs_arr, null);
 			((IColumnInternal) chunk).setColumn(true);
 
 			return new GenerationResult<>(chunk, null, gen_cubes);
@@ -270,7 +287,17 @@ public class CubicWorldGenerator implements IWorldGenerator {
 			}
 
 			for (Vector3ic v : this.getCubesToPopulate(chunk_x, chunk_y, chunk_z)) {
+				if (v.y() > YVals.MAX_CHUNK_Y || v.y() < YVals.MIN_CHUNK_Y) {
+					continue;
+				}
 				Cube center = loader.getCube(v.x(), v.y(), v.z(), Requirement.GENERATE);
+				if (center == null) {
+					CRWG.LOG.error(
+						"Cube to decorate was null ({}, {}, {})",
+						v.x(), v.y(), v.z()
+					);
+					continue;
+				}
 
 				if (!center.isPopulated()) {
 					if (v.y() == 0) {
@@ -289,7 +316,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 				loader.onCubeGenerated(center);
 			}
 		} catch (Throwable t) {
-			CRWG.log.error("Failed to decorate cube ({}, {}, {})", chunk_x, chunk_y, chunk_z);
+			CRWG.LOG.error("Failed to decorate cube ({}, {}, {})", chunk_x, chunk_y, chunk_z);
 			t.printStackTrace();
 		} finally {
 			WorldgenHangWatchdog.endWorldGen();

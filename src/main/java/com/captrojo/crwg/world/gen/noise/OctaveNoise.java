@@ -30,7 +30,9 @@ public class OctaveNoise implements Noise {
 	@Override
 	public void addToBuf(
 		final NoiseBuffer buffer,
-		final double x_scale, final double y_scale, final double z_scale,
+		final double x_scale,
+		final double y_scale,
+		final double z_scale,
 		final float amplitude
 	) {
 		float amp = amplitude;

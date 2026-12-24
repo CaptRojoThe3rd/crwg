@@ -2,9 +2,9 @@ package com.captrojo.crwg.world.gen.layer;
 
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
-public final class LayerTargetedInfect extends Layer<int[], int[]> {
-	private final int type;
-	private final int replace_type;
+public class LayerTargetedInfect extends Layer<int[], int[]> {
+	protected final int type;
+	protected final int replace_type;
 
 	public LayerTargetedInfect(
 		final ArrayCaches caches,

@@ -2,11 +2,11 @@ package com.captrojo.crwg.world.gen.layer;
 
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
-public final class LayerRaise extends Layer<int[], int[]> {
-	private final int old_type;
-	private final int new_type;
-	private final int rnum;
-	private final int rden;
+public class LayerRaise extends Layer<int[], int[]> {
+	protected final int old_type;
+	protected final int new_type;
+	protected final int rnum;
+	protected final int rden;
 
 	public LayerRaise(
 		final ArrayCaches caches,
@@ -39,25 +39,21 @@ public final class LayerRaise extends Layer<int[], int[]> {
 				int p_idx = (x + 1) + ((y + 1) * p_aw);
 				int n_idx = x + (y * aw);
 
-				int top = p_arr[p_idx - p_aw];
-				int bottom = p_arr[p_idx + p_aw];
-				int left = p_arr[p_idx - 1];
-				int right = p_arr[p_idx + 1];
-				int center = p_arr[p_idx];
-
-				n_arr[n_idx] = center;
-
 				if (
-					this.old_type == top
-					&& top == bottom
-					&& bottom == left
-					&& left == right
-					&& right == center
+					p_arr[p_idx] == this.old_type
+					&& p_arr[p_idx - 1] == this.old_type
+					&& p_arr[p_idx + 1] == this.old_type
+					&& p_arr[p_idx - p_aw] == this.old_type
+					&& p_arr[p_idx + p_aw] == this.old_type
 				) {
 					this.initChunkSeed(x + ax, y + ay);
 					if (this.randIntQL(this.rden) < this.rnum) {
 						n_arr[n_idx] = this.new_type;
+					} else {
+						n_arr[n_idx] = p_arr[p_idx];
 					}
+				} else {
+					n_arr[n_idx] = p_arr[p_idx];
 				}
 			}
 		}

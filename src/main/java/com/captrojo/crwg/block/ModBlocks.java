@@ -186,9 +186,13 @@ public abstract class ModBlocks {
 		bush = (new BlockBushCRWG("bush", Material.plants, EnumPlantType.Plains))
 			.setSize(0.8F, 0.8F)
 			.setColorizer(Colorizer.BIOME_GRASS)
+			.setEntitySlowdown(0.66, false)
+			.setThornsDamage(333, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/bush"));
 		purple_bush = (new BlockBushCRWG("purple_bush", Material.plants, EnumPlantType.Plains))
 			.setSize(0.8F, 0.8F)
+			.setEntitySlowdown(0.66, false)
+			.setThornsDamage(333, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/purple_bush"));
 
 		flower_purple_owls_clover = (new BlockBushCRWG("purple_owls_clover"))

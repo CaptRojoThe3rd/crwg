@@ -14,7 +14,7 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-import com.captrojo.crwg.world.gen.oldlayer.GenLayerRand;
+import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;

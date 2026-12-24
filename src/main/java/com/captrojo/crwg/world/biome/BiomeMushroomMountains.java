@@ -4,7 +4,7 @@ import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
-import com.captrojo.crwg.world.gen.oldlayer.GenLayerRand;
+import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.GenLayerSmooth;

@@ -3,12 +3,7 @@ package com.captrojo.crwg.world.gen.layer;
 import com.captrojo.crwg.util.cache.ArrayCaches;
 import com.captrojo.crwg.world.gen.data.GConst;
 
-public class LayerRaiseMultiButFirstAllowsOceans extends Layer<int[], int[]> {
-	private final int[] old_types;
-	private final int[] new_types;
-	private final int[] rdens;
-	private final int[] rnums;
-
+public class LayerRaiseMultiButFirstAllowsOceans extends LayerRaiseMulti {
 	public LayerRaiseMultiButFirstAllowsOceans(
 		final ArrayCaches caches,
 		final long base_seed,
@@ -18,12 +13,7 @@ public class LayerRaiseMultiButFirstAllowsOceans extends Layer<int[], int[]> {
 		final int[] rnums,
 		final int[] rdens
 	) {
-		super(caches, base_seed, parent);
-		this.parent = parent;
-		this.old_types = old_types;
-		this.new_types = new_types;
-		this.rnums = rnums;
-		this.rdens = rdens;
+		super(caches, base_seed, parent, old_types, new_types, rnums, rdens);
 	}
 
 	@Override

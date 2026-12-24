@@ -36,8 +36,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 
 public abstract class BiomeCRWGBase extends BiomeGenBase {
 	public static final ArrayList<BiomeCRWGBase> BIOMES = new ArrayList<>();
-
-	private static Map<Integer, BiomeIDConflict> biome_id_conflicts = new HashMap<>();
+	private static final Map<Integer, BiomeIDConflict> BIOME_ID_CONFLICTS = new HashMap<>();
 
 	public static void initAllBiomesWithWorldSeed(final long world_seed) {
 		for (BiomeCRWGBase biome : BIOMES) {
@@ -46,13 +45,13 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 	}
 
 	static void reportBiomeIDConflicts() {
-		if (biome_id_conflicts.size() == 0) {
+		if (BIOME_ID_CONFLICTS.size() == 0) {
 			return;
 		}
 		String s = "Biome ID conflicts!";
 		CrashReport crash = new CrashReport(s, new RuntimeException(s));
 		CrashReportCategory cat = crash.makeCategory("Conflicts");
-		for (BiomeIDConflict c : biome_id_conflicts.values()) {
+		for (BiomeIDConflict c : BIOME_ID_CONFLICTS.values()) {
 			s = "";
 			for (String biome : c.biomes) {
 				s += biome + " ";
@@ -65,12 +64,12 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 	private static int checkBiomeID(BiomeInfo info) {
 		BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
 		if (biomes[info.id] != null) {
-			BiomeIDConflict c = biome_id_conflicts.get(info.id);
+			BiomeIDConflict c = BIOME_ID_CONFLICTS.get(info.id);
 			if (c == null) {
 				c = new BiomeIDConflict(
 					info.id, biomes[info.id].biomeName, info.unlocalized_name
 				);
-				biome_id_conflicts.put(info.id, c);
+				BIOME_ID_CONFLICTS.put(info.id, c);
 			} else {
 				c.add(info.unlocalized_name);
 			}
@@ -124,9 +123,9 @@ public abstract class BiomeCRWGBase extends BiomeGenBase {
 
 		final float temperature = this.getFloatTemperature(pdata.x(), YVals.SEA_LVL_Y, pdata.z());
 		int ice_remain = (temperature < 0.15F) ? 1 : -1;
-		for (float t = temperature; t < 0.0F; t += 0.15F) {
-			ice_remain++;
-		}
+//		for (float t = temperature; t < 0.0F; t += 0.15F) {
+//			ice_remain++;
+//		}
 
 		BlockMeta ext_fill = null;
 		int ext_fill_remain = 0;

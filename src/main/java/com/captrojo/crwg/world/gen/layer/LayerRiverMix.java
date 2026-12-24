@@ -28,7 +28,7 @@ public final class LayerRiverMix extends Layer<int[], int[]> {
 			if (
 				r_arr[i] == GConst.WATER
 				&& p_arr[i] > GConst.SHALLOWOCEAN
-				&& p_arr[i] < GConst.MOUNTAINS
+				&& (p_arr[i] < GConst.MOUNTAINS || p_arr[i] == GConst.PLATEAUS)
 			) {
 				n_arr[i] = GConst.RIVERS;
 			}

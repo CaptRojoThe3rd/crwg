@@ -107,7 +107,7 @@ public final class PreChunkData {
 		return this.meta_arr;
 	}
 
-	public void getPillarData(final GenPillarData data, final int x, final int z) {
+	public void givePillarData(final GenPillarData data, final int x, final int z) {
 		final int cx = x & 15;
 		final int cz = z & 15;
 		data.set(
@@ -200,8 +200,9 @@ public final class PreChunkData {
 		Chunk chunk = new Chunk(world, chunk_x, chunk_z);
 
 		ExtendedBlockStorage[] ebs_arr = new ExtendedBlockStorage[32];
-		for (int chunk_y = 0; chunk_y < 32; chunk_y++) {
-			ebs_arr[chunk_y] = this.createEBS(chunk_y);
+		for (int chunk_y = YVals.MIN_CHUNK_Y; chunk_y < YVals.MAX_CHUNK_Y; chunk_y++) {
+			int chunk_h = chunk_y - YVals.MIN_CHUNK_Y;
+			ebs_arr[chunk_h] = this.createEBS(chunk_y, chunk_h);
 		}
 		chunk.setStorageArrays(ebs_arr);
 
@@ -223,20 +224,17 @@ public final class PreChunkData {
 			gnd_height_map[i] = this.gnd_height_arr[i];
 		}
 
-		chunk.generateSkylightMap();
+		/* wait for the chunk to be represented with cubes if using Cubic Chunks */
+		if (!ModList.CUBIC_CHUNKS.isLoaded()) {
+			chunk.generateSkylightMap();
+		}
 		return chunk;
 	}
 
-	private ExtendedBlockStorage createEBS(final int chunk_y) {
-		int ebs_y;
-		if (ModList.CUBIC_CHUNKS.isLoaded()) {
-			ebs_y = chunk_y << 4 - YVals.NEG_CHUNK_Y_OFFS; /* what? why does this work? */
-		} else {
-			ebs_y = chunk_y << 4;
-		}
-		ExtendedBlockStorage ebs = new ExtendedBlockStorage(ebs_y, true);
+	private ExtendedBlockStorage createEBS(final int chunk_y, final int chunk_h) {
+		ExtendedBlockStorage ebs = new ExtendedBlockStorage(chunk_y << 4, true);
 
-		int cy = chunk_y << 4;
+		int cy = chunk_h << 4;
 		for (int x = 0; x < 16; x++) {
 			for (int y = 0; y < 16; y++) {
 				for (int z = 0; z < 16; z++) {
