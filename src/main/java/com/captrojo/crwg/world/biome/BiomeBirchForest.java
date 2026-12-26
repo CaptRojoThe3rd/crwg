@@ -2,18 +2,18 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
-import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeBirchForest extends BiomeCRWGBase {
 	static final byte NORMAL = 0;
@@ -54,7 +54,7 @@ public class BiomeBirchForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (this.type == OLD_GROWTH) {
 			return rand.nextBoolean() ? TreeGens.birch : TreeGens.birch_tall;
 		}
@@ -63,10 +63,12 @@ public class BiomeBirchForest extends BiomeCRWGBase {
 
 	@Override
 	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+		GenWorld gw = new GenWorldForChunkGen(world);
+		BlockPos pos = new BlockPos(cx0 + 8, 0, cz0 + 8);
 		int tall_flowers = rand.nextInt(5) - 2;
 		for (int i = 0; i < tall_flowers; i++) {
-			WorldGenFeature gen = rand.nextBoolean() ? FeatureGens.dplant_lilac : FeatureGens.dplant_peony;
-			gen.generate(world, rand, cx0 + 8, 0, cz0 + 8);
+			Feature gen = rand.nextBoolean() ? FeatureGens.dplant_lilac : FeatureGens.dplant_peony;
+			gen.generate(gw, rand, pos);
 		}
 
 		super.decorate(world, rand, cx0, cz0);

@@ -2,12 +2,14 @@ package com.captrojo.crwg.world.gen.feature.tree;
 
 import java.util.Random;
 
+import com.captrojo.crwg.world.gen.feature.Feature;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenBigTree;
 
-public class WorldGenBigTreeF extends WorldGenBigTree {
+public class WorldGenBigTreeF extends WorldGenBigTree implements Feature.WorldGenFeature {
 	private int min_height;
 
 	private Block log_block = Blocks.log;

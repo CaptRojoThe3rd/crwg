@@ -15,12 +15,12 @@ public class BlockReplacerForDirt extends BlockReplacer {
 	}
 
 	@Override
-	public @Nullable BlockMeta getFor(final World world, final int x, final int y, final int z) {
+	public @Nullable IBlockMeta getFor(final World world, final int x, final int y, final int z) {
 		Block existing_block = world.getBlock(x, y, z);
 		int existing_meta = world.getBlockMetadata(x, y, z);
 		for (BlockReplacement replacement : this.replacements) {
 			if (replacement.from.equals(existing_block, existing_meta)) {
-				if (replacement.to.block != Blocks.dirt) {
+				if (replacement.to.block() != Blocks.dirt) {
 					return replacement.to;
 				}
 				WorldCRWG world_crwg = (WorldCRWG) world;

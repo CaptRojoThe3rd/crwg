@@ -3,16 +3,17 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
-import com.captrojo.crwg.world.gen.feature.WorldGenFeature;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
+import com.captrojo.crwg.world.gen.GenWorldForExistingWorld;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureDoublePlant;
-import com.captrojo.crwg.world.gen.feature.FeatureFlowers;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
+import com.captrojo.crwg.world.gen.feature.FeaturePlants;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import net.minecraft.block.BlockFlower;
 import net.minecraft.entity.passive.EntityWolf;
@@ -20,10 +21,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeOakForest extends BiomeCRWGBase {
-	private static final FeatureFlowers[] FLOWER_FOREST_FLOWERS_A = {
+	private static final FeaturePlants[] FLOWER_FOREST_FLOWERS_A = {
 		FeatureGens.flower_poppy,
 		FeatureGens.flower_allium,
 		FeatureGens.flower_houstonia,
@@ -38,7 +38,7 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		FeatureGens.flower_woodland_sage
 	};
 
-	private static final FeatureFlowers[] FLOWER_FOREST_FLOWERS_B = {
+	private static final FeaturePlants[] FLOWER_FOREST_FLOWERS_B = {
 		FeatureGens.flower_sage,
 		FeatureGens.flower_woodland_sage,
 
@@ -90,9 +90,8 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		}
 	}
 
-	private FeatureFlowers[] getFlowerArray(final World world, final int x, final int y, final int z) {
-		WorldCRWG world_crwg = (WorldCRWG) (Object) world;
-		int s = world_crwg.crwg$getSubspeciesVal(x, z);
+	private FeaturePlants[] getFlowerArray(final GenWorld world, final BlockPos pos) {
+		int s = world.getSubspeciesVal(pos);
 		return ((s & 1) == 0) ? FLOWER_FOREST_FLOWERS_A : FLOWER_FOREST_FLOWERS_B;
 	}
 
@@ -125,7 +124,7 @@ public class BiomeOakForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (this.chaparral) {
 			return (rand.nextInt(10) == 0) ? TreeGens.oak_big : TreeGens.oak;
 		}
@@ -133,11 +132,11 @@ public class BiomeOakForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (this.flower_forest) {
-			WorldGenFeature[] flower_arr = this.getFlowerArray(world, origin.x, origin.y, origin.z);
+			FeaturePlants[] flower_arr = this.getFlowerArray(gw, pos);
 			double d = BiomeGenBase.plantNoise.func_151601_a(
-				(double) origin.x / 96.0, (double) origin.z / 96.0
+				(double) pos.x / 96.0, (double) pos.z / 96.0
 			);
 			d = (d + 1.0) / 2.0;
 			d = MathHelper.clamp_double(d, 0.0, 0.9999);
@@ -147,11 +146,11 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		if (rand.nextBoolean()) {
 			return FeatureGens.flower_woodland_sage;
 		}
-		return super.getFlowerGen(world, rand, origin);
+		return super.getFlowerGen(gw, rand, pos);
 	}
 
 	@Override
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(4) == 0) {
 			return FeatureGens.tall_grass;
 		}
@@ -162,31 +161,34 @@ public class BiomeOakForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public void decorate(World world, Random rand, int cx0, int cz0) {
-		final int cx8 = cx0 + 8;
-		final int cz8 = cz0 + 8;
-		final int y = world.getHeightValue(cx8, cz8);
+	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+		final GenWorld gw = new GenWorldForChunkGen(world);
+		final BlockPos pos = new BlockPos(cx0 + 8, 0, cz0 + 8);
+		gw.getPutTopHeight(pos);
+		
 		int tall_flowers = rand.nextInt(5) - 3;
 		if (this.flower_forest) {
 			tall_flowers += 2;
 		}
 		for (int i = 0; i < tall_flowers; i++) {
 			int f = rand.nextInt(FLOWER_FOREST_DOUBLE_PLANTS.length);
-			FLOWER_FOREST_DOUBLE_PLANTS[f].generate(world, rand, cx8, y, cz8);
+			FLOWER_FOREST_DOUBLE_PLANTS[f].generate(gw, rand, pos);
 		}
 		super.decorate(world, rand, cx0, cz0);
 	}
 
 	@Override
-	public void plantFlower(World world, Random rand, int x, int y, int z) {
+	public void plantFlower(final World world, final Random rand, final int x, final int y, final int z) {
 		if (!this.flower_forest) {
 			super.plantFlower(world, rand, x, y, z);
 			return;
 		}
-		FeatureFlowers[] flower_arr = this.getFlowerArray(world, x, y, z);
-		FeatureFlowers flower = flower_arr[rand.nextInt(flower_arr.length)];
-		if (flower.block.canBlockStay(world, x, y, z)) {
-			world.setBlock(x, y, z, flower.block, flower.meta, 3);
+		GenWorld gw = new GenWorldForExistingWorld(world);
+		BlockPos pos = new BlockPos(x, y, z);
+		FeaturePlants[] flower_arr = this.getFlowerArray(gw, pos);
+		FeaturePlants flower = flower_arr[rand.nextInt(flower_arr.length)];
+		if (gw.canStay(pos, flower.block())) {
+			gw.setBlock(pos, flower.block());
 		}
 	}
 }

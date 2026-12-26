@@ -10,7 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-public class WorldGenBigMushroomF extends WorldGenerator {
+public class WorldGenBigMushroomF extends WorldGenerator implements Feature.WorldGenFeature {
 	public WorldGenBigMushroomF() {
 		super(false);
 	}

@@ -2,21 +2,20 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.util.MathHelper;
-import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeRainbowForest extends BiomeCRWGBase {
-	private static final WorldGenerator[] FLOWERS = {
+	private static final Feature[] FLOWERS = {
 		FeatureGens.flower_allium,
 		FeatureGens.flower_houstonia,
 		FeatureGens.flower_tulip_red,
@@ -57,7 +56,7 @@ public class BiomeRainbowForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextBoolean()) {
 			switch (rand.nextInt(5)) {
 			case 0:
@@ -96,13 +95,13 @@ public class BiomeRainbowForest extends BiomeCRWGBase {
 			return TreeGens.jungle_large;
 		}
 
-		return null; /* unreachable - the java compiler can be annoying sometimes */
+		throw new IllegalStateException("Theoretically unreachable code");
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		double d0 = (1.0 + BiomeGenBase.plantNoise.func_151601_a(
-			(double) origin.x / 96.0, (double) origin.z / 96.0
+			(double) pos.x / 96.0, (double) pos.z / 96.0
 		)) / 2.0;
 		d0 = MathHelper.clamp_double(d0, 0.0, 0.9999);
 		int i0 = (int) (d0 * (double) FLOWERS.length);
@@ -110,7 +109,7 @@ public class BiomeRainbowForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getPumpkinGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return FeatureGens.melon;
 	}
 }

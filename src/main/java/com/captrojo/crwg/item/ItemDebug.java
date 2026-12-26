@@ -1,6 +1,10 @@
 package com.captrojo.crwg.item;
 
 import com.captrojo.crwg.main.CRWG;
+import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForExistingWorld;
+import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -29,6 +33,9 @@ public class ItemDebug extends Item {
 		if (world.isRemote) {
 			return true;
 		}
+		GenWorld gw = new GenWorldForExistingWorld(world);
+		BlockPos pos = new BlockPos(x, y + 1, z);
+		TreeGens.spruce.generate(gw, world.rand, pos);
 		return true;
 	}
 }

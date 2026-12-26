@@ -7,12 +7,13 @@ import java.util.Random;
 
 import com.captrojo.crwg.config.GeneralConfig;
 import com.captrojo.crwg.main.CRWG;
-import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
 import com.captrojo.crwg.world.biome.BiomeCRWGBase;
 import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.biome.decoration.decors.Decoration;
 import com.captrojo.crwg.world.biome.decoration.util.DecoCoords;
 import com.captrojo.crwg.world.biome.decoration.util.LandTypeDecoMode;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 
 import net.minecraft.crash.CrashReport;
@@ -94,6 +95,7 @@ public class Decorator {
 	}
 
 	protected void genDecorations(final World world, final Random rand, final int x0, final int z0) {
+		final GenWorld gw = new GenWorldForChunkGen(world);
 		final Random event_rand = new Random(rand.nextLong());
 		final DecoCoords dpos = new DecoCoords(rand, x0, z0);
 
@@ -101,18 +103,18 @@ public class Decorator {
 
 		MinecraftForge.ORE_GEN_BUS.post(new OreGenEvent.Pre(world, event_rand, x0, z0));
 		this.ore_decorations.forEach((final Decoration deco) -> {
-			if (deco.preDecoEvent(world, event_rand, dpos)) {
-				deco.decorate(world, rand, dpos);
+			if (deco.preDecoEvent(gw, event_rand, dpos)) {
+				deco.decorate(gw, rand, dpos);
 			}
 		});
 		MinecraftForge.ORE_GEN_BUS.post(new OreGenEvent.Post(world, event_rand, x0, z0));
 
-		LandType lt = ((WorldCRWG) world).crwg$getLandType(dpos.get_x15(), dpos.get_z15());
+		LandType lt = gw.getLandType(dpos.x15(), dpos.z15());
 		int idx = this.lt_mode.lt_to_idx[lt.ordinal()];
 
 		this.decorations[idx].forEach((final Decoration deco) -> {
-			if (deco.preDecoEvent(world, event_rand, dpos)) {
-				deco.decorate(world, rand, dpos);
+			if (deco.preDecoEvent(gw, event_rand, dpos)) {
+				deco.decorate(gw, rand, dpos);
 			}
 		});
 

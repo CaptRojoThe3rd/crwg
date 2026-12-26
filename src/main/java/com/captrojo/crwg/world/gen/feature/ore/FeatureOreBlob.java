@@ -3,11 +3,12 @@ package com.captrojo.crwg.world.gen.feature.ore;
 import java.util.Random;
 
 import com.captrojo.crwg.util.MathUtil;
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockReplacer;
+import com.captrojo.crwg.util.block.IBlockMeta;
+import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.gen.GenWorld;
 
 import net.minecraft.util.MathHelper;
-import net.minecraft.world.World;
 
 public class FeatureOreBlob extends FeatureAbstractOre {
 	protected FeatureOreBlob(
@@ -19,16 +20,14 @@ public class FeatureOreBlob extends FeatureAbstractOre {
 	}
 
 	@Override
-	public boolean generate(
-		final World world, final Random rand, final int ox, final int oy, final int oz
-	) {
+	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
 		float α = rand.nextFloat() * (float) Math.PI;
-		double x_max = (double) ((float) ox + MathHelper.sin(α) * (float) this.size / 8.0F);
-		double x_min = (double) ((float) ox - MathHelper.sin(α) * (float) this.size / 8.0F);
-		double z_max = (double) ((float) oz + MathHelper.cos(α) * (float) this.size / 8.0F);
-		double z_min = (double) ((float) oz - MathHelper.cos(α) * (float) this.size / 8.0F);
-		double y_r1 = (double) (oy + rand.nextInt(3) - 2);
-		double y_r2 = (double) (oy + rand.nextInt(3) - 2);
+		double x_max = (double) ((float) origin.x + MathHelper.sin(α) * (float) this.size / 8.0F);
+		double x_min = (double) ((float) origin.x - MathHelper.sin(α) * (float) this.size / 8.0F);
+		double z_max = (double) ((float) origin.z + MathHelper.cos(α) * (float) this.size / 8.0F);
+		double z_min = (double) ((float) origin.z - MathHelper.cos(α) * (float) this.size / 8.0F);
+		double y_r1 = (double) (origin.y + rand.nextInt(3) - 2);
+		double y_r2 = (double) (origin.y + rand.nextInt(3) - 2);
 
 		for (int l = 0; l <= this.size; ++l) {
 			double dx = x_max + (x_min - x_max) * (double) l / (double) this.size;
@@ -62,13 +61,13 @@ public class FeatureOreBlob extends FeatureAbstractOre {
 							continue;
 						}
 
-						if (this.shouldDiscard(world, rand, x, y, z)) {
+						if (this.shouldDiscard(gw, rand, x, y, z)) {
 							continue;
 						}
 
-						BlockMeta replacement = this.block_replacer.getFor(world, x, y, z);
+						IBlockMeta replacement = this.block_replacer.getFor(gw.world(), x, y, z);
 						if (replacement != null) {
-							replacement.place(world, x, y, z, 2);
+							gw.setBlock(x, y, z, replacement);
 						}
 					}
 				}

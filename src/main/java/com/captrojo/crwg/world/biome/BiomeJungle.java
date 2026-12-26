@@ -3,18 +3,19 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.util.YVals;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeJungle extends BiomeCRWGBase {
 	private final byte sparseness;
@@ -54,7 +55,7 @@ public class BiomeJungle extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.oak_big;
 		}
@@ -68,7 +69,7 @@ public class BiomeJungle extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getPumpkinGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getPumpkinGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return FeatureGens.melon;
 	}
 
@@ -76,13 +77,10 @@ public class BiomeJungle extends BiomeCRWGBase {
 	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		super.decorate(world, rand, cx0, cz0);
 
-		final int y = YVals.SEA_LVL_Y + 64;
-		final int cx8 = cx0 + 8;
-		final int cz8 = cz0 + 8;
+		GenWorld gw = new GenWorldForChunkGen(world);
+		BlockPos pos = new BlockPos(cx0 + 8, YVals.SEA_LVL_Y + 128, cz0 + 8);
 		for (int i = 0; i < 50; i++) {
-			int x = cx8 + rand.nextInt(16);
-			int z = cz8 + rand.nextInt(16);
-			FeatureGens.vines.generate(world, rand, x, y, z);
+			FeatureGens.vines.generate(gw, rand, pos.offset(rand.nextInt(16), 0, rand.nextInt(16)));
 		}
 	}
 }

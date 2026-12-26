@@ -55,6 +55,7 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 		this.addMixin(mixins, "common.BlockCropsMixin");
 		this.addMixin(mixins, "common.BlockDeadBushMixin");
 		this.addMixin(mixins, "common.BlockReedMixin");
+		this.addMixin(mixins, "common.BlockStemMixin");
 
 		this.addMixin(mixins, "common.ChunkMixin");
 		this.addMixin(mixins, "common.WorldMixin");

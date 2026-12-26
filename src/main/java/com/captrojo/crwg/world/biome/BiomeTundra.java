@@ -2,8 +2,8 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
@@ -43,7 +43,7 @@ public class BiomeTundra extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		if (this.is_very_snowy) {
 			return BlockMetas.snow;
 		}

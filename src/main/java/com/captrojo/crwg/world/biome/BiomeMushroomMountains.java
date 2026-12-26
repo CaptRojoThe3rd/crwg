@@ -1,7 +1,7 @@
 package com.captrojo.crwg.world.biome;
 
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.layer.GenLayerRand;
@@ -30,7 +30,7 @@ public class BiomeMushroomMountains extends BiomeMushroomField {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a == 0) {
@@ -40,7 +40,7 @@ public class BiomeMushroomMountains extends BiomeMushroomField {
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a == 0) {

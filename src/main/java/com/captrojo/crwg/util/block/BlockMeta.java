@@ -3,11 +3,9 @@ package com.captrojo.crwg.util.block;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
 
 import net.minecraft.block.Block;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
 
 /* GTNHLib provides a class like this, but I don't like its implementation. */
-public class BlockMeta {
+public class BlockMeta implements IBlockMeta {
 	public Block block;
 	public int meta;
 
@@ -28,16 +26,14 @@ public class BlockMeta {
 		this.meta = block.getBlockMeta(existing_meta);
 	}
 
-	public boolean place(final World world, final int x, final int y, final int z, final int flags) {
-		return world.setBlock(x, y, z, this.block, this.meta, flags);
+	@Override
+	public Block block() {
+		return this.block;
 	}
 
-	public boolean equals(final Block block, final int meta) {
-		return this.block == block && this.meta == meta;
-	}
-
-	public ItemStack createItemStack(int count) {
-		return new ItemStack(this.block, count, this.meta);
+	@Override
+	public int meta() {
+		return this.meta;
 	}
 
 	@Override

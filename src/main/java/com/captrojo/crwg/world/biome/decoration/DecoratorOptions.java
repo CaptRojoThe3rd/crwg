@@ -3,15 +3,9 @@ package com.captrojo.crwg.world.biome.decoration;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
-import com.captrojo.crwg.util.func.TriArgFloatProvider;
-import com.captrojo.crwg.util.func.TriArgIntProvider;
 import com.captrojo.crwg.world.biome.BiomeCRWGBase;
 import com.captrojo.crwg.world.biome.decoration.decors.Decoration;
-import com.captrojo.crwg.world.biome.decoration.util.DecoCoords;
-
-import net.minecraft.world.World;
 
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType;
 
@@ -22,68 +16,68 @@ public class DecoratorOptions {
 
 	public int boulders = 0;
 	public float boulder_chance = 0.0F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_boulders;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_boulder_chance;
+	public Decoration.DecoIntProvider p_boulders;
+	public Decoration.DecoFloatProvider p_boulder_chance;
 
 	public int trees = 0;
 	public float tree_chance = 1.0F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_trees;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_tree_chance;
+	public Decoration.DecoIntProvider p_trees;
+	public Decoration.DecoFloatProvider p_tree_chance;
 
 	public int big_mushrooms = 0;
 	public float big_mushroom_chance = 0.0F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_big_mushrooms;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_big_mushroom_chance;
+	public Decoration.DecoIntProvider p_big_mushrooms;
+	public Decoration.DecoFloatProvider p_big_mushroom_chance;
 
 	public int flowers = 1;
 	public float flower_chance = 0.2F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_flowers;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_flower_chance;
+	public Decoration.DecoIntProvider p_flowers;
+	public Decoration.DecoFloatProvider p_flower_chance;
 
 	public int grass = 2;
 	public float grass_chance = 0.5F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_grass;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_grass_chance;
+	public Decoration.DecoIntProvider p_grass;
+	public Decoration.DecoFloatProvider p_grass_chance;
 
 	public int tall_grass = 0;
 	public float tall_grass_chance = 0.5F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_tall_grass;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_tall_grass_chance;
+	public Decoration.DecoIntProvider p_tall_grass;
+	public Decoration.DecoFloatProvider p_tall_grass_chance;
 
 	public int cattails = 0;
 	public float cattail_chance = 0.5F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_cattails;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_cattail_chance;
+	public Decoration.DecoIntProvider p_cattails;
+	public Decoration.DecoFloatProvider p_cattail_chance;
 
 	public int shrubs = 0;
 	public float shrub_chance = 0.2F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_shrubs;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_shrub_chance;
+	public Decoration.DecoIntProvider p_shrubs;
+	public Decoration.DecoFloatProvider p_shrub_chance;
 
 	public int waterlilies = 0;
 	public float waterlily_chance = 0.2F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_waterlilies;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_waterlily_chance;
+	public Decoration.DecoIntProvider p_waterlilies;
+	public Decoration.DecoFloatProvider p_waterlily_chance;
 
 	public int mushrooms = 0;
 	public float mushroom_chance = 1.0F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_mushrooms;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_mushroom_chance;
+	public Decoration.DecoIntProvider p_mushrooms;
+	public Decoration.DecoFloatProvider p_mushroom_chance;
 
 	public int reeds = 10;
 	public float reed_chance = 0.03125F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_reeds;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_reed_chance;
+	public Decoration.DecoIntProvider p_reeds;
+	public Decoration.DecoFloatProvider p_reed_chance;
 
 	public int pumpkins = 1;
 	public float pumpkin_chance = 0.03125F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_pumpkins;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_pumpkin_chance;
+	public Decoration.DecoIntProvider p_pumpkins;
+	public Decoration.DecoFloatProvider p_pumpkin_chance;
 
 	public int cacti = 0;
 	public float cactus_chance = 0.0625F;
-	public TriArgIntProvider<World, Random, DecoCoords> p_cacti;
-	public TriArgFloatProvider<World, Random, DecoCoords> p_cactus_chance;
+	public Decoration.DecoIntProvider p_cacti;
+	public Decoration.DecoFloatProvider p_cactus_chance;
 
 	public int liquid_waters = 50;
 	public int liquid_lavas = 20;

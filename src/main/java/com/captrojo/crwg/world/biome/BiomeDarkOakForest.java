@@ -2,18 +2,19 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeDarkOakForest extends BiomeCRWGBase {
 	public BiomeDarkOakForest(final BiomeInfo info, final float temperature, final float rainfall) {
@@ -29,7 +30,7 @@ public class BiomeDarkOakForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(3) == 0) {
 			return TreeGens.birch;
 		}
@@ -39,6 +40,7 @@ public class BiomeDarkOakForest extends BiomeCRWGBase {
 	@Override
 	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
 		/* We generate trees here to ensure they are spaced nicely and create a canopy */
+		final GenWorld gw = new GenWorldForChunkGen(world);
 		final BlockPos pos = new BlockPos();
 		for (int xt = 0; xt < 4; xt++) {
 			for (int zt = 0; zt < 4; zt++) {
@@ -47,10 +49,10 @@ public class BiomeDarkOakForest extends BiomeCRWGBase {
 				pos.y = world.getHeightValue(pos.x, pos.z);
 
 				if (rand.nextInt(20) == 0) {
-					FeatureGens.big_mushroom.generate(world, rand, pos.x, pos.y, pos.z);
+					FeatureGens.big_mushroom.generate(gw, rand, pos);
 				} else {
-					WorldGenerator tree = this.getTreeGen(world, rand, pos);
-					tree.generate(world, rand, pos.x, pos.y, pos.z);
+					Feature tree = this.getTreeGen(gw, rand, pos);
+					tree.generate(gw, rand, pos);
 				}
 			}
 		}

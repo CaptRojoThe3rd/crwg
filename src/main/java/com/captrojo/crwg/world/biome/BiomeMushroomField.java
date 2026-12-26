@@ -1,6 +1,6 @@
 package com.captrojo.crwg.world.biome;
 
-import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
@@ -36,7 +36,7 @@ public class BiomeMushroomField extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		return pdata.soil_type().mycelium();
 	}
 }

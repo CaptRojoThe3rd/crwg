@@ -2,13 +2,12 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeScrubland extends BiomeCRWGBase {
 	public BiomeScrubland(final BiomeInfo info, final float temperature, final float rainfall) {
@@ -27,7 +26,7 @@ public class BiomeScrubland extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos pos) {
+	public Feature getBushGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return (rand.nextInt(3) == 0) ? FeatureGens.bush_dead : FeatureGens.bush;
 	}
 }

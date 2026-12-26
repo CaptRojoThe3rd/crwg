@@ -2,22 +2,22 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
 import com.captrojo.crwg.util.YVals;
 import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.block.IBlockMeta;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.data.SoilIdx;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
@@ -68,7 +68,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a <= 1 && pdata.gnd_height() > (YVals.SEA_LVL_Y + 192)) {
@@ -83,7 +83,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a <= 1 && pdata.gnd_height() > (YVals.SEA_LVL_Y + 192)) {
@@ -101,7 +101,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return rand.nextBoolean() ? TreeGens.spruce : TreeGens.oak_big;
 	}
 }

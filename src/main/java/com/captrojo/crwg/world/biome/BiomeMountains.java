@@ -3,8 +3,8 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
@@ -72,7 +72,7 @@ public class BiomeMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		if (this.type == TYPE_STONY) {
 			return BlockMetas.stone;
 		}
@@ -96,7 +96,7 @@ public class BiomeMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		if (this.type == TYPE_FROZEN && !low) {
 			double in = this.ice_noise.calcPoint((double) pdata.x() / 50.0, (double) pdata.z() / 50.0);
 			double inb = (int) (in * 20.0);

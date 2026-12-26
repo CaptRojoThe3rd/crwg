@@ -5,9 +5,9 @@ import java.util.Random;
 
 import com.captrojo.crwg.block.data.SaplingArrangement;
 import com.captrojo.crwg.util.func.WorldXYZArgProvider;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.gen.GenWorldForExistingWorld;
+import com.captrojo.crwg.world.gen.feature.Feature;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSapling;
@@ -18,14 +18,17 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
+
 import net.minecraftforge.event.terraingen.TerrainGen;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockSaplingCRWG extends BlockSapling {
-	private final WorldXYZArgProvider<WorldGenerator> func_gen;
+	private final WorldXYZArgProvider<Feature> func_gen;
 	private SaplingArrangement arrangement;
 
-	public BlockSaplingCRWG(final String name, final WorldXYZArgProvider<WorldGenerator> func_gen) {
+	public BlockSaplingCRWG(final String name, final WorldXYZArgProvider<Feature> func_gen) {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setStepSound(Block.soundTypeGrass);
@@ -81,13 +84,13 @@ public class BlockSaplingCRWG extends BlockSapling {
 		x += x_offs;
 		z += z_offs;
 
-		WorldGenerator gen = this.func_gen.get(world, rand, x, y, z);
+		Feature gen = this.func_gen.get(world, rand, x, y, z);
 		if (gen == null) {
 			return;
 		}
 
 		this.arrangement.clear(world, x, y, z);
-		if (!gen.generate(world, rand, x, y, z)) {
+		if (!gen.generate(new GenWorldForExistingWorld(world), rand, new BlockPos(x, y, z))) {
 			this.arrangement.unclear(world, x, y, z, this);
 		}
 	}

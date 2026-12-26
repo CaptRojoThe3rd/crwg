@@ -1,11 +1,26 @@
 package com.captrojo.crwg.util;
 
+import org.joml.Vector3i;
+
 import net.minecraft.util.MathHelper;
 
 public abstract class MathUtil {
 	public static final float PI = (float) Math.PI;
 	public static final float PIx2 = PI * 2.0F;
 	public static final float PId2 = PI / 2.0F;
+
+	public static int distSquared(final Vector3i pos1, final Vector3i pos2) {
+		int dx = pos1.x - pos2.x;
+		int dy = pos1.y - pos2.y;
+		int dz = pos1.z - pos2.z;
+		return dx * dx + dy * dy + dz * dz;
+	}
+
+	public static int horzDistSquared(final Vector3i pos1, final Vector3i pos2) {
+		int dx = pos1.x - pos2.x;
+		int dz = pos1.z - pos2.z;
+		return dx * dx + dz * dz;
+	}
 
 	public static int averageColors(
 		final int color_1, final int color_2, final float weight_of_color_1
@@ -43,7 +58,7 @@ public abstract class MathUtil {
 		return ((6 * x - 15) * x + 10) * x * x * x;
 	}
 
-	public static double lerp(final double a, final double b, final double t) {
+	public static double lerp(final double t, final double a, final double b) {
 		return a + t * (b - a);
 	}
 

@@ -2,7 +2,8 @@ package com.captrojo.crwg.util.block;
 
 import javax.annotation.Nullable;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.captrojo.crwg.annotation.SetBlockFlags;
+import com.captrojo.crwg.util.position.BlockPos;
 
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
@@ -14,12 +15,14 @@ public class BlockReplacer {
 		this.replacements = replacements;
 	}
 
-	public boolean replaceAt(final World world, final BlockPos pos, final int flags) {
+	public boolean replaceAt(final World world, final BlockPos pos, final @SetBlockFlags int flags) {
 		return this.replaceAt(world, pos.x, pos.y, pos.z, flags);
 	}
 
-	public boolean replaceAt(final World world, final int x, final int y, final int z, final int flags) {
-		BlockMeta replacement = this.getFor(world, x, y, z);
+	public boolean replaceAt(
+		final World world, final int x, final int y, final int z, final @SetBlockFlags int flags
+	) {
+		IBlockMeta replacement = this.getFor(world, x, y, z);
 		if (replacement == null) {
 			return false;
 		}
@@ -27,11 +30,11 @@ public class BlockReplacer {
 		return true;
 	}
 
-	public @Nullable BlockMeta getFor(final World world, final BlockPos pos) {
+	public @Nullable IBlockMeta getFor(final World world, final BlockPos pos) {
 		return this.getFor(world, pos.x, pos.y, pos.z);
 	}
 
-	public @Nullable BlockMeta getFor(final World world, final int x, final int y, final int z) {
+	public @Nullable IBlockMeta getFor(final World world, final int x, final int y, final int z) {
 		Block existing_block = world.getBlock(x, y, z);
 		int existing_meta = world.getBlockMetadata(x, y, z);
 		for (BlockReplacement replacement : this.replacements) {

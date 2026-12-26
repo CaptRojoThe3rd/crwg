@@ -3,14 +3,14 @@ package com.captrojo.crwg.util.block;
 import net.minecraft.block.Block;
 
 public class BlockReplacement {
-	public final BlockMeta from;
-	public final BlockMeta to;
+	public final IBlockMeta from;
+	public final IBlockMeta to;
 
 	public BlockReplacement(final Block from, final Block to) {
-		this(new BlockMeta(from), new BlockMeta(to));
+		this(new ConstBlockMeta(from), new ConstBlockMeta(to));
 	}
 
-	public BlockReplacement(final BlockMeta from, final BlockMeta to) {
+	public BlockReplacement(final IBlockMeta from, final IBlockMeta to) {
 		this.from = from;
 		this.to = to;
 	}

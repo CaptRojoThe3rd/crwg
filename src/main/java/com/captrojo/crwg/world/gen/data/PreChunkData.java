@@ -5,7 +5,7 @@ import com.falsepattern.endlessids.mixin.helpers.ChunkBiomeHook;
 import com.captrojo.crwg.compat.ModList;
 import com.captrojo.crwg.mixins.interfaces.ChunkCRWG;
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.biome.data.SoilType;
@@ -120,10 +120,10 @@ public final class PreChunkData {
 		);
 	}
 
-	public void setBlock(final int x, final int y, final int z, final BlockMeta block) {
+	public void setBlock(final int x, final int y, final int z, final IBlockMeta block) {
 		int idx = idx(x, y, z);
-		this.block_arr[idx] = block.block;
-		this.meta_arr[idx] = block.meta;
+		this.block_arr[idx] = block.block();
+		this.meta_arr[idx] = block.meta();
 	}
 
 	public void setBlock(final int x, final int y, final int z, final Block block) {

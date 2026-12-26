@@ -1,7 +1,7 @@
 package com.captrojo.crwg.world.biome;
 
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 
@@ -11,17 +11,17 @@ public class BiomeFrozenWasteland extends BiomeWasteland {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		return BlockMetas.snow;
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		return BlockMetas.snow;
 	}
 
 	@Override
-	public BlockMeta getExtFillerBlock(final GenPillarData pdata, final BlockMeta filler) {
+	public IBlockMeta getExtFillerBlock(final GenPillarData pdata, final IBlockMeta filler) {
 		return BlockMetas.gravel;
 	}
 }

@@ -4,6 +4,8 @@ import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.world.gen.feature.Feature;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -12,116 +14,121 @@ import net.minecraft.world.gen.feature.WorldGenForest;
 import net.minecraft.world.gen.feature.WorldGenMegaJungle;
 import net.minecraft.world.gen.feature.WorldGenSavannaTree;
 import net.minecraft.world.gen.feature.WorldGenTrees;
-import net.minecraft.world.gen.feature.WorldGenerator;
+
+import net.minecraftforge.common.IPlantable;
 
 public abstract class TreeGens {
-	public static WorldGenerator oak;
-	public static WorldGenerator oak_big;
-	public static WorldGenerator oak_swamp;
-	public static WorldGenerator oak_shrub;
+	public static Feature oak;
+	public static Feature oak_big;
+	public static Feature oak_swamp;
+	public static Feature oak_shrub;
 
-	public static WorldGenerator birch;
-	public static WorldGenerator birch_tall;
+	public static Feature birch;
+	public static Feature birch_tall;
 
-	public static WorldGenerator spruce_tiny;
-	public static WorldGenerator spruce;
-	public static WorldGenerator spruce_big;
-	public static WorldGenerator spruce_shrub;
+	public static Feature spruce_tiny;
+	public static Feature spruce;
+	public static Feature spruce_big;
+	public static Feature spruce_shrub;
 
-	public static WorldGenerator jungle_small;
-	public static WorldGenerator jungle_large;
-	public static WorldGenerator jungle_shrub;
+	public static Feature jungle_small;
+	public static Feature jungle_large;
+	public static Feature jungle_shrub;
 
-	public static WorldGenerator acacia;
-	public static WorldGenerator acacia_shrub;
+	public static Feature acacia;
+	public static Feature acacia_shrub;
 
-	public static WorldGenerator dark_oak;
+	public static Feature dark_oak;
 
-	public static WorldGenerator bald_cypress_n;
-	public static WorldGenerator bald_cypress;
+	public static Feature bald_cypress;
 
-	public static WorldGenerator cedar_tiny_n;
-	public static WorldGenerator cedar_tiny;
-	public static WorldGenerator cedar_small;
-	public static WorldGenerator cedar_big;
-	public static WorldGenerator cedar_shrub;
+	public static Feature cedar_tiny_n;
+	public static Feature cedar_tiny;
+	public static Feature cedar_small;
+	public static Feature cedar_big;
+	public static Feature cedar_shrub;
 
-	public static WorldGenerator chroma_red_small_n;
-	public static WorldGenerator chroma_red;
-	public static WorldGenerator chroma_red_big;
-	public static WorldGenerator chroma_red_shrub;
+	public static Feature chroma_red_small_n;
+	public static Feature chroma_red;
+	public static Feature chroma_red_big;
+	public static Feature chroma_red_shrub;
 
-	public static WorldGenerator chroma_green_small_n;
-	public static WorldGenerator chroma_green;
-	public static WorldGenerator chroma_green_big;
-	public static WorldGenerator chroma_green_shrub;
+	public static Feature chroma_green_small_n;
+	public static Feature chroma_green;
+	public static Feature chroma_green_big;
+	public static Feature chroma_green_shrub;
 
-	public static WorldGenerator chroma_blue_small_n;
-	public static WorldGenerator chroma_blue;
-	public static WorldGenerator chroma_blue_big;
-	public static WorldGenerator chroma_blue_shrub;
+	public static Feature chroma_blue_small_n;
+	public static Feature chroma_blue;
+	public static Feature chroma_blue_big;
+	public static Feature chroma_blue_shrub;
 
-	public static WorldGenerator chroma_violet_small_n;
-	public static WorldGenerator chroma_violet;
-	public static WorldGenerator chroma_violet_big;
-	public static WorldGenerator chroma_violet_shrub;
+	public static Feature chroma_violet_small_n;
+	public static Feature chroma_violet;
+	public static Feature chroma_violet_big;
+	public static Feature chroma_violet_shrub;
 
-	public static WorldGenerator enchanted_ash_n;
-	public static WorldGenerator enchanted_ash;
+	public static Feature enchanted_ash_n;
+	public static Feature enchanted_ash;
 
-	public static WorldGenerator palm_n;
-	public static WorldGenerator palm;
+	public static Feature palm;
 
-	public static WorldGenerator pine_tiny_n;
-	public static WorldGenerator pine_tiny;
-	public static WorldGenerator pine_small;
-	public static WorldGenerator pine_med;
-	public static WorldGenerator pine_big;
-	public static WorldGenerator pine_shrub;
+	public static Feature pine_tiny;
+	public static Feature pine_small;
+	public static Feature pine_med;
+	public static Feature pine_big;
+	public static Feature pine_shrub;
 
-	public static WorldGenerator tamarack_tiny_n;
-	public static WorldGenerator tamarack_tiny;
+	public static Feature tamarack_tiny_n;
+	public static Feature tamarack_tiny;
 
-	public static WorldGenerator violet_tiny_n;
-	public static WorldGenerator violet_small;
-	public static WorldGenerator violet_big;
+	public static Feature violet_tiny_n;
+	public static Feature violet_small;
+	public static Feature violet_big;
 
-	public static WorldGenerator willow_black_n;
-	public static WorldGenerator willow_black;
+	public static Feature willow_black_n;
+	public static Feature willow_black;
 
-	public static WorldGenerator willow_white_n;
-	public static WorldGenerator willow_white;
+	public static Feature willow_white_n;
+	public static Feature willow_white;
 
 	public static void init() {
-		oak = new WorldGenTrees(false);
+		oak = new TreeGens.FeatureTrees(false);
 		oak_big = new WorldGenBigTreeF(false, 7, 20);
 		oak_swamp = new WorldGenSwampTree(false, Blocks.log, Blocks.leaves);
 		oak_shrub = new WorldGenTreeShrub(Blocks.log, 0, Blocks.leaves, 0);
 
-		birch = new WorldGenForest(false, false);
-		birch_tall = new WorldGenForest(false, true);
+		birch = new TreeGens.FeatureBirchTree(false, false);
+		birch_tall = new TreeGens.FeatureBirchTree(false, true);
 
 		spruce_tiny = new WorldGenSmallSpruceTree(false, Blocks.log, 1, Blocks.leaves, 1);
-		spruce = new WorldGenTallTree(false, 9, 17, false, false, Blocks.log, 1, Blocks.leaves, 1);
-		spruce_big = new WorldGenTallTree(false, 18, 35, true, true, Blocks.log, 1, Blocks.leaves, 1);
+		spruce = new FeatureBetterBorealTree(
+			BlockMetas.spruce_log, BlockMetas.spruce_leaf, (IPlantable) Blocks.sapling, 9, 17, false
+		);
+		spruce_big = new FeatureBetterBorealTree(
+			BlockMetas.spruce_log, BlockMetas.spruce_leaf, (IPlantable) Blocks.sapling, 18, 35, true
+		);
 		spruce_shrub = new WorldGenTreeShrub(Blocks.log, 1, Blocks.leaves, 1);
 
-		jungle_small = new WorldGenTrees(false, 9, 3, 3, true);
-		jungle_large = new WorldGenMegaJungle(false, 10, 20, 3, 3);
+		jungle_small = new TreeGens.FeatureTrees(false, 9, 3, 3, true);
+		jungle_large = new TreeGens.FeatureMegaJungle(false, 10, 20, 3, 3);
 		jungle_shrub = new WorldGenTreeShrub(3, 3);
 
-		acacia = new WorldGenSavannaTree(false);
+		acacia = new TreeGens.FeatureSavannaTree(false);
 		acacia_shrub = new WorldGenTreeShrub(Blocks.log2, 0, Blocks.leaves2, 0);
 
-		dark_oak = new WorldGenCanopyTree(false);
+		dark_oak = new TreeGens.FeatureCanopyTree(false);
 
-		bald_cypress_n = new WorldGenBaldCypressTree(true);
-		bald_cypress = new WorldGenBaldCypressTree(false);
+		bald_cypress = new FeatureBaldCypressTree();
 
 		cedar_tiny_n = new WorldGenSmallSpruceTree(true, WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
 		cedar_tiny = new WorldGenSmallSpruceTree(false, WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
-		cedar_small = new WorldGenTallTree(false, 9, 16, false, false, WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
-		cedar_big = new WorldGenTallTree(false, 18, 35, true, true, WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
+		cedar_small = new FeatureBetterBorealTree(
+			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 9, 16, false
+		);
+		cedar_big = new FeatureBetterBorealTree(
+			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 18, 35, false
+		);
 		cedar_shrub = new WorldGenTreeShrub(WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
 
 		chroma_red_small_n = new WorldGenBigTreeF(true, 5, 8, WoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
@@ -147,14 +154,18 @@ public abstract class TreeGens {
 		enchanted_ash_n = (new WorldGenBigTreeF(true, 12, 18, WoodBlocks.ENCHANTED_ASH.log, ModBlocks.leaf_enchanted_ash)).big();
 		enchanted_ash = (new WorldGenBigTreeF(false, 12, 18, WoodBlocks.ENCHANTED_ASH.log, ModBlocks.leaf_enchanted_ash)).big();
 
-		palm_n = new FeaturePalmTree(true);
-		palm = new FeaturePalmTree(false);
+		palm = new FeaturePalmTree();
 
-		pine_tiny_n = new WorldGenSmallSpruceTree(true, WoodBlocks.PINE.log, ModBlocks.leaf_pine);
 		pine_tiny = new WorldGenSmallSpruceTree(false, WoodBlocks.PINE.log, ModBlocks.leaf_pine);
-		pine_small = new WorldGenTallTree(false, 9, 17, false, false, WoodBlocks.PINE.log, ModBlocks.leaf_pine);
-		pine_med = new WorldGenTallTree(false, 18, 25, true, true, WoodBlocks.PINE.log, ModBlocks.leaf_pine);
-		pine_big = new WorldGenTallTree(false, 25, 42, true, true, WoodBlocks.PINE.log, ModBlocks.leaf_pine);
+		pine_small = new FeatureBetterBorealTree(
+			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 9, 17, false
+		);
+		pine_med = new FeatureBetterBorealTree(
+			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 18, 25, true
+		);
+		pine_big = new FeatureBetterBorealTree(
+			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 25, 42, true
+		);
 		pine_shrub = new WorldGenTreeShrub(WoodBlocks.PINE.log, ModBlocks.leaf_pine);
 
 		tamarack_tiny_n = new WorldGenSmallSpruceTree(true, WoodBlocks.TAMARACK.log, ModBlocks.leaf_tamarack);
@@ -171,81 +182,115 @@ public abstract class TreeGens {
 		willow_white = new WorldGenSwampTree(false, WoodBlocks.WILLOW.log, ModBlocks.leaf_willow_white);
 	}
 
-	public static WorldGenerator getBaldCypressSaplingGen(
+	public static Feature getBaldCypressSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
-		return bald_cypress_n;
+		return bald_cypress;
 	}
 
-	public static WorldGenerator getCedarSaplingGen(
+	public static Feature getCedarSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return cedar_tiny_n;
 	}
 
-	public static WorldGenerator getChromaRedSaplingGen(
+	public static Feature getChromaRedSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return chroma_red_small_n;
 	}
 
-	public static WorldGenerator getChromaGreenSaplingGen(
+	public static Feature getChromaGreenSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return chroma_green_small_n;
 	}
 
-	public static WorldGenerator getChromaBlueSaplingGen(
+	public static Feature getChromaBlueSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return chroma_blue_small_n;
 	}
 
-	public static WorldGenerator getChromaVioletSaplingGen(
+	public static Feature getChromaVioletSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return chroma_violet_small_n;
 	}
 
-	public static WorldGenerator getEnchantedAshSaplingGen(
+	public static Feature getEnchantedAshSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return enchanted_ash_n;
 	}
 
-	public static WorldGenerator getPalmSaplingGen(
+	public static Feature getPalmSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
-		return palm_n;
+		return palm;
 	}
 
-	public static WorldGenerator getPineSaplingGen(
+	public static Feature getPineSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
-		return pine_tiny_n;
+		return pine_tiny;
 	}
 
-	public static WorldGenerator getTamarackSaplingGen(
+	public static Feature getTamarackSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return tamarack_tiny_n;
 	}
 
-	public static WorldGenerator getVioletSaplingGen(
+	public static Feature getVioletSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return violet_tiny_n;
 	}
 
-	public static WorldGenerator getWillowBlackSaplingGen(
+	public static Feature getWillowBlackSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return willow_black_n;
 	}
 
-	public static WorldGenerator getWillowWhiteSaplingGen(
+	public static Feature getWillowWhiteSaplingGen(
 		final World world, final Random rand, final int x, final int y, final int z
 	) {
 		return willow_white_n;
+	}
+
+	private static class FeatureTrees extends WorldGenTrees implements Feature.WorldGenFeature {
+		public FeatureTrees(boolean notify) {
+			super(notify);
+		}
+
+		public FeatureTrees(boolean notify, int min_height, int wood_meta, int leaf_meta, boolean vines) {
+			super(notify, min_height, wood_meta, leaf_meta, vines);
+		}
+	}
+
+	private static class FeatureBirchTree extends WorldGenForest implements Feature.WorldGenFeature {
+		public FeatureBirchTree(boolean notify, boolean old_growth) {
+			super(notify, old_growth);
+		}
+	}
+
+	private static class FeatureMegaJungle extends WorldGenMegaJungle implements Feature.WorldGenFeature {
+		public FeatureMegaJungle(boolean notify, int base_height, int extra_height, int wood_meta, int leaf_meta) {
+			super(notify, base_height, extra_height, wood_meta, leaf_meta);
+		}
+	}
+
+	private static class FeatureSavannaTree extends WorldGenSavannaTree implements Feature.WorldGenFeature {
+		public FeatureSavannaTree(boolean notify) {
+			super(notify);
+		}
+	}
+
+	private static class FeatureCanopyTree extends WorldGenCanopyTree implements Feature.WorldGenFeature {
+		public FeatureCanopyTree(boolean notify) {
+			super(notify);
+		}
 	}
 }

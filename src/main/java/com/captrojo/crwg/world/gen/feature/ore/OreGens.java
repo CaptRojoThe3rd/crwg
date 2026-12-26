@@ -9,11 +9,11 @@ import com.captrojo.crwg.util.block.BlockReplacement;
 import com.captrojo.crwg.util.block.BlockReplacer;
 import com.captrojo.crwg.util.block.BlockReplacerForDirt;
 import com.captrojo.crwg.world.biome.decoration.decors.Decoration;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.placement.HeightProvTrapezoid;
 import com.captrojo.crwg.world.gen.placement.HeightProvUniform;
 
 import net.minecraft.init.Blocks;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 import net.minecraftforge.event.terraingen.OreGenEvent.GenerateMinable.EventType;
 
@@ -73,22 +73,22 @@ public abstract class OreGens {
 			new BlockReplacement(Blocks.stone, Blocks.diamond_ore)
 		);
 
-		WorldGenerator gen_dirt = new FeatureOreBlob(dirt_replacer, 33, 0.0F);
-		WorldGenerator gen_gravel = new FeatureOreBlob(gravel_replacer, 33, 0.0F);
-		WorldGenerator gen_coal = new FeatureOreBlob(coal_replacer, 17, 0.0F);
-		WorldGenerator gen_coal_buried = new FeatureOreBlob(coal_replacer, 17, 0.5F);
-		WorldGenerator gen_iron = new FeatureOreBlob(iron_replacer, 9, 0.0F);
-		WorldGenerator gen_iron_small = new FeatureOreBlob(iron_replacer, 4, 0.0F);
-		WorldGenerator gen_gold = new FeatureOreBlob(gold_replacer, 9, 0.0F);
-		WorldGenerator gen_gold_buried = new FeatureOreBlob(gold_replacer, 9, 0.5F);
-		WorldGenerator gen_redstone = new FeatureOreBlob(redstone_replacer, 8, 0.0F);
-		WorldGenerator gen_lapis = new FeatureOreBlob(lapis_replacer, 7, 0.0F);
-		WorldGenerator gen_lapis_buried = new FeatureOreBlob(lapis_replacer, 7, 1.0F);
-		WorldGenerator gen_emerald = new FeatureOreBlob(emerald_replacer, 3, 0.0F);
-		WorldGenerator gen_diamond_small = new FeatureOreBlob(diamond_replacer, 4, 0.5F);
-		WorldGenerator gen_diamond_medium = new FeatureOreBlob(diamond_replacer, 8, 0.5F);
-		WorldGenerator gen_diamond_large = new FeatureOreBlob(diamond_replacer, 12, 0.7F);
-		WorldGenerator gen_diamond_buried = new FeatureOreBlob(diamond_replacer, 8, 1.0F);
+		Feature gen_dirt = new FeatureOreBlob(dirt_replacer, 33, 0.0F);
+		Feature gen_gravel = new FeatureOreBlob(gravel_replacer, 33, 0.0F);
+		Feature gen_coal = new FeatureOreBlob(coal_replacer, 17, 0.0F);
+		Feature gen_coal_buried = new FeatureOreBlob(coal_replacer, 17, 0.5F);
+		Feature gen_iron = new FeatureOreBlob(iron_replacer, 9, 0.0F);
+		Feature gen_iron_small = new FeatureOreBlob(iron_replacer, 4, 0.0F);
+		Feature gen_gold = new FeatureOreBlob(gold_replacer, 9, 0.0F);
+		Feature gen_gold_buried = new FeatureOreBlob(gold_replacer, 9, 0.5F);
+		Feature gen_redstone = new FeatureOreBlob(redstone_replacer, 8, 0.0F);
+		Feature gen_lapis = new FeatureOreBlob(lapis_replacer, 7, 0.0F);
+		Feature gen_lapis_buried = new FeatureOreBlob(lapis_replacer, 7, 1.0F);
+		Feature gen_emerald = new FeatureOreBlob(emerald_replacer, 3, 0.0F);
+		Feature gen_diamond_small = new FeatureOreBlob(diamond_replacer, 4, 0.5F);
+		Feature gen_diamond_medium = new FeatureOreBlob(diamond_replacer, 8, 0.5F);
+		Feature gen_diamond_large = new FeatureOreBlob(diamond_replacer, 12, 0.7F);
+		Feature gen_diamond_buried = new FeatureOreBlob(diamond_replacer, 8, 1.0F);
 
 		deco_dirt = Decoration.newOre(
 			EventType.DIRT, null, gen_dirt,

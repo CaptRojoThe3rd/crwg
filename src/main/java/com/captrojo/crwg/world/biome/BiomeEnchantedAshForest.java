@@ -3,24 +3,24 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.gen.feature.WorldGenerator;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class BiomeEnchantedAshForest extends BiomeCRWGBase {
-	private static final WorldGenerator[] FLOWERS = {
+	private static final Feature[] FLOWERS = {
 		FeatureGens.flower_allium,
 
 		FeatureGens.flower_sage,
@@ -59,7 +59,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.spruce_tiny;
 		}
@@ -67,7 +67,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getFlowerGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(15) == 0) {
 			return FeatureGens.flower_blue_orchid;
 		}
@@ -75,7 +75,7 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextBoolean()) {
 			return FeatureGens.tall_grass;
 		}
@@ -87,13 +87,13 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 
 	@Override
 	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
-		final WorldCRWG world_crwg = (WorldCRWG) world;
-		int x, y, z;
+		final GenWorld gw = new GenWorldForChunkGen(world);
+		final BlockPos pos = new BlockPos();
 		for (int i = 0; i < 2; i++) {
-			x = cx0 + 8 + rand.nextInt(16);
-			z = cz0 + 8 + rand.nextInt(16);
-			y = world_crwg.crwg$getGndHeight(x, z);
-			FeatureGens.shallow_pond.generate(world, rand, x, y, z);
+			pos.x = cx0 + 8 + rand.nextInt(16);
+			pos.z = cz0 + 8 + rand.nextInt(16);
+			pos.y = gw.getGndHeight(pos) - 1;
+			FeatureGens.shallow_pond.generate(gw, rand, pos);
 		}
 		super.decorate(world, rand, cx0, cz0);
 	}

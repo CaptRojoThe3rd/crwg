@@ -291,10 +291,10 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		Arrays.fill(data.meta_arr(), 0);
 		this.genTerrain(chunk_x, chunk_z, data);
 
-		this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, data);
-		this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, data);
-		this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, data);
-		this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, data);
+//		this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, data);
+//		this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, data);
+//		this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, data);
+//		this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, data);
 
 		GenPillarData pdata = new GenPillarData();
 		for (int x = 0; x < 16; x++) {

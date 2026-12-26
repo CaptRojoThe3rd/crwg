@@ -2,44 +2,38 @@ package com.captrojo.crwg.world.gen.feature;
 
 import java.util.Random;
 
+import com.github.bsideup.jabel.Desugar;
+
+import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.gen.GenWorld;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.init.Blocks;
-import net.minecraft.world.World;
 
-public class FeatureDoublePlant extends WorldGenFeature {
-	protected final BlockDoublePlant block;
-	protected final int meta;
-
-	public FeatureDoublePlant(final int meta) {
-		this.block = Blocks.double_plant;
-		this.meta = meta;
+@Desugar
+public record FeatureDoublePlant(BlockDoublePlant block, int meta, int half_rounds) implements Feature {
+	public FeatureDoublePlant(final Block block, int half_rounds) {
+		this((BlockDoublePlant) block, 0, half_rounds);
 	}
 
-	public FeatureDoublePlant(final Block block, final int meta) {
-		this.block = (BlockDoublePlant) block;
-		this.meta = meta;
+	public FeatureDoublePlant(final int meta, final int half_rounds) {
+		this(Blocks.double_plant, meta, half_rounds);
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int ox, int oy, int oz) {
-		boolean flag = false;
-
-		for (int i = 0; i < 64; i++) {
-			if (rand.nextInt(7) != 0) {
-				continue;
+	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+		int rounds = Feature.getRounds(rand, this.half_rounds);
+		for (int r = 0; r < rounds; r++) {
+			BlockPos pos = origin.offset(
+				rand.nextInt(8) - rand.nextInt(8), 0, rand.nextInt(8) - rand.nextInt(8)
+			);
+			gw.getPutGndHeight(pos);
+			if (gw.isAir(pos) && gw.canStay(pos, this.block)) {
+				this.block.func_149889_c(gw.world(), pos.x, pos.y, pos.z, this.meta, gw.flags());
 			}
 
-			int x = ox + rand.nextInt(8) - rand.nextInt(8);
-			int z = oz + rand.nextInt(8) - rand.nextInt(8);
-			int y = world.getHeightValue(x, z);
-
-			if (world.isAirBlock(x, y, z) && this.block.canPlaceBlockAt(world, x, y, z)) {
-				this.block.func_149889_c(world, x, y, z, this.meta, 2);
-				flag = true;
-			}
 		}
-
-		return flag;
+		return true;
 	}
 }

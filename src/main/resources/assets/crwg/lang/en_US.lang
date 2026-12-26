@@ -5,8 +5,9 @@ death.attack.crwg.thornyBush.player=%1$s was poked to death by a thorny bush whi
 generator.CRWG=CRWG [Normal]
 generator.CRWGIslands=CRWG [Islands]
 
-item.sand_pile=Pile of Sand
-item.silt_pile=Pile of Silt
+item.debug_item.name=Debug Item
+item.sand_pile.name=Pile of Sand
+item.silt_pile.name=Pile of Silt
 
 itemGroup.crwg_blocks=CRWG - Blocks
 itemGroup.crwg_items=CRWG - Items

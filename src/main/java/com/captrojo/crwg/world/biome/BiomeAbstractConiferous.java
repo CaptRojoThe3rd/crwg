@@ -2,18 +2,18 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
 import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.IBlockMeta;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.data.SoilIdx;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
@@ -79,7 +79,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	}
 
 	@Override
-	protected BlockMeta getTopBlock(final GenPillarData pdata) {
+	protected IBlockMeta getTopBlock(final GenPillarData pdata) {
 		if (!this.old_growth) {
 			return super.getTopBlock(pdata);
 		}
@@ -91,7 +91,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	}
 
 	@Override
-	protected BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	protected IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		if (!this.old_growth) {
 			return super.getFillerBlock(pdata, low);
 		}
@@ -106,5 +106,5 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	}
 
 	@Override
-	public abstract WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin);
+	public abstract Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos);
 }

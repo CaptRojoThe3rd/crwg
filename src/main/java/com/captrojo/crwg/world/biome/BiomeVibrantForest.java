@@ -2,15 +2,12 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeVibrantForest extends BiomeCRWGBase {
 	public BiomeVibrantForest(final BiomeInfo info, final float temperature, final float rainfall) {
@@ -27,11 +24,9 @@ public class BiomeVibrantForest extends BiomeCRWGBase {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
-		WorldCRWG world_crwg = (WorldCRWG) (Object) world;
-
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(7) == 0) {
-			int s = world_crwg.crwg$getSubspeciesVal(origin.x, origin.z) & 3;
+			int s = gw.getSubspeciesVal(pos) & 3;
 			switch (s) {
 			case 0:
 				return TreeGens.spruce;

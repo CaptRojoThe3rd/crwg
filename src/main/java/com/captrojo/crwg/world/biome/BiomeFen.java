@@ -2,22 +2,20 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
-
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
-
 public class BiomeFen extends BiomeAbstractSwamp {
-	private final WorldGenerator tree_1;
-	private final WorldGenerator tree_2;
-	private final WorldGenerator shrub;
+	private final Feature tree_1;
+	private final Feature tree_2;
+	private final Feature shrub;
 	private final int grass_color;
 	private final int foliage_color;
 
@@ -60,7 +58,7 @@ public class BiomeFen extends BiomeAbstractSwamp {
 	}
 
 	@Override
-	public WorldGenerator getTreeGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(12) == 0) {
 			return this.tree_1;
 		}

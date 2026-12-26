@@ -96,6 +96,15 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 	}
 
 	@Override
+	public void onPlantGrow(
+		final World world,
+		final int x, final int y, final int z,
+		final int source_x, final int source_y, final int source_z
+	) {
+		world.setBlock(x, y, z, this.dirt_block);
+	}
+
+	@Override
 	public boolean canSustainPlant(
 		final IBlockAccess world,
 		final int x, final int y, final int z,

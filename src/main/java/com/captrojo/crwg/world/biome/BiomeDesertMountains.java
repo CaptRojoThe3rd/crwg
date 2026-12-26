@@ -2,17 +2,15 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
-
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.block.IBlockMeta;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
-
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class BiomeDesertMountains extends BiomeCRWGBase {
 	public BiomeDesertMountains(final BiomeInfo info, final float temperature, final float rainfall) {
@@ -36,22 +34,22 @@ public class BiomeDesertMountains extends BiomeCRWGBase {
 	}
 
 	@Override
-	public BlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(final GenPillarData pdata) {
 		return BlockMetas.orange_sand;
 	}
 
 	@Override
-	public BlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
 		return BlockMetas.orange_sandstone;
 	}
 
 	@Override
-	public WorldGenerator getGrassGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return BiomeDesert.GRASS_GENS[rand.nextInt(BiomeDesert.GRASS_GENS.length)];
 	}
 
 	@Override
-	public WorldGenerator getBushGen(final World world, final Random rand, final BlockPos origin) {
+	public Feature getBushGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return FeatureGens.bush_dead;
 	}
 }

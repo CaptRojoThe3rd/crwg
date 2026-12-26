@@ -63,7 +63,9 @@ public abstract class BlockStates {
 	}
 
 	public static void fixGTNHLib() {
-		/* GTNH forgot about podzol and coarse dirt... */
+		/* GTNH forgot about podzol and coarse dirt... Fair enough; metablocks
+		 * are stupid anyway. Maybe I should write a mod to get rid of them.
+		 */
 		BlockPropertyRegistry.registerProperty(Blocks.dirt, IntegerBlockProperty.meta("type", 0b11, 0));
 	}
 }

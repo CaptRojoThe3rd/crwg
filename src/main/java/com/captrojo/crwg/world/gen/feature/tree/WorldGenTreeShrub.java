@@ -4,16 +4,18 @@ import java.util.Random;
 
 import com.captrojo.crwg.mixins.interfaces.WorldCRWG;
 import com.captrojo.crwg.util.YVals;
+import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.placement.PlacementChecks;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
+
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class WorldGenTreeShrub extends WorldGenerator {
+public class WorldGenTreeShrub extends WorldGenerator implements Feature.WorldGenFeature {
 	private final Block log_block;
 	private final int log_meta;
 	private final Block leaf_block;
