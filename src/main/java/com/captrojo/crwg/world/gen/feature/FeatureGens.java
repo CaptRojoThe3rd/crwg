@@ -32,6 +32,8 @@ public abstract class FeatureGens {
 
 	public static FeatureDoublePlant dplant_purple_nightshade;
 
+	public static Feature fern;
+
 	public static FeaturePlants flower_dandelion;
 	public static FeaturePlants flower_poppy;
 	public static FeaturePlants flower_blue_orchid;
@@ -110,6 +112,8 @@ public abstract class FeatureGens {
 		dplant_peony = new FeatureDoublePlant(5, 16);
 
 		dplant_purple_nightshade = new FeatureDoublePlant(ModBlocks.dflower_purple_nightshade, 16);
+
+		fern = new FeaturePlants(BlockMetas.fern, 16);
 
 		flower_dandelion = new FeaturePlants(BlockMetas.flower_dandelion, 8);
 		flower_poppy = new FeaturePlants(BlockMetas.flower_poppy, 8);

@@ -5,8 +5,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 public enum SaplingArrangement {
-	SINGLE(0, 0),
-	TWOBYTWO(-1, -1);
+	/* Ordered based on priority when searching for saplings to grow */
+	TWOBYTWO(-1, -1),
+	SINGLE(0, 0);
 
 	/** offsets for finding saplings */
 	public final int xo, zo;

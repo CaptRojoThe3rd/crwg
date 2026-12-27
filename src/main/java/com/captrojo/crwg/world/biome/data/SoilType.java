@@ -6,11 +6,12 @@ import javax.annotation.Nullable;
 
 import com.captrojo.crwg.block.SoilBlocks;
 import com.captrojo.crwg.util.I18nUtil;
-import com.captrojo.crwg.util.block.BlockMeta;
+import com.captrojo.crwg.util.block.ConstBlockMeta;
+
+import net.minecraft.init.Blocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.init.Blocks;
 
 public enum SoilType {
 	SANDY_LOAM("sandy_loam", 0.55F, 1.2F, () -> {
@@ -47,24 +48,24 @@ public enum SoilType {
 	private final float reed_fertility;
 	private final Supplier<SoilBlocks> soil_block_sup;
 
-	private BlockMeta dirt;
-	private BlockMeta coarse_dirt;
-	private BlockMeta grass;
-	private BlockMeta mycelium;
-	private BlockMeta podzol;
-	private BlockMeta farmland;
+	private ConstBlockMeta dirt;
+	private ConstBlockMeta coarse_dirt;
+	private ConstBlockMeta grass;
+	private ConstBlockMeta mycelium;
+	private ConstBlockMeta podzol;
+	private ConstBlockMeta farmland;
 
 	SoilType() {
 		this.name = "clay_loam";
 		this.fertility = 1.0F;
 		this.reed_fertility = 0.7F;
 		this.soil_block_sup = null;
-		this.dirt = new BlockMeta(Blocks.dirt, 0);
-		this.coarse_dirt = new BlockMeta(Blocks.dirt, 1);
-		this.grass = new BlockMeta(Blocks.grass);
-		this.mycelium = new BlockMeta(Blocks.mycelium);
-		this.podzol = new BlockMeta(Blocks.dirt, 2);
-		this.farmland = new BlockMeta(Blocks.farmland);
+		this.dirt = new ConstBlockMeta(Blocks.dirt, 0);
+		this.coarse_dirt = new ConstBlockMeta(Blocks.dirt, 1);
+		this.grass = new ConstBlockMeta(Blocks.grass);
+		this.mycelium = new ConstBlockMeta(Blocks.mycelium);
+		this.podzol = new ConstBlockMeta(Blocks.dirt, 2);
+		this.farmland = new ConstBlockMeta(Blocks.farmland);
 	}
 
 	SoilType(
@@ -85,12 +86,12 @@ public enum SoilType {
 		}
 		SoilBlocks sb = this.soil_block_sup.get();
 		sb.soil_type = this;
-		this.dirt = new BlockMeta(sb.dirt);
-		this.coarse_dirt = new BlockMeta(sb.coarse_dirt);
-		this.grass = new BlockMeta(sb.grass);
-		this.mycelium = new BlockMeta(sb.mycelium);
-		this.podzol = new BlockMeta(sb.podzol);
-		this.farmland = new BlockMeta(sb.farmland);
+		this.dirt = new ConstBlockMeta(sb.dirt);
+		this.coarse_dirt = new ConstBlockMeta(sb.coarse_dirt);
+		this.grass = new ConstBlockMeta(sb.grass);
+		this.mycelium = new ConstBlockMeta(sb.mycelium);
+		this.podzol = new ConstBlockMeta(sb.podzol);
+		this.farmland = new ConstBlockMeta(sb.farmland);
 	}
 
 	public float fertility() {
@@ -101,31 +102,31 @@ public enum SoilType {
 		return this.reed_fertility;
 	}
 
-	public BlockMeta dirt() {
+	public ConstBlockMeta dirt() {
 		return this.dirt;
 	}
 
-	public BlockMeta coarse_dirt() {
+	public ConstBlockMeta coarse_dirt() {
 		return this.coarse_dirt;
 	}
 
-	public BlockMeta grass() {
+	public ConstBlockMeta grass() {
 		return this.grass;
 	}
 
-	public BlockMeta mycelium() {
+	public ConstBlockMeta mycelium() {
 		return this.mycelium;
 	}
 
-	public BlockMeta podzol() {
+	public ConstBlockMeta podzol() {
 		return this.podzol;
 	}
 
-	public BlockMeta farmland() {
+	public ConstBlockMeta farmland() {
 		return this.farmland;
 	}
 
-	public @Nullable BlockMeta get(final @Nullable SoilIdx idx) {
+	public @Nullable ConstBlockMeta get(final @Nullable SoilIdx idx) {
 		if (idx == null) {
 			return null;
 		}

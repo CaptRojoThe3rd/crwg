@@ -4,11 +4,13 @@ import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.data.SaplingArrangement;
 import com.captrojo.crwg.util.block.BlockMetas;
+import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
 
 import net.minecraft.init.Blocks;
-import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenCanopyTree;
 import net.minecraft.world.gen.feature.WorldGenForest;
 import net.minecraft.world.gen.feature.WorldGenMegaJungle;
@@ -28,7 +30,8 @@ public abstract class TreeGens {
 
 	public static Feature spruce_tiny;
 	public static Feature spruce;
-	public static Feature spruce_big;
+	public static Feature spruce_big_a;
+	public static Feature spruce_big_b;
 	public static Feature spruce_shrub;
 
 	public static Feature jungle_small;
@@ -45,7 +48,8 @@ public abstract class TreeGens {
 	public static Feature cedar_tiny_n;
 	public static Feature cedar_tiny;
 	public static Feature cedar_small;
-	public static Feature cedar_big;
+	public static Feature cedar_big_a;
+	public static Feature cedar_big_b;
 	public static Feature cedar_shrub;
 
 	public static Feature chroma_red_small_n;
@@ -76,7 +80,8 @@ public abstract class TreeGens {
 	public static Feature pine_tiny;
 	public static Feature pine_small;
 	public static Feature pine_med;
-	public static Feature pine_big;
+	public static Feature pine_big_a;
+	public static Feature pine_big_b;
 	public static Feature pine_shrub;
 
 	public static Feature tamarack_tiny_n;
@@ -105,8 +110,11 @@ public abstract class TreeGens {
 		spruce = new FeatureBetterBorealTree(
 			BlockMetas.spruce_log, BlockMetas.spruce_leaf, (IPlantable) Blocks.sapling, 9, 17, false
 		);
-		spruce_big = new FeatureBetterBorealTree(
-			BlockMetas.spruce_log, BlockMetas.spruce_leaf, (IPlantable) Blocks.sapling, 18, 35, true
+		spruce_big_a = new FeatureBetterBorealTree(
+			BlockMetas.spruce_log, BlockMetas.spruce_leaf, (IPlantable) Blocks.sapling, 18, 32, true
+		);
+		spruce_big_b = new FeatureMegaBorealTree(
+			BlockMetas.spruce_log, BlockMetas.spruce_leaf, (IPlantable) Blocks.sapling
 		);
 		spruce_shrub = new WorldGenTreeShrub(Blocks.log, 1, Blocks.leaves, 1);
 
@@ -126,8 +134,11 @@ public abstract class TreeGens {
 		cedar_small = new FeatureBetterBorealTree(
 			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 9, 16, false
 		);
-		cedar_big = new FeatureBetterBorealTree(
-			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 18, 35, false
+		cedar_big_a = new FeatureBetterBorealTree(
+			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 18, 32, true
+		);
+		cedar_big_b = new FeatureMegaBorealTree(
+			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar
 		);
 		cedar_shrub = new WorldGenTreeShrub(WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
 
@@ -161,10 +172,13 @@ public abstract class TreeGens {
 			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 9, 17, false
 		);
 		pine_med = new FeatureBetterBorealTree(
-			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 18, 25, true
+			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 14, 22, true
 		);
-		pine_big = new FeatureBetterBorealTree(
-			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 25, 42, true
+		pine_big_a = new FeatureBetterBorealTree(
+			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 18, 32, true
+		);
+		pine_big_b = new FeatureMegaBorealTree(
+			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine
 		);
 		pine_shrub = new WorldGenTreeShrub(WoodBlocks.PINE.log, ModBlocks.leaf_pine);
 
@@ -183,79 +197,85 @@ public abstract class TreeGens {
 	}
 
 	public static Feature getBaldCypressSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return bald_cypress;
 	}
 
 	public static Feature getCedarSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
+		if (arrangement == SaplingArrangement.TWOBYTWO) {
+			return cedar_big_b;
+		}
 		return cedar_tiny_n;
 	}
 
 	public static Feature getChromaRedSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return chroma_red_small_n;
 	}
 
 	public static Feature getChromaGreenSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return chroma_green_small_n;
 	}
 
 	public static Feature getChromaBlueSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return chroma_blue_small_n;
 	}
 
 	public static Feature getChromaVioletSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return chroma_violet_small_n;
 	}
 
 	public static Feature getEnchantedAshSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return enchanted_ash_n;
 	}
 
 	public static Feature getPalmSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return palm;
 	}
 
 	public static Feature getPineSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
+		if (arrangement == SaplingArrangement.TWOBYTWO) {
+			return pine_big_b;
+		}
 		return pine_tiny;
 	}
 
 	public static Feature getTamarackSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return tamarack_tiny_n;
 	}
 
 	public static Feature getVioletSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return violet_tiny_n;
 	}
 
 	public static Feature getWillowBlackSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return willow_black_n;
 	}
 
 	public static Feature getWillowWhiteSaplingGen(
-		final World world, final Random rand, final int x, final int y, final int z
+		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
 	) {
 		return willow_white_n;
 	}

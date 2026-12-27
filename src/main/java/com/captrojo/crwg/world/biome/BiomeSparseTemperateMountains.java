@@ -3,7 +3,6 @@ package com.captrojo.crwg.world.biome;
 import java.util.Random;
 
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.util.position.BlockPos;
@@ -75,7 +74,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 			return BlockMetas.stone;
 		}
 		SoilType soil = pdata.soil_type();
-		BlockMeta block = soil.get(TOP_BLOCKS[a]);
+		IBlockMeta block = soil.get(TOP_BLOCKS[a]);
 		if (block == null) {
 			return BlockMetas.stone;
 		}
@@ -90,7 +89,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 			return BlockMetas.stone;
 		}
 		SoilType soil = pdata.soil_type();
-		BlockMeta block = soil.get(FILL_BLOCKS[a]);
+		IBlockMeta block = soil.get(FILL_BLOCKS[a]);
 		if (block == null) {
 			return BlockMetas.stone;
 		}

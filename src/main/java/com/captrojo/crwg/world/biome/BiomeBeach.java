@@ -28,6 +28,7 @@ public class BiomeBeach extends BiomeCRWGBase {
 	) {
 		super(info, temperature, rainfall);
 		this.type = type;
+		this.spawnableCreatureList.clear();
 	}
 
 	@Override

@@ -52,15 +52,15 @@ public class CommonEvents {
 			return;
 		}
 
-		if (block == st.farmland().block) {
+		if (block == st.farmland().block()) {
 			return;
 		}
-		if (block == st.coarse_dirt().block) {
-			makeFarmland(world, x, y, z, st.dirt().block, 0);
+		if (block == st.coarse_dirt().block()) {
+			makeFarmland(world, x, y, z, st.dirt().block(), 0);
 			event.setResult(Result.ALLOW);
 			return;
 		}
-		makeFarmland(world, x, y, z, st.farmland().block, 0);
+		makeFarmland(world, x, y, z, st.farmland().block(), 0);
 		event.setResult(Result.ALLOW);
 	}
 

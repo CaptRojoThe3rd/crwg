@@ -37,6 +37,7 @@ public abstract class BlockMetas {
 	public static IBlockMeta pumpkin;
 
 	public static IBlockMeta tall_grass;
+	public static IBlockMeta fern;
 
 	public static IBlockMeta dry_short_grass_a;
 	public static IBlockMeta dry_short_grass_b;
@@ -76,6 +77,7 @@ public abstract class BlockMetas {
 		pumpkin = new ConstBlockMeta(Blocks.pumpkin);
 
 		tall_grass = new ConstBlockMeta(Blocks.tallgrass, 1);
+		fern = new ConstBlockMeta(Blocks.tallgrass, 2);
 
 		dry_short_grass_a = new ConstBlockMeta(ModBlocks.dry_short_grass, 0);
 		dry_short_grass_b = new ConstBlockMeta(ModBlocks.dry_short_grass, 1);

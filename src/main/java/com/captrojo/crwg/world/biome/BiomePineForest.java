@@ -17,8 +17,8 @@ public class BiomePineForest extends BiomeAbstractConiferous {
 
 	@Override
 	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		if (this.old_growth) {
-			return TreeGens.pine_big;
+		if (this.old_growth && rand.nextBoolean()) {
+			return rand.nextBoolean() ? TreeGens.pine_big_a : TreeGens.pine_big_b;
 		}
 		if (rand.nextBoolean()) {
 			return TreeGens.pine_med;

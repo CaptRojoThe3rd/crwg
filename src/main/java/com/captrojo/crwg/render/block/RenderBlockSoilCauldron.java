@@ -65,7 +65,7 @@ public class RenderBlockSoilCauldron implements ISimpleBlockRenderingHandler {
 
 		if (BlockSoilCauldron.hasSoil(meta)) {
 			SoilType st = BlockSoilCauldron.getSoilType(meta);
-			icon = st.dirt().block.getIcon(0, 0);
+			icon = st.dirt().block().getIcon(0, 0);
 			rb.renderFaceYPos(block, dx, dy - 0.2, dz, icon);
 		}
 		if (BlockSoilCauldron.hasWater(meta)) {

@@ -12,8 +12,8 @@ import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
 @Desugar
-public record GenWorldForExistingWorld(World world, WorldCRWG world_crwg) implements GenWorld {
-	public GenWorldForExistingWorld(final World world) {
+public record GenWorldForExistingChunks(World world, WorldCRWG world_crwg) implements GenWorld {
+	public GenWorldForExistingChunks(final World world) {
 		this(world, (WorldCRWG) world);
 	}
 

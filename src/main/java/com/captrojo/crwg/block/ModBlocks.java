@@ -107,31 +107,45 @@ public abstract class ModBlocks {
 		WoodBlocks.values();
 
 		sapling_bald_cypress = (new BlockSaplingCRWG("bald_cypress_sapling", TreeGens::getBaldCypressSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/bald_cypress"));
 		sapling_cedar = (new BlockSaplingCRWG("cedar_sapling", TreeGens::getCedarSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
+			.addSaplingArrangement(SaplingArrangement.TWOBYTWO)
 			.setBlockTextureName(CRWG.ident("saplings/cedar"));
 		sapling_chroma_red = (new BlockSaplingCRWG("red_chromaticus_sapling", TreeGens::getChromaRedSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/red_chromaticus"));
 		sapling_chroma_green = (new BlockSaplingCRWG("green_chromaticus_sapling", TreeGens::getChromaGreenSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/green_chromaticus"));
 		sapling_chroma_blue = (new BlockSaplingCRWG("blue_chromaticus_sapling", TreeGens::getChromaBlueSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/blue_chromaticus"));
 		sapling_chroma_violet = (new BlockSaplingCRWG("violet_chromaticus_sapling", TreeGens::getChromaVioletSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/violet_chromaticus"));
 		sapling_enchanted_ash = (new BlockSaplingCRWG("enchanted_ash_sapling", TreeGens::getEnchantedAshSaplingGen))
-			.setSaplingArrangement(SaplingArrangement.TWOBYTWO)
+			.addSaplingArrangement(SaplingArrangement.TWOBYTWO)
 			.setBlockTextureName(CRWG.ident("saplings/enchanted_ash"));
 		sapling_palm = (new BlockSaplingCRWG("palm_sapling", TreeGens::getPalmSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/palm"));
 		sapling_pine = (new BlockSaplingCRWG("pine_sapling", TreeGens::getPineSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
+			.addSaplingArrangement(SaplingArrangement.TWOBYTWO)
 			.setBlockTextureName(CRWG.ident("saplings/pine"));
 		sapling_tamarack = (new BlockSaplingCRWG("tamarack_sapling", TreeGens::getTamarackSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/tamarack"));
 		sapling_violet = (new BlockSaplingCRWG("violet_sapling", TreeGens::getVioletSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/violet"));
 		sapling_willow_black = (new BlockSaplingCRWG("black_willow_sapling", TreeGens::getWillowBlackSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/black_willow"));
 		sapling_willow_white = (new BlockSaplingCRWG("white_willow_sapling", TreeGens::getWillowWhiteSaplingGen))
+			.addSaplingArrangement(SaplingArrangement.SINGLE)
 			.setBlockTextureName(CRWG.ident("saplings/white_willow"));
 
 		leaf_bald_cypress = (new BlockLeavesCRWG("bald_cypress_leaves", sapling_bald_cypress))

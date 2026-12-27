@@ -8,7 +8,7 @@ import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.GenWorldForChunkGen;
-import com.captrojo.crwg.world.gen.GenWorldForExistingWorld;
+import com.captrojo.crwg.world.gen.GenWorldForExistingChunks;
 import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureDoublePlant;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
@@ -183,7 +183,7 @@ public class BiomeOakForest extends BiomeCRWGBase {
 			super.plantFlower(world, rand, x, y, z);
 			return;
 		}
-		GenWorld gw = new GenWorldForExistingWorld(world);
+		GenWorld gw = new GenWorldForExistingChunks(world);
 		BlockPos pos = new BlockPos(x, y, z);
 		FeaturePlants[] flower_arr = this.getFlowerArray(gw, pos);
 		FeaturePlants flower = flower_arr[rand.nextInt(flower_arr.length)];

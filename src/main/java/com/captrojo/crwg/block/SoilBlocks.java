@@ -1,5 +1,6 @@
 package com.captrojo.crwg.block;
 
+import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.item.ItemSoilBlock;
 import com.captrojo.crwg.main.CRWG;
 import com.captrojo.crwg.world.biome.data.SoilType;
@@ -18,7 +19,10 @@ public enum SoilBlocks {
 	SILTY_CLAY("silty_clay", 0.55F, SoilType.SILTY_CLAY);
 
 	public static SoilType getSoilTypeFromBlock(final Block block) {
-		return null;
+		if (block instanceof SoilBlock) {
+			return ((SoilBlock) block).getSoilType();
+		}
+		return SoilType.CLAY_LOAM;
 	}
 
 	public final Block dirt;

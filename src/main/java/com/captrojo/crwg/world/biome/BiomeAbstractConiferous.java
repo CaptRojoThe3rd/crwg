@@ -2,7 +2,6 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
-import com.captrojo.crwg.util.block.BlockMeta;
 import com.captrojo.crwg.util.block.IBlockMeta;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.data.SoilIdx;
@@ -12,6 +11,7 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.Feature;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.layer.GenLayerRand;
 
 import net.minecraft.world.gen.layer.GenLayer;
@@ -65,6 +65,9 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 		optns.boulders = 1;
 		optns.boulder_chance = 0.1F;
 
+		optns.grass = this.old_growth ? 3 : 2;
+		optns.tall_grass = this.old_growth ? 2 : 0;
+
 		optns.trees = 4;
 
 		this.decorator.setAllOptions(optns);
@@ -86,7 +89,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 		SoilType soil = pdata.soil_type();
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
-		BlockMeta block = soil.get(TOP_BLOCKS[a]);
+		IBlockMeta block = soil.get(TOP_BLOCKS[a]);
 		return block;
 	}
 
@@ -101,8 +104,36 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 		}
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
-		BlockMeta block = soil.get(FILL_BLOCKS[a]);
+		IBlockMeta block = soil.get(FILL_BLOCKS[a]);
 		return block;
+	}
+
+	@Override
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		if (this.old_growth) {
+			if (rand.nextInt(4) == 0) {
+				return FeatureGens.tall_grass;
+			}
+			if (rand.nextInt(4) == 0) {
+				return FeatureGens.bush;
+			}
+			return FeatureGens.fern;
+		}
+		if (rand.nextBoolean()) {
+			return FeatureGens.tall_grass;
+		}
+		if (rand.nextBoolean()) {
+			return FeatureGens.bush;
+		}
+		return FeatureGens.fern;
+	}
+
+	@Override
+	public Feature getTallGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		if (this.old_growth || rand.nextBoolean()) {
+			return FeatureGens.dplant_large_fern;
+		}
+		return FeatureGens.dplant_tall_grass;
 	}
 
 	@Override

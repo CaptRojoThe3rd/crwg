@@ -3,10 +3,11 @@ package com.captrojo.crwg.block;
 import java.util.List;
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.SaplingArrangements;
 import com.captrojo.crwg.block.data.SaplingArrangement;
-import com.captrojo.crwg.util.func.WorldXYZArgProvider;
 import com.captrojo.crwg.util.position.BlockPos;
-import com.captrojo.crwg.world.gen.GenWorldForExistingWorld;
+import com.captrojo.crwg.world.gen.GenWorld;
+import com.captrojo.crwg.world.gen.GenWorldForExistingChunks;
 import com.captrojo.crwg.world.gen.feature.Feature;
 
 import net.minecraft.block.Block;
@@ -25,20 +26,20 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockSaplingCRWG extends BlockSapling {
-	private final WorldXYZArgProvider<Feature> func_gen;
-	private SaplingArrangement arrangement;
+	private final BlockSaplingCRWG.SaplingGenProvider gen_prov;
+	private @SaplingArrangements int arrangements;
 
-	public BlockSaplingCRWG(final String name, final WorldXYZArgProvider<Feature> func_gen) {
+	public BlockSaplingCRWG(final String name, final BlockSaplingCRWG.SaplingGenProvider gen_prov) {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setStepSound(Block.soundTypeGrass);
 
-		this.func_gen = func_gen;
-		this.arrangement = SaplingArrangement.SINGLE;
+		this.gen_prov = gen_prov;
+		this.arrangements = 0;
 	}
 
-	public BlockSaplingCRWG setSaplingArrangement(final SaplingArrangement arrangement) {
-		this.arrangement = arrangement;
+	public BlockSaplingCRWG addSaplingArrangement(final SaplingArrangement arrangement) {
+		this.arrangements = 1 << arrangement.ordinal();
 		return this;
 	}
 
@@ -62,36 +63,37 @@ public class BlockSaplingCRWG extends BlockSapling {
 		/* Check saplings and get offset to top-left sapling (if applicable) for generation */
 		/* func_149880_a checks if the correct sapling is present */
 		int x_offs = 0, z_offs = 0;
-		if (this.arrangement == SaplingArrangement.SINGLE) {
-			if (!this.func_149880_a(world, x, y, z, 0)) {
-				return;
-			}
-		} else {
-			boolean saplings_correct = false;
-			checkloop: for (x_offs = 0; x_offs >= this.arrangement.xo; x_offs--) {
-				for (z_offs = 0; z_offs >= this.arrangement.zo; z_offs--) {
-					if (this.arrangement.check(world, x + x_offs, y, z + z_offs, this)) {
-						saplings_correct = true;
+		SaplingArrangement arrangement = null;
+	checkloop:
+		for (@SaplingArrangements int a = this.arrangements, i = 0; a != 0; a >>>= 1, i++) {
+			arrangement = SaplingArrangement.values()[i];
+			for (x_offs = 0; x_offs >= arrangement.xo; x_offs--) {
+				for (z_offs = 0; z_offs >= arrangement.zo; z_offs--) {
+					if (arrangement.check(world, x + x_offs, y, z + z_offs, this)) {
 						break checkloop;
 					}
 				}
 			}
-			if (!saplings_correct) {
-				return;
-			}
+			arrangement = null;
+		}
+		if (arrangement == null) {
+			return;
 		}
 
 		x += x_offs;
 		z += z_offs;
+		
+		GenWorld gw = new GenWorldForExistingChunks(world);
+		BlockPos pos = new BlockPos(x, y, z);
 
-		Feature gen = this.func_gen.get(world, rand, x, y, z);
+		Feature gen = this.gen_prov.getSaplingGen(gw, rand, pos, arrangement);
 		if (gen == null) {
 			return;
 		}
 
-		this.arrangement.clear(world, x, y, z);
-		if (!gen.generate(new GenWorldForExistingWorld(world), rand, new BlockPos(x, y, z))) {
-			this.arrangement.unclear(world, x, y, z, this);
+		arrangement.clear(world, x, y, z);
+		if (!gen.generate(new GenWorldForExistingChunks(world), rand, new BlockPos(x, y, z))) {
+			arrangement.unclear(world, x, y, z, this);
 		}
 	}
 
@@ -119,5 +121,10 @@ public class BlockSaplingCRWG extends BlockSapling {
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(final IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.textureName);
+	}
+
+	@FunctionalInterface
+	public static interface SaplingGenProvider {
+		Feature getSaplingGen(GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement);
 	}
 }

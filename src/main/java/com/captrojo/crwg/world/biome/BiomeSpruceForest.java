@@ -17,6 +17,9 @@ public class BiomeSpruceForest extends BiomeAbstractConiferous {
 
 	@Override
 	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		return this.old_growth ? TreeGens.spruce_big : TreeGens.spruce;
+		if (this.old_growth && rand.nextBoolean()) {
+			return rand.nextBoolean() ? TreeGens.spruce_big_a : TreeGens.spruce_big_b;
+		}
+		return TreeGens.spruce;
 	}
 }

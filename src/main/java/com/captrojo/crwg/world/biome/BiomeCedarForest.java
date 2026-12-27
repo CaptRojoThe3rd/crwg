@@ -20,8 +20,8 @@ public class BiomeCedarForest extends BiomeAbstractConiferous {
 
 	@Override
 	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		if (this.old_growth) {
-			return TreeGens.cedar_big;
+		if (this.old_growth && rand.nextBoolean()) {
+			return rand.nextBoolean() ? TreeGens.cedar_big_a : TreeGens.cedar_big_b;
 		}
 		return TreeGens.cedar_small;
 	}

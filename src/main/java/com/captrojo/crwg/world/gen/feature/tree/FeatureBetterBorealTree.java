@@ -42,31 +42,59 @@ public record FeatureBetterBorealTree(
 		);
 	}
 
-	private void placeLeavesAround(final GenWorld gw, final BlockPos pos) {
+	private void placeLeavesAround(final GenWorld gw, final BlockPos pos, final int cur_radius) {
 		gw.setLeafBlock(pos.down(), this.leaf);
 		gw.setLeafBlock(pos.up(), this.leaf);
 		gw.setLeafBlock(pos.north(), this.leaf);
 		gw.setLeafBlock(pos.south(), this.leaf);
 		gw.setLeafBlock(pos.west(), this.leaf);
 		gw.setLeafBlock(pos.east(), this.leaf);
+		if (cur_radius > 6) {
+			gw.setLeafBlock(pos.north(2), this.leaf);
+			gw.setLeafBlock(pos.south(2), this.leaf);
+			gw.setLeafBlock(pos.west(2), this.leaf);
+			gw.setLeafBlock(pos.east(2), this.leaf);
+			gw.setLeafBlock(pos.northeast(), this.leaf);
+			gw.setLeafBlock(pos.southeast(), this.leaf);
+			gw.setLeafBlock(pos.northwest(), this.leaf);
+			gw.setLeafBlock(pos.southwest(), this.leaf);
+		}
 	}
 
 	private void placeLogAndLeaves(
-		final GenWorld gw, final BlockPos pos, final @PillarRotMeta int rot
+		final GenWorld gw, final BlockPos pos, final @PillarRotMeta int rot, final int cur_radius
 	) {
 		gw.setBlock(pos, this.log, rot);
-		this.placeLeavesAround(gw, pos);
+		this.placeLeavesAround(gw, pos, cur_radius);
 	}
 
 	@Override
 	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
-		if (!gw.canSustain(origin.down(), this.sapling)) {
+		BlockPos gndpos = origin.down();
+		if (!gw.canSustain(gndpos, this.sapling)) {
 			return false;
+		}
+		if (this.thick_trunk) {
+			if (!gw.canSustain(gndpos.north(), this.sapling)) {
+				return false;
+			}
+			if (!gw.canSustain(gndpos.south(), this.sapling)) {
+				return false;
+			}
+			if (!gw.canSustain(gndpos.west(), this.sapling)) {
+				return false;
+			}
+			if (!gw.canSustain(gndpos.east(), this.sapling)) {
+				return false;
+			}
+			Feature.placePodzolAt2x2Tree(gw, rand, origin);
 		}
 
 		final int height = rand.nextInt(this.add_height) + this.min_height;
 		final int three_fifths_height = (int) ((float) height * 0.6F);
 		final int base_height = Math.max(height / 3, 4);
+
+		boolean flag = height > 13;
 
 		boolean branch_lvl = false;
 		boolean increased_radius_last = false;
@@ -85,14 +113,14 @@ public record FeatureBetterBorealTree(
 				gw.setBlock(pos.west(), this.log);
 				gw.setBlock(pos.east(), this.log);
 				if (yh > base_height) {
-					this.placeLeavesAround(gw, pos.north());
-					this.placeLeavesAround(gw, pos.south());
-					this.placeLeavesAround(gw, pos.west());
-					this.placeLeavesAround(gw, pos.east());
+					this.placeLeavesAround(gw, pos.north(), radius);
+					this.placeLeavesAround(gw, pos.south(), radius);
+					this.placeLeavesAround(gw, pos.west(), radius);
+					this.placeLeavesAround(gw, pos.east(), radius);
 				}
 			} else {
 				if (yh > base_height) {
-					this.placeLeavesAround(gw, pos);
+					this.placeLeavesAround(gw, pos, radius);
 				}
 			}
 
@@ -128,9 +156,9 @@ public record FeatureBetterBorealTree(
 
 			if (radius == 1 || !increased_radius_last) {
 				radius++;
-				increased_radius_last = false;
+				increased_radius_last = flag;
 			} else {
-				increased_radius_last = true;
+				increased_radius_last = !flag;
 			}
 		}
 
@@ -215,7 +243,7 @@ public record FeatureBetterBorealTree(
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.z--;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH, size);
 		}
 	}
 
@@ -227,7 +255,7 @@ public record FeatureBetterBorealTree(
 				pos.x++;
 			}
 			pos.z--;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH, size);
 		}
 	}
 
@@ -238,7 +266,7 @@ public record FeatureBetterBorealTree(
 		for (int i = 0; i < size; i++) {
 			pos.x++;
 			pos.z--;
-			feature.placeLogAndLeaves(gw, pos, switchDir(i));
+			feature.placeLogAndLeaves(gw, pos, switchDir(i), size);
 		}
 	}
 
@@ -250,7 +278,7 @@ public record FeatureBetterBorealTree(
 			if ((i & 1) == 0) {
 				pos.z--;
 			}
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST, size);
 		}
 	}
 
@@ -259,7 +287,7 @@ public record FeatureBetterBorealTree(
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x++;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST, size);
 		}
 	}
 
@@ -271,7 +299,7 @@ public record FeatureBetterBorealTree(
 			if ((i & 1) == 0) {
 				pos.z++;
 			}
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST, size);
 		}
 	}
 
@@ -282,7 +310,7 @@ public record FeatureBetterBorealTree(
 		for (int i = 0; i < size; i++) {
 			pos.x++;
 			pos.z++;
-			feature.placeLogAndLeaves(gw, pos, switchDir(i));
+			feature.placeLogAndLeaves(gw, pos, switchDir(i), size);
 		}
 	}
 
@@ -294,7 +322,7 @@ public record FeatureBetterBorealTree(
 				pos.x++;
 			}
 			pos.z++;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH, size);
 		}
 	}
 
@@ -303,7 +331,7 @@ public record FeatureBetterBorealTree(
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.z++;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH, size);
 		}
 	}
 
@@ -315,7 +343,7 @@ public record FeatureBetterBorealTree(
 				pos.x--;
 			}
 			pos.z++;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH, size);
 		}
 	}
 
@@ -326,7 +354,7 @@ public record FeatureBetterBorealTree(
 		for (int i = 0; i < size; i++) {
 			pos.x--;
 			pos.z++;
-			feature.placeLogAndLeaves(gw, pos, switchDir(i));
+			feature.placeLogAndLeaves(gw, pos, switchDir(i), size);
 		}
 	}
 
@@ -338,7 +366,7 @@ public record FeatureBetterBorealTree(
 			if ((i & 1) == 0) {
 				pos.z++;
 			}
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST, size);
 		}
 	}
 
@@ -347,7 +375,7 @@ public record FeatureBetterBorealTree(
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x--;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST, size);
 		}
 	}
 
@@ -359,7 +387,7 @@ public record FeatureBetterBorealTree(
 			if ((i & 1) == 0) {
 				pos.z--;
 			}
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.EASTWEST, size);
 		}
 	}
 
@@ -370,7 +398,7 @@ public record FeatureBetterBorealTree(
 		for (int i = 0; i < size; i++) {
 			pos.x--;
 			pos.z--;
-			feature.placeLogAndLeaves(gw, pos, switchDir(i));
+			feature.placeLogAndLeaves(gw, pos, switchDir(i), size);
 		}
 	}
 
@@ -382,7 +410,7 @@ public record FeatureBetterBorealTree(
 				pos.x--;
 			}
 			pos.z--;
-			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH);
+			feature.placeLogAndLeaves(gw, pos, PillarRotMeta.NORTHSOUTH, size);
 		}
 	}
 
