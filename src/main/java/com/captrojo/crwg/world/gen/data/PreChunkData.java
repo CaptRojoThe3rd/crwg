@@ -33,6 +33,11 @@ public final class PreChunkData {
 	private float[] lt_pf_tmp;
 	private float[] lt_sf_tmp;
 
+	private float[] lt_bh_lerped;
+	private float[] lt_hv_lerped;
+	private float[] lt_pf_lerped;
+	private float[] lt_sf_lerped;
+
 	/* data that actually ends up in the chunk */
 	private Block[] block_arr;
 	private int[] meta_arr;
@@ -60,6 +65,11 @@ public final class PreChunkData {
 		this.lt_hv_tmp = new float[5 * 5];
 		this.lt_pf_tmp = new float[5 * 5];
 		this.lt_sf_tmp = new float[5 * 5];
+		
+		this.lt_bh_lerped = new float[16 * 16];
+		this.lt_hv_lerped = new float[16 * 16];
+		this.lt_pf_lerped = new float[16 * 16];
+		this.lt_sf_lerped = new float[16 * 16];
 
 		this.block_arr = new Block[16 * 16 * 512];
 		this.meta_arr = new int[16 * 16 * 512];
@@ -115,6 +125,22 @@ public final class PreChunkData {
 
 	public float[] lt_sf_tmp() {
 		return this.lt_sf_tmp;
+	}
+
+	public float[] lt_bh_lerped() {
+		return this.lt_bh_lerped;
+	}
+
+	public float[] lt_hv_lerped() {
+		return this.lt_hv_lerped;
+	}
+
+	public float[] lt_pf_lerped() {
+		return this.lt_pf_lerped;
+	}
+
+	public float[] lt_sf_lerped() {
+		return this.lt_sf_lerped;
 	}
 
 	public Block[] block_arr() {

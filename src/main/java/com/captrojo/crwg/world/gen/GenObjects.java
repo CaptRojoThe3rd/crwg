@@ -25,6 +25,7 @@ import com.captrojo.crwg.world.gen.layer.LayerIsland;
 import com.captrojo.crwg.world.gen.layer.LayerIslandOceans;
 import com.captrojo.crwg.world.gen.layer.LayerLakes;
 import com.captrojo.crwg.world.gen.layer.LayerLandType;
+import com.captrojo.crwg.world.gen.layer.LayerNarrowRivers;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseAlways;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseAlwaysKindaStrict;
 import com.captrojo.crwg.world.gen.layer.LayerRaiseGenerously;
@@ -261,6 +262,7 @@ public final record GenObjects(
 
 			layer1 = new LayerTuneUp(caches, layer1);
 			layer1 = new LayerZoomI(caches, 310L, layer1);
+			layer1 = new LayerNarrowRivers(caches, layer1);
 
 			layer1 = new LayerRaiseStrict(caches, 350L, layer1, GConst.HILLS, GConst.HILL_BUMP, 1, 75);
 		}

@@ -29,7 +29,7 @@ public enum LandType {
 	FOOTHILLS("Foothills", 0.6F, 0.25F, 0.5F, 0.0F),
 	EXTREME_HILLS("Extreme Hills", 0.6F, 0.2F, 0.0F, 0.0F),
 
-	RIVER("River", -0.2F, 0.05F, 0.0F, 0.0F),
+	RIVER("River", -0.15F, 0.05F, 0.0F, 0.0F),
 	LAKE("Lake", -0.275F, 0.05F, 0.0F, 0.0F),
 	WETLANDS("Wetlands", 0.01F, 0.15F, 0.0F, 0.0F);
 
