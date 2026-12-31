@@ -23,12 +23,15 @@ public final class PreChunkData {
 	private NoiseBuffer terrain_noise_buf;
 	private NoiseBuffer pv_noise_buf;
 	private float[] pv_noise_lerped;
+	private NoiseBuffer subwoofer_noise_buf;
+	private float[] subwoofer_noise_lerped;
 	private double[] soil_lvl_arr;
 	private LandType[] lt_4x_arr;
 
 	private float[] lt_bh_tmp;
 	private float[] lt_hv_tmp;
 	private float[] lt_pf_tmp;
+	private float[] lt_sf_tmp;
 
 	/* data that actually ends up in the chunk */
 	private Block[] block_arr;
@@ -48,12 +51,15 @@ public final class PreChunkData {
 		this.terrain_noise_buf = new NoiseBuffer(5, 65, 5, 4, 8, 4);
 		this.pv_noise_buf = new NoiseBuffer(5, 1, 5, 4, 1, 4);
 		this.pv_noise_lerped = new float[256];
+		this.subwoofer_noise_buf = new NoiseBuffer(5, 1, 5, 4, 1, 4);
+		this.subwoofer_noise_lerped = new float[256];
 		this.soil_lvl_arr = new double[256];
 		this.lt_4x_arr = new LandType[11 * 11];
 
 		this.lt_bh_tmp = new float[5 * 5];
 		this.lt_hv_tmp = new float[5 * 5];
 		this.lt_pf_tmp = new float[5 * 5];
+		this.lt_sf_tmp = new float[5 * 5];
 
 		this.block_arr = new Block[16 * 16 * 512];
 		this.meta_arr = new int[16 * 16 * 512];
@@ -79,6 +85,14 @@ public final class PreChunkData {
 		return this.pv_noise_lerped;
 	}
 
+	public NoiseBuffer subwoofer_noise_buf() {
+		return this.subwoofer_noise_buf;
+	}
+
+	public float[] subwoofer_noise_lerped() {
+		return this.subwoofer_noise_lerped;
+	}
+
 	public double[] soil_lvl_arr() {
 		return this.soil_lvl_arr;
 	}
@@ -97,6 +111,10 @@ public final class PreChunkData {
 
 	public float[] lt_pf_tmp() {
 		return this.lt_pf_tmp;
+	}
+
+	public float[] lt_sf_tmp() {
+		return this.lt_sf_tmp;
 	}
 
 	public Block[] block_arr() {

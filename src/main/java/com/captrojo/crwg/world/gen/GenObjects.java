@@ -51,8 +51,12 @@ import net.minecraft.world.gen.NoiseGeneratorPerlin;
 
 @Desugar
 public final record GenObjects(
+	/* 3D noise for terrain shape */
 	Noise terrain_noise,
+	/* 2D noise for making better mountains */
 	Noise pv_noise,
+	/* 2D noise for making large, smoother hills */
+	Noise subwoofer_noise,
 
 	LegacyOctaveNoise temperature_noise,
 	LegacyOctaveNoise rainfall_noise,
@@ -78,10 +82,18 @@ public final record GenObjects(
 		data.pv_noise_buf().setPosAndClear(cx0, cz0);
 		this.pv_noise.addToBuf(data.pv_noise_buf(), 0.05, 0.05, 0.05, 0.5F);
 		float[] pv_arr = data.pv_noise_buf().array();
+		
+		data.subwoofer_noise_buf().setPosAndClear(cx0, cz0);
+		this.subwoofer_noise.addToBuf(data.subwoofer_noise_buf(), 0.0125, 0.0125, 0.0125, 1.0F);
+		float[] subwoofer_arr = data.subwoofer_noise_buf().array();
+		
 		for (int i = 0; i < 25; i++) {
 			pv_arr[i] = 1.0F - Math.abs(pv_arr[i]);
+			subwoofer_arr[i] = Math.abs(subwoofer_arr[i]);
 		}
+
 		float[] pv_lerped = data.pv_noise_lerped();
+		float[] subwoofer_lerped = data.subwoofer_noise_lerped();
 		for (int ax = 0; ax < 4; ax++) {
 			for (int az = 0; az < 4; az++) {
 				int i = ax + az * 5;
@@ -89,12 +101,19 @@ public final record GenObjects(
 				float p10 = pv_arr[i + 1];
 				float p01 = pv_arr[i + 5];
 				float p11 = pv_arr[i + 6];
+				float s00 = subwoofer_arr[i];
+				float s10 = subwoofer_arr[i + 1];
+				float s01 = subwoofer_arr[i + 5];
+				float s11 = subwoofer_arr[i + 6];
 				for (int bx = 0; bx < 4; bx++) {
 					float pz0 = MathUtil.lerp_i4(bx, p00, p10);
 					float pz1 = MathUtil.lerp_i4(bx, p01, p11);
+					float sz0 = MathUtil.lerp_i4(bx, s00, s10);
+					float sz1 = MathUtil.lerp_i4(bx, s01, s11);
 					for (int bz = 0; bz < 4; bz++) {
 						int j = bx | (ax << 2) | (bz << 4) | (az << 6);
 						pv_lerped[j] = MathUtil.lerp_i4(bz, pz0, pz1);
+						subwoofer_lerped[j] = MathUtil.lerp_i4(bz, sz0, sz1);
 					}
 				}
 			}
@@ -132,6 +151,7 @@ public final record GenObjects(
 		return new GenObjects(
 			new OctaveNoise(rand, 4),
 			new OctaveNoise(rand, 2),
+			new OctaveNoise(rand, 3),
 
 			temperature,
 			rainfall,

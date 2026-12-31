@@ -167,12 +167,14 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		float[] lt_bh_tmp = data.lt_bh_tmp();
 		float[] lt_hv_tmp = data.lt_hv_tmp();
 		float[] lt_pf_tmp = data.lt_pf_tmp();
+		float[] lt_sf_tmp = data.lt_sf_tmp();
 
 		for (int ax = 0; ax < 5; ax++) {
 			for (int az = 0; az < 5; az++) {
 				float base_height = 0.0F;
 				float height_var = 0.0F;
 				float pv_factor = 0.0F;
+				float sbwf_factor = 0.0F;
 				int lidx = ax + 3 + (az + 3) * 11;
 				for (int gx = -3; gx <= 3; gx++) {
 					for (int gz = -3; gz <= 3; gz++) {
@@ -182,17 +184,20 @@ public class ChunkProviderCRWG implements IChunkProvider {
 						base_height += g * lt.base_height;
 						height_var += g * lt.height_var;
 						pv_factor += g * lt.pv_factor;
+						sbwf_factor += g * lt.sbwf_factor;
 					}
 				}
 				int idx = ax + az * 5;
 				lt_bh_tmp[idx] = base_height;
 				lt_hv_tmp[idx] = height_var;
 				lt_pf_tmp[idx] = pv_factor;
+				lt_sf_tmp[idx] = sbwf_factor;
 			}
 		}
 
 		float[] tbuf = data.terrain_noise_buf().array();
 		float[] pbuf = data.pv_noise_lerped();
+		float[] sbuf = data.subwoofer_noise_lerped();
 
 		for (int ax = 0; ax < 4; ax++) {
 			for (int az = 0; az < 4; az++) {
@@ -209,6 +214,10 @@ public class ChunkProviderCRWG implements IChunkProvider {
 				float pf10 = lt_hv_tmp[hidx + 1];
 				float pf01 = lt_hv_tmp[hidx + 5];
 				float pf11 = lt_hv_tmp[hidx + 6];
+				float sbwf00 = lt_sf_tmp[hidx];
+				float sbwf10 = lt_sf_tmp[hidx + 1];
+				float sbwf01 = lt_sf_tmp[hidx + 5];
+				float sbwf11 = lt_sf_tmp[hidx + 6];
 
 				for (int ay = 0; ay < 64; ay++) {
 					int tidx = hidx + (ay * 25);
@@ -235,6 +244,8 @@ public class ChunkProviderCRWG implements IChunkProvider {
 						float hvz1 = MathUtil.lerp_i4(bx, hv01, hv11);
 						float pfz0 = MathUtil.lerp_i4(bx, pf00, pf10);
 						float pfz1 = MathUtil.lerp_i4(bx, pf01, pf11);
+						float sbwfz0 = MathUtil.lerp_i4(bx, sbwf00, sbwf10);
+						float sbwfz1 = MathUtil.lerp_i4(bx, sbwf01, sbwf11);
 
 						for (int bz = 0; bz < 4; bz++) {
 							int cz = (az << 2) | bz;
@@ -245,7 +256,9 @@ public class ChunkProviderCRWG implements IChunkProvider {
 							float base_height = MathUtil.lerp_i4(bz, bhz0, bhz1);
 							float height_var = MathUtil.lerp_i4(bz, hvz0, hvz1);
 							float pv_factor = MathUtil.lerp_i4(bz, pfz0, pfz1);
+							float sbwf_factor = MathUtil.lerp_i4(bz, sbwfz0, sbwfz1);
 							float pv = pv_factor * pbuf[cx | (cz << 4)] * 8.0F;
+							float sbwf = sbwf_factor * sbuf[cx | (cz << 4)];
 
 							for (int by = 0; by < 8; by++) {
 								int cy = (ay << 3) | by;
@@ -253,7 +266,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 								float t = MathUtil.lerp_i8(by, ty0, ty1) + pv - 0.7F;
 
 								float f = (float) (cy - 128) / 100.0F;
-								f -= base_height;
+								f -= base_height + sbwf;
 								float density_req = f / height_var;
 
 								if (t > density_req) {
