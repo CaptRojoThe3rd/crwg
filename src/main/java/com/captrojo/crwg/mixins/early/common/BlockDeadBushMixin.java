@@ -15,9 +15,7 @@ import net.minecraft.block.BlockDeadBush;
 public class BlockDeadBushMixin {
 	@Definition(id = "dirt", field = "Lnet/minecraft/init/Blocks;dirt:Lnet/minecraft/block/Block;")
 	@Expression(value = "? == dirt")
-	@ModifyExpressionValue(
-		method = "canPlaceBlockOn", at = @At("MIXINEXTRAS:EXPRESSION")
-	)
+	@ModifyExpressionValue(method = "canPlaceBlockOn", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private boolean dirtBlockCheck(boolean original) {
 		return original || ModBlocks.isModDirtBlock((Block) (Object) this);
 	}

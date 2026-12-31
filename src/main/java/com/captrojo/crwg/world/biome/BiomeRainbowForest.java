@@ -2,7 +2,10 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import javax.annotation.Nullable;
+
 import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.biome.data.ScatteredFeatures;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
@@ -14,24 +17,11 @@ import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeRainbowForest extends BiomeCRWGBase {
-	private static final Feature[] FLOWERS = {
-		FeatureGens.flower_allium,
-		FeatureGens.flower_houstonia,
-		FeatureGens.flower_tulip_red,
-		FeatureGens.flower_tulip_orange,
-		FeatureGens.flower_tulip_white,
-		FeatureGens.flower_tulip_pink,
-		FeatureGens.flower_oxeye_daisy,
-
-		FeatureGens.flower_purple_owls_clover,
-
-		FeatureGens.flower_longspur_lupine,
-		FeatureGens.flower_silver_lupine,
-		FeatureGens.flower_sky_blue_lupine
-	};
-
+public class BiomeRainbowForest extends CRWGBiome {
 	private final boolean jungle;
+
+	private Feature[] flowers;
+	private FeatureGens.WeightedFeatureList grass_features;
 
 	public BiomeRainbowForest(
 		final BiomeInfo info, final float temperature, final float rainfall, final boolean jungle
@@ -46,13 +36,35 @@ public class BiomeRainbowForest extends BiomeCRWGBase {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 20;
-		optns.grass = 10;
+		optns.grass = 20;
 
 		optns.trees = 25;
 
-		optns.pumpkins = 2;
+		optns.wild_crops = 2;
 
 		this.decorator.setAllOptions(optns);
+
+		this.flowers = new Feature[] {
+			FeatureGens.flower_allium,
+			FeatureGens.flower_houstonia,
+			FeatureGens.flower_tulip_red,
+			FeatureGens.flower_tulip_orange,
+			FeatureGens.flower_tulip_white,
+			FeatureGens.flower_tulip_pink,
+			FeatureGens.flower_oxeye_daisy,
+
+			FeatureGens.flower_purple_owls_clover,
+
+			FeatureGens.flower_longspur_lupine,
+			FeatureGens.flower_silver_lupine,
+			FeatureGens.flower_sky_blue_lupine
+		};
+		this.grass_features = new FeatureGens.WeightedFeatureList(
+			new FeatureGens.WeightedFeature(2, FeatureGens.grass),
+			new FeatureGens.WeightedFeature(1, FeatureGens.short_grass),
+			new FeatureGens.WeightedFeature(4, FeatureGens.damp_grass),
+			new FeatureGens.WeightedFeature(2, FeatureGens.damp_short_grass)
+		);
 	}
 
 	@Override
@@ -95,7 +107,7 @@ public class BiomeRainbowForest extends BiomeCRWGBase {
 			return TreeGens.jungle_large;
 		}
 
-		throw new IllegalStateException("Theoretically unreachable code");
+		return TreeGens.jungle_shrub; /* This shouldn't be reachable */
 	}
 
 	@Override
@@ -104,12 +116,22 @@ public class BiomeRainbowForest extends BiomeCRWGBase {
 			(double) pos.x / 96.0, (double) pos.z / 96.0
 		)) / 2.0;
 		d0 = MathHelper.clamp_double(d0, 0.0, 0.9999);
-		int i0 = (int) (d0 * (double) FLOWERS.length);
-		return FLOWERS[i0];
+		int i0 = (int) (d0 * (double) flowers.length);
+		return flowers[i0];
 	}
 
 	@Override
-	public Feature getPumpkinGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		return this.grass_features.getRandomFeature(rand);
+	}
+
+	@Override
+	public Feature getWildCropGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return FeatureGens.melon;
+	}
+
+	@Override
+	public @Nullable ScatteredFeatures getScatteredFeature() {
+		return this.jungle ? ScatteredFeatures.JUNGLE_TEMPLE : null;
 	}
 }

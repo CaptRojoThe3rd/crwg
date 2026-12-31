@@ -8,6 +8,7 @@ import com.captrojo.crwg.world.biome.decoration.util.DecoCoords;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import net.minecraft.world.biome.BiomeGenBase;
@@ -16,8 +17,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BiomeMarsh extends BiomeAbstractSwamp {
-	final int grass_color;
-	final int foliage_color;
+	private final int grass_color;
+	private final int foliage_color;
 
 	public BiomeMarsh(
 		final BiomeInfo info, final float temperature, final float rainfall, final int type
@@ -49,8 +50,7 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
 
-		optns.grass = 10;
-		optns.tall_grass = 30;
+		optns.grass = 60;
 
 		optns.p_trees = this::getTreeCount;
 	}
@@ -58,6 +58,11 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 	@Override
 	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return TreeGens.willow_black;
+	}
+
+	@Override
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		return rand.nextInt(4) == 0 ? super.getGrassGen(gw, rand, pos) : FeatureGens.tall_grass;
 	}
 
 	@Override

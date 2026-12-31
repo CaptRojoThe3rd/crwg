@@ -7,7 +7,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BiomeDryGrassland extends BiomeGrassland {
 	public BiomeDryGrassland(
-		final BiomeInfo info, final float temperature, final float rainfall, final byte type
+		final BiomeInfo info, final float temperature, final float rainfall, final int type
 	) {
 		super(info, temperature, rainfall, type);
 	}

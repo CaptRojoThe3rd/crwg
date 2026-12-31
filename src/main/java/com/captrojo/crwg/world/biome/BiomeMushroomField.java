@@ -8,7 +8,7 @@ import com.captrojo.crwg.world.gen.data.GenPillarData;
 import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeMushroomField extends BiomeCRWGBase {
+public class BiomeMushroomField extends CRWGBiome {
 	private final byte mushrooms;
 
 	public BiomeMushroomField(

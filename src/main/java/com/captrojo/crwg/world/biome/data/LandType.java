@@ -1,5 +1,8 @@
 package com.captrojo.crwg.world.biome.data;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public enum LandType {
 	NULL("Null", 0.1F, 0.1F, 0.0F),
 
@@ -42,5 +45,16 @@ public enum LandType {
 		this.base_height = base_height;
 		this.height_var = height_var * 0.5F;
 		this.pv_factor = pv_factor;
+	}
+
+	@SideOnly(Side.CLIENT)
+	public String getLocalizedName() {
+		/* TODO: implement */
+		return this.name;
+	}
+
+	public static LandType next(final LandType type) {
+		int o = type.ordinal() + 1;
+		return values()[(o >= values().length) ? 1 : o];
 	}
 }

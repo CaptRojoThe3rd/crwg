@@ -33,7 +33,7 @@ public class BiomeBog extends BiomeAbstractSwamp {
 		optns.grass = 20;
 
 		optns.reeds = 0;
-		optns.pumpkins = 0;
+		optns.wild_crops = 0;
 
 		optns.waterlily_chance = 0.3F;
 	}

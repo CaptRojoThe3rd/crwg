@@ -51,8 +51,8 @@ public class BiomeFen extends BiomeAbstractSwamp {
 		optns.trees = 6;
 
 		optns.reeds = 0;
-		optns.pumpkins = 1;
-		optns.pumpkin_chance = 0.01F;
+		optns.wild_crops = 1;
+		optns.wild_crop_chance = 0.01F;
 
 		optns.waterlily_chance = 0.2F;
 	}

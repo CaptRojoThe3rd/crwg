@@ -3,6 +3,7 @@ package com.captrojo.crwg.world;
 import java.util.List;
 import java.util.Random;
 
+import com.captrojo.crwg.world.customization.ModWorldCustomizationOptns;
 import com.captrojo.crwg.world.gen.GenObjects;
 
 import net.minecraft.world.ChunkPosition;
@@ -31,10 +32,20 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 		awesome_scale_64 = awesome_scale * 64.0;
 	}
 
-	public final GenObjects gen_objs;
+	private ModWorldCustomizationOptns optns;
+	private GenObjects gen_objs;
 
-	public WorldChunkManagerCRWG(final World world, final int subtype) {
-		this.gen_objs = GenObjects.create(world.getSeed(), subtype);
+	public ModWorldCustomizationOptns optns() {
+		return this.optns;
+	}
+
+	public GenObjects gen_objs() {
+		return this.gen_objs;
+	}
+
+	public void init(final World world, final ModWorldCustomizationOptns optns) {
+		this.optns = optns;
+		this.gen_objs = GenObjects.create(world.getSeed(), optns);
 	}
 
 	@Override

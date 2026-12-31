@@ -12,7 +12,7 @@ import com.captrojo.crwg.world.gen.GenWorldForExistingChunks;
 import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureDoublePlant;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
-import com.captrojo.crwg.world.gen.feature.FeaturePlants;
+import com.captrojo.crwg.world.gen.feature.FeaturePlant;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import net.minecraft.block.BlockFlower;
@@ -22,45 +22,16 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeOakForest extends BiomeCRWGBase {
-	private static final FeaturePlants[] FLOWER_FOREST_FLOWERS_A = {
-		FeatureGens.flower_poppy,
-		FeatureGens.flower_allium,
-		FeatureGens.flower_houstonia,
-		FeatureGens.flower_tulip_red,
-		FeatureGens.flower_tulip_orange,
-		FeatureGens.flower_tulip_white,
-		FeatureGens.flower_tulip_pink,
-		FeatureGens.flower_oxeye_daisy,
-
-		/* duplicate this one to make it more common */
-		FeatureGens.flower_woodland_sage,
-		FeatureGens.flower_woodland_sage
-	};
-
-	private static final FeaturePlants[] FLOWER_FOREST_FLOWERS_B = {
-		FeatureGens.flower_sage,
-		FeatureGens.flower_woodland_sage,
-
-		FeatureGens.flower_aqua_hyacinth,
-		FeatureGens.flower_cream_hyacinth,
-		FeatureGens.flower_crimson_hyacinth,
-		FeatureGens.flower_deep_blue_hyacinth,
-		FeatureGens.flower_pink_hyacinth,
-		FeatureGens.flower_salmon_pink_hyacinth
-	};
-
-	private static final FeatureDoublePlant[] FLOWER_FOREST_DOUBLE_PLANTS = {
-		FeatureGens.dplant_lilac,
-		FeatureGens.dplant_peony,
-		FeatureGens.dplant_rose_bush,
-		FeatureGens.dplant_purple_nightshade
-	};
-
+public class BiomeOakForest extends CRWGBiome {
 	public static final byte NORMAL = 0;
 	public static final byte CHAPARRAL = 1;
 	public static final byte FLOWER = 2;
 	public static final byte FLOWER_CHAPARRAL = 3;
+	
+	private FeatureGens.WeightedFeatureList grass_features;
+	private FeaturePlant[] ff_flowers_a;
+	private FeaturePlant[] ff_flowers_b;
+	private FeatureDoublePlant[] ff_double_plants;
 
 	private final int type;
 	final boolean chaparral;
@@ -90,9 +61,9 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		}
 	}
 
-	private FeaturePlants[] getFlowerArray(final GenWorld world, final BlockPos pos) {
+	private FeaturePlant[] getFlowerArray(final GenWorld world, final BlockPos pos) {
 		int s = world.getSubspeciesVal(pos);
-		return ((s & 1) == 0) ? FLOWER_FOREST_FLOWERS_A : FLOWER_FOREST_FLOWERS_B;
+		return ((s & 1) == 0) ? this.ff_flowers_a : this.ff_flowers_b;
 	}
 
 	@Override
@@ -105,22 +76,60 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		if (this.type == NORMAL) {
 			optns.trees = 10;
 			optns.flowers = 3;
-			optns.grass = 12;
+			optns.grass = 24;
 		} else if (this.type == CHAPARRAL) {
 			optns.trees = 1;
 			optns.flowers = 5;
-			optns.grass = 8;
+			optns.grass = 32;
 		} else if (this.type == FLOWER) {
 			optns.trees = 7;
 			optns.flowers = 60;
-			optns.grass = 2;
+			optns.grass = 4;
 		} else if (this.type == FLOWER_CHAPARRAL) {
 			optns.trees = 1;
-			optns.flowers = 25;
-			optns.grass = 2;
+			optns.flowers = 40;
+			optns.grass = 8;
 		}
 
 		this.decorator.setAllOptions(optns);
+
+		this.grass_features = new FeatureGens.WeightedFeatureList(
+			new FeatureGens.WeightedFeature(2, FeatureGens.short_grass),
+			new FeatureGens.WeightedFeature(4, FeatureGens.grass),
+			new FeatureGens.WeightedFeature(1, FeatureGens.damp_short_grass),
+			new FeatureGens.WeightedFeature(2, FeatureGens.damp_grass)
+		);
+		this.ff_flowers_a = new FeaturePlant[] {
+			FeatureGens.flower_poppy,
+			FeatureGens.flower_allium,
+			FeatureGens.flower_houstonia,
+			FeatureGens.flower_tulip_red,
+			FeatureGens.flower_tulip_orange,
+			FeatureGens.flower_tulip_white,
+			FeatureGens.flower_tulip_pink,
+			FeatureGens.flower_oxeye_daisy,
+
+			/* duplicate this one to make it more common */
+			FeatureGens.flower_woodland_sage,
+			FeatureGens.flower_woodland_sage
+		};
+		this.ff_flowers_b = new FeaturePlant[] {
+			FeatureGens.flower_sage,
+			FeatureGens.flower_woodland_sage,
+
+			FeatureGens.flower_aqua_hyacinth,
+			FeatureGens.flower_cream_hyacinth,
+			FeatureGens.flower_crimson_hyacinth,
+			FeatureGens.flower_deep_blue_hyacinth,
+			FeatureGens.flower_pink_hyacinth,
+			FeatureGens.flower_salmon_pink_hyacinth
+		};
+		this.ff_double_plants = new FeatureDoublePlant[] {
+			FeatureGens.dplant_lilac,
+			FeatureGens.dplant_peony,
+			FeatureGens.dplant_rose_bush,
+			FeatureGens.dplant_purple_nightshade
+		};
 	}
 
 	@Override
@@ -134,7 +143,7 @@ public class BiomeOakForest extends BiomeCRWGBase {
 	@Override
 	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (this.flower_forest) {
-			FeaturePlants[] flower_arr = this.getFlowerArray(gw, pos);
+			FeaturePlant[] flower_arr = this.getFlowerArray(gw, pos);
 			double d = BiomeGenBase.plantNoise.func_151601_a(
 				(double) pos.x / 96.0, (double) pos.z / 96.0
 			);
@@ -152,7 +161,7 @@ public class BiomeOakForest extends BiomeCRWGBase {
 	@Override
 	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		if (rand.nextInt(4) == 0) {
-			return FeatureGens.tall_grass;
+			return this.grass_features.getRandomFeature(rand);
 		}
 		if (rand.nextInt(3) == 0) {
 			return FeatureGens.clover_large;
@@ -165,14 +174,14 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		final GenWorld gw = new GenWorldForChunkGen(world);
 		final BlockPos pos = new BlockPos(cx0 + 8, 0, cz0 + 8);
 		gw.getPutTopHeight(pos);
-		
+
 		int tall_flowers = rand.nextInt(5) - 3;
 		if (this.flower_forest) {
 			tall_flowers += 2;
 		}
 		for (int i = 0; i < tall_flowers; i++) {
-			int f = rand.nextInt(FLOWER_FOREST_DOUBLE_PLANTS.length);
-			FLOWER_FOREST_DOUBLE_PLANTS[f].generate(gw, rand, pos);
+			int f = rand.nextInt(this.ff_double_plants.length);
+			this.ff_double_plants[f].generate(gw, rand, pos);
 		}
 		super.decorate(world, rand, cx0, cz0);
 	}
@@ -185,8 +194,8 @@ public class BiomeOakForest extends BiomeCRWGBase {
 		}
 		GenWorld gw = new GenWorldForExistingChunks(world);
 		BlockPos pos = new BlockPos(x, y, z);
-		FeaturePlants[] flower_arr = this.getFlowerArray(gw, pos);
-		FeaturePlants flower = flower_arr[rand.nextInt(flower_arr.length)];
+		FeaturePlant[] flower_arr = this.getFlowerArray(gw, pos);
+		FeaturePlant flower = flower_arr[rand.nextInt(flower_arr.length)];
 		if (gw.canStay(pos, flower.block())) {
 			gw.setBlock(pos, flower.block());
 		}

@@ -3,14 +3,12 @@ package com.captrojo.crwg.world.biome.data;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeGroup {
-	private BiomeGenBase plains;
-	private BiomeGenBase mountain;
-	private BiomeGenBase plateau;
+	BiomeGenBase plains;
+	BiomeGenBase mountain;
+	BiomeGenBase plateau;
 
 	public BiomeGroup(
-		BiomeGenBase plains,
-		BiomeGenBase mountain,
-		BiomeGenBase plateau
+		final BiomeGenBase plains, final BiomeGenBase mountain, final BiomeGenBase plateau
 	) {
 		this.plains = plains;
 		this.mountain = mountain;

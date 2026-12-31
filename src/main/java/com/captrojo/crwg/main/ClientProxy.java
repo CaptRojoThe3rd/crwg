@@ -2,24 +2,28 @@ package com.captrojo.crwg.main;
 
 import java.io.File;
 
+import com.captrojo.crwg.client.render.block.Render2x2FloorPlant;
+import com.captrojo.crwg.client.render.block.RenderDoublePlant;
+import com.captrojo.crwg.client.render.block.RenderFloorPlant;
+import com.captrojo.crwg.client.render.block.RenderGrassCRWG;
+import com.captrojo.crwg.client.render.block.RenderPlant;
+import com.captrojo.crwg.client.render.block.RenderSnowedPlant;
+import com.captrojo.crwg.client.render.block.RenderSoilCauldron;
+import com.captrojo.crwg.client.render.tileentity.RenderTESignCRWG;
 import com.captrojo.crwg.config.ClientConfig;
 import com.captrojo.crwg.config.ModConfig;
-import com.captrojo.crwg.render.block.RenderBlock2x2FloorPlant;
-import com.captrojo.crwg.render.block.RenderBlockDoublePlant;
-import com.captrojo.crwg.render.block.RenderBlockFloorPlant;
-import com.captrojo.crwg.render.block.RenderBlockGrassCRWG;
-import com.captrojo.crwg.render.block.RenderBlockSoilCauldron;
-import com.captrojo.crwg.render.tileentity.RenderTESignCRWG;
 import com.captrojo.crwg.tileentity.TESignCRWG;
 
 import net.minecraftforge.client.ClientCommandHandler;
-import net.minecraftforge.common.MinecraftForge;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
+@SideOnly(Side.CLIENT)
 public class ClientProxy extends CommonProxy {
 	@Override
 	public void preInit(final FMLPreInitializationEvent event) {
@@ -28,9 +32,6 @@ public class ClientProxy extends CommonProxy {
 		ModConfig.load(new File(CRWG.dir_config + File.separator + "client.cfg"));
 		ClientConfig.init();
 		ModConfig.save();
-
-		ClientEvents.instance = new ClientEvents();
-		MinecraftForge.EVENT_BUS.register(ClientEvents.instance);
 	}
 
 	@Override
@@ -46,10 +47,18 @@ public class ClientProxy extends CommonProxy {
 
 		ClientRegistry.bindTileEntitySpecialRenderer(TESignCRWG.class, new RenderTESignCRWG());
 
-		RenderingRegistry.registerBlockHandler(new RenderBlockDoublePlant());
-		RenderingRegistry.registerBlockHandler(new RenderBlockGrassCRWG());
-		RenderingRegistry.registerBlockHandler(new RenderBlockFloorPlant());
-		RenderingRegistry.registerBlockHandler(new RenderBlock2x2FloorPlant());
-		RenderingRegistry.registerBlockHandler(new RenderBlockSoilCauldron());
+		RenderDoublePlant renderdoubleplant = new RenderDoublePlant();
+		RenderingRegistry.registerBlockHandler(renderdoubleplant);
+		RenderingRegistry.registerBlockHandler(new RenderGrassCRWG());
+		RenderingRegistry.registerBlockHandler(new RenderFloorPlant());
+		RenderingRegistry.registerBlockHandler(new Render2x2FloorPlant());
+		RenderingRegistry.registerBlockHandler(new RenderPlant());
+		RenderingRegistry.registerBlockHandler(new RenderSnowedPlant(renderdoubleplant));
+		RenderingRegistry.registerBlockHandler(new RenderSoilCauldron());
+	}
+
+	@Override
+	public CommonGeneralEventHandler getGeneralEventHandler() {
+		return new ClientGeneralEventHandler();
 	}
 }

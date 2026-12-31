@@ -19,7 +19,7 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
 
-public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
+public abstract class BiomeAbstractConiferous extends CRWGBiome {
 	private static final SoilIdx[] TOP_BLOCKS = {
 		SoilIdx.GRASS,
 		SoilIdx.GRASS,
@@ -38,6 +38,8 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 	private final GenLayer genlayer_soil;
 
 	protected final boolean old_growth;
+
+	private FeatureGens.WeightedFeatureList grass_features;
 
 	public BiomeAbstractConiferous(
 		final BiomeInfo info,
@@ -65,10 +67,31 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 		optns.boulders = 1;
 		optns.boulder_chance = 0.1F;
 
-		optns.grass = this.old_growth ? 3 : 2;
-		optns.tall_grass = this.old_growth ? 2 : 0;
+		optns.grass = this.old_growth ? 10 : 4;
 
 		optns.trees = 4;
+
+		if (this.old_growth) {
+			this.grass_features = new FeatureGens.WeightedFeatureList(
+				new FeatureGens.WeightedFeature(10, FeatureGens.grass),
+				new FeatureGens.WeightedFeature(10, FeatureGens.short_grass),
+				new FeatureGens.WeightedFeature(20, FeatureGens.damp_grass),
+				new FeatureGens.WeightedFeature(20, FeatureGens.damp_short_grass),
+				new FeatureGens.WeightedFeature(10, FeatureGens.bush),
+				new FeatureGens.WeightedFeature(80, FeatureGens.fern),
+				new FeatureGens.WeightedFeature(100, FeatureGens.large_fern),
+				new FeatureGens.WeightedFeature(30, FeatureGens.tall_grass)
+			);
+		} else {
+			this.grass_features = new FeatureGens.WeightedFeatureList(
+				new FeatureGens.WeightedFeature(10, FeatureGens.grass),
+				new FeatureGens.WeightedFeature(10, FeatureGens.short_grass),
+				new FeatureGens.WeightedFeature(20, FeatureGens.damp_grass),
+				new FeatureGens.WeightedFeature(20, FeatureGens.damp_short_grass),
+				new FeatureGens.WeightedFeature(10, FeatureGens.bush),
+				new FeatureGens.WeightedFeature(40, FeatureGens.fern)
+			);
+		}
 
 		this.decorator.setAllOptions(optns);
 	}
@@ -110,30 +133,7 @@ public abstract class BiomeAbstractConiferous extends BiomeCRWGBase {
 
 	@Override
 	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		if (this.old_growth) {
-			if (rand.nextInt(4) == 0) {
-				return FeatureGens.tall_grass;
-			}
-			if (rand.nextInt(4) == 0) {
-				return FeatureGens.bush;
-			}
-			return FeatureGens.fern;
-		}
-		if (rand.nextBoolean()) {
-			return FeatureGens.tall_grass;
-		}
-		if (rand.nextBoolean()) {
-			return FeatureGens.bush;
-		}
-		return FeatureGens.fern;
-	}
-
-	@Override
-	public Feature getTallGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		if (this.old_growth || rand.nextBoolean()) {
-			return FeatureGens.dplant_large_fern;
-		}
-		return FeatureGens.dplant_tall_grass;
+		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override

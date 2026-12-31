@@ -3,7 +3,7 @@ package com.captrojo.crwg.block;
 import java.util.Random;
 
 import com.captrojo.crwg.block.data.SoilBlock;
-import com.captrojo.crwg.render.block.BlockRenderIDs;
+import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
 import net.minecraft.block.Block;
@@ -115,11 +115,12 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 		case Plains:
 			return true;
 		case Beach:
-			boolean hasWater = (world.getBlock(x - 1, y, z).getMaterial() == Material.water
-				||
-				world.getBlock(x + 1, y, z).getMaterial() == Material.water ||
-				world.getBlock(x, y, z - 1).getMaterial() == Material.water ||
-				world.getBlock(x, y, z + 1).getMaterial() == Material.water);
+			boolean hasWater = (
+				world.getBlock(x - 1, y, z).getMaterial() == Material.water
+				|| world.getBlock(x + 1, y, z).getMaterial() == Material.water
+				|| world.getBlock(x, y, z - 1).getMaterial() == Material.water
+				|| world.getBlock(x, y, z + 1).getMaterial() == Material.water
+			);
 			return hasWater;
 		default:
 			return super.canSustainPlant(world, x, y, z, direction, plantable);

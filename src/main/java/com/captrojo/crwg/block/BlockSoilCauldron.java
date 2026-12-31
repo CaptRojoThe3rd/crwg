@@ -2,9 +2,9 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
+import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.item.ModItems;
 import com.captrojo.crwg.main.CRWG;
-import com.captrojo.crwg.render.block.BlockRenderIDs;
 import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 

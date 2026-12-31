@@ -7,7 +7,7 @@ import java.util.Random;
 
 import com.captrojo.crwg.config.GeneralConfig;
 import com.captrojo.crwg.main.CRWG;
-import com.captrojo.crwg.world.biome.BiomeCRWGBase;
+import com.captrojo.crwg.world.biome.CRWGBiome;
 import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.biome.decoration.decors.Decoration;
 import com.captrojo.crwg.world.biome.decoration.util.DecoCoords;
@@ -28,7 +28,7 @@ import net.minecraftforge.event.terraingen.OreGenEvent;
 public class Decorator {
 	private boolean _decorating = false;
 
-	private final BiomeCRWGBase biome;
+	private final CRWGBiome biome;
 
 	private LandTypeDecoMode lt_mode;
 	private DecoratorOptions[] deco_optns;
@@ -36,7 +36,7 @@ public class Decorator {
 
 	private List<Decoration> ore_decorations;
 
-	public Decorator(final BiomeCRWGBase biome, final long seed) {
+	public Decorator(final CRWGBiome biome, final long seed) {
 		this.biome = biome;
 		this.setLandTypeDecoMode(LandTypeDecoMode.SINGLE_LAND_TYPE);
 		this.ore_decorations = OreGens.getDefaultOreGens();

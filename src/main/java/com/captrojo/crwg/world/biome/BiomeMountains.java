@@ -11,7 +11,7 @@ import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.ore.OreGens;
 import com.captrojo.crwg.world.gen.noise.LegacyPerlinNoise;
 
-public class BiomeMountains extends BiomeCRWGBase {
+public class BiomeMountains extends CRWGBiome {
 	private static final byte TYPE_FROZEN = 0;
 	private static final byte TYPE_STONY = 1;
 	private static final byte TYPE_STANDARD = 2;

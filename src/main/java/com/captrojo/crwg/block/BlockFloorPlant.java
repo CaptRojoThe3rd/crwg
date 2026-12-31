@@ -1,11 +1,11 @@
 package com.captrojo.crwg.block;
 
-import com.captrojo.crwg.render.block.BlockRenderIDs;
+import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 
 import net.minecraft.block.material.Material;
 import net.minecraftforge.common.EnumPlantType;
 
-public class BlockFloorPlant extends BlockBushCRWG
+public class BlockFloorPlant extends BlockPlant
 {
 	public BlockFloorPlant(final String name)
 	{

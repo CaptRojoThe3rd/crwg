@@ -57,13 +57,25 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 		this.addMixin(mixins, "common.BlockReedMixin");
 		this.addMixin(mixins, "common.BlockStemMixin");
 
+		/* Why doesn't EndlessIDs fix this?! That's your job, EndlessIDs! */
+		this.addMixin(mixins, "common.CommandSetBlockMixin");
+
+		this.addMixin(mixins, "common.ItemSnowMixin");
+
+		this.addMixin(mixins, "common.MapGenScatteredFeatureMixin");
+		this.addMixin(mixins, "common.MapGenScatteredFeatureStartMixin");
+
+		this.addMixin(mixins, "common.StructureVillagePiecesVillageMixin");
+
 		this.addMixin(mixins, "common.ChunkMixin");
 		this.addMixin(mixins, "common.WorldMixin");
+		this.addMixin(mixins, "common.WorldProviderMixin");
 
 		this.addMixin(mixins, "common.joke.MapGenVillageMixin");
 
 		if (SIDE == MixinEnvironment.Side.CLIENT) {
 			this.addMixin(mixins, "client.BlockMyceliumMixin");
+			this.addMixin(mixins, "client.ItemBlockMixin");
 		}
 
 		this.saveConfig();

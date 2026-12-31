@@ -12,7 +12,7 @@ import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
-public class BiomeDesertMountains extends BiomeCRWGBase {
+public class BiomeDesertMountains extends CRWGBiome {
 	public BiomeDesertMountains(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.clear();
@@ -22,10 +22,10 @@ public class BiomeDesertMountains extends BiomeCRWGBase {
 	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
-		optns.grass = 1;
+		optns.grass = 2;
 		optns.grass_chance = 0.1F;
 		optns.flowers = 0;
-		optns.shrubs = 1;
+		optns.shrubs = 3;
 
 		optns.reeds = 3;
 		optns.cacti = 0;
@@ -45,7 +45,7 @@ public class BiomeDesertMountains extends BiomeCRWGBase {
 
 	@Override
 	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		return BiomeDesert.GRASS_GENS[rand.nextInt(BiomeDesert.GRASS_GENS.length)];
+		return rand.nextBoolean() ? FeatureGens.dry_short_grass : FeatureGens.dry_grass;
 	}
 
 	@Override

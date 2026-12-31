@@ -1,7 +1,7 @@
 package com.captrojo.crwg.world.gen.layer;
 
 import com.captrojo.crwg.util.cache.ArrayCaches;
-import com.captrojo.crwg.world.biome.BiomeCRWGBase;
+import com.captrojo.crwg.world.biome.CRWGBiome;
 import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
@@ -10,8 +10,8 @@ import com.captrojo.crwg.world.gen.data.GConst;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public final class LayerBiomes extends Layer<long[], int[]> {
-	public static BiomeCRWGBase[][] ocean_biomes;
-	public static BiomeCRWGBase[][] beach_biomes;
+	public static CRWGBiome[][] ocean_biomes;
+	public static CRWGBiome[][] beach_biomes;
 
 	private final Layer<int[], ?> biome_type;
 	private final Layer<int[], ?> species;

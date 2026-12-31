@@ -9,7 +9,7 @@ import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
-public class BiomeRiver extends BiomeCRWGBase {
+public class BiomeRiver extends CRWGBiome {
 	private final boolean swampy;
 
 	public BiomeRiver(

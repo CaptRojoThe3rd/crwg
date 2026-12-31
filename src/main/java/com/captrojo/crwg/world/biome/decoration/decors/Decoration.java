@@ -2,8 +2,8 @@ package com.captrojo.crwg.world.biome.decoration.decors;
 
 import java.util.Random;
 
-import com.captrojo.crwg.event.worldgen.CRWGDecorateEvent;
-import com.captrojo.crwg.event.worldgen.CRWGGenerateMinableEvent;
+import com.captrojo.crwg.event.CRWGDecorateEvent;
+import com.captrojo.crwg.event.CRWGGenerateMinableEvent;
 import com.captrojo.crwg.util.func.TriArgFloatProvider;
 import com.captrojo.crwg.util.func.TriArgIntProvider;
 import com.captrojo.crwg.util.func.TriArgProvider;

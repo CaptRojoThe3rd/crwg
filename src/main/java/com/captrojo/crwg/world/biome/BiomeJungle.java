@@ -2,8 +2,13 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import javax.annotation.Nullable;
+
+import com.captrojo.crwg.event.VillageBlockPaletteEvent;
 import com.captrojo.crwg.util.YVals;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.position.BlockPos;
+import com.captrojo.crwg.world.biome.data.ScatteredFeatures;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
@@ -14,11 +19,14 @@ import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityOcelot;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeJungle extends BiomeCRWGBase {
+public class BiomeJungle extends CRWGBiome {
 	private final byte sparseness;
+	
+	private FeatureGens.WeightedFeatureList grass_features;
 
 	public BiomeJungle(
 		final BiomeInfo info, final float temperature, final float rainfall, final int sparseness
@@ -38,20 +46,27 @@ public class BiomeJungle extends BiomeCRWGBase {
 
 		if (this.sparseness == 0) {
 			optns.trees = 25;
-			optns.grass = 25;
+			optns.grass = 50;
 			optns.flowers = 4;
 		} else if (this.sparseness == 1) {
 			optns.trees = 9;
-			optns.grass = 17;
+			optns.grass = 34;
 			optns.flowers = 3;
 		} else {
 			optns.trees = 4;
-			optns.grass = 10;
+			optns.grass = 20;
 			optns.flowers = 2;
 		}
-		optns.pumpkin_chance = 0.0625F;
+		optns.wild_crop_chance = 0.0625F;
 
 		this.decorator.setAllOptions(optns);
+		
+		this.grass_features = new FeatureGens.WeightedFeatureList(
+			new FeatureGens.WeightedFeature(2, FeatureGens.grass),
+			new FeatureGens.WeightedFeature(1, FeatureGens.short_grass),
+			new FeatureGens.WeightedFeature(4, FeatureGens.damp_grass),
+			new FeatureGens.WeightedFeature(2, FeatureGens.damp_short_grass)
+		);
 	}
 
 	@Override
@@ -69,8 +84,31 @@ public class BiomeJungle extends BiomeCRWGBase {
 	}
 
 	@Override
-	public Feature getPumpkinGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		return this.grass_features.getRandomFeature(rand);
+	}
+
+	@Override
+	public Feature getWildCropGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return FeatureGens.melon;
+	}
+
+	@Override
+	public @Nullable ScatteredFeatures getScatteredFeature() {
+		return ScatteredFeatures.JUNGLE_TEMPLE;
+	}
+
+	@Override
+	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+		if (event.original_block == Blocks.log) {
+			event.changeLogBlock(BlockMetas.jungle_log);
+		} else if (event.original_block == Blocks.planks) {
+			event.changeBlock(BlockMetas.jungle_planks);
+		} else if (event.original_block == Blocks.oak_stairs) {
+			event.changeBlock(Blocks.jungle_stairs);
+		} else {
+			super.modifyVillageBlockPalette(event);
+		}
 	}
 
 	@Override

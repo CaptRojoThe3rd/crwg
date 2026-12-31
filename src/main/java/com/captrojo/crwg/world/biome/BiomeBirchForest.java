@@ -2,6 +2,8 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.event.VillageBlockPaletteEvent;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
@@ -12,10 +14,11 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-public class BiomeBirchForest extends BiomeCRWGBase {
+public class BiomeBirchForest extends CRWGBiome {
 	static final byte NORMAL = 0;
 	static final byte CHAPARRAL = 1;
 	static final byte OLD_GROWTH = 2;
@@ -46,8 +49,8 @@ public class BiomeBirchForest extends BiomeCRWGBase {
 			optns.flowers = 2;
 		} else {
 			optns.trees = 1;
-			optns.grass = 4;
-			optns.flowers = 3;
+			optns.grass = 12;
+			optns.flowers = 5;
 		}
 
 		this.decorator.setAllOptions(optns);
@@ -59,6 +62,19 @@ public class BiomeBirchForest extends BiomeCRWGBase {
 			return rand.nextBoolean() ? TreeGens.birch : TreeGens.birch_tall;
 		}
 		return TreeGens.birch;
+	}
+
+	@Override
+	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+		if (event.original_block == Blocks.log) {
+			event.changeLogBlock(BlockMetas.birch_log);
+		} else if (event.original_block == Blocks.planks) {
+			event.changeBlock(BlockMetas.birch_planks);
+		} else if (event.original_block == Blocks.oak_stairs) {
+			event.changeBlock(Blocks.birch_stairs);
+		} else {
+			super.modifyVillageBlockPalette(event);
+		}
 	}
 
 	@Override

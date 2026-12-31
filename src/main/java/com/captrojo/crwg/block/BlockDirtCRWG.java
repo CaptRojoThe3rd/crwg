@@ -12,10 +12,14 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockDirtCRWG extends BlockCRWG implements SoilBlock {
 	private final SoilType soil_type;
+	public final boolean is_coarse;
 
-	public BlockDirtCRWG(final String name, final Material material, final SoilType soil_type) {
+	public BlockDirtCRWG(
+		final String name, final Material material, final SoilType soil_type, final boolean is_coarse
+	) {
 		super(name, material);
 		this.soil_type = soil_type;
+		this.is_coarse = is_coarse;
 		this.setHarvestTool("shovel", 0);
 		this.setStepSound(Block.soundTypeGravel);
 	}

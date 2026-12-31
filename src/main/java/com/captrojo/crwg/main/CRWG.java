@@ -25,10 +25,12 @@ import com.captrojo.crwg.GeneratedTags;
 import com.captrojo.crwg.compat.ICRWGFuncs;
 import com.captrojo.crwg.creativetab.TabBlocks;
 import com.captrojo.crwg.creativetab.TabItems;
+import com.captrojo.crwg.world.WorldTypeCRWG;
 
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.WorldType;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
@@ -59,8 +61,6 @@ public class CRWG {
 	/* Given to ChunkAPI */
 	public static final String DATA_VERSION = "0.0";
 
-	public static final boolean TEST_MODE = true;
-
 	public static final Logger LOG = LogManager.getLogger(MOD_ID);
 
 	public static ICRWGFuncs funcs;
@@ -77,6 +77,8 @@ public class CRWG {
 	public static final CreativeTabs TAB_ITEMS = new TabItems();
 
 	public static final DamageSource DMG_SRC_BUSH = new DamageSource("crwg.thornyBush");
+
+	public static final WorldType WORLD_TYPE_CRWG = new WorldTypeCRWG("CRWG");
 
 	public static String ident(final String s) {
 		if (s.contains(":")) {

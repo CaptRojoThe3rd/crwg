@@ -22,7 +22,7 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
+public class BiomeSparseTemperateMountains extends CRWGBiome {
 	private static final SoilIdx[] TOP_BLOCKS = {SoilIdx.GRASS, SoilIdx.GRASS, SoilIdx.COARSE_DIRT, null};
 	private static final SoilIdx[] FILL_BLOCKS = {SoilIdx.DIRT, SoilIdx.DIRT, SoilIdx.COARSE_DIRT, null};
 
@@ -43,7 +43,7 @@ public class BiomeSparseTemperateMountains extends BiomeCRWGBase {
 	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
-		optns.grass = 5;
+		optns.grass = 10;
 		optns.flowers = 2;
 
 		optns.trees = 1;

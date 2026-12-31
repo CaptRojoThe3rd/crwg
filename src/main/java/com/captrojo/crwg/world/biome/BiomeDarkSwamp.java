@@ -2,6 +2,8 @@ package com.captrojo.crwg.world.biome;
 
 import java.util.Random;
 
+import com.captrojo.crwg.event.VillageBlockPaletteEvent;
+import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
@@ -34,6 +36,19 @@ public class BiomeDarkSwamp extends BiomeAbstractSwamp {
 	@Override
 	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return FeatureGens.flower_blue_orchid;
+	}
+
+	@Override
+	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+		if (event.original_block == Blocks.log) {
+			event.changeLogBlock(BlockMetas.dark_oak_log);
+		} else if (event.original_block == Blocks.planks) {
+			event.changeBlock(BlockMetas.dark_oak_planks);
+		} else if (event.original_block == Blocks.oak_stairs) {
+			event.changeBlock(Blocks.dark_oak_stairs);
+		} else {
+			super.modifyVillageBlockPalette(event);
+		}
 	}
 
 	@Override

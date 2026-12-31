@@ -34,6 +34,6 @@ public class BiomeVioletForest extends BiomeAbstractConiferous {
 
 	@Override
 	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		return FeatureGens.plant_purple_bush;
+		return FeatureGens.bush_purple;
 	}
 }

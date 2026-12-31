@@ -2,8 +2,20 @@
 death.attack.crwg.thornyBush=%1$s was poked to death by a thorny bush
 death.attack.crwg.thornyBush.player=%1$s was poked to death by a thorny bush whilst trying to escape %2$s
 
-generator.CRWG=CRWG [Normal]
-generator.CRWGIslands=CRWG [Islands]
+generator.CRWG=CRWG
+
+generator.landTypeMode.normal=Normal
+generator.landTypeMode.islands=Islands
+generator.landTypeMode.single=Single
+
+generator.biomeTypeMode.normal=Normal
+generator.biomeTypeMode.single=Single
+
+gui.landTypeMode=Land Type Mode
+gui.landType=Land Type
+gui.biomeTypeMode=Biome Type Mode
+gui.biomeType=Biome Type
+gui.enableCaves=Caves
 
 item.debug_item.name=Debug Item
 item.sand_pile.name=Pile of Sand
@@ -12,13 +24,21 @@ item.silt_pile.name=Pile of Silt
 itemGroup.crwg_blocks=CRWG - Blocks
 itemGroup.crwg_items=CRWG - Items
 
+soil.sandy_loam.name=Sandy Loam
 soil.sandy_loam.item_desc=§7Sandy loam
+soil.sandy_clay.name=Sandy Clay
 soil.sandy_clay.item_desc=§7Sandy clay
+soil.sandy_clay_loam.name=Sandy Clay Loam
 soil.sandy_clay_loam.item_desc=§7Sandy clay loam
+soil.loam.name=Loam
 soil.loam.item_desc=§7Loam
+soil.silty_loam.name=Silty Loam
 soil.silty_loam.item_desc=§7Silty loam
+soil.silty_clay_loam.name=Silty Clay Loam
 soil.silty_clay_loam.item_desc=§7Silty clay loam
+soil.silty_clay.name=Silty Clay
 soil.silty_clay.item_desc=§7Silty clay
+soil.clay_loam.name=Clay Loam
 soil.clay_loam.item_desc=§7Clay loam
 
 tile.sandy_loam_dirt.name=Dirt
@@ -288,6 +308,16 @@ tile.white_willow_sapling.desc=§7§oSalix alba
 tile.white_willow_leaves.name=White Willow Leaves
 
 tile.dry_short_grass.name=Dry Short Grass
+tile.dry_grass.name=Dry Grass
+tile.dry_tall_grass.name=Dry Tall Grass
+
+tile.damp_short_grass.name=Damp Short Grass
+tile.damp_grass.name=Damp Grass
+
+tile.wheat_grass.name=Wheat Grass
+
+tile.icy_short_grass.name=Icy Short Grass
+tile.icy_grass.name=Icy Grass
 
 tile.bush.name=Bush
 tile.purple_bush.name=Purple Bush

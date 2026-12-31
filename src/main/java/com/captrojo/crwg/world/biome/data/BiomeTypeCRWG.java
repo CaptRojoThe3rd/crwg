@@ -7,6 +7,9 @@ import com.captrojo.crwg.world.gen.data.GConst;
 
 import net.minecraft.world.biome.BiomeGenBase;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Vanilla's four types are far too limiting.
  */
@@ -107,5 +110,16 @@ public enum BiomeTypeCRWG {
 		final BiomeGenBase plains, final BiomeGenBase mountains, final BiomeGenBase plateau
 	) {
 		this.add(new BiomeGroup(plains, mountains, plateau));
+	}
+
+	@SideOnly(Side.CLIENT)
+	public String getLocalizedName() {
+		/* TODO: implement */
+		return this.name;
+	}
+
+	public static BiomeTypeCRWG next(final BiomeTypeCRWG type) {
+		int o = type.ordinal() + 1;
+		return values()[(o >= values().length) ? 1 : o];
 	}
 }

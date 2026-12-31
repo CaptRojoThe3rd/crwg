@@ -17,12 +17,11 @@ import com.captrojo.crwg.recipe.ModSmeltingRecipes;
 import com.captrojo.crwg.tileentity.ModTileEntities;
 import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.block.BlockStates;
-import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.biome.data.SoilMaps;
 import com.captrojo.crwg.world.biome.data.SoilType;
 import com.captrojo.crwg.world.chunk.ChunkDataMgr;
-import com.captrojo.crwg.world.gen.WorldGenEvents;
+import com.captrojo.crwg.world.gen.WorldGenEventHandler;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 import net.minecraftforge.common.MinecraftForge;
@@ -59,12 +58,10 @@ public class CommonProxy {
 
 		ModTileEntities.registerTileEntities();
 
-		WorldGenEvents.instance = new WorldGenEvents();
-		MinecraftForge.TERRAIN_GEN_BUS.register(WorldGenEvents.instance);
+		MinecraftForge.TERRAIN_GEN_BUS.register(WorldGenEventHandler.INSTANCE);
 
-		CommonEvents.instance = new CommonEvents();
-		MinecraftForge.EVENT_BUS.register(CommonEvents.instance);
-		FMLCommonHandler.instance().bus().register(CommonEvents.instance);
+		MinecraftForge.EVENT_BUS.register(CommonGeneralEventHandler.INSTANCE);
+		FMLCommonHandler.instance().bus().register(CommonGeneralEventHandler.INSTANCE);
 	}
 
 	public void init(final FMLInitializationEvent event) {
@@ -83,9 +80,10 @@ public class CommonProxy {
 		ModBiomes.registerBiomes();
 		ModBiomes.initBiomeTypes();
 
-		WorldTypeCRWG.TYPE_CRWG = new WorldTypeCRWG("CRWG", WorldTypeCRWG.SUBTYPE_NORMAL);
-		WorldTypeCRWG.TYPE_CRWG_ISLANDS = new WorldTypeCRWG("CRWGIslands", WorldTypeCRWG.SUBTYPE_ISLANDS);
-
 		DataRegistry.registerDataManager(new ChunkDataMgr(), 0);
+	}
+
+	public CommonGeneralEventHandler getGeneralEventHandler() {
+		return new CommonGeneralEventHandler();
 	}
 }

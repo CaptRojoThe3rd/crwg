@@ -4,15 +4,19 @@ import java.util.Random;
 
 import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.block.IBlockMeta;
+import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
+import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
+import com.captrojo.crwg.world.gen.feature.Feature;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenIcePath;
 import net.minecraft.world.gen.feature.WorldGenIceSpike;
 
-public class BiomeTundra extends BiomeCRWGBase {
+public class BiomeTundra extends CRWGBiome {
 	private final boolean is_very_snowy;
 	private final boolean is_ice_spikes;
 
@@ -34,10 +38,10 @@ public class BiomeTundra extends BiomeCRWGBase {
 	protected void initDecorators(final long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
-		optns.grass = 0;
+		optns.grass = 3;
 		optns.flowers = 0;
 		optns.reeds = 0;
-		optns.pumpkins = 0;
+		optns.wild_crops = 0;
 
 		this.decorator.setAllOptions(optns);
 	}
@@ -48,6 +52,11 @@ public class BiomeTundra extends BiomeCRWGBase {
 			return BlockMetas.snow;
 		}
 		return super.getTopBlock(pdata);
+	}
+
+	@Override
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		return (rand.nextInt(3) == 0) ? FeatureGens.icy_grass : FeatureGens.icy_short_grass;
 	}
 
 	@Override

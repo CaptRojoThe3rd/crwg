@@ -3,7 +3,7 @@ package com.captrojo.crwg.block;
 import java.util.ArrayList;
 import java.util.Random;
 
-import com.captrojo.crwg.render.block.BlockRenderIDs;
+import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.util.RefStrs;
 
 import cpw.mods.fml.relauncher.Side;
@@ -16,7 +16,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.EnumPlantType;
 
-public class Block2x2FloorPlant extends BlockBushCRWG {
+public class Block2x2FloorPlant extends BlockPlant {
 	private static final Random RAND = new Random();
 
 	public Block2x2FloorPlant(final String name) {

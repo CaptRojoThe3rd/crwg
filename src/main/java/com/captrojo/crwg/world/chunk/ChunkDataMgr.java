@@ -80,9 +80,6 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 
 	@Override
 	public int maxPacketSize() {
-		if (CRWG.TEST_MODE) {
-			return 16 * 16 * 4 * 2;
-		}
 		return 16 * 16 * 4;
 	}
 
@@ -96,13 +93,6 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 		for (int i = 0; i < 256; i++) {
 			buf.putInt(surf_data_map_a[i]);
 		}
-
-		if (CRWG.TEST_MODE) {
-			int[] gnd_height_map = chunk_crwg.crwg$getGndHeightMap();
-			for (int i = 0; i < 256; i++) {
-				buf.putInt(gnd_height_map[i]);
-			}
-		}
 	}
 
 	@Override
@@ -114,13 +104,6 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();
 		for (int i = 0; i < 256; i++) {
 			surf_data_map_a[i] = buf.getInt();
-		}
-
-		if (CRWG.TEST_MODE) {
-			int[] gnd_height_map = chunk_crwg.crwg$getGndHeightMap();
-			for (int i = 0; i < 256; i++) {
-				gnd_height_map[i] = buf.getInt();
-			}
 		}
 	}
 }

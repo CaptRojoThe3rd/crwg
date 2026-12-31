@@ -86,10 +86,9 @@ public class BlockMyceliumCRWG extends BlockMycelium implements SoilBlock {
 
 				if (
 					world.getBlock(x1, y1, z1) == this.dirt_block
-						&&
-						world.getBlockMetadata(x1, y1, z1) == 0 &&
-						world.getBlockLightValue(x1, y1 + 1, z1) >= 4 &&
-						world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
+					&& world.getBlockMetadata(x1, y1, z1) == 0
+					&& world.getBlockLightValue(x1, y1 + 1, z1) >= 4
+					&& world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
 				) {
 					world.setBlock(x1, y1, z1, this);
 				}

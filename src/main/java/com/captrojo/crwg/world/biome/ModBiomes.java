@@ -1,5 +1,6 @@
 package com.captrojo.crwg.world.biome;
 
+import com.captrojo.crwg.world.biome.data.BiomeGroupDesert;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.layer.LayerBiomes;
@@ -14,120 +15,120 @@ import net.minecraftforge.common.BiomeManager.BiomeType;
 public abstract class ModBiomes {
 	/* BASIC BIOMES */
 
-	public static BiomeCRWGBase ocean;
-	public static BiomeCRWGBase ocean_lukewarm;
-	public static BiomeCRWGBase ocean_warm;
-	public static BiomeCRWGBase ocean_cold;
-	public static BiomeCRWGBase ocean_frozen;
+	public static CRWGBiome ocean;
+	public static CRWGBiome ocean_lukewarm;
+	public static CRWGBiome ocean_warm;
+	public static CRWGBiome ocean_cold;
+	public static CRWGBiome ocean_frozen;
 
-	public static BiomeCRWGBase beach_frozen;
-	public static BiomeCRWGBase beach_gravel;
-	public static BiomeCRWGBase beach;
-	public static BiomeCRWGBase beach_tropical;
-	public static BiomeCRWGBase beach_stone;
+	public static CRWGBiome beach_frozen;
+	public static CRWGBiome beach_gravel;
+	public static CRWGBiome beach;
+	public static CRWGBiome beach_tropical;
+	public static CRWGBiome beach_stone;
 
-	public static BiomeCRWGBase river;
-	public static BiomeCRWGBase river_frozen;
-	public static BiomeCRWGBase river_swampy;
+	public static CRWGBiome river;
+	public static CRWGBiome river_frozen;
+	public static CRWGBiome river_swampy;
 
-	public static BiomeCRWGBase lake;
-	public static BiomeCRWGBase lake_frozen;
+	public static CRWGBiome lake;
+	public static CRWGBiome lake_frozen;
 
-	public static BiomeCRWGBase oasis;
+	public static CRWGBiome oasis;
 
-	public static BiomeCRWGBase dark_swamp;
-	public static BiomeCRWGBase cypress_swamp;
+	public static CRWGBiome dark_swamp;
+	public static CRWGBiome cypress_swamp;
 
-	public static BiomeCRWGBase marsh_green;
-	public static BiomeCRWGBase marsh_yellow;
+	public static CRWGBiome marsh_green;
+	public static CRWGBiome marsh_yellow;
 
-	public static BiomeCRWGBase bog_green;
-	public static BiomeCRWGBase bog_yellow;
+	public static CRWGBiome bog_green;
+	public static CRWGBiome bog_yellow;
 
-	public static BiomeCRWGBase fen_green;
-	public static BiomeCRWGBase fen_yellow;
+	public static CRWGBiome fen_green;
+	public static CRWGBiome fen_yellow;
 
-	public static BiomeCRWGBase grassland;
-	public static BiomeCRWGBase sunflower_plains;
-	public static BiomeCRWGBase dry_grassland;
-	public static BiomeCRWGBase cold_grassland;
+	public static CRWGBiome grassland;
+	public static CRWGBiome sunflower_plains;
+	public static CRWGBiome dry_grassland;
+	public static CRWGBiome cold_grassland;
 
-	public static BiomeCRWGBase sparse_temperate_mountains;
-	public static BiomeCRWGBase sparse_plateau;
+	public static CRWGBiome sparse_temperate_mountains;
+	public static CRWGBiome sparse_plateau;
 
-	public static BiomeCRWGBase oak_chaparral;
-	public static BiomeCRWGBase oak_forest;
-	public static BiomeCRWGBase flower_chaparral;
-	public static BiomeCRWGBase flower_forest;
+	public static CRWGBiome oak_chaparral;
+	public static CRWGBiome oak_forest;
+	public static CRWGBiome flower_chaparral;
+	public static CRWGBiome flower_forest;
 
-	public static BiomeCRWGBase dark_oak_forest;
+	public static CRWGBiome dark_oak_forest;
 
-	public static BiomeCRWGBase birch_chaparral;
-	public static BiomeCRWGBase birch_forest;
-	public static BiomeCRWGBase old_growth_birch_forest;
+	public static CRWGBiome birch_chaparral;
+	public static CRWGBiome birch_forest;
+	public static CRWGBiome old_growth_birch_forest;
 
-	public static BiomeCRWGBase stony_peaks;
-	public static BiomeCRWGBase mountains;
-	public static BiomeCRWGBase frozen_mountains;
+	public static CRWGBiome stony_peaks;
+	public static CRWGBiome mountains;
+	public static CRWGBiome frozen_mountains;
 
-	public static BiomeCRWGBase gravel_plateau;
-	public static BiomeCRWGBase snowy_plateau;
+	public static CRWGBiome gravel_plateau;
+	public static CRWGBiome snowy_plateau;
 
-	public static BiomeCRWGBase wasteland;
-	public static BiomeCRWGBase frozen_wasteland;
-	public static BiomeCRWGBase tundra;
-	public static BiomeCRWGBase ice_spikes;
+	public static CRWGBiome wasteland;
+	public static CRWGBiome frozen_wasteland;
+	public static CRWGBiome tundra;
+	public static CRWGBiome ice_spikes;
 
-	public static BiomeCRWGBase spruce_forest;
-	public static BiomeCRWGBase old_growth_spruce_forest;
-	public static BiomeCRWGBase snowy_spruce_forest;
-	public static BiomeCRWGBase snowy_old_growth_spruce_forest;
+	public static CRWGBiome spruce_forest;
+	public static CRWGBiome old_growth_spruce_forest;
+	public static CRWGBiome snowy_spruce_forest;
+	public static CRWGBiome snowy_old_growth_spruce_forest;
 
-	public static BiomeCRWGBase pine_forest;
-	public static BiomeCRWGBase old_growth_pine_forest;
-	public static BiomeCRWGBase snowy_pine_forest;
-	public static BiomeCRWGBase snowy_old_growth_pine_forest;
+	public static CRWGBiome pine_forest;
+	public static CRWGBiome old_growth_pine_forest;
+	public static CRWGBiome snowy_pine_forest;
+	public static CRWGBiome snowy_old_growth_pine_forest;
 
-	public static BiomeCRWGBase cedar_forest;
-	public static BiomeCRWGBase old_growth_cedar_forest;
-	public static BiomeCRWGBase snowy_cedar_forest;
-	public static BiomeCRWGBase snowy_old_growth_cedar_forest;
+	public static CRWGBiome cedar_forest;
+	public static CRWGBiome old_growth_cedar_forest;
+	public static CRWGBiome snowy_cedar_forest;
+	public static CRWGBiome snowy_old_growth_cedar_forest;
 
-	public static BiomeCRWGBase desert;
-	public static BiomeCRWGBase desert_mountains;
-	public static BiomeCRWGBase desert_plateau;
+	public static CRWGBiome desert;
+	public static CRWGBiome desert_mountains;
+	public static CRWGBiome desert_plateau;
 
-	public static BiomeCRWGBase jungle;
-	public static BiomeCRWGBase jungle_plateau;
+	public static CRWGBiome jungle;
+	public static CRWGBiome jungle_plateau;
 
-	public static BiomeCRWGBase savanna;
-	public static BiomeCRWGBase savanna_plateau;
+	public static CRWGBiome savanna;
+	public static CRWGBiome savanna_plateau;
 
-	public static BiomeCRWGBase scrubland;
+	public static CRWGBiome scrubland;
 
 	/* MUSHROOM BIOMES */
 
-	public static BiomeCRWGBase mushroom_shore;
-	public static BiomeCRWGBase mushroom_mountains;
-	public static BiomeCRWGBase mushroom_plateau;
+	public static CRWGBiome mushroom_shore;
+	public static CRWGBiome mushroom_mountains;
+	public static CRWGBiome mushroom_plateau;
 
-	public static BiomeCRWGBase mushroom_desert;
-	public static BiomeCRWGBase mushroom_field;
-	public static BiomeCRWGBase mushroom_forest;
-	public static BiomeCRWGBase mushroom_tundra;
+	public static CRWGBiome mushroom_desert;
+	public static CRWGBiome mushroom_field;
+	public static CRWGBiome mushroom_forest;
+	public static CRWGBiome mushroom_tundra;
 
 	/* MAGICAL BIOMES */
 
-	public static BiomeCRWGBase vibrant_forest;
-	public static BiomeCRWGBase enchanted_ash_forest;
+	public static CRWGBiome vibrant_forest;
+	public static CRWGBiome enchanted_ash_forest;
 
-	public static BiomeCRWGBase rainbow_forest;
-	public static BiomeCRWGBase rainbow_jungle;
+	public static CRWGBiome rainbow_forest;
+	public static CRWGBiome rainbow_jungle;
 
-	public static BiomeCRWGBase violet_forest;
-	public static BiomeCRWGBase old_growth_violet_forest;
-	public static BiomeCRWGBase snowy_violet_forest;
-	public static BiomeCRWGBase snowy_old_growth_violet_forest;
+	public static CRWGBiome violet_forest;
+	public static CRWGBiome old_growth_violet_forest;
+	public static CRWGBiome snowy_violet_forest;
+	public static CRWGBiome snowy_old_growth_violet_forest;
 
 	public static void registerBiomes() {
 		/**** BIOME INITIALIZATION / REGISTRATION ****/
@@ -249,7 +250,7 @@ public abstract class ModBiomes {
 		snowy_violet_forest = (new BiomeVioletForest(BiomeInfo.SNOWY_VIOLET_FOREST, 0.0F, 0.7F, false)).setEnableSnow();
 		snowy_old_growth_violet_forest = (new BiomeVioletForest(BiomeInfo.SNOWY_OLD_GROWTH_VIOLET_FOREST, 0.0F, 0.85F, true)).setEnableSnow();
 
-		BiomeCRWGBase.reportBiomeIDConflicts();
+		CRWGBiome.reportBiomeIDConflicts();
 
 		/**** BIOME DICTIONARY REGISTRATION ****/
 
@@ -370,22 +371,20 @@ public abstract class ModBiomes {
 		/**** OTHER STUFF ****/
 
 		/* Init GenLayer stuff */
-		LayerBiomes.ocean_biomes = new BiomeCRWGBase[][] {
+		LayerBiomes.ocean_biomes = new CRWGBiome[][] {
 			{ocean_frozen, ocean_frozen, ocean_frozen},
 			{ocean_cold, ocean_cold, ocean_cold},
 			{ocean, ocean, ocean},
 			{ocean_lukewarm, ocean_lukewarm, ocean_lukewarm},
 			{ocean_warm, ocean_warm, ocean_warm}
 		};
-		LayerBiomes.beach_biomes = new BiomeCRWGBase[][] {
+		LayerBiomes.beach_biomes = new CRWGBiome[][] {
 			{beach_frozen, beach_frozen, beach_frozen},
 			{beach_gravel, beach_gravel, beach_gravel},
 			{beach, beach, beach},
 			{beach, beach, beach_tropical},
 			{beach_tropical, beach_tropical, beach_tropical}
 		};
-
-		
 	}
 
 	private static void addOcean(BiomeGenBase biome, BiomeDictionary.Type... types) {
@@ -447,9 +446,9 @@ public abstract class ModBiomes {
 
 		/* BASIC BIOME TYPES */
 
-		BiomeTypeCRWG.MESA.addGroupOf(desert, desert_mountains, desert_plateau);
+		BiomeTypeCRWG.MESA.add(new BiomeGroupDesert(desert, desert_mountains, desert_plateau));
 
-		BiomeTypeCRWG.HOT_DESERT.addGroupOf(desert, desert_mountains, desert_plateau);
+		BiomeTypeCRWG.HOT_DESERT.add(new BiomeGroupDesert(desert, desert_mountains, desert_plateau));
 
 		BiomeTypeCRWG.SAVANNA.addGroupOf(savanna, stony_peaks, savanna_plateau);
 
@@ -461,7 +460,7 @@ public abstract class ModBiomes {
 
 		BiomeTypeCRWG.WASTELAND.addGroupOf(wasteland, mountains, gravel_plateau);
 
-		BiomeTypeCRWG.DESERT.addGroupOf(desert, desert_mountains, desert_plateau);
+		BiomeTypeCRWG.DESERT.add(new BiomeGroupDesert(desert, desert_mountains, desert_plateau));
 
 		BiomeTypeCRWG.DRY_GRASSLAND.addGroupOf(dry_grassland, stony_peaks, gravel_plateau);
 

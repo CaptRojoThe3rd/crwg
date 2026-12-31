@@ -7,9 +7,12 @@ import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
-public class BiomeVibrantForest extends BiomeCRWGBase {
+public class BiomeVibrantForest extends CRWGBiome {
+	private FeatureGens.WeightedFeatureList grass_features;
+
 	public BiomeVibrantForest(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
 	}
@@ -21,6 +24,15 @@ public class BiomeVibrantForest extends BiomeCRWGBase {
 		optns.trees = 8;
 
 		this.decorator.setAllOptions(optns);
+
+		this.grass_features = new FeatureGens.WeightedFeatureList(
+			new FeatureGens.WeightedFeature(2, FeatureGens.short_grass),
+			new FeatureGens.WeightedFeature(4, FeatureGens.grass),
+			new FeatureGens.WeightedFeature(1, FeatureGens.damp_short_grass),
+			new FeatureGens.WeightedFeature(2, FeatureGens.damp_grass),
+			new FeatureGens.WeightedFeature(1, FeatureGens.clover_large),
+			new FeatureGens.WeightedFeature(2, FeatureGens.clover)
+		);
 	}
 
 	@Override
@@ -44,5 +56,10 @@ public class BiomeVibrantForest extends BiomeCRWGBase {
 		}
 
 		return rand.nextBoolean() ? TreeGens.oak_big : TreeGens.oak;
+	}
+
+	@Override
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		return this.grass_features.getRandomFeature(rand);
 	}
 }

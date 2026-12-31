@@ -4,9 +4,9 @@ import java.util.Random;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+
+import com.llamalad7.mixinextras.sugar.Local;
 
 import com.captrojo.crwg.block.data.SoilBlock;
 
@@ -17,23 +17,27 @@ import net.minecraft.world.World;
 
 @Mixin(BlockReed.class)
 public abstract class BlockReedMixin {
-	@Inject(
+	@ModifyVariable(
 		method = "updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V",
-		at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/World;getBlockMetadata(III)I"),
-		locals = LocalCapture.CAPTURE_FAILSOFT
+		at = @At(
+			value = "INVOKE_ASSIGN",
+			target = "Lnet/minecraft/world/World;getBlockMetadata(III)I"
+		),
+		ordinal = 1
 	)
-	private void updateTick_growCropBasedOnSoilFertility(
-		final World world,
-		final int x, final int y, final int z,
-		final Random rand,
-		final CallbackInfo ci,
-		int i1
+	private int updateTick_growCropBasedOnSoilFertility(
+		int i1,
+		final @Local(index = 1, argsOnly = true) World world,
+		final @Local(index = 2, argsOnly = true) int x,
+		final @Local(index = 3, argsOnly = true) int y,
+		final @Local(index = 4, argsOnly = true) int z,
+		final @Local(index = 5, argsOnly = true) Random rand
 	) {
 		final BlockReed self = (BlockReed) (Object) this;
 
 		Block gnd = null;
 		for (int yo = 0; yo < 3; yo++) {
-			gnd = world.getBlock(x, y, z);
+			gnd = world.getBlock(x, y - yo, z);
 			if (gnd != self) {
 				break;
 			}
@@ -61,5 +65,7 @@ public abstract class BlockReedMixin {
 		} else if (rand.nextFloat() > fertility) {
 			i1--;
 		}
+
+		return i1;
 	}
 }

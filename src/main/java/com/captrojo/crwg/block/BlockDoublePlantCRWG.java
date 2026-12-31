@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 import com.captrojo.crwg.block.data.Colorizer;
-import com.captrojo.crwg.render.block.BlockRenderIDs;
+import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.util.ItemUtil;
 import com.captrojo.crwg.util.RefStrs;
 
@@ -96,15 +96,18 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant {
 	@SideOnly(Side.CLIENT)
 	public IIcon getIcon(
 		final IBlockAccess world,
-		final int x, final int y, final int z,
+		final int x, int y, final int z,
 		final int side,
 		final boolean second_pass
 	) {
 		int meta = world.getBlockMetadata(x, y, z);
+		if (BlockDoublePlant.func_149887_c(meta)) {
+			y--; /* So that the RNG fetches the correct texture */
+		}
 		if (this.render_only_variants) {
 			meta &= ~0x7;
 			int rng = (x * 997783) ^ (y * 317089) ^ (z * 217081);
-			meta |= (rng % this.variants);
+			meta |= (rng & 0x7);
 		}
 		return this.getIcon(side, meta, second_pass);
 	}
@@ -114,13 +117,13 @@ public class BlockDoublePlantCRWG extends BlockDoublePlant {
 		final int idx, final IIconRegister reg, final String append
 	) {
 		if (this.non_colored_layer) {
-			this.doublePlantBottomIcons[idx] = reg.registerIcon(this.textureName + "_bottom_1" + append);
-			this.bottom_icons_layer_2[idx] = reg.registerIcon(this.textureName + "_bottom_2" + append);
-			this.doublePlantTopIcons[idx] = reg.registerIcon(this.textureName + "_top_1" + append);
-			this.top_icons_layer_2[idx] = reg.registerIcon(this.textureName + "_top_2" + append);
+			this.doublePlantBottomIcons[idx] = reg.registerIcon(this.textureName + append + "_bottom_1");
+			this.bottom_icons_layer_2[idx] = reg.registerIcon(this.textureName + append + "_bottom_2");
+			this.doublePlantTopIcons[idx] = reg.registerIcon(this.textureName + append + "_top_1");
+			this.top_icons_layer_2[idx] = reg.registerIcon(this.textureName + append + "_top_2");
 		} else {
-			this.doublePlantBottomIcons[idx] = reg.registerIcon(this.textureName + "_bottom" + append);
-			this.doublePlantTopIcons[idx] = reg.registerIcon(this.textureName + "_top" + append);
+			this.doublePlantBottomIcons[idx] = reg.registerIcon(this.textureName + append + "_bottom");
+			this.doublePlantTopIcons[idx] = reg.registerIcon(this.textureName + append + "_top");
 		}
 	}
 

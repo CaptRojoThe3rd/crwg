@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.captrojo.crwg.world.biome.BiomeCRWGBase;
+import com.captrojo.crwg.world.biome.CRWGBiome;
 import com.captrojo.crwg.world.biome.decoration.decors.Decoration;
 
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType;
@@ -34,15 +34,15 @@ public class DecoratorOptions {
 	public Decoration.DecoIntProvider p_flowers;
 	public Decoration.DecoFloatProvider p_flower_chance;
 
-	public int grass = 2;
-	public float grass_chance = 0.5F;
-	public Decoration.DecoIntProvider p_grass;
-	public Decoration.DecoFloatProvider p_grass_chance;
-
 	public int tall_grass = 0;
 	public float tall_grass_chance = 0.5F;
 	public Decoration.DecoIntProvider p_tall_grass;
 	public Decoration.DecoFloatProvider p_tall_grass_chance;
+
+	public int grass = 2;
+	public float grass_chance = 0.5F;
+	public Decoration.DecoIntProvider p_grass;
+	public Decoration.DecoFloatProvider p_grass_chance;
 
 	public int cattails = 0;
 	public float cattail_chance = 0.5F;
@@ -69,10 +69,10 @@ public class DecoratorOptions {
 	public Decoration.DecoIntProvider p_reeds;
 	public Decoration.DecoFloatProvider p_reed_chance;
 
-	public int pumpkins = 1;
-	public float pumpkin_chance = 0.03125F;
-	public Decoration.DecoIntProvider p_pumpkins;
-	public Decoration.DecoFloatProvider p_pumpkin_chance;
+	public int wild_crops = 1;
+	public float wild_crop_chance = 0.03125F;
+	public Decoration.DecoIntProvider p_wild_crops;
+	public Decoration.DecoFloatProvider p_wild_crop_chance;
 
 	public int cacti = 0;
 	public float cactus_chance = 0.0625F;
@@ -93,7 +93,7 @@ public class DecoratorOptions {
 		}
 	}
 
-	public List<Decoration> compileDecorations(final BiomeCRWGBase biome) {
+	public List<Decoration> compileDecorations(final CRWGBiome biome) {
 		List<Decoration> decorations = new ArrayList<>();
 		Decoration d;
 
@@ -279,15 +279,15 @@ public class DecoratorOptions {
 			decorations.add(d);
 		}
 
-		if (this.pumpkins > 0 || this.p_pumpkins != null) {
+		if (this.wild_crops > 0 || this.p_wild_crops != null) {
 			d = Decoration.newRandXZ(
 				EventType.PUMPKIN,
 				null,
-				biome::getPumpkinGen,
-				this.pumpkins,
-				this.pumpkin_chance,
-				this.p_pumpkins,
-				this.p_pumpkin_chance
+				biome::getWildCropGen,
+				this.wild_crops,
+				this.wild_crop_chance,
+				this.p_wild_crops,
+				this.p_wild_crop_chance
 			);
 			decorations.add(d);
 		}

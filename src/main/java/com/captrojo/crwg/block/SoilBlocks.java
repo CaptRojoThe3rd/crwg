@@ -1,5 +1,7 @@
 package com.captrojo.crwg.block;
 
+import javax.annotation.Nullable;
+
 import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.item.ItemSoilBlock;
 import com.captrojo.crwg.main.CRWG;
@@ -7,6 +9,7 @@ import com.captrojo.crwg.world.biome.data.SoilType;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
 
 public enum SoilBlocks {
 	/* Vanilla dirt is clay loam */
@@ -18,11 +21,14 @@ public enum SoilBlocks {
 	SILTY_CLAY_LOAM("silty_clay_loam", 0.55F, SoilType.SILTY_CLAY_LOAM),
 	SILTY_CLAY("silty_clay", 0.55F, SoilType.SILTY_CLAY);
 
-	public static SoilType getSoilTypeFromBlock(final Block block) {
+	public static @Nullable SoilType getSoilTypeFromBlock(final Block block) {
 		if (block instanceof SoilBlock) {
 			return ((SoilBlock) block).getSoilType();
 		}
-		return SoilType.CLAY_LOAM;
+		if (block == Blocks.dirt || block == Blocks.grass || block == Blocks.mycelium || block == Blocks.farmland) {
+			return SoilType.CLAY_LOAM;
+		}
+		return null;
 	}
 
 	public final Block dirt;
@@ -35,10 +41,10 @@ public enum SoilBlocks {
 	public SoilType soil_type;
 
 	SoilBlocks(final String name, final float hardness, final SoilType soil_type) {
-		this.dirt = (new BlockDirtCRWG(name + "_dirt", Material.ground, soil_type))
+		this.dirt = (new BlockDirtCRWG(name + "_dirt", Material.ground, soil_type, false))
 			.setHardness(hardness)
 			.setBlockTextureName(CRWG.ident("soil/" + name + "_dirt"));
-		this.coarse_dirt = (new BlockDirtCRWG(name + "_coarse_dirt", Material.ground, soil_type))
+		this.coarse_dirt = (new BlockDirtCRWG(name + "_coarse_dirt", Material.ground, soil_type, true))
 			.setHardness(hardness)
 			.setBlockTextureName(CRWG.ident("soil/" + name + "_coarse_dirt"));
 		this.grass = (new BlockGrassCRWG(name + "_grass", this.dirt, soil_type))

@@ -6,12 +6,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import com.captrojo.crwg.block.BlockSnowedPlant;
 import com.captrojo.crwg.util.MathUtil;
+import com.captrojo.crwg.util.WorldUtil;
 import com.captrojo.crwg.util.YVals;
-import com.captrojo.crwg.world.biome.BiomeCRWGBase;
+import com.captrojo.crwg.world.biome.CRWGBiome;
 import com.captrojo.crwg.world.biome.ModBiomes;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
+import com.captrojo.crwg.world.customization.ModWorldCustomizationOptns;
 import com.captrojo.crwg.world.gen.cave.CaveGenCrevice;
 import com.captrojo.crwg.world.gen.cave.CaveGenDensity;
 import com.captrojo.crwg.world.gen.cave.CaveGenFloor;
@@ -72,6 +75,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 	private PreChunkData prechunkdata = new PreChunkData();
 
+	private boolean enable_caves;
 	private CaveGenWorm cavegen_worm;
 	private CaveGenDensity cavegen_density;
 	private CaveGenCrevice cavegen_crevice;
@@ -85,7 +89,13 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 	private WorldGenDungeons worldgen_dungeons = new WorldGenDungeons();
 
-	public ChunkProviderCRWG(final World world, final long seed, final boolean map_features_enabled) {
+	public ChunkProviderCRWG(
+		final World world, final long seed, final boolean map_features_enabled, final String gen_optns
+	) {
+		ModWorldCustomizationOptns optns = ModWorldCustomizationOptns.fromString(gen_optns);
+		((WorldChunkManagerCRWG) world.getWorldChunkManager()).init(world, optns);
+		this.enable_caves = optns.enable_caves;
+
 		this.world = world;
 		this.rand = new Random(seed);
 		this.map_features_enabled = map_features_enabled;
@@ -119,7 +129,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		this.cavegen_crevice = new CaveGenCrevice(this.rand);
 		this.cavegen_floor = new CaveGenFloor(this.rand);
 
-		BiomeCRWGBase.initAllBiomesWithWorldSeed(seed);
+		CRWGBiome.initAllBiomesWithWorldSeed(seed);
 	}
 
 	private Block[] initBlockArray(final Random rand, final Block[] ablock) {
@@ -157,7 +167,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		float[] lt_bh_tmp = data.lt_bh_tmp();
 		float[] lt_hv_tmp = data.lt_hv_tmp();
 		float[] lt_pf_tmp = data.lt_pf_tmp();
-		
+
 		for (int ax = 0; ax < 5; ax++) {
 			for (int az = 0; az < 5; az++) {
 				float base_height = 0.0F;
@@ -180,7 +190,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 				lt_pf_tmp[idx] = pv_factor;
 			}
 		}
-		
+
 		float[] tbuf = data.terrain_noise_buf().array();
 		float[] pbuf = data.pv_noise_lerped();
 
@@ -285,24 +295,26 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 		this.wcm = (WorldChunkManagerCRWG) this.world.getWorldChunkManager();
 		PreChunkData data = this.prechunkdata;
-		this.wcm.gen_objs.generate(data, chunk_x, chunk_z);
+		this.wcm.gen_objs().generate(data, chunk_x, chunk_z);
 
 		this.initBlockArray(this.rand, data.block_arr());
 		Arrays.fill(data.meta_arr(), 0);
 		this.genTerrain(chunk_x, chunk_z, data);
 
-//		this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, data);
-//		this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, data);
-//		this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, data);
-//		this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, data);
+		if (this.enable_caves) {
+			this.cavegen_worm.generateAll(this.world, chunk_x, chunk_z, data);
+			this.cavegen_density.generateAll(this.world, chunk_x, chunk_z, data);
+			this.cavegen_crevice.generateAll(this.world, chunk_x, chunk_z, data);
+			this.cavegen_floor.generateAll(this.world, chunk_x, chunk_z, data);
+		}
 
 		GenPillarData pdata = new GenPillarData();
 		for (int x = 0; x < 16; x++) {
 			for (int z = 0; z < 16; z++) {
 				BiomeGenBase biome = data.getBiome(x, z);
-				BiomeCRWGBase biome_crwg;
-				if (biome instanceof BiomeCRWGBase) {
-					biome_crwg = (BiomeCRWGBase) biome;
+				CRWGBiome biome_crwg;
+				if (biome instanceof CRWGBiome) {
+					biome_crwg = (CRWGBiome) biome;
 				} else {
 					biome_crwg = ModBiomes.grassland;
 				}
@@ -348,9 +360,9 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	@Override
 	public void populate(final IChunkProvider chunk_prov, final int chunk_x, final int chunk_z) {
 		BlockFalling.fallInstantly = true;
-		int cx0 = chunk_x << 4;
-		int cz0 = chunk_z << 4;
-		BiomeGenBase biome = this.world.getBiomeGenForCoords(cx0 + 15, cz0 + 15);
+		int x0 = chunk_x << 4;
+		int z0 = chunk_z << 4;
+		BiomeGenBase biome = this.world.getBiomeGenForCoords(x0 + 15, z0 + 15);
 
 		this.rand.setSeed(this.world.getSeed());
 		long l1 = this.rand.nextLong() / 2L * 2L + 1L;
@@ -385,37 +397,40 @@ public class ChunkProviderCRWG implements IChunkProvider {
 			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.DUNGEON
 		)) {
 			for (i = 0; i < 8; i++) {
-				x = cx0 + this.rand.nextInt(16) + 8;
+				x = x0 + this.rand.nextInt(16) + 8;
 				y = this.rand.nextInt(192);
-				z = cz0 + this.rand.nextInt(16) + 8;
+				z = z0 + this.rand.nextInt(16) + 8;
 				this.worldgen_dungeons.generate(this.world, this.rand, x, y, z);
 			}
 		}
 
-		biome.decorate(this.world, this.rand, cx0, cz0);
+		biome.decorate(this.world, this.rand, x0, z0);
 
 		if (TerrainGen.populate(
 			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.ANIMALS
 		)) {
-			SpawnerAnimals.performWorldGenSpawning(this.world, biome, cx0 + 8, cz0 + 8, 16, 16, this.rand);
+			SpawnerAnimals.performWorldGenSpawning(this.world, biome, x0 + 8, z0 + 8, 16, 16, this.rand);
 		}
-
-		int cx8 = cx0 + 8;
-		int cz8 = cz0 + 8;
 
 		if (TerrainGen.populate(
 			chunk_prov, this.world, this.rand, chunk_x, chunk_z, village_flag, Populate.EventType.ICE
 		)) {
-			for (x = 0; x < 16; x++) {
-				for (z = 0; z < 16; z++) {
-					y = this.world.getPrecipitationHeight(cx8 + x, cz8 + z);
+			for (int xa = 8; xa < 24; xa++) {
+				for (int za = 8; za < 24; za++) {
+					x = xa + x0;
+					z = za + z0;
+					y = this.world.getPrecipitationHeight(x, z);
 
-					if (this.world.isBlockFreezable(x + cx8, y - 1, z + cz8)) {
-						this.world.setBlock(x + cx8, y - 1, z + cz8, Blocks.ice, 0, 2);
+					if (this.world.isBlockFreezable(x , y - 1, z)) {
+						this.world.setBlock(x, y - 1, z, Blocks.ice, 0, 2);
 					}
 
-					if (this.world.func_147478_e(x + cx8, y, z + cz8, true)) {
-						this.world.setBlock(x + cx8, y, z + cz8, Blocks.snow_layer, 0, 2);
+					if (WorldUtil.canSnowFallAt(this.world, x, y, z, true)) {
+						if (WorldUtil.canPlaceSnowLayer(this.world, x, y, z)) {
+							this.world.setBlock(x, y, z, Blocks.snow_layer, 0, 2);
+						} else {
+							BlockSnowedPlant.tryPlaceAt(this.world, x, y, z);
+						}
 					}
 				}
 			}

@@ -12,7 +12,7 @@ import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
-public class BiomeBeach extends BiomeCRWGBase {
+public class BiomeBeach extends CRWGBiome {
 	static final byte TYPE_STONE = 0;
 	static final byte TYPE_GRAVEL = 1;
 	static final byte TYPE_NORMAL = 2;

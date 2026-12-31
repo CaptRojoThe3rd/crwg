@@ -15,7 +15,6 @@ import net.minecraft.block.BlockSlab;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemBlockWithMetadata;
 import net.minecraft.item.ItemSlab;
 
 import net.minecraftforge.common.EnumPlantType;
@@ -51,7 +50,19 @@ public abstract class ModBlocks {
 	public static Block leaf_willow_black;
 	public static Block leaf_willow_white;
 
+	public static Block short_grass;
+
 	public static Block dry_short_grass;
+	public static Block dry_grass;
+	public static Block dry_tall_grass;
+
+	public static Block damp_short_grass;
+	public static Block damp_grass;
+
+	public static Block wheat_grass;
+
+	public static Block icy_short_grass;
+	public static Block icy_grass;
 
 	public static Block bush;
 	public static Block purple_bush;
@@ -101,6 +112,7 @@ public abstract class ModBlocks {
 	public static Block orange_smooth_sandstone_stairs;
 
 	public static BlockSoilCauldron soil_cauldron;
+	public static BlockSnowedPlant snowed_plant;
 
 	public static void initBlocks() {
 		SoilBlocks.values();
@@ -190,58 +202,116 @@ public abstract class ModBlocks {
 
 		/* PLANTS */
 
-		dry_short_grass = (new BlockBushCRWG("dry_short_grass", Material.plants, EnumPlantType.Desert))
-			.setVariantCount(4, false)
+		short_grass = (new BlockPlant("short_grass"))
+			.setColorizer(Colorizer.BIOME_GRASS)
+			.setVariantCount(1)
 			.setShearsRequired()
-			.setSize(0.8F, 0.6F)
-			.setBlockTextureName(CRWG.ident("plants/dry_short_grass"))
+			.setSize(0.8F, 0.3F)
+			.setBlockTextureName(CRWG.ident("plants/short_grass"))
 			.setStepSound(Block.soundTypeGrass);
 
-		bush = (new BlockBushCRWG("bush", Material.plants, EnumPlantType.Plains))
+		dry_short_grass = (new BlockDesertGrass("dry_short_grass"))
+			.setVariantCount(3)
+			.setShearsRequired()
+			.setSize(0.8F, 0.3F)
+			.setBlockTextureName(CRWG.ident("plants/dry_short_grass"))
+			.setStepSound(Block.soundTypeGrass);
+		dry_grass = (new BlockDesertGrass("dry_grass"))
+			.setVariantCount(4)
+			.setShearsRequired()
+			.setSize(0.8F, 0.6F)
+			.setRenderOffsetType(2)
+			.setBlockTextureName(CRWG.ident("plants/dry_grass"))
+			.setStepSound(Block.soundTypeGrass);
+		dry_tall_grass = (new BlockDesertTallGrass("dry_tall_grass"))
+			.setVariantCount(2, true)
+			.setShearsRequired()
+			.setBlockTextureName(CRWG.ident("plants/dry_tall_grass"))
+			.setStepSound(Block.soundTypeGrass);
+
+		damp_short_grass = (new BlockPlant("damp_short_grass"))
+			.setColorizer(Colorizer.BIOME_GRASS)
+			.setVariantCount(2)
+			.setShearsRequired()
+			.setSize(0.8F, 0.3F)
+			.setBlockTextureName(CRWG.ident("plants/damp_short_grass"))
+			.setStepSound(Block.soundTypeGrass);
+		damp_grass = (new BlockPlant("damp_grass"))
+			.setColorizer(Colorizer.BIOME_GRASS)
+			.setVariantCount(2)
+			.setShearsRequired()
+			.setSize(0.8F, 0.6F)
+			.setRenderOffsetType(2)
+			.setBlockTextureName(CRWG.ident("plants/damp_grass"))
+			.setStepSound(Block.soundTypeGrass);
+
+		wheat_grass = (new BlockPlant("wheat_grass"))
+			.setColorizer(Colorizer.BIOME_GRASS)
+			.setVariantCount(2)
+			.setShearsRequired()
+			.setSize(0.8F, 0.6F)
+			.setRenderOffsetType(2)
+			.setBlockTextureName(CRWG.ident("plants/wheat_grass"))
+			.setStepSound(Block.soundTypeGrass);
+
+		icy_short_grass = (new BlockPlant("icy_short_grass"))
+			.setVariantCount(2)
+			.setShearsRequired()
+			.setSize(0.8F, 0.3F)
+			.setBlockTextureName(CRWG.ident("plants/icy_short_grass"))
+			.setStepSound(Block.soundTypeGrass);
+		icy_grass = (new BlockPlant("icy_grass"))
+			.setVariantCount(3)
+			.setShearsRequired()
+			.setSize(0.8F, 0.6F)
+			.setRenderOffsetType(2)
+			.setBlockTextureName(CRWG.ident("plants/icy_grass"))
+			.setStepSound(Block.soundTypeGrass);
+
+		bush = (new BlockPlant("bush", Material.plants, EnumPlantType.Plains))
 			.setSize(0.8F, 0.8F)
 			.setColorizer(Colorizer.BIOME_GRASS)
 			.setEntitySlowdown(0.66, false)
-			.setThornsDamage(333, 1.0F)
+			.setThornsDamage(20, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/bush"));
-		purple_bush = (new BlockBushCRWG("purple_bush", Material.plants, EnumPlantType.Plains))
+		purple_bush = (new BlockPlant("purple_bush", Material.plants, EnumPlantType.Plains))
 			.setSize(0.8F, 0.8F)
 			.setEntitySlowdown(0.66, false)
-			.setThornsDamage(333, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/purple_bush"));
 
-		flower_purple_owls_clover = (new BlockBushCRWG("purple_owls_clover"))
+		flower_purple_owls_clover = (new BlockPlant("purple_owls_clover"))
 			.setBlockTextureName(CRWG.ident("plants/flower_purple_owls_clover"));
-		flower_clustered_tarweed = (new BlockBushCRWG("clustered_tarweed"))
+		flower_clustered_tarweed = (new BlockPlant("clustered_tarweed"))
 			.setBlockTextureName(CRWG.ident("plants/flower_clustered_tarweed"));
 
-		flower_longspur_lupine = (new BlockBushCRWG("longspur_lupine"))
+		flower_longspur_lupine = (new BlockPlant("longspur_lupine"))
 			.setBlockTextureName(CRWG.ident("plants/flower_longspur_lupine"));
-		flower_silver_lupine = (new BlockBushCRWG("silver_lupine"))
+		flower_silver_lupine = (new BlockPlant("silver_lupine"))
 			.setBlockTextureName(CRWG.ident("plants/flower_silver_lupine"));
-		flower_sky_blue_lupine = (new BlockBushCRWG("sky_blue_lupine"))
+		flower_sky_blue_lupine = (new BlockPlant("sky_blue_lupine"))
 			.setBlockTextureName(CRWG.ident("plants/flower_sky_blue_lupine"));
 
-		flower_sage = (new BlockBushCRWG("sage"))
+		flower_sage = (new BlockPlant("sage"))
 			.setBlockTextureName(CRWG.ident("plants/flower_sage"));
-		flower_woodland_sage = (new BlockBushCRWG("woodland_sage"))
+		flower_woodland_sage = (new BlockPlant("woodland_sage"))
 			.setBlockTextureName(CRWG.ident("plants/flower_woodland_sage"));
 
-		flower_hyacinth_aqua = (new BlockBushCRWG("aqua_hyacinth"))
+		flower_hyacinth_aqua = (new BlockPlant("aqua_hyacinth"))
 			.setSize(0.6F, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/flower_hyacinth_aqua"));
-		flower_hyacinth_cream = (new BlockBushCRWG("cream_hyacinth"))
+		flower_hyacinth_cream = (new BlockPlant("cream_hyacinth"))
 			.setSize(0.6F, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/flower_hyacinth_cream"));
-		flower_hyacinth_crimson = (new BlockBushCRWG("crimson_hyacinth"))
+		flower_hyacinth_crimson = (new BlockPlant("crimson_hyacinth"))
 			.setSize(0.6F, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/flower_hyacinth_crimson"));
-		flower_hyacinth_deepblue = (new BlockBushCRWG("deep_blue_hyacinth"))
+		flower_hyacinth_deepblue = (new BlockPlant("deep_blue_hyacinth"))
 			.setSize(0.6F, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/flower_hyacinth_deepblue"));
-		flower_hyacinth_pink = (new BlockBushCRWG("pink_hyacinth"))
+		flower_hyacinth_pink = (new BlockPlant("pink_hyacinth"))
 			.setSize(0.6F, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/flower_hyacinth_pink"));
-		flower_hyacinth_salmonpink = (new BlockBushCRWG("salmon_pink_hyacinth"))
+		flower_hyacinth_salmonpink = (new BlockPlant("salmon_pink_hyacinth"))
 			.setSize(0.6F, 1.0F)
 			.setBlockTextureName(CRWG.ident("plants/flower_hyacinth_salmonpink"));
 
@@ -312,6 +382,7 @@ public abstract class ModBlocks {
 		orange_smooth_sandstone_stairs = new BlockStairsCRWG("smooth_orange_sandstone_stairs", (BlockCRWG) orange_smooth_sandstone, 0);
 
 		soil_cauldron = new BlockSoilCauldron();
+		snowed_plant = new BlockSnowedPlant();
 	}
 
 	public static void registerBlocks() {
@@ -350,7 +421,17 @@ public abstract class ModBlocks {
 		registerBlock(leaf_willow_black, new ItemLeavesCRWG(leaf_willow_black));
 		registerBlock(leaf_willow_white, new ItemLeavesCRWG(leaf_willow_white));
 
-		registerBlock(dry_short_grass, new ItemBlockWithMetadata(dry_short_grass, dry_short_grass));
+		registerBlock(dry_short_grass);
+		registerBlock(dry_grass);
+		registerBlock(dry_tall_grass, ItemDoublePlantCRWG.class);
+
+		registerBlock(damp_short_grass);
+		registerBlock(damp_grass);
+
+		registerBlock(wheat_grass);
+
+		registerBlock(icy_short_grass);
+		registerBlock(icy_grass);
 
 		registerBlock(bush);
 		registerBlock(purple_bush);
@@ -397,37 +478,38 @@ public abstract class ModBlocks {
 		registerBlock(orange_smooth_sandstone_stairs);
 
 		registerBlock(soil_cauldron, (ItemBlock) null);
+		registerBlock(snowed_plant, (ItemBlock) null);
 	}
 
-	static void registerBlock(Block block) {
+	static void registerBlock(final Block block) {
 		GameRegistry.registerBlock(block, ItemBlockCRWG.class, block.getUnlocalizedName());
 	}
 
-	static void registerBlock(Block block, Class<? extends ItemBlock> item_class) {
+	static void registerBlock(final Block block, final Class<? extends ItemBlock> item_class) {
 		GameRegistry.registerBlock(block, item_class, block.getUnlocalizedName());
 	}
 
-	static void registerBlock(Block block, ItemBlock item) {
+	static void registerBlock(final Block block, final ItemBlock item) {
 		GameRegistry2.registerBlock(block, item, block.getUnlocalizedName());
 	}
 
-	static void registerSlabs(Block single_slab, Block double_slab) {
+	static void registerSlabs(final Block single_slab, final Block double_slab) {
 		GameRegistry2.registerBlock(single_slab, makeSlabItem(single_slab, double_slab, false), single_slab.getUnlocalizedName());
 		GameRegistry2.registerBlock(double_slab, makeSlabItem(single_slab, double_slab, true), double_slab.getUnlocalizedName());
 	}
 
-	static Item makeSlabItem(Block single_slab, Block double_slab, boolean is_double) {
+	static Item makeSlabItem(final Block single_slab, final Block double_slab, final boolean is_double) {
 		if (is_double) {
 			return new ItemSlab(double_slab, (BlockSlab) single_slab, (BlockSlab) double_slab, false);
 		}
 		return new ItemSlab(single_slab, (BlockSlab) single_slab, (BlockSlab) double_slab, true);
 	}
 
-	public static boolean isModGrassBlock(Block block) {
+	public static boolean isModGrassBlock(final Block block) {
 		return (block instanceof BlockGrassCRWG);
 	}
 
-	public static boolean isModDirtBlock(Block block) {
+	public static boolean isModDirtBlock(final Block block) {
 		/* The Eclipse formatter can be dumb sometimes, and this code is in a place
 		 * that is edited frequently.
 		 */
@@ -441,7 +523,7 @@ public abstract class ModBlocks {
 		/* @formatter:on */
 	}
 
-	public static boolean isModFarmlandBlock(Block block) {
+	public static boolean isModFarmlandBlock(final Block block) {
 		return (block instanceof BlockFarmlandCRWG);
 	}
 }

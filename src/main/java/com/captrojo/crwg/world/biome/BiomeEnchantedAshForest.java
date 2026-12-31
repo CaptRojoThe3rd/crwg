@@ -19,17 +19,9 @@ import net.minecraft.world.biome.BiomeGenBase;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BiomeEnchantedAshForest extends BiomeCRWGBase {
-	private static final Feature[] FLOWERS = {
-		FeatureGens.flower_allium,
-
-		FeatureGens.flower_sage,
-		FeatureGens.flower_woodland_sage,
-
-		FeatureGens.flower_aqua_hyacinth,
-		FeatureGens.flower_deep_blue_hyacinth,
-		FeatureGens.flower_pink_hyacinth
-	};
+public class BiomeEnchantedAshForest extends CRWGBiome {
+	private Feature[] flower_features;
+	private FeatureGens.WeightedFeatureList grass_features;
 
 	public BiomeEnchantedAshForest(final BiomeInfo info, final float temperature, final float rainfall) {
 		super(info, temperature, rainfall);
@@ -50,12 +42,32 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 3;
-		optns.grass = 5;
+		optns.grass = 10;
 		optns.waterlilies = 2;
 
 		optns.trees = 5;
 
 		this.decorator.setAllOptions(optns);
+		
+		this.flower_features = new Feature[] {
+			FeatureGens.flower_allium,
+
+			FeatureGens.flower_sage,
+			FeatureGens.flower_woodland_sage,
+
+			FeatureGens.flower_aqua_hyacinth,
+			FeatureGens.flower_deep_blue_hyacinth,
+			FeatureGens.flower_pink_hyacinth
+		};
+		
+		this.grass_features = new FeatureGens.WeightedFeatureList(
+			new FeatureGens.WeightedFeature(7, FeatureGens.grass),
+			new FeatureGens.WeightedFeature(3, FeatureGens.short_grass),
+			new FeatureGens.WeightedFeature(7, FeatureGens.damp_grass),
+			new FeatureGens.WeightedFeature(3, FeatureGens.damp_short_grass),
+			new FeatureGens.WeightedFeature(10, FeatureGens.clover_large),
+			new FeatureGens.WeightedFeature(10, FeatureGens.clover)
+		);
 	}
 
 	@Override
@@ -71,18 +83,12 @@ public class BiomeEnchantedAshForest extends BiomeCRWGBase {
 		if (rand.nextInt(15) == 0) {
 			return FeatureGens.flower_blue_orchid;
 		}
-		return FLOWERS[rand.nextInt(FLOWERS.length)];
+		return this.flower_features[rand.nextInt(this.flower_features.length)];
 	}
 
 	@Override
 	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
-		if (rand.nextBoolean()) {
-			return FeatureGens.tall_grass;
-		}
-		if (rand.nextBoolean()) {
-			return FeatureGens.clover_large;
-		}
-		return FeatureGens.clover;
+		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override

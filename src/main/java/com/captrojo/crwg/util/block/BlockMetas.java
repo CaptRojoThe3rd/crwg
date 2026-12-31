@@ -13,11 +13,25 @@ public abstract class BlockMetas {
 
 	public static IBlockMeta sand;
 	public static IBlockMeta sandstone;
+	public static IBlockMeta cut_sandstone;
 
 	public static IBlockMeta orange_sand;
 	public static IBlockMeta orange_sandstone;
 
+	public static IBlockMeta oak_planks;
+	public static IBlockMeta spruce_planks;
+	public static IBlockMeta birch_planks;
+	public static IBlockMeta jungle_planks;
+	public static IBlockMeta acacia_planks;
+	public static IBlockMeta dark_oak_planks;
+
+	public static IBlockMeta oak_log;
 	public static IBlockMeta spruce_log;
+	public static IBlockMeta birch_log;
+	public static IBlockMeta jungle_log;
+	public static IBlockMeta acacia_log;
+	public static IBlockMeta dark_oak_log;
+
 	public static IBlockMeta spruce_leaf;
 
 	public static IBlockMeta flower_dandelion;
@@ -52,12 +66,26 @@ public abstract class BlockMetas {
 		packed_ice = new ConstBlockMeta(Blocks.packed_ice);
 
 		sand = new ConstBlockMeta(Blocks.sand);
-		sandstone = new ConstBlockMeta(Blocks.sandstone);
+		sandstone = new ConstBlockMeta(Blocks.sandstone, 0);
+		cut_sandstone = new ConstBlockMeta(Blocks.sandstone, 2);
 
 		orange_sand = new ConstBlockMeta(ModBlocks.orange_sand);
 		orange_sandstone = new ConstBlockMeta(ModBlocks.orange_sandstone);
 
+		oak_planks = new ConstBlockMeta(Blocks.planks, 0);
+		spruce_planks = new ConstBlockMeta(Blocks.planks, 1);
+		birch_planks = new ConstBlockMeta(Blocks.planks, 2);
+		jungle_planks = new ConstBlockMeta(Blocks.planks, 3);
+		acacia_planks = new ConstBlockMeta(Blocks.planks, 4);
+		dark_oak_planks = new ConstBlockMeta(Blocks.planks, 5);
+
+		oak_log = new ConstBlockMeta(Blocks.log, 0);
 		spruce_log = new ConstBlockMeta(Blocks.log, 1);
+		birch_log = new ConstBlockMeta(Blocks.log, 2);
+		jungle_log = new ConstBlockMeta(Blocks.log, 3);
+		acacia_log = new ConstBlockMeta(Blocks.log2, 0);
+		dark_oak_log = new ConstBlockMeta(Blocks.log2, 1);
+
 		spruce_leaf = new ConstBlockMeta(Blocks.leaves, 1);
 
 		flower_dandelion = new ConstBlockMeta(Blocks.yellow_flower);
@@ -79,9 +107,9 @@ public abstract class BlockMetas {
 		tall_grass = new ConstBlockMeta(Blocks.tallgrass, 1);
 		fern = new ConstBlockMeta(Blocks.tallgrass, 2);
 
-		dry_short_grass_a = new ConstBlockMeta(ModBlocks.dry_short_grass, 0);
-		dry_short_grass_b = new ConstBlockMeta(ModBlocks.dry_short_grass, 1);
-		dry_short_grass_c = new ConstBlockMeta(ModBlocks.dry_short_grass, 2);
-		dry_short_grass_d = new ConstBlockMeta(ModBlocks.dry_short_grass, 3);
+		dry_short_grass_a = new ConstBlockMeta(ModBlocks.dry_grass, 0);
+		dry_short_grass_b = new ConstBlockMeta(ModBlocks.dry_grass, 1);
+		dry_short_grass_c = new ConstBlockMeta(ModBlocks.dry_grass, 2);
+		dry_short_grass_d = new ConstBlockMeta(ModBlocks.dry_grass, 3);
 	}
 }

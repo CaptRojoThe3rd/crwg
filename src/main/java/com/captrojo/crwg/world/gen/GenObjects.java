@@ -6,8 +6,10 @@ import com.github.bsideup.jabel.Desugar;
 
 import com.captrojo.crwg.util.MathUtil;
 import com.captrojo.crwg.util.cache.ArrayCaches;
-import com.captrojo.crwg.world.WorldTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
+import com.captrojo.crwg.world.customization.BiomeTypeMode;
+import com.captrojo.crwg.world.customization.LandTypeMode;
+import com.captrojo.crwg.world.customization.ModWorldCustomizationOptns;
 import com.captrojo.crwg.world.gen.data.GConst;
 import com.captrojo.crwg.world.gen.data.PreChunkData;
 import com.captrojo.crwg.world.gen.layer.Layer;
@@ -115,7 +117,7 @@ public final record GenObjects(
 		);
 	}
 
-	public static GenObjects create(final long world_seed, final int subtype) {
+	public static GenObjects create(final long world_seed, final ModWorldCustomizationOptns optns) {
 		Random rand = new Random(world_seed);
 
 		LegacyOctaveNoise temperature = new LegacyOctaveNoise(4, true, rand);
@@ -124,7 +126,7 @@ public final record GenObjects(
 
 		ArrayCaches caches = new ArrayCaches();
 		CreatedLayers layers = createGenLayers(
-			world_seed, subtype, caches, temperature, rainfall, awesomeness
+			world_seed, optns, caches, temperature, rainfall, awesomeness
 		);
 
 		return new GenObjects(
@@ -145,7 +147,7 @@ public final record GenObjects(
 
 	private static CreatedLayers createGenLayers(
 		final long world_seed,
-		final int subtype,
+		final ModWorldCustomizationOptns optns,
 		final ArrayCaches caches,
 		final LegacyOctaveNoise temperature_noise,
 		final LegacyOctaveNoise rainfall_noise,
@@ -156,98 +158,105 @@ public final record GenObjects(
 
 		Layer<int[], ?> layer1, layer2, layer3;
 
-		/* Continents */
-		layer1 = new LayerIsland(caches, 100L);
-		layer1 = new LayerFuzzyZoom(caches, 110L, layer1);
-		layer1 = new LayerZoomI(caches, 120L, layer1);
-		layer1 = new LayerAddIsland(caches, 130L, layer1);
-		layer1 = new LayerSmoothI(caches, 140L, layer1);
-		layer1 = new LayerZoomI(caches, 150L, layer1);
-		layer1 = new LayerSmoothI(caches, 160L, layer1);
+		if (optns.land_mode == LandTypeMode.SINGLE) {
+			layer1 = new LayerConst(caches, optns.land_type.ordinal());
+		} else {
+			if (optns.land_mode == LandTypeMode.NORMAL) {
+				/* Continents */
+				layer1 = new LayerIsland(caches, 100L);
+				layer1 = new LayerFuzzyZoom(caches, 110L, layer1);
+				layer1 = new LayerZoomI(caches, 120L, layer1);
+				layer1 = new LayerAddIsland(caches, 130L, layer1);
+				layer1 = new LayerSmoothI(caches, 140L, layer1);
+				layer1 = new LayerZoomI(caches, 150L, layer1);
+				layer1 = new LayerSmoothI(caches, 160L, layer1);
 
-		/* Land type */
-		layer1 = new LayerLandType(caches, 200L, layer1);
-		layer1 = new LayerRaiseMultiButFirstAllowsOceans(
-			caches, 210L, layer1,
-			new int[] {GConst.LOWLANDS, GConst.SHALLOWOCEAN},
-			new int[] {GConst.HILLS, GConst.OCEAN},
-			new int[] {4, 1},
-			new int[] {5, 1}
-		);
-		layer1 = new LayerZoomI(caches, 220L, layer1);
-		layer1 = new LayerRaiseMultiButFirstAllowsOceans(
-			caches, 230L, layer1,
-			new int[] {GConst.HILLS, GConst.OCEAN},
-			new int[] {GConst.HIGHLANDS, GConst.DEEPOCEAN},
-			new int[] {4, 1},
-			new int[] {5, 1}
-		);
+				/* Land type */
+				layer1 = new LayerLandType(caches, 200L, layer1);
+				layer1 = new LayerRaiseMultiButFirstAllowsOceans(
+					caches, 210L, layer1,
+					new int[] {GConst.LOWLANDS, GConst.SHALLOWOCEAN},
+					new int[] {GConst.HILLS, GConst.OCEAN},
+					new int[] {4, 1},
+					new int[] {5, 1}
+				);
+				layer1 = new LayerZoomI(caches, 220L, layer1);
+				layer1 = new LayerRaiseMultiButFirstAllowsOceans(
+					caches, 230L, layer1,
+					new int[] {GConst.HILLS, GConst.OCEAN},
+					new int[] {GConst.HIGHLANDS, GConst.DEEPOCEAN},
+					new int[] {4, 1},
+					new int[] {5, 1}
+				);
+				layer1 = new LayerRareIsland(caches, 190L, layer1, 40);
+			} else {
+				layer1 = new LayerConst(caches, GConst.DEEPOCEAN);
+				layer1 = new LayerForcedIsland(caches, layer1);
+				layer1 = new LayerRareIsland(caches, 190L, layer1, 20);
+			}
 
-		if (subtype == WorldTypeCRWG.SUBTYPE_ISLANDS) {
-			layer1 = new LayerConst(caches, GConst.DEEPOCEAN);
-			layer1 = new LayerForcedIsland(caches, layer1);
+			layer1 = new LayerZoomI(caches, 240L, layer1);
+			layer1 = new LayerIslandOceans(caches, layer1, GConst.DEEPOCEAN, GConst.OCEAN);
+			layer1 = new LayerRaiseMulti(
+				caches, 250L, layer1,
+				new int[] {GConst.HIGHLANDS, GConst.ISLAND, GConst.MUSHROOM_ISLAND},
+				new int[] {GConst.FOOTHILLS, GConst.ISLAND_HILLS, GConst.MUSHROOM_ISLAND_HILLS},
+				new int[] {4, 4, 4},
+				new int[] {5, 5, 5}
+			);
+			layer1 = new LayerRaiseGenerously(
+				caches, 255L, layer1, GConst.HIGHLANDS, GConst.PLATEAUS, 1, 30
+			);
+
+			layer1 = new LayerLakes(caches, 370L, layer1);
+			layer1 = new LayerInfect(caches, 375L, layer1, GConst.LAKES, 2, 3);
+
+			layer1 = new LayerWetlands(caches, 1100L, layer1);
+			layer1 = new LayerIgnoreInfect(caches, 1110L, layer1, GConst.WETLANDS, 2, 3, GConst.LAKES);
+
+			layer1 = new LayerFuzzyZoom(caches, 260L, layer1);
+			layer1 = new LayerIslandOceans(caches, layer1, GConst.OCEAN, GConst.SHALLOWOCEAN);
+			layer1 = new LayerZoomI(caches, 270L, layer1);
+			layer1 = new LayerSmoothI(caches, 280L, layer1);
+
+			layer1 = new LayerRaiseAlways(caches, layer1, GConst.FOOTHILLS, GConst.MOUNTAINS);
+			layer1 = new LayerRaiseAlwaysKindaStrict(caches, layer1, GConst.MOUNTAINS, GConst.TALL_MOUNTAINS);
+
+			/* Beaches */
+			layer1 = new LayerShores(caches, layer1);
+
+			/* Rivers */
+			layer2 = new LayerIsland(caches, 400L);
+			layer2 = new LayerZoomI(caches, 410L, layer2);
+			layer2 = new LayerAddIsland(caches, 420L, layer2);
+			layer2 = new LayerFuzzyZoom(caches, 430L, layer2);
+			layer2 = new LayerRemoveTooMuchOcean(caches, 440L, layer2);
+			layer2 = new LayerZoomI(caches, 450L, layer2);
+			layer2 = new LayerFuzzyZoom(caches, 451L, layer2);
+			layer2 = new LayerZoomI(caches, 452L, layer2);
+			layer2 = new LayerZoomI(caches, 453L, layer2);
+			layer2 = new LayerSmoothI(caches, 480L, layer2);
+			layer2 = new LayerRiver(caches, layer2);
+			layer1 = new LayerRiverMix(caches, layer1, layer2);
+
+			layer1 = new LayerTuneUp(caches, layer1);
+			layer1 = new LayerZoomI(caches, 310L, layer1);
+
+			layer1 = new LayerRaiseStrict(caches, 350L, layer1, GConst.HILLS, GConst.HILL_BUMP, 1, 75);
 		}
 
-		layer1 = new LayerRareIsland(
-			caches, 190L, layer1, (subtype == WorldTypeCRWG.SUBTYPE_ISLANDS) ? 20 : 40
-		);
-		layer1 = new LayerZoomI(caches, 240L, layer1);
-		layer1 = new LayerIslandOceans(caches, layer1, GConst.DEEPOCEAN, GConst.OCEAN);
-		layer1 = new LayerRaiseMulti(
-			caches, 250L, layer1,
-			new int[] {GConst.HIGHLANDS, GConst.ISLAND, GConst.MUSHROOM_ISLAND},
-			new int[] {GConst.FOOTHILLS, GConst.ISLAND_HILLS, GConst.MUSHROOM_ISLAND_HILLS},
-			new int[] {4, 4, 4},
-			new int[] {5, 5, 5}
-		);
-		layer1 = new LayerRaiseGenerously(
-			caches, 255L, layer1, GConst.HIGHLANDS, GConst.PLATEAUS, 1, 30
-		);
-
-		layer1 = new LayerLakes(caches, 370L, layer1);
-		layer1 = new LayerInfect(caches, 375L, layer1, GConst.LAKES, 2, 3);
-
-		layer1 = new LayerWetlands(caches, 1100L, layer1);
-		layer1 = new LayerIgnoreInfect(caches, 1110L, layer1, GConst.WETLANDS, 2, 3, GConst.LAKES);
-
-		layer1 = new LayerFuzzyZoom(caches, 260L, layer1);
-		layer1 = new LayerIslandOceans(caches, layer1, GConst.OCEAN, GConst.SHALLOWOCEAN);
-		layer1 = new LayerZoomI(caches, 270L, layer1);
-		layer1 = new LayerSmoothI(caches, 280L, layer1);
-
-		layer1 = new LayerRaiseAlways(caches, layer1, GConst.FOOTHILLS, GConst.MOUNTAINS);
-		layer1 = new LayerRaiseAlwaysKindaStrict(caches, layer1, GConst.MOUNTAINS, GConst.TALL_MOUNTAINS);
-
-		/* Beaches */
-		layer1 = new LayerShores(caches, layer1);
-
-		/* Rivers */
-		layer2 = new LayerIsland(caches, 400L);
-		layer2 = new LayerZoomI(caches, 410L, layer2);
-		layer2 = new LayerAddIsland(caches, 420L, layer2);
-		layer2 = new LayerFuzzyZoom(caches, 430L, layer2);
-		layer2 = new LayerRemoveTooMuchOcean(caches, 440L, layer2);
-		layer2 = new LayerZoomI(caches, 450L, layer2);
-		layer2 = new LayerFuzzyZoom(caches, 451L, layer2);
-		layer2 = new LayerZoomI(caches, 452L, layer2);
-		layer2 = new LayerZoomI(caches, 453L, layer2);
-		layer2 = new LayerSmoothI(caches, 480L, layer2);
-		layer2 = new LayerRiver(caches, layer2);
-		layer1 = new LayerRiverMix(caches, layer1, layer2);
-
-		layer1 = new LayerTuneUp(caches, layer1);
-		layer1 = new LayerZoomI(caches, 310L, layer1);
-
-		layer1 = new LayerRaiseStrict(caches, 350L, layer1, GConst.HILLS, GConst.HILL_BUMP, 1, 75);
-		
 		layer_landtype_4x = layer1;
 		layer_landtype_4x = new LayerZoomI(caches, 600L, layer_landtype_4x);
 		layer_landtype_4x = new LayerZoomI(caches, 610L, layer_landtype_4x);
 
 		/* Biome types */
-		layer2 = new LayerBiomeTypes(caches, temperature_noise, rainfall_noise, awesomeness_noise);
-		layer2 = new LayerZoomI(caches, 1010L, layer2);
-		layer2 = new LayerZoomI(caches, 1011L, layer2);
+		if (optns.biome_mode == BiomeTypeMode.NORMAL) {
+			layer2 = new LayerBiomeTypes(caches, temperature_noise, rainfall_noise, awesomeness_noise);
+			layer2 = new LayerZoomI(caches, 1010L, layer2);
+			layer2 = new LayerZoomI(caches, 1011L, layer2);
+		} else {
+			layer2 = new LayerConst(caches, optns.biome_type.ordinal());
+		}
 
 		/* Species */
 		layer3 = new LayerRandUnbounded(caches, 800L);
