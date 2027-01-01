@@ -5,19 +5,19 @@ import com.captrojo.crwg.world.gen.data.GConst;
 
 public class LayerRaiseMultiButFirstAllowsOceans extends LayerRaiseMulti {
 	public LayerRaiseMultiButFirstAllowsOceans(
-		final ArrayCaches caches,
-		final long base_seed,
-		final Layer<int[], ?> parent,
-		final int[] old_types,
-		final int[] new_types,
-		final int[] rnums,
-		final int[] rdens
+		ArrayCaches caches,
+		long base_seed,
+		Layer<int[], ?> parent,
+		int[] old_types,
+		int[] new_types,
+		int[] rnums,
+		int[] rdens
 	) {
 		super(caches, base_seed, parent, old_types, new_types, rnums, rdens);
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

@@ -5,13 +5,13 @@ import com.captrojo.crwg.util.cache.ArrayCaches;
 public final class LayerRand extends Layer<int[], int[]> {
 	private final int bound;
 
-	public LayerRand(final ArrayCaches caches, final long base_seed, final int bound) {
+	public LayerRand(ArrayCaches caches, long base_seed, int bound) {
 		super(caches, base_seed);
 		this.bound = bound;
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		final int asize = aw * ah;
 		int[] array = this.getIntArray(asize);
 

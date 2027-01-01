@@ -19,7 +19,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BiomeDarkSwamp extends BiomeAbstractSwamp {
-	public BiomeDarkSwamp(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeDarkSwamp(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 
 		this.spawnableMonsterList.add(new BiomeGenBase.SpawnListEntry(EntitySlime.class, 1, 1, 1));
@@ -29,17 +29,17 @@ public class BiomeDarkSwamp extends BiomeAbstractSwamp {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		return TreeGens.oak_swamp;
 	}
 
 	@Override
-	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getFlowerGen(GenWorld gw, Random rand, BlockPos pos) {
 		return FeatureGens.flower_blue_orchid;
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (event.original_block == Blocks.log) {
 			event.changeLogBlock(BlockMetas.dark_oak_log);
 		} else if (event.original_block == Blocks.planks) {
@@ -53,14 +53,14 @@ public class BiomeDarkSwamp extends BiomeAbstractSwamp {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z) {
+	public int getBiomeGrassColor(int x, int y, int z) {
 		double d0 = BiomeGenBase.plantNoise.func_151601_a((double) x * 0.0225, (double) z * 0.0225);
 		return (d0 < -0.1) ? 0x4c763c : 0x6a7039;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeFoliageColor(final int x, final int y, final int z) {
+	public int getBiomeFoliageColor(int x, int y, int z) {
 		return 0x6a7039;
 	}
 }

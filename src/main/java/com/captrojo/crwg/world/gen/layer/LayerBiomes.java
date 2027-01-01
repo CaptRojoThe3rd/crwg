@@ -17,17 +17,17 @@ public final class LayerBiomes extends Layer<long[], int[]> {
 	private final Layer<int[], ?> species;
 
 	public LayerBiomes(
-		final ArrayCaches caches,
-		final Layer<int[], ?> land_type,
-		final Layer<int[], ?> biome_type,
-		final Layer<int[], ?> species
+		ArrayCaches caches,
+		Layer<int[], ?> land_type,
+		Layer<int[], ?> biome_type,
+		Layer<int[], ?> species
 	) {
 		super(caches, land_type);
 		this.biome_type = biome_type;
 		this.species = species;
 	}
 
-	public int[] getJustBiomes(final int ax, final int ay, final int aw, final int ah) {
+	public int[] getJustBiomes(int ax, int ay, int aw, int ah) {
 		long[] arr = this.generate(ax, ay, aw, ah);
 		int asize = aw * ah;
 		int[] arr2 = this.getIntArray(asize);
@@ -38,7 +38,7 @@ public final class LayerBiomes extends Layer<long[], int[]> {
 	}
 
 	@Override
-	public long[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public long[] generate(int ax, int ay, int aw, int ah) {
 		int[] lt_arr = this.parent.generate(ax, ay, aw, ah);
 		int[] bt_arr = this.biome_type.generate(ax, ay, aw, ah);
 		int[] sp_arr = this.species.generate(ax, ay, aw, ah);
@@ -171,7 +171,7 @@ public final class LayerBiomes extends Layer<long[], int[]> {
 	}
 
 	@Override
-	public void setWorldSeed(final long seed) {
+	public void setWorldSeed(long seed) {
 		super.setWorldSeed(seed);
 		this.biome_type.setWorldSeed(seed);
 		this.species.setWorldSeed(seed);

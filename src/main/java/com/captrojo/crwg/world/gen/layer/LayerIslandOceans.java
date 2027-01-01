@@ -7,10 +7,10 @@ public final class LayerIslandOceans extends Layer<int[], int[]> {
 	private final int old_ocean, new_ocean;
 
 	public LayerIslandOceans(
-		final ArrayCaches caches,
-		final Layer<int[], ?> parent,
-		final int old_ocean,
-		final int new_ocean
+		ArrayCaches caches,
+		Layer<int[], ?> parent,
+		int old_ocean,
+		int new_ocean
 	) {
 		super(caches, 0L, parent);
 		this.old_ocean = old_ocean;
@@ -18,7 +18,7 @@ public final class LayerIslandOceans extends Layer<int[], int[]> {
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

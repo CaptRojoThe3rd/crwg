@@ -16,7 +16,7 @@ import net.minecraft.init.Blocks;
 public class BiomeScrubland extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeScrubland(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeScrubland(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 	}
 
@@ -37,17 +37,17 @@ public class BiomeScrubland extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public Feature getBushGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getBushGen(GenWorld gw, Random rand, BlockPos pos) {
 		return (rand.nextInt(3) == 0) ? FeatureGens.bush_dead : FeatureGens.bush;
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (event.original_block == Blocks.log) {
 			event.changeLogBlock(BlockMetas.acacia_log);
 		} else if (event.original_block == Blocks.planks) {

@@ -4,12 +4,12 @@ import com.captrojo.crwg.util.cache.ArrayCaches;
 import com.captrojo.crwg.world.gen.data.GConst;
 
 public class LayerNarrowRivers extends Layer<int[], int[]> {
-	public LayerNarrowRivers(final ArrayCaches caches, final Layer<int[], ?> parent) {
+	public LayerNarrowRivers(ArrayCaches caches, Layer<int[], ?> parent) {
 		super(caches, parent);
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;
@@ -42,7 +42,7 @@ public class LayerNarrowRivers extends Layer<int[], int[]> {
 	}
 
 	private static int calc(
-		final int tgt, final int pn, final int ps, final int pw, final int pe, final int pc
+		int tgt, int pn, int ps, int pw, int pe, int pc
 	) {
 		/* @formatter:off */
 		return (pn != tgt && pn == ps) || (pw != tgt && pw == pe)

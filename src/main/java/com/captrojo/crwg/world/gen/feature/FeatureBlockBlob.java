@@ -12,7 +12,7 @@ import net.minecraft.block.Block;
 @Desugar
 public record FeatureBlockBlob(Block block) implements Feature {
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		for (int l = 0; l < 3; l++) {
 			int xs = rand.nextInt(2);
 			int ys = rand.nextInt(2);

@@ -13,7 +13,7 @@ import net.minecraft.entity.player.EntityPlayer;
 
 public class CommandFlightSpeed extends CommandBase {
 	@SideOnly(Side.CLIENT)
-	public void setFS(final float speed) {
+	public void setFS(float speed) {
 		Minecraft.getMinecraft().thePlayer.capabilities.setFlySpeed(speed);
 	}
 
@@ -28,12 +28,12 @@ public class CommandFlightSpeed extends CommandBase {
 	}
 
 	@Override
-	public String getCommandUsage(final ICommandSender sender) {
+	public String getCommandUsage(ICommandSender sender) {
 		return "commands.fs.usage";
 	}
 
 	@Override
-	public void processCommand(final ICommandSender sender, final String[] args) {
+	public void processCommand(ICommandSender sender, String[] args) {
 		if (args.length < 1) {
 			throw new WrongUsageException(this.getCommandUsage(sender));
 		}
@@ -51,7 +51,7 @@ public class CommandFlightSpeed extends CommandBase {
 	}
 
 	@Override
-	public List<String> addTabCompletionOptions(final ICommandSender sender, final String[] args) {
+	public List<String> addTabCompletionOptions(ICommandSender sender, String[] args) {
 		List<String> list = null;
 		if (args.length == 1) {
 			list = new ArrayList<String>();

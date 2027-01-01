@@ -5,17 +5,13 @@ import com.captrojo.crwg.util.cache.ArrayCaches;
 public class LayerInfectAlwaysGenerously extends Layer<int[], int[]> {
 	private final int type;
 
-	public LayerInfectAlwaysGenerously(
-		final ArrayCaches caches,
-		final Layer<int[], ?> parent,
-		final int type
-	) {
+	public LayerInfectAlwaysGenerously(ArrayCaches caches, Layer<int[], ?> parent, int type) {
 		super(caches, parent);
 		this.type = type;
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

@@ -8,7 +8,7 @@ public class BlockStairsCRWG extends BlockStairs {
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockStairsCRWG(final String name, final BlockCRWG parent_block, final int parent_meta) {
+	public BlockStairsCRWG(String name, BlockCRWG parent_block, int parent_meta) {
 		super(parent_block, parent_meta);
 		this.setBlockName(name);
 		this.setCreativeTab(null);
@@ -20,16 +20,12 @@ public class BlockStairsCRWG extends BlockStairs {
 	}
 
 	@Override
-	public int getFlammability(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.fire_spread_speed;
 	}
 }

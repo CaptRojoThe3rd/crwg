@@ -15,12 +15,12 @@ public class CommandResetPerformanceInfo extends CommandBase {
 	}
 
 	@Override
-	public String getCommandUsage(final ICommandSender sender) {
+	public String getCommandUsage(ICommandSender sender) {
 		return null;
 	}
 
 	@Override
-	public void processCommand(final ICommandSender sender, final String[] args) {
+	public void processCommand(ICommandSender sender, String[] args) {
 		PerformanceInfo.resetInfo();
 	}
 }

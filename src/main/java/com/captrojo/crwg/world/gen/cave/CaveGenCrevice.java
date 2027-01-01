@@ -22,7 +22,7 @@ public final class CaveGenCrevice extends CaveGenBase {
 	private final NoiseBuffer buf_crevice;
 	private final NoiseBuffer buf_select;
 
-	public CaveGenCrevice(final Random rand) {
+	public CaveGenCrevice(Random rand) {
 		this.noise_crevice = new OctaveNoise(rand, 4);
 		this.noise_select = new OctaveNoise(rand, 3);
 		this.buf_crevice = new NoiseBuffer(3, 65, 3, 8, 8, 8);
@@ -31,12 +31,7 @@ public final class CaveGenCrevice extends CaveGenBase {
 
 	@Override
 	public void generate(
-		final World world,
-		final int r_chunk_x,
-		final int r_chunk_z,
-		final int chunk_x,
-		final int chunk_z,
-		final PreChunkData data
+		World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, PreChunkData data
 	) {
 		final Block[] ablock = data.block_arr();
 		int cx0 = chunk_x << 4;

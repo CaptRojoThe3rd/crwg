@@ -14,18 +14,14 @@ public abstract class FeatureAbstractOre implements Feature {
 	protected final float discard_on_exposure_chance;
 
 	protected FeatureAbstractOre(
-		final BlockReplacer block_replacer,
-		final int size,
-		final float discard_on_exposure_chance
+		BlockReplacer block_replacer, int size, float discard_on_exposure_chance
 	) {
 		this.block_replacer = block_replacer;
 		this.size = size;
 		this.discard_on_exposure_chance = discard_on_exposure_chance;
 	}
 
-	protected boolean shouldDiscard(
-		final GenWorld gw, final Random rand, final int x, final int y, final int z
-	) {
+	protected boolean shouldDiscard(GenWorld gw, Random rand, int x, int y, int z) {
 		if (this.discard_on_exposure_chance <= 0.0F) {
 			return false;
 		}

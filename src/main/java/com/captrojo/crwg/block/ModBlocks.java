@@ -118,8 +118,8 @@ public abstract class ModBlocks {
 	public static BlockSnowedPlant snowed_plant;
 
 	public static void initBlocks() {
-		SoilBlocks.values();
-		WoodBlocks.values();
+		ModSoilBlocks.values();
+		ModWoodBlocks.values();
 
 		sapling_bald_cypress = (new BlockSaplingCRWG("bald_cypress_sapling", TreeGens::getBaldCypressSaplingGen))
 			.addSaplingArrangement(SaplingArrangement.SINGLE)
@@ -404,10 +404,10 @@ public abstract class ModBlocks {
 	}
 
 	public static void registerBlocks() {
-		for (SoilBlocks type : SoilBlocks.values()) {
+		for (ModSoilBlocks type : ModSoilBlocks.values()) {
 			type.registerBlocks();
 		}
-		for (WoodBlocks type : WoodBlocks.values()) {
+		for (ModWoodBlocks type : ModWoodBlocks.values()) {
 			type.registerBlocks();
 		}
 
@@ -502,35 +502,35 @@ public abstract class ModBlocks {
 		registerBlock(snowed_plant, (ItemBlock) null);
 	}
 
-	static void registerBlock(final Block block) {
+	static void registerBlock(Block block) {
 		GameRegistry.registerBlock(block, ItemBlockCRWG.class, block.getUnlocalizedName());
 	}
 
-	static void registerBlock(final Block block, final Class<? extends ItemBlock> item_class) {
+	static void registerBlock(Block block, Class<? extends ItemBlock> item_class) {
 		GameRegistry.registerBlock(block, item_class, block.getUnlocalizedName());
 	}
 
-	static void registerBlock(final Block block, final ItemBlock item) {
+	static void registerBlock(Block block, ItemBlock item) {
 		GameRegistry2.registerBlock(block, item, block.getUnlocalizedName());
 	}
 
-	static void registerSlabs(final Block single_slab, final Block double_slab) {
+	static void registerSlabs(Block single_slab, Block double_slab) {
 		GameRegistry2.registerBlock(single_slab, makeSlabItem(single_slab, double_slab, false), single_slab.getUnlocalizedName());
 		GameRegistry2.registerBlock(double_slab, makeSlabItem(single_slab, double_slab, true), double_slab.getUnlocalizedName());
 	}
 
-	static Item makeSlabItem(final Block single_slab, final Block double_slab, final boolean is_double) {
+	static Item makeSlabItem(Block single_slab, Block double_slab, boolean is_double) {
 		if (is_double) {
 			return new ItemSlab(double_slab, (BlockSlab) single_slab, (BlockSlab) double_slab, false);
 		}
 		return new ItemSlab(single_slab, (BlockSlab) single_slab, (BlockSlab) double_slab, true);
 	}
 
-	public static boolean isModGrassBlock(final Block block) {
+	public static boolean isModGrassBlock(Block block) {
 		return (block instanceof BlockGrassCRWG);
 	}
 
-	public static boolean isModDirtBlock(final Block block) {
+	public static boolean isModDirtBlock(Block block) {
 		/* The Eclipse formatter can be dumb sometimes, and this code is in a place
 		 * that is edited frequently.
 		 */
@@ -544,7 +544,7 @@ public abstract class ModBlocks {
 		/* @formatter:on */
 	}
 
-	public static boolean isModFarmlandBlock(final Block block) {
+	public static boolean isModFarmlandBlock(Block block) {
 		return (block instanceof BlockFarmlandCRWG);
 	}
 }

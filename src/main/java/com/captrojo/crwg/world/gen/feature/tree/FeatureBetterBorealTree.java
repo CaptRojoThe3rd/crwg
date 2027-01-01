@@ -25,12 +25,7 @@ public record FeatureBetterBorealTree(
 	boolean thick_trunk
 ) implements Feature {
 	public FeatureBetterBorealTree(
-		final Block log,
-		final Block leaf,
-		final Block sapling,
-		final int min_height,
-		final int add_height,
-		boolean thick_trunk
+		Block log, Block leaf, Block sapling, int min_height, int add_height, boolean thick_trunk
 	) {
 		this(
 			new ConstBlockMeta(log),
@@ -42,7 +37,7 @@ public record FeatureBetterBorealTree(
 		);
 	}
 
-	private void placeLeavesAround(final GenWorld gw, final BlockPos pos, final int cur_radius) {
+	private void placeLeavesAround(GenWorld gw, BlockPos pos, int cur_radius) {
 		gw.setLeafBlock(pos.down(), this.leaf);
 		gw.setLeafBlock(pos.up(), this.leaf);
 		gw.setLeafBlock(pos.north(), this.leaf);
@@ -61,15 +56,13 @@ public record FeatureBetterBorealTree(
 		}
 	}
 
-	private void placeLogAndLeaves(
-		final GenWorld gw, final BlockPos pos, final @PillarRotMeta int rot, final int cur_radius
-	) {
+	private void placeLogAndLeaves(GenWorld gw, BlockPos pos, @PillarRotMeta int rot, int cur_radius) {
 		gw.setBlock(pos, this.log, rot);
 		this.placeLeavesAround(gw, pos, cur_radius);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		BlockPos gndpos = origin.down();
 		if (!gw.canSustain(gndpos, this.sapling)) {
 			return false;
@@ -234,12 +227,12 @@ public record FeatureBetterBorealTree(
 		}
 	};
 
-	private static int switchDir(final int i) {
+	private static int switchDir(int i) {
 		return ((i & 1) == 0) ? PillarRotMeta.NORTHSOUTH : PillarRotMeta.EASTWEST;
 	}
 
 	private static void buildBranch_N(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		 GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.z--;
@@ -248,7 +241,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_NNE(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			if ((i & 1) == 0) {
@@ -260,7 +253,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_NE(
-		final GenWorld gw, final BlockPos pos, int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		size -= (size / 3);
 		for (int i = 0; i < size; i++) {
@@ -271,7 +264,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_ENE(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x++;
@@ -283,7 +276,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_E(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x++;
@@ -292,7 +285,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_ESE(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x++;
@@ -304,7 +297,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_SE(
-		final GenWorld gw, final BlockPos pos, int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		size -= (size / 3);
 		for (int i = 0; i < size; i++) {
@@ -315,7 +308,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_SSE(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			if ((i & 1) == 0) {
@@ -327,7 +320,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_S(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.z++;
@@ -336,7 +329,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_SSW(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			if ((i & 1) == 0) {
@@ -348,7 +341,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_SW(
-		final GenWorld gw, final BlockPos pos, int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		size -= (size / 3);
 		for (int i = 0; i < size; i++) {
@@ -359,7 +352,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_WSW(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x--;
@@ -371,7 +364,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_W(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x--;
@@ -380,7 +373,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_WNW(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			pos.x--;
@@ -392,7 +385,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_NW(
-		final GenWorld gw, final BlockPos pos, int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		size -= (size / 3);
 		for (int i = 0; i < size; i++) {
@@ -403,7 +396,7 @@ public record FeatureBetterBorealTree(
 	}
 
 	private static void buildBranch_NNW(
-		final GenWorld gw, final BlockPos pos, final int size, final FeatureBetterBorealTree feature
+		GenWorld gw, BlockPos pos, int size, FeatureBetterBorealTree feature
 	) {
 		for (int i = 0; i < size; i++) {
 			if ((i & 1) == 0) {

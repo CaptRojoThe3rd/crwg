@@ -16,13 +16,13 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeSavanna extends CRWGBiome {
-	public BiomeSavanna(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeSavanna(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.add(new BiomeGenBase.SpawnListEntry(EntityHorse.class, 1, 2, 6));
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 4;
@@ -38,7 +38,7 @@ public class BiomeSavanna extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(5) == 0) {
 			return TreeGens.oak;
 		}
@@ -46,7 +46,7 @@ public class BiomeSavanna extends CRWGBiome {
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (event.original_block == Blocks.log) {
 			event.changeLogBlock(BlockMetas.acacia_log);
 		} else if (event.original_block == Blocks.planks) {

@@ -34,7 +34,7 @@ public enum LandTypeDecoMode {
 	public final int arr_size;
 	public final int[] lt_to_idx;
 
-	LandTypeDecoMode(final int arr_size, Supplier<int[]> lt_to_idx_sup) {
+	LandTypeDecoMode(int arr_size, Supplier<int[]> lt_to_idx_sup) {
 		this.arr_size = arr_size;
 		this.lt_to_idx = lt_to_idx_sup.get();
 	}

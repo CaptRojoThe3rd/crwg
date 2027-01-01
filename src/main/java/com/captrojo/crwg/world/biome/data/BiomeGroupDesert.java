@@ -3,14 +3,12 @@ package com.captrojo.crwg.world.biome.data;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeGroupDesert extends BiomeGroup {
-	public BiomeGroupDesert(
-		final BiomeGenBase plains, final BiomeGenBase mountain, final BiomeGenBase plateau
-	) {
+	public BiomeGroupDesert(BiomeGenBase plains, BiomeGenBase mountain, BiomeGenBase plateau) {
 		super(plains, mountain, plateau);
 	}
 
 	@Override
-	public BiomeGenBase getFromLandType(final LandType type) {
+	public BiomeGenBase getFromLandType(LandType type) {
 		switch (type) {
 		default:
 			return this.plains;

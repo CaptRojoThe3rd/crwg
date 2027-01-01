@@ -16,12 +16,12 @@ public abstract class PerformanceInfo {
 		mspt_worst = 0;
 	}
 
-	public static void onTickStart(final long time_ms) {
+	public static void onTickStart(long time_ms) {
 		available = true;
 		tick_time_start = time_ms;
 	}
 
-	public static void onTickEnd(final long time_ms) {
+	public static void onTickEnd(long time_ms) {
 		tick_time_end = time_ms;
 
 		mspt_last = tick_time_end - tick_time_start;

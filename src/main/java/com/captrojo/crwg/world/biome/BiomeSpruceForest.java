@@ -9,14 +9,12 @@ import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomeSpruceForest extends BiomeAbstractConiferous {
-	public BiomeSpruceForest(
-		final BiomeInfo info, final float temperature, final float rainfall, final boolean old_growth
-	) {
+	public BiomeSpruceForest(BiomeInfo info, float temperature, float rainfall, boolean old_growth) {
 		super(info, temperature, rainfall, old_growth);
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (this.old_growth && rand.nextBoolean()) {
 			return rand.nextBoolean() ? TreeGens.spruce_big_a : TreeGens.spruce_big_b;
 		}

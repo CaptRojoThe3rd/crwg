@@ -26,7 +26,7 @@ public class BiomeBirchForest extends CRWGBiome {
 	private final int type;
 
 	public BiomeBirchForest(
-		final BiomeInfo info, final float temperature, final float rainfall, final byte type
+		BiomeInfo info, float temperature, float rainfall, byte type
 	) {
 		super(info, temperature, rainfall);
 		this.type = type;
@@ -37,7 +37,7 @@ public class BiomeBirchForest extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.boulders = 1;
@@ -57,7 +57,7 @@ public class BiomeBirchForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (this.type == OLD_GROWTH) {
 			return rand.nextBoolean() ? TreeGens.birch : TreeGens.birch_tall;
 		}
@@ -65,7 +65,7 @@ public class BiomeBirchForest extends CRWGBiome {
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (event.original_block == Blocks.log) {
 			event.changeLogBlock(BlockMetas.birch_log);
 		} else if (event.original_block == Blocks.planks) {
@@ -78,7 +78,7 @@ public class BiomeBirchForest extends CRWGBiome {
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		GenWorld gw = new GenWorldForChunkGen(world);
 		BlockPos pos = new BlockPos(cx0 + 8, 0, cz0 + 8);
 		int tall_flowers = rand.nextInt(5) - 2;

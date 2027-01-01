@@ -1,7 +1,7 @@
 package com.captrojo.crwg.compat.nei;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 import com.captrojo.crwg.main.CRWG;
 
 import codechicken.nei.api.API;
@@ -17,7 +17,7 @@ public class NEIConfig implements IConfigureNEI {
 	public void loadConfig() {
 		final int WILD = OreDictionary.WILDCARD_VALUE;
 
-		for (WoodBlocks wood : WoodBlocks.values()) {
+		for (ModWoodBlocks wood : ModWoodBlocks.values()) {
 			API.hideItem(new ItemStack(wood.double_slab, 1, WILD));
 		}
 

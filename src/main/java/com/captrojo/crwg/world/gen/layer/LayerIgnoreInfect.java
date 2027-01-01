@@ -6,20 +6,20 @@ public class LayerIgnoreInfect extends LayerInfect {
 	private final int bad_type;
 
 	public LayerIgnoreInfect(
-		final ArrayCaches caches,
-		final long base_seed,
-		final Layer<int[], ?> parent,
-		final int type,
-		final int rnum,
-		final int rden,
-		final int bad_type
+		ArrayCaches caches,
+		long base_seed,
+		Layer<int[], ?> parent,
+		int type,
+		int rnum,
+		int rden,
+		int bad_type
 	) {
 		super(caches, base_seed, parent, type, rnum, rden);
 		this.bad_type = bad_type;
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

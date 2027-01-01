@@ -1,7 +1,7 @@
 package com.captrojo.crwg.recipe;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 import com.captrojo.crwg.item.ModItems;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
@@ -15,7 +15,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 public abstract class ModCraftingRecipes {
 	public static void registerRecipes() {
-		for (WoodBlocks wood : WoodBlocks.values()) {
+		for (ModWoodBlocks wood : ModWoodBlocks.values()) {
 			addShaped(
 				new ItemStack(wood.log, 3, 12),
 				"aa",

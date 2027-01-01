@@ -72,7 +72,7 @@ public final record GenObjects(
 	Layer<long[], ?> layer_biomes,
 	Layer<int[], ?> layer_landtype_4x
 ) {
-	public void generate(final PreChunkData data, final int chunk_x, final int chunk_z) {
+	public void generate(PreChunkData data, int chunk_x, int chunk_z) {
 		final int cx0 = chunk_x << 4;
 		final int cz0 = chunk_z << 4;
 		this.caches.resetCaches();
@@ -137,7 +137,7 @@ public final record GenObjects(
 		);
 	}
 
-	public static GenObjects create(final long world_seed, final ModWorldCustomizationOptns optns) {
+	public static GenObjects create(long world_seed, ModWorldCustomizationOptns optns) {
 		Random rand = new Random(world_seed);
 
 		LegacyOctaveNoise temperature = new LegacyOctaveNoise(4, true, rand);
@@ -167,12 +167,12 @@ public final record GenObjects(
 	}
 
 	private static CreatedLayers createGenLayers(
-		final long world_seed,
-		final ModWorldCustomizationOptns optns,
-		final ArrayCaches caches,
-		final LegacyOctaveNoise temperature_noise,
-		final LegacyOctaveNoise rainfall_noise,
-		final LegacyOctaveNoise awesomeness_noise
+		long world_seed,
+		ModWorldCustomizationOptns optns,
+		ArrayCaches caches,
+		LegacyOctaveNoise temperature_noise,
+		LegacyOctaveNoise rainfall_noise,
+		LegacyOctaveNoise awesomeness_noise
 	) {
 		Layer<long[], ?> layer_biomes = null;
 		Layer<int[], ?> layer_landtype_4x = null;

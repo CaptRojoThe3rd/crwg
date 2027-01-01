@@ -12,16 +12,16 @@ public class BlockMeta implements IBlockMeta {
 	public BlockMeta() {
 	}
 
-	public BlockMeta(final Block block) {
+	public BlockMeta(Block block) {
 		this(block, 0);
 	}
 
-	public BlockMeta(final Block block, final int meta) {
+	public BlockMeta(Block block, int meta) {
 		this.block = block;
 		this.meta = meta;
 	}
 
-	public BlockMeta(final BlockState block, final int existing_meta) {
+	public BlockMeta(BlockState block, int existing_meta) {
 		this.block = block.getBlock();
 		this.meta = block.getBlockMeta(existing_meta);
 	}
@@ -37,7 +37,7 @@ public class BlockMeta implements IBlockMeta {
 	}
 
 	@Override
-	public boolean equals(final Object o) {
+	public boolean equals(Object o) {
 		if (!(o instanceof BlockMeta that)) {
 			return false;
 		}

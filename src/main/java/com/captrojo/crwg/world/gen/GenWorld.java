@@ -43,120 +43,120 @@ public interface GenWorld {
 
 	int getGndHeight(int x, int z);
 
-	default boolean setBlock(final BlockPos pos, final Block block) {
+	default boolean setBlock(BlockPos pos, Block block) {
 		return this.setBlock(pos.x, pos.y, pos.z, block);
 	}
 
-	default boolean setBlock(final BlockPos pos, final Block block, final int meta) {
+	default boolean setBlock(BlockPos pos, Block block, int meta) {
 		return this.setBlock(pos.x, pos.y, pos.z, block, meta);
 	}
 
-	default boolean setBlock(final BlockPos pos, final IBlockMeta bm) {
+	default boolean setBlock(BlockPos pos, IBlockMeta bm) {
 		return this.setBlock(pos.x, pos.y, pos.z, bm);
 	}
 
-	default boolean setBlock(final BlockPos pos, final IBlockMeta bm, int meta) {
+	default boolean setBlock(BlockPos pos, IBlockMeta bm, int meta) {
 		return this.setBlock(pos.x, pos.y, pos.z, bm, meta);
 	}
 
-	default boolean setLeafBlock(final BlockPos pos, final Block block) {
+	default boolean setLeafBlock(BlockPos pos, Block block) {
 		if (PlacementChecks.isReplaceableByLeaves(this.world(), pos.x, pos.y, pos.z)) {
 			return this.setBlock(pos, block);
 		}
 		return false;
 	}
 
-	default boolean setLeafBlock(final BlockPos pos, final IBlockMeta block) {
+	default boolean setLeafBlock(BlockPos pos, IBlockMeta block) {
 		if (PlacementChecks.isReplaceableByLeaves(this.world(), pos.x, pos.y, pos.z)) {
 			return this.setBlock(pos, block);
 		}
 		return false;
 	}
 
-	default Block getBlock(final BlockPos pos) {
+	default Block getBlock(BlockPos pos) {
 		return this.getBlock(pos.x, pos.y, pos.z);
 	}
 
-	default int getMeta(final BlockPos pos) {
+	default int getMeta(BlockPos pos) {
 		return this.getMeta(pos.x, pos.y, pos.z);
 	}
 
-	default BlockMeta getBlockMeta(final BlockPos pos) {
+	default BlockMeta getBlockMeta(BlockPos pos) {
 		return this.getBlockMeta(pos.x, pos.y, pos.z);
 	}
 
-	default void getPutBlockMeta(final BlockPos pos, final BlockMeta reuse) {
+	default void getPutBlockMeta(BlockPos pos, BlockMeta reuse) {
 		this.getPutBlockMeta(pos.x, pos.y, pos.z, reuse);
 	}
 
-	default int getTopHeight(final BlockPos pos) {
+	default int getTopHeight(BlockPos pos) {
 		return this.getTopHeight(pos.x, pos.z);
 	}
 
-	default void getPutTopHeight(final BlockPos pos) {
+	default void getPutTopHeight(BlockPos pos) {
 		pos.y = this.getTopHeight(pos.x, pos.z);
 	}
 
-	default LandType getLandType(final BlockPos pos) {
+	default LandType getLandType(BlockPos pos) {
 		return this.getLandType(pos.x, pos.z);
 	}
 
-	default int getSubspeciesVal(final BlockPos pos) {
+	default int getSubspeciesVal(BlockPos pos) {
 		return this.getSubspeciesVal(pos.x, pos.z);
 	}
 
-	default int getGndHeight(final BlockPos pos) {
+	default int getGndHeight(BlockPos pos) {
 		return this.getGndHeight(pos.x, pos.z);
 	}
 
-	default void getPutGndHeight(final BlockPos pos) {
+	default void getPutGndHeight(BlockPos pos) {
 		pos.y = this.getGndHeight(pos.x, pos.z);
 	}
 
-	default boolean isAir(final int x, final int y, final int z) {
+	default boolean isAir(int x, int y, int z) {
 		return this.world().isAirBlock(x, y, z);
 	}
 
-	default boolean isAir(final BlockPos pos) {
+	default boolean isAir(BlockPos pos) {
 		return this.isAir(pos.x, pos.y, pos.z);
 	}
 
-	default boolean isSolidOrLiquid(final int x, final int y, final int z) {
+	default boolean isSolidOrLiquid(int x, int y, int z) {
 		Block block = this.getBlock(x, y, z);
 		return block.isOpaqueCube() || block.getMaterial().isLiquid();
 	}
 
-	default boolean isSolidOrLiquid(final BlockPos pos) {
+	default boolean isSolidOrLiquid(BlockPos pos) {
 		return this.isSolidOrLiquid(pos.x, pos.y, pos.z);
 	}
 
-	default boolean isWater(final BlockPos pos) {
+	default boolean isWater(BlockPos pos) {
 		return this.getBlock(pos).getMaterial() == Material.water;
 	}
 
-	default boolean canStay(final BlockPos pos, final Block block) {
+	default boolean canStay(BlockPos pos, Block block) {
 		return block.canBlockStay(this.world(), pos.x, pos.y, pos.z);
 	}
 
-	default boolean canStay(final BlockPos pos, final IBlockMeta bm) {
+	default boolean canStay(BlockPos pos, IBlockMeta bm) {
 		return bm.block().canBlockStay(this.world(), pos.x, pos.y, pos.z);
 	}
 
-	default boolean canPlaceAt(final BlockPos pos, final Block block) {
+	default boolean canPlaceAt(BlockPos pos, Block block) {
 		return block.canPlaceBlockAt(this.world(), pos.x, pos.y, pos.z);
 	}
 
-	default boolean canPlaceAt(final BlockPos pos, final IBlockMeta bm) {
+	default boolean canPlaceAt(BlockPos pos, IBlockMeta bm) {
 		return bm.block().canPlaceBlockAt(this.world(), pos.x, pos.y, pos.z);
 	}
 
-	default boolean canSustain(final BlockPos pos, final IPlantable plant) {
+	default boolean canSustain(BlockPos pos, IPlantable plant) {
 		return this.getBlock(pos).canSustainPlant(
 			this.world(), pos.x, pos.y, pos.z, ForgeDirection.UP, plant
 		);
 	}
 
-	default void onPlantGrow(final BlockPos pos) {
+	default void onPlantGrow(BlockPos pos) {
 		this.getBlock(pos).onPlantGrow(this.world(), pos.x, pos.y - 1, pos.z, pos.x, pos.y, pos.z);
 	}
 }

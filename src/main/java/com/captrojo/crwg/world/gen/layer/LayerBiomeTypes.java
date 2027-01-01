@@ -123,9 +123,7 @@ public final class LayerBiomeTypes extends Layer<int[], int[]> {
 		/* @formatter:on */
 	}
 
-	private static int getType(
-		final double temperature, final double rainfall, final double awesomeness
-	) {
+	private static int getType(double temperature, double rainfall, double awesomeness) {
 		double td = temperature * 15.0;
 		int t = (int) td;
 		double rd = rainfall * 10.0;
@@ -137,7 +135,7 @@ public final class LayerBiomeTypes extends Layer<int[], int[]> {
 		return BIOME_TYPE_MAP[a][idx].ordinal();
 	}
 
-	private static double fade(final double t) {
+	private static double fade(double t) {
 		return ((6.0 * t - 15.0) * t + 10.0) * t * t * t;
 	}
 	
@@ -162,7 +160,7 @@ public final class LayerBiomeTypes extends Layer<int[], int[]> {
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		final double temp_scale = WorldChunkManagerCRWG.temp_scale_64;
 		final double rain_scale = WorldChunkManagerCRWG.rain_scale_64;
 		final double awesome_scale = WorldChunkManagerCRWG.awesome_scale_64;

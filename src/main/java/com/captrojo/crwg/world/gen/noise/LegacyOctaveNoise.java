@@ -9,12 +9,12 @@ public class LegacyOctaveNoise {
 	private final LegacyPerlinNoise[] noise_gens;
 	private final double[][] noise_arrays;
 
-	public LegacyOctaveNoise(final int octaves, final boolean normalize, final Random rand) {
+	public LegacyOctaveNoise(int octaves, boolean normalize, Random rand) {
 		this(octaves, normalize);
 		this.initNoiseGens(rand);
 	}
 
-	public LegacyOctaveNoise(final int octaves, final boolean normalize) {
+	public LegacyOctaveNoise(int octaves, boolean normalize) {
 		this.octaves = octaves;
 		this.normalize = normalize;
 
@@ -22,16 +22,14 @@ public class LegacyOctaveNoise {
 		this.noise_arrays = new double[octaves][];
 	}
 
-	public LegacyOctaveNoise initNoiseGens(final Random rand) {
+	public LegacyOctaveNoise initNoiseGens(Random rand) {
 		for (int i = 0; i < octaves; i++) {
 			this.noise_gens[i] = new LegacyPerlinNoise(rand);
 		}
 		return this;
 	}
 
-	public double calcPoint(
-		final int pos_x, final int pos_y, final double scale_x, final double scale_y
-	) {
+	public double calcPoint(int pos_x, int pos_y, double scale_x, double scale_y) {
 		double amp = 1.0;
 		double freq = 1.0 / (double) this.octaves;
 		double atotal = 0.0;
@@ -61,26 +59,20 @@ public class LegacyOctaveNoise {
 	}
 
 	public double[] calcArray(
-		final double[] array,
-		final int pos_x,
-		final int pos_y,
-		final int width,
-		final int height,
-		final double scale_x,
-		final double scale_y
+		double[] array, int pos_x, int pos_y, int width, int height, double scale_x, double scale_y
 	) {
 		return this.calcArray(array, pos_x, pos_y, width, height, scale_x, scale_y, null);
 	}
 
 	public double[] calcArray(
 		double[] array,
-		final int pos_x,
-		final int pos_y,
-		final int width,
-		final int height,
-		final double scale_x,
-		final double scale_y,
-		final double[] selector
+		int pos_x,
+		int pos_y,
+		int width,
+		int height,
+		double scale_x,
+		double scale_y,
+		double[] selector
 	) {
 		int size = width * height;
 		if (array == null || array.length < size) {

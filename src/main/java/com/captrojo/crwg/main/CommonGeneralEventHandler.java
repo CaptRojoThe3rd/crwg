@@ -28,12 +28,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class CommonGeneralEventHandler {
 	public static final CommonGeneralEventHandler INSTANCE = CRWG.proxy.getGeneralEventHandler();
 
-	private static void makeFarmland(
-		final World world,
-		final int x, final int y, final int z,
-		final Block farmland,
-		final int meta
-	) {
+	private static void makeFarmland(World world, int x, int y, int z, Block farmland, int meta) {
 		world.playSoundEffect(
 			(double) x + 0.5,
 			(double) y + 0.5,
@@ -48,7 +43,7 @@ public class CommonGeneralEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onBlockBreakEvent(final BlockEvent.BreakEvent event) {
+	public void onBlockBreakEvent(BlockEvent.BreakEvent event) {
 		final World world = event.world;
 		final EntityPlayer player = event.getPlayer();
 		final int x = event.x, y = event.y, z = event.z;
@@ -68,7 +63,7 @@ public class CommonGeneralEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onHoeUseEvent(final UseHoeEvent event) {
+	public void onHoeUseEvent(UseHoeEvent event) {
 		final World world = event.world;
 		final int x = event.x, y = event.y, z = event.z;
 
@@ -92,7 +87,7 @@ public class CommonGeneralEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onPlayerLoggedInEvent(final PlayerEvent.PlayerLoggedInEvent event) {
+	public void onPlayerLoggedInEvent(PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.player.worldObj.isRemote) {
 			return;
 		}
@@ -110,7 +105,7 @@ public class CommonGeneralEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onServerTickEvent(final TickEvent.ServerTickEvent event) {
+	public void onServerTickEvent(TickEvent.ServerTickEvent event) {
 		long time_ms = MinecraftServer.getSystemTimeMillis();
 		if (event.phase == TickEvent.Phase.START) {
 			PerformanceInfo.onTickStart(time_ms);

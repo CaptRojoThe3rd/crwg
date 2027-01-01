@@ -20,16 +20,16 @@ public final class PerlinNoise implements Noise {
 		1.0F, 1.0F, -1.0F, -1.0F, 0.0F, 1.0F, 0.0F, -1.0F
 	};
 
-	private static float grad(final int h, final float x, final float y, final float z) {
+	private static float grad(int h, float x, float y, float z) {
 		int i = h & 15;
 		return GRAD_X[i] * x + GRAD_Y[i] * y + GRAD_Z[i] * z;
 	}
 
-	private static float gradxz_quick(final int i, final float x, final float z) {
+	private static float gradxz_quick(int i, float x, float z) {
 		return GRAD_X[i] * x + GRAD_Z[i] * z;
 	}
 
-	private static float fade(final float t) {
+	private static float fade(float t) {
 		return ((6 * t - 15) * t + 10) * t * t * t;
 	}
 
@@ -38,7 +38,7 @@ public final class PerlinNoise implements Noise {
 	private final double y_offset;
 	private final double z_offset;
 
-	public PerlinNoise(final Random rand) {
+	public PerlinNoise(Random rand) {
 		this.permutations = new short[512];
 		for (short i = 0; i < 256; i++) {
 			this.permutations[i] = i;
@@ -57,7 +57,7 @@ public final class PerlinNoise implements Noise {
 		this.z_offset = rand.nextDouble() * 256.0;
 	}
 
-	private final int permute(final int x) {
+	private final int permute(int x) {
 		return this.permutations[x & 0xff];
 	}
 
@@ -95,11 +95,7 @@ public final class PerlinNoise implements Noise {
 
 	@Override
 	public void addToBuf(
-		final NoiseBuffer buffer,
-		final double x_scale,
-		final double y_scale,
-		final double z_scale,
-		final float amplitude
+		NoiseBuffer buffer, double x_scale, double y_scale, double z_scale, float amplitude
 	) {
 		float d000xz = 0.0F;
 		float d100xz = 0.0F;

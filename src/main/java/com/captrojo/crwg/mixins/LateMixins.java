@@ -16,7 +16,7 @@ public class LateMixins implements ILateMixinLoader {
 	}
 
 	@Override
-	public @Nonnull List<String> getMixins(final Set<String> loaded_mods) {
+	public @Nonnull List<String> getMixins(Set<String> loaded_mods) {
 		final List<String> mixins = new ArrayList<>();
 		return mixins;
 	}

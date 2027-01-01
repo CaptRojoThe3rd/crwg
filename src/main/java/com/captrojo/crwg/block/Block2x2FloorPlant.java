@@ -19,19 +19,17 @@ import net.minecraftforge.common.EnumPlantType;
 public class Block2x2FloorPlant extends BlockPlant {
 	private static final Random RAND = new Random();
 
-	public Block2x2FloorPlant(final String name) {
+	public Block2x2FloorPlant(String name) {
 		this(name, Material.plants, EnumPlantType.Plains);
 	}
 
-	public Block2x2FloorPlant(
-		final String name, final Material material, final EnumPlantType type
-	) {
+	public Block2x2FloorPlant(String name, Material material, EnumPlantType type) {
 		super(name, material, type);
 		this.setSize(1.0F, 0.03125F);
 	}
 
 	@SideOnly(Side.CLIENT)
-	public IIcon getIconFromRNG(final int corner, final int rng) {
+	public IIcon getIconFromRNG(int corner, int rng) {
 		int v = (rng >>> 8) % this.variants;
 		int c = (rng >> (corner * 2)) & 3;
 		return this.icons[(v << 2) | c];
@@ -39,7 +37,7 @@ public class Block2x2FloorPlant extends BlockPlant {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		this.icons = new IIcon[4];
 		if (this.variants == 1) {
 			for (int i = 0; i < 4; i++) {
@@ -67,7 +65,7 @@ public class Block2x2FloorPlant extends BlockPlant {
 	}
 
 	@Override
-	public int quantityDropped(final int meta, final int fortune, final Random rand) {
+	public int quantityDropped(int meta, int fortune, Random rand) {
 		int q = 0;
 		for (int m = meta; m != 0; m >>>= 1) {
 			if ((m & 1) != 0) {
@@ -78,16 +76,13 @@ public class Block2x2FloorPlant extends BlockPlant {
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(final Block ground) {
+	protected boolean canPlaceBlockOn(Block ground) {
 		return ground == this;
 	}
 
 	@Override
 	public ArrayList<ItemStack> onSheared(
-		final ItemStack stack,
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final int fortune
+		ItemStack stack, IBlockAccess world, int x, int y, int z, int fortune
 	) {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 		for (int i = 0; i < this.quantityDropped(fortune, world.getBlockMetadata(x, y, z), RAND); i++) {

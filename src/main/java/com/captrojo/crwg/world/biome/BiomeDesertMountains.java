@@ -13,13 +13,13 @@ import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 public class BiomeDesertMountains extends CRWGBiome {
-	public BiomeDesertMountains(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeDesertMountains(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 2;
@@ -34,22 +34,22 @@ public class BiomeDesertMountains extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		return BlockMetas.orange_sand;
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		return BlockMetas.orange_sandstone;
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return rand.nextBoolean() ? FeatureGens.dry_short_grass : FeatureGens.dry_grass;
 	}
 
 	@Override
-	public Feature getBushGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getBushGen(GenWorld gw, Random rand, BlockPos pos) {
 		return FeatureGens.bush_dead;
 	}
 }

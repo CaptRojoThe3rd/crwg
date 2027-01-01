@@ -16,7 +16,7 @@ public class GameRegistry2 {
 	 * Register a block with a specified item, rather than letting Forge create the item
 	 * itself. The item should be an instance of ItemBlock, or Forge will screw up the ID.
 	 */
-	public static Block registerBlock(final Block block, final Item item, final String name) {
+	public static Block registerBlock(Block block, Item item, String name) {
 		try {
 			assert block != null : "registerBlock: block cannot be null";
 			GameData.getMain().registerBlock(block, name);

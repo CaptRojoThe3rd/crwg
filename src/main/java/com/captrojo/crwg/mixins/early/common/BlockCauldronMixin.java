@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.ModBlocks;
 import com.captrojo.crwg.world.biome.data.SoilMaps;
 
@@ -23,12 +24,13 @@ public abstract class BlockCauldronMixin {
 		cancellable = true
 	)
 	private void onBlockActivated_soilCauldron(
-		final World world,
-		final int x, final int y, final int z,
-		final EntityPlayer player,
-		final int side,
-		final float sx, final float sy, final float sz,
-		final CallbackInfoReturnable<Boolean> cir
+		World world,
+		int x, int y, int z,
+		EntityPlayer player,
+		@BlockFace int side,
+		float sx, float sy, float sz,
+
+		CallbackInfoReturnable<Boolean> cir
 	) {
 		if (world.isRemote || world.getBlockMetadata(x, y, z) != 0) {
 			return;

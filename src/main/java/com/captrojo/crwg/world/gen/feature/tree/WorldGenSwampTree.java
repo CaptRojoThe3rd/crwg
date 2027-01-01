@@ -20,14 +20,14 @@ public class WorldGenSwampTree extends WorldGenerator implements Feature.WorldGe
 	private final Block log_block;
 	private final Block leaf_block;
 
-	public WorldGenSwampTree(final boolean notify, final Block log, final Block leaf) {
+	public WorldGenSwampTree(boolean notify, Block log, Block leaf) {
 		super(notify);
 		this.log_block = log;
 		this.leaf_block = leaf;
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z) {
+	public boolean generate(World world, Random rand, int x, int y, int z) {
 		int height;
 		for (height = rand.nextInt(4) + 5; world.getBlock(x, y - 1, z).getMaterial() == Material.water; y--);
 

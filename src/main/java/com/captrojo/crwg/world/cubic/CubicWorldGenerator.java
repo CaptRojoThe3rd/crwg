@@ -77,29 +77,29 @@ public class CubicWorldGenerator implements IWorldGenerator {
 
 	});
 
-	@Nonnull private final World world;
-	@Nonnull private final ChunkProviderCRWG chunk_gen;
+	private final @Nonnull World world;
+	private final @Nonnull ChunkProviderCRWG chunk_gen;
 
-	public CubicWorldGenerator(final World world, final ChunkProviderCRWG chunk_gen) {
+	public CubicWorldGenerator(World world, ChunkProviderCRWG chunk_gen) {
 		this.world = world;
 		this.chunk_gen = chunk_gen;
 	}
 
-	private Box getRelevantCubesForDeco(final int x, final int y, final int z) {
+	private Box getRelevantCubesForDeco(int x, int y, int z) {
 		if (y >= YVals.MIN_CHUNK_Y && y <= YVals.MAX_CHUNK_Y) {
 			return new Box(x - 1, YVals.MIN_CHUNK_Y - 1, z - 1, x + 1, YVals.MAX_CHUNK_Y + 1, z + 1);
 		}
 		return new Box(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1);
 	}
 
-	private Box getCubesToPopulate(final int x, final int y, final int z) {
+	private Box getCubesToPopulate(int x, int y, int z) {
 		if (y >= YVals.MIN_CHUNK_Y && y <= YVals.MAX_CHUNK_Y) {
 			return new Box(x - 1, YVals.MIN_CHUNK_Y, z - 1, x, YVals.MAX_CHUNK_Y, z);
 		}
 		return new Box(x - 1, y - 1, z - 1, x, y, z);
 	}
 
-	private Box getFullyPopulatedCubes(final int x, final int y, final int z) {
+	private Box getFullyPopulatedCubes(int x, int y, int z) {
 		if (y >= YVals.MIN_CHUNK_Y && y <= YVals.MAX_CHUNK_Y) {
 			return new Box(x, YVals.MIN_CHUNK_Y, z, x, YVals.MAX_CHUNK_Y, z);
 		}
@@ -114,9 +114,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 		return ((ICubicWorldInternal.Server) this.world).getCubeCache();
 	}
 
-	private void preparePopulationTerrain(
-		final ICubeLoader loader, final int chunk_x, final int chunk_z
-	) {
+	private void preparePopulationTerrain(ICubeLoader loader, int chunk_x, int chunk_z) {
 		for (int dx = 0; dx <= 1; dx++) {
 			for (int dz = 0; dz <= 1; dz++) {
 				for (int chunk_y = YVals.MIN_CHUNK_Y; chunk_y <= YVals.MAX_CHUNK_Y; chunk_y++) {
@@ -126,7 +124,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 		}
 	}
 
-	private void populateChunk(final ICubeLoader loader, final int chunk_x, final int chunk_z) {
+	private void populateChunk(ICubeLoader loader, int chunk_x, int chunk_z) {
 		Chunk column = loader.getColumn(chunk_x, chunk_z, Requirement.GENERATE);
 
 		column.isTerrainPopulated = true;
@@ -147,10 +145,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 	}
 
 	private void applyModGenerators(
-		final int x, final int z,
-		final World world,
-		final IChunkProvider chunk_gen,
-		final IChunkProvider chunk_prov
+		int x, int z, World world, IChunkProvider chunk_gen, IChunkProvider chunk_prov
 	) {
 		List<cpw.mods.fml.common.IWorldGenerator> gens = IGameRegistry.getSortedGeneratorList();
 		if (gens == null) {
@@ -177,7 +172,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 
 	@Override
 	public GenerationResult<Cube> provideCube(
-		@Nullable Chunk chunk, final int chunk_x, final int chunk_y, final int chunk_z
+		@Nullable Chunk chunk, int chunk_x, int chunk_y, int chunk_z
 	) {
 		try {
 			WorldgenHangWatchdog.startWorldGen();
@@ -237,9 +232,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 	}
 
 	@Override
-	public GenerationResult<Chunk> provideColumn(
-		final World world, final int chunk_x, final int chunk_z
-	) {
+	public GenerationResult<Chunk> provideColumn(World world, int chunk_x, int chunk_z) {
 		try {
 			WorldgenHangWatchdog.startWorldGen();
 
@@ -263,7 +256,7 @@ public class CubicWorldGenerator implements IWorldGenerator {
 	}
 
 	@Override
-	public void populate(final Cube cube) {
+	public void populate(Cube cube) {
 		ICubeLoader loader = this.getCubeLoader();
 
 		int chunk_x = cube.getX();
@@ -325,23 +318,21 @@ public class CubicWorldGenerator implements IWorldGenerator {
 	}
 
 	@Override
-	public void recreateStructures(final ICube cube) {
+	public void recreateStructures(ICube cube) {
 	}
 
 	@Override
-	public void recreateStructures(final Chunk chunk) {
+	public void recreateStructures(Chunk chunk) {
 		this.chunk_gen.recreateStructures(chunk.xPosition, chunk.zPosition);
 	}
 
 	@Override
-	public List<SpawnListEntry> getPossibleCreatures(
-		final EnumCreatureType type, final int x, final int y, final int z
-	) {
+	public List<SpawnListEntry> getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
 		return this.chunk_gen.getPossibleCreatures(type, x, y, z);
 	}
 
 	@Override
-	public ChunkPosition getNearestStructure(final String name, final int x, final int y, final int z) {
+	public ChunkPosition getNearestStructure(String name, int x, int y, int z) {
 		return this.chunk_gen.func_147416_a(this.world, name, x, y, z);
 	}
 }

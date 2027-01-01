@@ -11,7 +11,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 
-public enum SoilBlocks {
+public enum ModSoilBlocks {
 	/* Vanilla dirt is clay loam */
 	SANDY_LOAM("sandy_loam", 0.5F, SoilType.SANDY_LOAM),
 	SANDY_CLAY("sandy_clay", 0.55F, SoilType.SANDY_CLAY),
@@ -21,7 +21,7 @@ public enum SoilBlocks {
 	SILTY_CLAY_LOAM("silty_clay_loam", 0.55F, SoilType.SILTY_CLAY_LOAM),
 	SILTY_CLAY("silty_clay", 0.55F, SoilType.SILTY_CLAY);
 
-	public static @Nullable SoilType getSoilTypeFromBlock(final Block block) {
+	public static @Nullable SoilType getSoilTypeFromBlock(Block block) {
 		if (block instanceof SoilBlock) {
 			return ((SoilBlock) block).getSoilType();
 		}
@@ -40,7 +40,7 @@ public enum SoilBlocks {
 
 	public SoilType soil_type;
 
-	SoilBlocks(final String name, final float hardness, final SoilType soil_type) {
+	ModSoilBlocks(String name, float hardness, SoilType soil_type) {
 		this.dirt = (new BlockDirtCRWG(name + "_dirt", Material.ground, soil_type, false))
 			.setHardness(hardness)
 			.setBlockTextureName(CRWG.ident("soil/" + name + "_dirt"));

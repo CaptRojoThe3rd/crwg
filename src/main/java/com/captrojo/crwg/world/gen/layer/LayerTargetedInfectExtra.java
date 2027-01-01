@@ -4,16 +4,13 @@ import com.captrojo.crwg.util.cache.ArrayCaches;
 
 public final class LayerTargetedInfectExtra extends LayerTargetedInfect {
 	public LayerTargetedInfectExtra(
-		final ArrayCaches caches,
-		final Layer<int[], ?> parent,
-		final int type,
-		final int replace_type
+		ArrayCaches caches, Layer<int[], ?> parent, int type, int replace_type
 	) {
 		super(caches, parent, type, replace_type);
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

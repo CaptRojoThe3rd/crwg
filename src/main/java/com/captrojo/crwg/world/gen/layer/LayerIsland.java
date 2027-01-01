@@ -3,12 +3,12 @@ package com.captrojo.crwg.world.gen.layer;
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
 public final class LayerIsland extends Layer<int[], Object> {
-	public LayerIsland(final ArrayCaches caches, final long base_seed) {
+	public LayerIsland(ArrayCaches caches, long base_seed) {
 		super(caches, base_seed);
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int[] arr = this.getIntArray(aw * ah);
 
 		for (int x = 0; x < aw; x++) {

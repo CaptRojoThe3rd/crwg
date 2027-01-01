@@ -9,33 +9,29 @@ public class BlockCRWG extends Block {
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockCRWG(final String name, final Material material) {
+	public BlockCRWG(String name, Material material) {
 		super(material);
 		this.setBlockName(name);
 	}
 
-	public BlockCRWG setFlammable(final int fire_spread_speed, final int flammability) {
+	public BlockCRWG setFlammable(int fire_spread_speed, int flammability) {
 		this.flammability = flammability;
 		this.fire_spread_speed = fire_spread_speed;
 		return this;
 	}
 
-	public BlockCRWG setHarvestTool(final String tool_class, final int level) {
+	public BlockCRWG setHarvestTool(String tool_class, int level) {
 		this.setHarvestLevel(tool_class, level);
 		return this;
 	}
 
 	@Override
-	public int getFlammability(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.fire_spread_speed;
 	}
 }

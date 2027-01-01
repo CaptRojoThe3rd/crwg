@@ -6,22 +6,22 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 
 public class BiomeFrozenWasteland extends BiomeWasteland {
-	public BiomeFrozenWasteland(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeFrozenWasteland(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		return BlockMetas.snow;
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		return BlockMetas.snow;
 	}
 
 	@Override
-	public IBlockMeta getExtFillerBlock(final GenPillarData pdata, final IBlockMeta filler) {
+	public IBlockMeta getExtFillerBlock(GenPillarData pdata, IBlockMeta filler) {
 		return BlockMetas.gravel;
 	}
 }

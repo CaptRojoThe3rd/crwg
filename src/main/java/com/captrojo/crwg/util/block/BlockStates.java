@@ -57,7 +57,7 @@ public abstract class BlockStates {
 	}
 
 	public static BlockState getState(
-		final BlockStatePool pool, final World world, final int x, final int y, final int z
+		BlockStatePool pool, World world, int x, int y, int z
 	) {
 		return BlockPropertyRegistry.getBlockState(pool, world, x, y, z);
 	}

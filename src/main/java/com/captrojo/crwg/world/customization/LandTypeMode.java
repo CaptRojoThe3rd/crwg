@@ -7,11 +7,11 @@ public enum LandTypeMode {
 
 	public final String i18n_key;
 
-	LandTypeMode(final String name) {
+	LandTypeMode(String name) {
 		this.i18n_key = "generator.landTypeMode." + name;
 	}
 
-	public static LandTypeMode next(final LandTypeMode mode) {
+	public static LandTypeMode next(LandTypeMode mode) {
 		int o = mode.ordinal() + 1;
 		return values()[(o >= values().length) ? 0 : o];
 	}

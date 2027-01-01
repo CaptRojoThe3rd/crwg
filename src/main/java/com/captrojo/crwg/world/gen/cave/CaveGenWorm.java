@@ -14,16 +14,16 @@ import net.minecraft.world.World;
 /* 80-160 block long "worms" carved into the underground. */
 public final class CaveGenWorm extends CaveGenBase {
 	private void generateWorm(
-		final World world,
+		World world,
 		int head_α,
 		int head_β,
 		double head_x,
 		double head_y,
 		double head_z,
-		final int chunk_x,
-		final int chunk_z,
-		final PreChunkData data,
-		final boolean is_root
+		int chunk_x,
+		int chunk_z,
+		PreChunkData data,
+		boolean is_root
 	) {
 		Random rand = this.rand;
 		Block[] ablock = data.block_arr();
@@ -152,12 +152,7 @@ public final class CaveGenWorm extends CaveGenBase {
 
 	@Override
 	public void generate(
-		final World world,
-		final int r_chunk_x,
-		final int r_chunk_z,
-		final int chunk_x,
-		final int chunk_z,
-		final PreChunkData data
+		World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, PreChunkData data
 	) {
 		Random rand = this.rand;
 		int rcx0 = r_chunk_x << 4;

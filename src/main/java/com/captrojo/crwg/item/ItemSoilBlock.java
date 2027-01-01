@@ -14,7 +14,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemSoilBlock extends ItemBlockCRWG {
 	public final SoilType soil_type;
 
-	public ItemSoilBlock(final Block block, final SoilType soil_type) {
+	public ItemSoilBlock(Block block, SoilType soil_type) {
 		super(block);
 		this.soil_type = soil_type;
 	}
@@ -22,10 +22,7 @@ public class ItemSoilBlock extends ItemBlockCRWG {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void addInformation(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final List<String> list,
-		final boolean advanced_tooltips
+		ItemStack stack, EntityPlayer player, List<String> list, boolean advanced_tooltips
 	) {
 		list.add(this.soil_type.getItemDesc());
 		super.addInformation(stack, player, list, advanced_tooltips);

@@ -35,7 +35,7 @@ public class ClientGeneralEventHandler extends CommonGeneralEventHandler {
 	private static Pattern biome_str_pattern = Pattern.compile("(?<=b: )(.*)(?= bl: )");
 
 	@SubscribeEvent
-	public void displayItemTooltip(final ItemTooltipEvent event) {
+	public void displayItemTooltip(ItemTooltipEvent event) {
 		final Item[] VANILLA_DIRT = {
 			Item.getItemFromBlock(Blocks.dirt),
 			Item.getItemFromBlock(Blocks.grass),
@@ -52,7 +52,7 @@ public class ClientGeneralEventHandler extends CommonGeneralEventHandler {
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOW)
-	public void renderOverlayText(final RenderGameOverlayEvent.Text event) {
+	public void renderOverlayText(RenderGameOverlayEvent.Text event) {
 		Minecraft mc = Minecraft.getMinecraft();
 		if (!mc.gameSettings.showDebugInfo) {
 			return;
@@ -89,7 +89,7 @@ public class ClientGeneralEventHandler extends CommonGeneralEventHandler {
 			event.right.add(i, tps_str);
 		}
 
-		World world = Minecraft.getMinecraft().theWorld;
+		World world = mc.theWorld;
 		WorldChunkManager wcm0 = world.provider.worldChunkMgr;
 
 		World worldserver = null;

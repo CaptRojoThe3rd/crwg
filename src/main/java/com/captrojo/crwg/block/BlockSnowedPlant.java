@@ -3,6 +3,7 @@ package com.captrojo.crwg.block;
 import java.util.ArrayList;
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.tileentity.TESnowedPlant;
 
@@ -40,7 +41,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 		this.setHarvestLevel("shovel", 0);
 	}
 
-	protected void checkAndDropBlock(final World world, final int x, final int y, final int z) {
+	protected void checkAndDropBlock(World world, int x, int y, int z) {
 		if (!this.canBlockStay(world, x, y, z)) {
 			this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
 			world.setBlock(x, y, z, Blocks.air, 0, 2);
@@ -53,9 +54,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(
-		final World world, final int x, final int y, final int z
-	) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
 		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
 		int layers = (te == null) ? 0 : te.snow_layers;
 		if (layers == 0) {
@@ -69,7 +68,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public void setBlockBoundsBasedOnState(final IBlockAccess world, final int x, final int y, final int z) {
+	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
 		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
 		if (te == null || te.snow_layers == 0) {
 			this.func_150154_b(7);
@@ -79,15 +78,13 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public void onNeighborBlockChange(
-		final World world, final int x, final int y, final int z, final Block neighbor
-	) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
 		super.onNeighborBlockChange(world, x, y, z, neighbor);
 		this.checkAndDropBlock(world, x, y, z);
 	}
 
 	@Override
-	public void updateTick(final World world, final int x, final int y, final int z, final Random random) {
+	public void updateTick(World world, int x, int y, int z, Random random) {
 		if (world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) > 11) {
 			TileEntity te0 = world.getTileEntity(x, y, z);
 			if (!(te0 instanceof TESnowedPlant te)) {
@@ -100,7 +97,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public boolean canPlaceBlockAt(final World world, final int x, final int y, final int z) {
+	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
 		Block below = world.getBlock(x, y - 1, z);
 		if (below == this) {
 			return true;
@@ -111,7 +108,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public boolean canBlockStay(final World world, final int x, final int y, final int z) {
+	public boolean canBlockStay(World world, int x, int y, int z) {
 		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
 		if (te == null) {
 			return false;
@@ -126,9 +123,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public ArrayList<ItemStack> getDrops(
-		final World world, final int x, final int y, final int z, final int meta, final int fortune
-	) {
+	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
 		int count = (te == null) ? 0 : te.snow_layers;
@@ -142,40 +137,40 @@ public class BlockSnowedPlant extends BlockSnow implements
 	}
 
 	@Override
-	public boolean isReplaceable(final IBlockAccess world, final int x, final int y, final int z) {
+	public boolean isReplaceable(IBlockAccess world, int x, int y, int z) {
 		return false;
 	}
 
 	@Override
-	public TileEntity createNewTileEntity(final World world, final int meta) {
+	public TileEntity createNewTileEntity(World world, int meta) {
 		return new TESnowedPlant();
 	}
 
 	@Override
-	public EnumPlantType getPlantType(final IBlockAccess world, final int x, final int y, final int z) {
+	public EnumPlantType getPlantType(IBlockAccess world, int x, int y, int z) {
 		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
 		return (te == null) ? null : ((IPlantable) te.plant_block).getPlantType(world, x, y, z);
 	}
 
 	@Override
-	public Block getPlant(final IBlockAccess world, final int x, final int y, final int z) {
+	public Block getPlant(IBlockAccess world, int x, int y, int z) {
 		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
 		return (te == null) ? null : te.plant_block;
 	}
 
 	@Override
-	public int getPlantMetadata(final IBlockAccess world, final int x, final int y, final int z) {
+	public int getPlantMetadata(IBlockAccess world, int x, int y, int z) {
 		return world.getBlockMetadata(x, y, z);
 	}
 
 	@Optional.Method(modid = "angelica")
 	@Override
 	public boolean isFaceNonObstructing(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final int side,
-		final double other_min_x, final double other_min_y, final double other_min_z,
-		final double other_max_x, final double other_max_y, final double other_max_z
+		IBlockAccess world,
+		int x, int y, int z,
+		@BlockFace int side,
+		double other_min_x, double other_min_y, double other_min_z,
+		double other_max_x, double other_max_y, double other_max_z
 	) {
 		if (this.getRenderBlockPass() == 1) {
 			return true;
@@ -192,7 +187,7 @@ public class BlockSnowedPlant extends BlockSnow implements
 		}
 	}
 
-	public static boolean tryPlaceAt(final World world, final int x, final int y, final int z) {
+	public static boolean tryPlaceAt(World world, int x, int y, int z) {
 		Block block = world.getBlock(x, y, z);
 		if (block instanceof BlockBush) {
 			int meta = world.getBlockMetadata(x, y, z);

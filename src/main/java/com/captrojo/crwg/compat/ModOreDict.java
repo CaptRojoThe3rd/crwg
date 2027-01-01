@@ -5,7 +5,7 @@ import java.lang.reflect.Field;
 import com.captrojo.crwg.block.BlockLeavesCRWG;
 import com.captrojo.crwg.block.BlockSaplingCRWG;
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
@@ -15,7 +15,7 @@ public abstract class ModOreDict {
 	public static void registerModOres() {
 		final int WILD = OreDictionary.WILDCARD_VALUE;
 
-		for (WoodBlocks wood : WoodBlocks.values()) {
+		for (ModWoodBlocks wood : ModWoodBlocks.values()) {
 			OreDictionary.registerOre("logWood", new ItemStack(wood.log, 1, WILD));
 			OreDictionary.registerOre("plankWood", new ItemStack(wood.planks, 1, WILD));
 			OreDictionary.registerOre("slabWood", new ItemStack(wood.slab, 1, WILD));

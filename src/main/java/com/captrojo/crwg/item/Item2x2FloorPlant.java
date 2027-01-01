@@ -1,7 +1,7 @@
 package com.captrojo.crwg.item;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.annotation.BlockFace;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -9,31 +9,35 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class Item2x2FloorPlant extends ItemBlock {
 	private final boolean is_surface_water_plant;
 
-	public Item2x2FloorPlant(final Block block, final boolean is_surface_water_plant) {
+	public Item2x2FloorPlant(Block block, boolean is_surface_water_plant) {
 		super(block);
 		this.is_surface_water_plant = is_surface_water_plant;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getColorFromItemStack(final ItemStack stack, final int pass) {
+	public int getColorFromItemStack(ItemStack stack, int pass) {
 		return this.field_150939_a.getRenderColor(stack.getItemDamage());
 	}
 
 	@Override
 	public boolean onItemUse(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final World world,
+		ItemStack stack,
+		EntityPlayer player,
+		World world,
 		int x, int y, int z,
-		final int side,
-		final float hx, final float hy, final float hz
+		@BlockFace int side,
+		float hx, float hy, float hz
 	) {
 		if (side != 1) {
 			return false;
@@ -114,9 +118,7 @@ public class Item2x2FloorPlant extends ItemBlock {
 	}
 
 	@Override
-	public ItemStack onItemRightClick(
-		final ItemStack stack, final World world, final EntityPlayer player
-	) {
+	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
 		if (!this.is_surface_water_plant) {
 			return super.onItemRightClick(stack, world, player);
 		}

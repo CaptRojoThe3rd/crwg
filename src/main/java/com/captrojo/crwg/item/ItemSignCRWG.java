@@ -1,5 +1,7 @@
 package com.captrojo.crwg.item;
 
+import com.captrojo.crwg.annotation.BlockFace;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -11,9 +13,7 @@ import net.minecraft.world.World;
 public class ItemSignCRWG extends ItemBlockCRWG {
 	private final Block standing_sign, wall_sign;
 
-	public ItemSignCRWG(
-		final String name, final String texture_name, final Block standing_sign, final Block wall_sign
-	) {
+	public ItemSignCRWG(String name, String texture_name, Block standing_sign, Block wall_sign) {
 		super(standing_sign);
 
 		this.standing_sign = standing_sign;
@@ -25,7 +25,7 @@ public class ItemSignCRWG extends ItemBlockCRWG {
 	}
 
 	@Override
-	public String getUnlocalizedName(final ItemStack stack) {
+	public String getUnlocalizedName(ItemStack stack) {
 		return "tile." + this.unlocalizedName;
 	}
 
@@ -36,12 +36,12 @@ public class ItemSignCRWG extends ItemBlockCRWG {
 
 	@Override
 	public boolean onItemUse(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final World world,
+		ItemStack stack,
+		EntityPlayer player,
+		World world,
 		int x, int y, int z,
-		final int side,
-		final float hx, final float hy, final float hz
+		@BlockFace int side,
+		float hx, float hy, float hz
 	) {
 		if (world.isRemote) {
 			return true;

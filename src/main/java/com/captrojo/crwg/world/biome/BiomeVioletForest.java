@@ -11,14 +11,12 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomeVioletForest extends BiomeAbstractConiferous {
-	public BiomeVioletForest(
-		final BiomeInfo info, final float temperature, final float rainfall, final boolean old_growth
-	) {
+	public BiomeVioletForest(BiomeInfo info, float temperature, float rainfall, boolean old_growth) {
 		super(info, temperature, rainfall, old_growth);
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
 
@@ -28,12 +26,12 @@ public class BiomeVioletForest extends BiomeAbstractConiferous {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.old_growth ? TreeGens.violet_big : TreeGens.violet_small;
 	}
 
 	@Override
-	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getFlowerGen(GenWorld gw, Random rand, BlockPos pos) {
 		return FeatureGens.bush_purple;
 	}
 }

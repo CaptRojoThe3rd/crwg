@@ -2,8 +2,8 @@ package com.captrojo.crwg.block;
 
 import java.util.List;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.annotation.BlockFace;
+
 import net.minecraft.block.BlockLog;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -12,45 +12,45 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockLogCRWG extends BlockLog {
 	private int flammability = 5;
 	private int fire_spread_speed = 5;
 
-	public BlockLogCRWG(final String name) {
+	public BlockLogCRWG(String name) {
 		super();
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 	}
 
-	public BlockLogCRWG setFlammable(final int fire_spread_speed, final int flammability) {
+	public BlockLogCRWG setFlammable(int fire_spread_speed, int flammability) {
 		this.flammability = flammability;
 		this.fire_spread_speed = fire_spread_speed;
 		return this;
 	}
 
-	public BlockLogCRWG setHarvestTool(final String tool, final int level) {
+	public BlockLogCRWG setHarvestTool(String tool, int level) {
 		this.setHarvestLevel(tool, level);
 		return this;
 	}
 
 	@Override
-	public int getFlammability(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.fire_spread_speed;
 	}
 
 	@Override
-	public int damageDropped(final int meta) {
+	public int damageDropped(int meta) {
 		if ((meta & 0xc) == 0xc) {
 			return meta;
 		}
@@ -59,11 +59,7 @@ public class BlockLogCRWG extends BlockLog {
 
 	@Override
 	public int onBlockPlaced(
-		final World world,
-		final int x, final int y, final int z,
-		final int side,
-		final float sx, final float sy, final float sz,
-		final int meta
+		World world, int x, int y, int z, @BlockFace int side, float sx, float sy, float sz, int meta
 	) {
 		if ((meta & 0xc) == 0xc) {
 			return meta;
@@ -73,7 +69,7 @@ public class BlockLogCRWG extends BlockLog {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void getSubBlocks(final Item item, final CreativeTabs tab, final List<ItemStack> list) {
+	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
 		list.add(new ItemStack(item, 1, 0x0));
 		list.add(new ItemStack(item, 1, 0x1));
 		list.add(new ItemStack(item, 1, 0xc));
@@ -82,7 +78,7 @@ public class BlockLogCRWG extends BlockLog {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		this.field_150167_a = new IIcon[] {
 			reg.registerIcon(this.textureName + "_side"),
 			reg.registerIcon(this.textureName + "_side_stripped")

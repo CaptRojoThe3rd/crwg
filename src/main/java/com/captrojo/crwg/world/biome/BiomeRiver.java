@@ -12,16 +12,14 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 public class BiomeRiver extends CRWGBiome {
 	private final boolean swampy;
 
-	public BiomeRiver(
-		final BiomeInfo info, final float temperature, final float rainfall, final boolean swampy
-	) {
+	public BiomeRiver(BiomeInfo info, float temperature, float rainfall, boolean swampy) {
 		super(info, temperature, rainfall);
 		this.swampy = swampy;
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 		if (this.swampy) {
 			optns.waterlilies = 2;
@@ -30,7 +28,7 @@ public class BiomeRiver extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getWaterlilyGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getWaterlilyGen(GenWorld gw, Random rand, BlockPos pos) {
 		return rand.nextBoolean() ? FeatureGens.waterlily : FeatureGens.waterlily_small;
 	}
 }

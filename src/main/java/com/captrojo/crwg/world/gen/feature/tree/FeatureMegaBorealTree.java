@@ -22,11 +22,11 @@ public record FeatureMegaBorealTree(
 	IBlockMeta leaf,
 	IPlantable sapling
 ) implements Feature {
-	public FeatureMegaBorealTree(final Block log, final Block leaf, final Block sapling) {
+	public FeatureMegaBorealTree(Block log, Block leaf, Block sapling) {
 		this(new ConstBlockMeta(log), new ConstBlockMeta(leaf), (IPlantable) sapling);
 	}
 
-	private void placeLeafCircle(final GenWorld gw, final BlockPos pos, final int radius) {
+	private void placeLeafCircle(GenWorld gw, BlockPos pos, int radius) {
 		int radius_sq = radius * radius;
 		for (int x = -radius; x <= radius; x++) {
 			for (int z = -radius; z <= radius; z++) {
@@ -39,7 +39,7 @@ public record FeatureMegaBorealTree(
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		BlockPos gndpos = origin.down();
 		if (!PlacementChecks.isValidSoilFor(gw, gndpos, this.sapling)) {
 			return false;

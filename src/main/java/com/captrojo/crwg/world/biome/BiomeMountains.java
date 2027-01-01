@@ -22,7 +22,7 @@ public class BiomeMountains extends CRWGBiome {
 	private LegacyPerlinNoise snow_noise;
 	private LegacyPerlinNoise ice_noise;
 
-	public BiomeMountains(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeMountains(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 
 		if (temperature <= 0.0F) {
@@ -35,7 +35,7 @@ public class BiomeMountains extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 0;
@@ -50,12 +50,12 @@ public class BiomeMountains extends CRWGBiome {
 	}
 
 	@Override
-	protected void addAdditionalDecorations(final long world_seed) {
+	protected void addAdditionalDecorations(long world_seed) {
 		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed) {
+	protected void initWithWorldSeed(long world_seed) {
 		super.initWithWorldSeed(world_seed);
 
 		if (this.noise_rand == null) {
@@ -72,7 +72,7 @@ public class BiomeMountains extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		if (this.type == TYPE_STONY) {
 			return BlockMetas.stone;
 		}
@@ -96,7 +96,7 @@ public class BiomeMountains extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		if (this.type == TYPE_FROZEN && !low) {
 			double in = this.ice_noise.calcPoint((double) pdata.x() / 50.0, (double) pdata.z() / 50.0);
 			double inb = (int) (in * 20.0);

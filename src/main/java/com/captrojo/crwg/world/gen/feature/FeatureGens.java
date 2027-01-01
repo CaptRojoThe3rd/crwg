@@ -216,7 +216,7 @@ public abstract class FeatureGens {
 	public static class WeightedFeature extends WeightedRandom.Item {
 		public final Feature feature;
 
-		public WeightedFeature(final int weight, final Feature feature) {
+		public WeightedFeature(int weight, Feature feature) {
 			super(weight);
 			this.feature = feature;
 		}
@@ -226,19 +226,19 @@ public abstract class FeatureGens {
 		private final FeatureGens.WeightedFeature[] features;
 		private final int weight_total;
 
-		public WeightedFeatureList(final FeatureGens.WeightedFeature... features) {
+		public WeightedFeatureList(FeatureGens.WeightedFeature... features) {
 			this.features = features;
 			this.weight_total = WeightedRandom.getTotalWeight(features);
 		}
 
-		public Feature getRandomFeature(final Random rand) {
+		public Feature getRandomFeature(Random rand) {
 			WeightedRandom.Item item = WeightedRandom.getRandomItem(rand, this.features, this.weight_total);
 			return ((FeatureGens.WeightedFeature) item).feature;
 		}
 	}
 
 	private static class FeatureLiquids extends WorldGenLiquids implements Feature.WorldGenFeature {
-		public FeatureLiquids(final Block block) {
+		public FeatureLiquids(Block block) {
 			super(block);
 		}
 	}

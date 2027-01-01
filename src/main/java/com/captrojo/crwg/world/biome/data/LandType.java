@@ -40,11 +40,7 @@ public enum LandType {
 	public final float sbwf_factor;
 
 	LandType(
-		final String name,
-		final float base_height,
-		final float height_var,
-		final float pv_factor,
-		final float sbwf_factor
+		String name, float base_height, float height_var, float pv_factor, float sbwf_factor
 	) {
 		this.name = name;
 		this.base_height = base_height;
@@ -59,7 +55,7 @@ public enum LandType {
 		return this.name;
 	}
 
-	public static LandType next(final LandType type) {
+	public static LandType next(LandType type) {
 		int o = type.ordinal() + 1;
 		return values()[(o >= values().length) ? 1 : o];
 	}

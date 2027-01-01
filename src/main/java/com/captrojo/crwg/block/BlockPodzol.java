@@ -1,5 +1,6 @@
 package com.captrojo.crwg.block;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
@@ -19,7 +20,7 @@ public class BlockPodzol extends BlockCRWG implements SoilBlock {
 	private final Block grass_block;
 	private final SoilType soil_type;
 
-	public BlockPodzol(final String name, final Block grass_block, final SoilType soil_type) {
+	public BlockPodzol(String name, Block grass_block, SoilType soil_type) {
 		super(name, Material.ground);
 		this.grass_block = grass_block;
 		this.soil_type = soil_type;
@@ -30,7 +31,7 @@ public class BlockPodzol extends BlockCRWG implements SoilBlock {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		this.blockIcon = this.grass_block.getIcon(0, 0);
 		this.side_icon = reg.registerIcon(this.textureName + "_side");
 		this.top_icon = reg.registerIcon(this.textureName + "_top");
@@ -38,7 +39,7 @@ public class BlockPodzol extends BlockCRWG implements SoilBlock {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(final int side, final int meta) {
+	public IIcon getIcon(@BlockFace int side, int meta) {
 		if (side == 1) {
 			return this.top_icon;
 		}
@@ -50,9 +51,7 @@ public class BlockPodzol extends BlockCRWG implements SoilBlock {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(
-		final IBlockAccess world, final int x, final int y, final int z, final int side
-	) {
+	public IIcon getIcon(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 		if (side == 1) {
 			return this.top_icon;
 		}

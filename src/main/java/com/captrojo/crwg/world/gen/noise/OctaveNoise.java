@@ -6,7 +6,7 @@ public class OctaveNoise implements Noise {
 	final Noise[] noises;
 	final int octaves;
 
-	public OctaveNoise(final Random rand, final int octaves) {
+	public OctaveNoise(Random rand, int octaves) {
 		this.noises = new Noise[octaves];
 		for (int i = 0; i < octaves; i++) {
 			this.noises[i] = new PerlinNoise(rand);
@@ -15,7 +15,7 @@ public class OctaveNoise implements Noise {
 	}
 
 	@Override
-	public float sample(final double x, final double y, final double z) {
+	public float sample(double x, double y, double z) {
 		float v = 0.0F;
 		float amp = 1.0F;
 		double freq = 1.0 / this.octaves;
@@ -29,11 +29,7 @@ public class OctaveNoise implements Noise {
 
 	@Override
 	public void addToBuf(
-		final NoiseBuffer buffer,
-		final double x_scale,
-		final double y_scale,
-		final double z_scale,
-		final float amplitude
+		NoiseBuffer buffer, double x_scale, double y_scale, double z_scale, float amplitude
 	) {
 		float amp = amplitude;
 		double freq = 1.0 / this.octaves;

@@ -31,7 +31,7 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class CommonProxy {
-	public void preInit(final FMLPreInitializationEvent event) {
+	public void preInit(FMLPreInitializationEvent event) {
 		CRWG.LOG.info("CaptRojo's World Gen " + CRWG.VERSION_NAME);
 
 		if (ModList.CUBIC_CHUNKS.isLoaded()) {
@@ -64,7 +64,7 @@ public class CommonProxy {
 		FMLCommonHandler.instance().bus().register(CommonGeneralEventHandler.INSTANCE);
 	}
 
-	public void init(final FMLInitializationEvent event) {
+	public void init(FMLInitializationEvent event) {
 		BlockStates.fixGTNHLib();
 		BlockStates.init();
 		BlockMetas.init();

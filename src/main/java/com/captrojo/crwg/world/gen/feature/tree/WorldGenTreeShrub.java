@@ -21,15 +21,15 @@ public class WorldGenTreeShrub extends WorldGenerator implements Feature.WorldGe
 	private final Block leaf_block;
 	private final int leaf_meta;
 
-	public WorldGenTreeShrub(final Block log, final Block leaf) {
+	public WorldGenTreeShrub(Block log, Block leaf) {
 		this(log, 0, leaf, 0);
 	}
 
-	public WorldGenTreeShrub(final int log_meta, final int leaf_meta) {
+	public WorldGenTreeShrub(int log_meta, int leaf_meta) {
 		this(Blocks.log, log_meta, Blocks.leaves, leaf_meta);
 	}
 
-	public WorldGenTreeShrub(final Block log, final int log_meta, final Block leaf, final int leaf_meta) {
+	public WorldGenTreeShrub(Block log, int log_meta, Block leaf, int leaf_meta) {
 		super(false);
 		this.log_block = log;
 		this.log_meta = log_meta;
@@ -38,7 +38,7 @@ public class WorldGenTreeShrub extends WorldGenerator implements Feature.WorldGe
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z) {
+	public boolean generate(World world, Random rand, int x, int y, int z) {
 		y = ((WorldCRWG) (Object) world).crwg$getGndHeight(x, z);
 		if (y <= YVals.SEA_LVL_Y) {
 			return false;

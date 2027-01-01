@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 import com.captrojo.crwg.world.biome.data.SoilType;
 
 import cpw.mods.fml.relauncher.Side;
@@ -21,13 +21,13 @@ public class TabBlocks extends CreativeTabs {
 	}
 
 	@SideOnly(Side.CLIENT)
-	public void addBlock(final Block block, final List<ItemStack> list) {
+	public void addBlock(Block block, List<ItemStack> list) {
 		block.getSubBlocks(Item.getItemFromBlock(block), this, list);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void displayAllReleventItems(final List<ItemStack> list) {
+	public void displayAllReleventItems(List<ItemStack> list) {
 		/* We add blocks manually because new blocks/items will have effectively scrambled
 		 * IDs when loading an existing world, and that makes the creative tab look ugly.
 		 */
@@ -43,7 +43,7 @@ public class TabBlocks extends CreativeTabs {
 			list.add(type.podzol().createItemStack(1));
 			list.add(type.farmland().createItemStack(1));
 		}
-		for (WoodBlocks type : WoodBlocks.values()) {
+		for (ModWoodBlocks type : ModWoodBlocks.values()) {
 			type.addWoodBlocksToList(list);
 		}
 
@@ -66,6 +66,6 @@ public class TabBlocks extends CreativeTabs {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public Item getTabIconItem() {
-		return Item.getItemFromBlock(WoodBlocks.PALM.planks);
+		return Item.getItemFromBlock(ModWoodBlocks.PALM.planks);
 	}
 }

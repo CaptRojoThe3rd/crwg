@@ -14,23 +14,17 @@ import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 public class RenderSnowedPlant implements ISimpleBlockRenderingHandler {
 	private final RenderDoublePlant double_plant_renderer;
 
-	public RenderSnowedPlant(final RenderDoublePlant renderer) {
+	public RenderSnowedPlant(RenderDoublePlant renderer) {
 		this.double_plant_renderer = renderer;
 	}
 
 	@Override
-	public void renderInventoryBlock(
-		final Block block, final int meta, final int model_id, final RenderBlocks rb
-	) {
+	public void renderInventoryBlock(Block block, int meta, int model_id, RenderBlocks rb) {
 	}
 
 	@Override
 	public boolean renderWorldBlock(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final Block block,
-		final int model_id,
-		final RenderBlocks rb
+		IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb
 	) {
 		/* Who says I can't reference a tile entity in a regular block renderer? */
 		TileEntity te0 = world.getTileEntity(x, y, z);
@@ -52,7 +46,7 @@ public class RenderSnowedPlant implements ISimpleBlockRenderingHandler {
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(final int model_id) {
+	public boolean shouldRender3DInInventory(int model_id) {
 		return false;
 	}
 

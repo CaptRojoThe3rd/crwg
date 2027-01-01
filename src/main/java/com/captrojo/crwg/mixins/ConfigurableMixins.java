@@ -9,7 +9,7 @@ import net.minecraftforge.common.config.Configuration;
 public abstract class ConfigurableMixins {
 	private Configuration config;
 
-	void loadConfig(final String name) {
+	void loadConfig(String name) {
 		File config_dir = new File(Launch.minecraftHome, "config" + File.separator + "crwg");
 		File config_file = new File(config_dir, name + ".cfg");
 		this.config = new Configuration(config_file);
@@ -19,7 +19,7 @@ public abstract class ConfigurableMixins {
 		this.config.save();
 	}
 
-	void addMixin(final List<String> mixins, final String name) {
+	void addMixin(List<String> mixins, String name) {
 		String category = "";
 		String setting_name = "";
 		String[] split = name.split("\\.");

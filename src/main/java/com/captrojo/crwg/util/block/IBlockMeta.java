@@ -11,9 +11,7 @@ public interface IBlockMeta {
 
 	int meta();
 
-	default boolean place(
-		final World world, final int x, final int y, final int z, final @SetBlockFlags int flags
-	) {
+	default boolean place(World world, int x, int y, int z, @SetBlockFlags int flags) {
 		return world.setBlock(x, y, z, this.block(), this.meta(), flags);
 	}
 
@@ -21,7 +19,7 @@ public interface IBlockMeta {
 		return new ItemStack(this.block(), count, this.meta());
 	}
 
-	default boolean equals(final Block block, final int meta) {
+	default boolean equals(Block block, int meta) {
 		return this.block() == block && this.meta() == meta;
 	}
 }

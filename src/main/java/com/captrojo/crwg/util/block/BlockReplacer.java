@@ -11,17 +11,15 @@ import net.minecraft.world.World;
 public class BlockReplacer {
 	protected final BlockReplacement[] replacements;
 
-	public BlockReplacer(final BlockReplacement... replacements) {
+	public BlockReplacer(BlockReplacement... replacements) {
 		this.replacements = replacements;
 	}
 
-	public boolean replaceAt(final World world, final BlockPos pos, final @SetBlockFlags int flags) {
+	public boolean replaceAt(World world, BlockPos pos, @SetBlockFlags int flags) {
 		return this.replaceAt(world, pos.x, pos.y, pos.z, flags);
 	}
 
-	public boolean replaceAt(
-		final World world, final int x, final int y, final int z, final @SetBlockFlags int flags
-	) {
+	public boolean replaceAt(World world, int x, int y, int z, @SetBlockFlags int flags) {
 		IBlockMeta replacement = this.getFor(world, x, y, z);
 		if (replacement == null) {
 			return false;
@@ -30,11 +28,11 @@ public class BlockReplacer {
 		return true;
 	}
 
-	public @Nullable IBlockMeta getFor(final World world, final BlockPos pos) {
+	public @Nullable IBlockMeta getFor(World world, BlockPos pos) {
 		return this.getFor(world, pos.x, pos.y, pos.z);
 	}
 
-	public @Nullable IBlockMeta getFor(final World world, final int x, final int y, final int z) {
+	public @Nullable IBlockMeta getFor(World world, int x, int y, int z) {
 		Block existing_block = world.getBlock(x, y, z);
 		int existing_meta = world.getBlockMetadata(x, y, z);
 		for (BlockReplacement replacement : this.replacements) {

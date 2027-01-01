@@ -92,7 +92,7 @@ public enum Directions {
 	public final int y_offs;
 	public final int z_offs;
 
-	Directions(final int x_offs, final int y_offs, final int z_offs) {
+	Directions(int x_offs, int y_offs, int z_offs) {
 		this.x_offs = x_offs;
 		this.y_offs = y_offs;
 		this.z_offs = z_offs;

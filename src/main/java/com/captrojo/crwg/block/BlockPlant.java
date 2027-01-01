@@ -9,6 +9,7 @@ import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.data.Colorizer;
 import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.main.CRWG;
@@ -51,11 +52,11 @@ public class BlockPlant extends BlockBush implements IShearable {
 	@SideOnly(Side.CLIENT) protected IIcon[] icons;
 	private int render_offset_type = BlockPlant.RenderOffsetType.SOME;
 
-	public BlockPlant(final String name) {
+	public BlockPlant(String name) {
 		this(name, Material.plants, EnumPlantType.Plains);
 	}
 
-	public BlockPlant(final String name, final Material material, final EnumPlantType type) {
+	public BlockPlant(String name, Material material, EnumPlantType type) {
 		super(material);
 		this.type = type;
 
@@ -66,12 +67,12 @@ public class BlockPlant extends BlockBush implements IShearable {
 		this.setSize(0.4F, 0.6F);
 	}
 
-	public BlockPlant setVariantCount(final int variants) {
+	public BlockPlant setVariantCount(int variants) {
 		this.variants = variants;
 		return this;
 	}
 
-	public BlockPlant setSize(final float w, final float h) {
+	public BlockPlant setSize(float w, float h) {
 		float r = w / 2.0F;
 		this.setBlockBounds(0.5F - r, 0.0F, 0.5F - r, 0.5F + r, h, 0.5F + r);
 		return this;
@@ -82,25 +83,25 @@ public class BlockPlant extends BlockBush implements IShearable {
 		return this;
 	}
 
-	public BlockPlant setColorizer(final Colorizer colorizer) {
+	public BlockPlant setColorizer(Colorizer colorizer) {
 		this.colorizer = colorizer;
 		return this;
 	}
 
-	public BlockPlant setEntitySlowdown(final double slowdown_factor, final boolean breaks_fall) {
+	public BlockPlant setEntitySlowdown(double slowdown_factor, boolean breaks_fall) {
 		this.slows_entities = true;
 		this.entity_slow_factor = slowdown_factor;
 		this.breaks_fall = breaks_fall;
 		return this;
 	}
 
-	public BlockPlant setThornsDamage(final int chance /* out of 1000 */, final float amount) {
+	public BlockPlant setThornsDamage(int chance /* out of 1000 */, float amount) {
 		this.thorns_dmg_chance = chance;
 		this.thorns_dmg_amount = amount;
 		return this;
 	}
 
-	public BlockPlant setRenderOffsetType(final @BlockPlant.RenderOffsetType int type) {
+	public BlockPlant setRenderOffsetType(@BlockPlant.RenderOffsetType int type) {
 		this.render_offset_type = type;
 		return this;
 	}
@@ -111,7 +112,7 @@ public class BlockPlant extends BlockBush implements IShearable {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		this.icons = new IIcon[this.variants];
 		if (this.variants <= 1) {
 			this.icons[0] = reg.registerIcon(this.textureName);
@@ -125,15 +126,13 @@ public class BlockPlant extends BlockBush implements IShearable {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(final int side, final int meta) {
+	public IIcon getIcon(@BlockFace int side, int meta) {
 		return this.icons[meta % this.icons.length];
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(
-		final IBlockAccess world, final int x, final int y, final int z, final int side
-	) {
+	public IIcon getIcon(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 		if (this.variants == 1) {
 			return this.getIcon(side, 0);
 		}
@@ -143,13 +142,13 @@ public class BlockPlant extends BlockBush implements IShearable {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getRenderColor(final int meta) {
+	public int getRenderColor(int meta) {
 		return this.colorizer.getRenderColor();
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int colorMultiplier(final IBlockAccess world, final int x, final int y, final int z) {
+	public int colorMultiplier(IBlockAccess world, int x, int y, int z) {
 		return this.colorizer.colorMultipler(world, x, y, z);
 	}
 
@@ -159,14 +158,12 @@ public class BlockPlant extends BlockBush implements IShearable {
 	}
 
 	@Override
-	public Item getItemDropped(final int fortune, final Random rand, final int meta) {
+	public Item getItemDropped(int fortune, Random rand, int meta) {
 		return this.shears_required ? null : super.getItemDropped(meta, rand, fortune);
 	}
 
 	@Override
-	public void onEntityCollidedWithBlock(
-		final World world, final int x, final int y, final int z, final Entity entity
-	) {
+	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
 		if (this.slows_entities && entity instanceof EntityLivingBase) {
 			entity.motionX *= this.entity_slow_factor;
 			entity.motionY *= this.entity_slow_factor;
@@ -185,39 +182,28 @@ public class BlockPlant extends BlockBush implements IShearable {
 	}
 
 	@Override
-	public int getFlammability(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return 100;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return 60;
 	}
 
 	@Override
-	public EnumPlantType getPlantType(
-		final IBlockAccess world, final int x, final int y, final int z
-	) {
+	public EnumPlantType getPlantType(IBlockAccess world, int x, int y, int z) {
 		return this.type;
 	}
 
 	@Override
-	public boolean isShearable(
-		final ItemStack item, final IBlockAccess world, final int x, final int y, final int z
-	) {
+	public boolean isShearable(ItemStack item, IBlockAccess world, int x, int y, int z) {
 		return this.shears_required;
 	}
 
 	@Override
 	public ArrayList<ItemStack> onSheared(
-		final ItemStack stack,
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final int fortune
+		ItemStack stack, IBlockAccess world, int x, int y, int z, int fortune
 	) {
 		return ItemUtil.createListWithStack(new ItemStack(this));
 	}

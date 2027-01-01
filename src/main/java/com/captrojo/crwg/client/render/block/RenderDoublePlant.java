@@ -15,11 +15,7 @@ import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 
 public class RenderDoublePlant implements ISimpleBlockRenderingHandler {
 	private void render(
-		final IIcon icon,
-		final int brightness,
-		final int color,
-		final double xd, final double yd, final double zd,
-		final RenderBlocks rb
+		IIcon icon, int brightness, int color, double xd, double yd, double zd, RenderBlocks rb
 	) {
 		Tessellator ts = Tessellator.instance;
 		ts.setBrightness(brightness);
@@ -42,18 +38,12 @@ public class RenderDoublePlant implements ISimpleBlockRenderingHandler {
 	}
 
 	@Override
-	public void renderInventoryBlock(
-		final Block block, final int meta, final int model_id, final RenderBlocks rb
-	) {
+	public void renderInventoryBlock(Block block, int meta, int model_id, RenderBlocks rb) {
 	}
 
 	@Override
 	public boolean renderWorldBlock(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final Block block,
-		final int model_id,
-		final RenderBlocks rb
+		IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb
 	) {
 		BlockDoublePlant plant = (BlockDoublePlant) block;
 
@@ -125,7 +115,7 @@ public class RenderDoublePlant implements ISimpleBlockRenderingHandler {
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(final int model_id) {
+	public boolean shouldRender3DInInventory(int model_id) {
 		return false;
 	}
 

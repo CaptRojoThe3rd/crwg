@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.BlockSnowedPlant;
 
 import net.minecraft.block.Block;
@@ -26,16 +27,16 @@ public abstract class ItemSnowMixin {
 		cancellable = true
 	)
 	private void onItemUse_addSnowToPlants(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final World world,
-		final int x, final int y, final int z,
-		final int side,
-		final float hx, final float hy, final float hz,
+		ItemStack stack,
+		EntityPlayer player,
+		World world,
+		int x, int y, int z,
+		@BlockFace int side,
+		float hx, float hy, float hz,
 
-		final CallbackInfoReturnable<Boolean> cir,
+		CallbackInfoReturnable<Boolean> cir,
 
-		final Block block
+		Block block
 	) {
 		ItemSnow self = (ItemSnow) (Object) this;
 		if (!BlockSnowedPlant.tryPlaceAt(world, x, y, z)) {

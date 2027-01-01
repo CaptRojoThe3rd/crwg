@@ -154,7 +154,7 @@ public class BiomeInfo {
 	public final String unlocalized_name;
 	public final int color;
 
-	private BiomeInfo(final int default_id, final String unlocalized_name, final int color) {
+	private BiomeInfo(int default_id, String unlocalized_name, int color) {
 		BiomeInfo.INFO_LIST.add(this);
 
 		this.id = default_id;

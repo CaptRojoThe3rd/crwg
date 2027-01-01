@@ -12,15 +12,13 @@ import net.minecraft.util.MathHelper;
 
 public class FeatureOreBlob extends FeatureAbstractOre {
 	protected FeatureOreBlob(
-		final BlockReplacer block_replacer,
-		final int size,
-		final float discard_on_exposure_chance
+		BlockReplacer block_replacer, int size, float discard_on_exposure_chance
 	) {
 		super(block_replacer, size, discard_on_exposure_chance);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		float α = rand.nextFloat() * (float) Math.PI;
 		double x_max = (double) ((float) origin.x + MathHelper.sin(α) * (float) this.size / 8.0F);
 		double x_min = (double) ((float) origin.x - MathHelper.sin(α) * (float) this.size / 8.0F);

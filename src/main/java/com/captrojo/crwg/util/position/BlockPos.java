@@ -19,49 +19,49 @@ public final class BlockPos implements IBlockPos {
 	public BlockPos() {
 	}
 
-	public BlockPos(final int x, final int y, final int z) {
+	public BlockPos(int x, int y, int z) {
 		this.x = x;
 		this.y = y;
 		this.z = z;
 	}
 
-	public void go(final @Nonnull ForgeDirection dir) {
+	public void go(@Nonnull ForgeDirection dir) {
 		this.x += dir.offsetX;
 		this.y += dir.offsetY;
 		this.z += dir.offsetZ;
 	}
 
-	public void go(final @Nonnull Directions dir) {
+	public void go(@Nonnull Directions dir) {
 		this.x += dir.x_offs;
 		this.y += dir.y_offs;
 		this.z += dir.z_offs;
 	}
 
-	public void go(final @Direction int dir) {
+	public void go(@Direction int dir) {
 		this.x += Directions.X_OFFS[dir];
 		this.y += Directions.Y_OFFS[dir];
 		this.z += Directions.Z_OFFS[dir];
 	}
 
-	public void go(final @Nonnull ForgeDirection dir, final int amount) {
+	public void go(@Nonnull ForgeDirection dir, int amount) {
 		this.x += dir.offsetX * amount;
 		this.y += dir.offsetY * amount;
 		this.z += dir.offsetZ * amount;
 	}
 
-	public void go(final @Nonnull Directions dir, final int amount) {
+	public void go(@Nonnull Directions dir, int amount) {
 		this.x += dir.x_offs * amount;
 		this.y += dir.y_offs * amount;
 		this.z += dir.z_offs * amount;
 	}
 
-	public void go(final @Direction int dir, final int amount) {
+	public void go(@Direction int dir, int amount) {
 		this.x += Directions.X_OFFS[dir] * amount;
 		this.y += Directions.Y_OFFS[dir] * amount;
 		this.z += Directions.Z_OFFS[dir] * amount;
 	}
 
-	public void go(final int x_offs, final int y_offs, final int z_offs) {
+	public void go(int x_offs, int y_offs, int z_offs) {
 		this.x += x_offs;
 		this.y += y_offs;
 		this.z += z_offs;
@@ -133,67 +133,67 @@ public final class BlockPos implements IBlockPos {
 	}
 
 	@Override
-	public BlockPos down(final int amount) {
+	public BlockPos down(int amount) {
 		return new BlockPos(this.x, this.y - amount, this.z);
 	}
 
 	@Override
-	public BlockPos up(final int amount) {
+	public BlockPos up(int amount) {
 		return new BlockPos(this.x, this.y + amount, this.z);
 	}
 
 	@Override
-	public BlockPos north(final int amount) {
+	public BlockPos north(int amount) {
 		return new BlockPos(this.x, this.y, this.z - amount);
 	}
 
 	@Override
-	public BlockPos south(final int amount) {
+	public BlockPos south(int amount) {
 		return new BlockPos(this.x, this.y, this.z + amount);
 	}
 
 	@Override
-	public BlockPos west(final int amount) {
+	public BlockPos west(int amount) {
 		return new BlockPos(this.x - amount, this.y, this.z);
 	}
 
 	@Override
-	public BlockPos east(final int amount) {
+	public BlockPos east(int amount) {
 		return new BlockPos(this.x + amount, this.y, this.z);
 	}
 
 	@Override
-	public BlockPos northeast(final int amount) {
+	public BlockPos northeast(int amount) {
 		return new BlockPos(this.x + amount, this.y, this.z - amount);
 	}
 
 	@Override
-	public BlockPos southeast(final int amount) {
+	public BlockPos southeast(int amount) {
 		return new BlockPos(this.x + amount, this.y, this.z + amount);
 	}
 
 	@Override
-	public BlockPos northwest(final int amount) {
+	public BlockPos northwest(int amount) {
 		return new BlockPos(this.x - amount, this.y, this.z - amount);
 	}
 
 	@Override
-	public BlockPos southwest(final int amount) {
+	public BlockPos southwest(int amount) {
 		return new BlockPos(this.x - amount, this.y, this.z + amount);
 	}
 
 	@Override
-	public BlockPos offset(final @Nonnull ForgeDirection dir) {
+	public BlockPos offset(@Nonnull ForgeDirection dir) {
 		return new BlockPos(this.x + dir.offsetX, this.y + dir.offsetY, this.z + dir.offsetZ);
 	}
 
 	@Override
-	public BlockPos offset(final @Nonnull Directions dir) {
+	public BlockPos offset(@Nonnull Directions dir) {
 		return new BlockPos(this.x + dir.x_offs, this.y + dir.y_offs, this.z + dir.z_offs);
 	}
 
 	@Override
-	public BlockPos offset(final @Direction int dir) {
+	public BlockPos offset(@Direction int dir) {
 		return new BlockPos(
 			this.x + Directions.X_OFFS[dir],
 			this.y + Directions.Y_OFFS[dir],
@@ -202,7 +202,7 @@ public final class BlockPos implements IBlockPos {
 	}
 
 	@Override
-	public BlockPos offset(final @Nonnull ForgeDirection dir, final int amount) {
+	public BlockPos offset(@Nonnull ForgeDirection dir, int amount) {
 		return new BlockPos(
 			this.x + dir.offsetX * amount,
 			this.y + dir.offsetY * amount,
@@ -211,7 +211,7 @@ public final class BlockPos implements IBlockPos {
 	}
 
 	@Override
-	public BlockPos offset(final @Nonnull Directions dir, final int amount) {
+	public BlockPos offset(@Nonnull Directions dir, int amount) {
 		return new BlockPos(
 			this.x + dir.x_offs * amount,
 			this.y + dir.y_offs * amount,
@@ -220,7 +220,7 @@ public final class BlockPos implements IBlockPos {
 	}
 
 	@Override
-	public BlockPos offset(final @Direction int dir, final int amount) {
+	public BlockPos offset(@Direction int dir, int amount) {
 		return new BlockPos(
 			this.x + Directions.X_OFFS[dir] * amount,
 			this.y + Directions.Y_OFFS[dir] * amount,
@@ -229,22 +229,22 @@ public final class BlockPos implements IBlockPos {
 	}
 
 	@Override
-	public BlockPos offset(final int x, final int y, final int z) {
+	public BlockPos offset(int x, int y, int z) {
 		return new BlockPos(this.x + x, this.y + y, this.z + z);
 	}
 
 	@Override
-	public BlockPos offsetX(final int amount) {
+	public BlockPos offsetX(int amount) {
 		return new BlockPos(this.x + amount, this.y, this.z);
 	}
 
 	@Override
-	public BlockPos offsetY(final int amount) {
+	public BlockPos offsetY(int amount) {
 		return new BlockPos(this.x, this.y + amount, this.z);
 	}
 
 	@Override
-	public BlockPos offsetZ(final int amount) {
+	public BlockPos offsetZ(int amount) {
 		return new BlockPos(this.x, this.y, this.z + amount);
 	}
 
@@ -253,13 +253,13 @@ public final class BlockPos implements IBlockPos {
 		return new BlockPos(this.x, this.y, this.z);
 	}
 
-	public static Iterable<BlockPos> getAllInBox(final IBlockPos pos1, final IBlockPos pos2) {
+	public static Iterable<BlockPos> getAllInBox(IBlockPos pos1, IBlockPos pos2) {
 		return getAllInBox(pos1.x(), pos1.y(), pos1.z(), pos2.x(), pos2.y(), pos2.z());
 	}
 
 	public static Iterable<BlockPos> getAllInBox(
-		final int min_x, final int min_y, final int min_z,
-		final int max_x, final int max_y, final int max_z
+		int min_x, int min_y, int min_z,
+		int max_x, int max_y, int max_z
 	) {
 		return new Iterable<>() {
 			@Override

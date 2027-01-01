@@ -20,9 +20,7 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 	private final int grass_color;
 	private final int foliage_color;
 
-	public BiomeMarsh(
-		final BiomeInfo info, final float temperature, final float rainfall, final int type
-	) {
+	public BiomeMarsh(BiomeInfo info, float temperature, float rainfall, int type) {
 		super(info, temperature, rainfall);
 
 		if (type == 0) {
@@ -34,7 +32,7 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 		}
 	}
 
-	private int getTreeCount(final GenWorld gw, final Random rand, final DecoCoords dpos) {
+	private int getTreeCount(GenWorld gw, Random rand, DecoCoords dpos) {
 		double d = BiomeGenBase.plantNoise.func_151601_a(
 			(double) dpos.x0() / 256.0,
 			(double) dpos.z0() / 256.0
@@ -46,7 +44,7 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
 
@@ -56,24 +54,24 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		return TreeGens.willow_black;
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return rand.nextInt(4) == 0 ? super.getGrassGen(gw, rand, pos) : FeatureGens.tall_grass;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z) {
+	public int getBiomeGrassColor(int x, int y, int z) {
 		return this.grass_color;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeFoliageColor(final int x, final int y, final int z) {
+	public int getBiomeFoliageColor(int x, int y, int z) {
 		return this.foliage_color;
 	}
 }

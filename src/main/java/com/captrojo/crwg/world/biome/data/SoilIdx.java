@@ -18,7 +18,7 @@ public enum SoilIdx {
 	PODZOL,
 	FARMLAND;
 
-	public static @Nullable SoilIdx getFromBlock(final Block block, final int meta) {
+	public static @Nullable SoilIdx getFromBlock(Block block, int meta) {
 		if (block == Blocks.dirt) {
 			if (meta == 1) {
 				return COARSE_DIRT;

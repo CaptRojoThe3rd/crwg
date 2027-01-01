@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 
 @Desugar
 public record GenWorldForChunkGen(World world, WorldCRWG world_crwg) implements GenWorld {
-	public GenWorldForChunkGen(final World world) {
+	public GenWorldForChunkGen(World world) {
 		this(world, (WorldCRWG) world);
 	}
 
@@ -23,64 +23,63 @@ public record GenWorldForChunkGen(World world, WorldCRWG world_crwg) implements 
 	}
 
 	@Override
-	public boolean setBlock(final int x, final int y, final int z, final Block block) {
+	public boolean setBlock(int x, int y, int z, Block block) {
 		return this.world.setBlock(x, y, z, block, 0, 2);
 	}
 
 	@Override
-	public boolean setBlock(final int x, final int y, final int z, final Block block, final int meta) {
+	public boolean setBlock(int x, int y, int z, Block block, int meta) {
 		return this.world.setBlock(x, y, z, block, meta, 2);
 	}
 
 	@Override
-	public boolean setBlock(final int x, final int y, final int z, final IBlockMeta bm) {
+	public boolean setBlock(int x, int y, int z, IBlockMeta bm) {
 		return this.world.setBlock(x, y, z, bm.block(), bm.meta(), 2);
 	}
 
 	@Override
-	public boolean setBlock(final int x, final int y, final int z, final IBlockMeta bm, final int meta) {
+	public boolean setBlock(int x, int y, int z, IBlockMeta bm, int meta) {
 		return this.world.setBlock(x, y, z, bm.block(), bm.meta() | meta, 2);
 	}
 
 	@Override
-	public Block getBlock(final int x, final int y, final int z) {
+	public Block getBlock(int x, int y, int z) {
 		return this.world.getBlock(x, y, z);
 	}
 
 	@Override
-	public int getMeta(final int x, final int y, final int z) {
+	public int getMeta(int x, int y, int z) {
 		return this.world.getBlockMetadata(x, y, z);
 	}
 
 	@Override
-	public BlockMeta getBlockMeta(final int x, final int y, final int z) {
+	public BlockMeta getBlockMeta(int x, int y, int z) {
 		return new BlockMeta(this.getBlock(x, y, z), this.getMeta(x, y, z));
 	}
 
 	@Override
-	public void getPutBlockMeta(final int x, final int y, final int z, final BlockMeta reuse) {
+	public void getPutBlockMeta(int x, int y, int z, BlockMeta reuse) {
 		reuse.block = this.getBlock(x, y, z);
 		reuse.meta = this.getMeta(x, y, z);
 	}
 
 	@Override
-	public int getTopHeight(final int x, final int z) {
+	public int getTopHeight(int x, int z) {
 		return this.world.getHeightValue(x, z);
 	}
 
 	@Override
-	public LandType getLandType(final int x, final int z) {
+	public LandType getLandType(int x, int z) {
 		return this.world_crwg.crwg$getLandType(x, z);
 	}
 
 	@Override
-	public int getSubspeciesVal(final int x, final int z) {
+	public int getSubspeciesVal(int x, int z) {
 		return this.world_crwg.crwg$getSubspeciesVal(x, z);
 	}
 
 	@Override
-	public int getGndHeight(final int x, final int z) {
+	public int getGndHeight(int x, int z) {
 		return this.world_crwg.crwg$getGndHeight(x, z);
 	}
-
 }

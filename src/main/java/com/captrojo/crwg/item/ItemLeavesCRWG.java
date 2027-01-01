@@ -13,23 +13,20 @@ import net.minecraft.item.ItemLeaves;
 import net.minecraft.item.ItemStack;
 
 public class ItemLeavesCRWG extends ItemLeaves {
-	public ItemLeavesCRWG(final Block block) {
+	public ItemLeavesCRWG(Block block) {
 		super((BlockLeaves) block);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void addInformation(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final List<String> list,
-		final boolean advanced_tooltips
+		ItemStack stack, EntityPlayer player, List<String> list, boolean advanced_tooltips
 	) {
 		I18nUtil.addItemDesc(stack, list);
 	}
 
 	@Override
-	public String getUnlocalizedName(final ItemStack stack) {
+	public String getUnlocalizedName(ItemStack stack) {
 		return this.getUnlocalizedName();
 	}
 }

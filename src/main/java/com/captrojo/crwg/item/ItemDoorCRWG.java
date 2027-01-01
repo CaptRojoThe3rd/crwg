@@ -1,5 +1,7 @@
 package com.captrojo.crwg.item;
 
+import com.captrojo.crwg.annotation.BlockFace;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemDoor;
@@ -15,12 +17,12 @@ public class ItemDoorCRWG extends ItemBlockCRWG {
 
 	@Override
 	public boolean onItemUse(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final World world,
+		ItemStack stack,
+		EntityPlayer player,
+		World world,
 		int x, int y, int z,
-		final int side,
-		final float hx, final float hy, final float hz
+		@BlockFace int side,
+		float hx, float hy, float hz
 	) {
 		if (side != 1) {
 			return false;

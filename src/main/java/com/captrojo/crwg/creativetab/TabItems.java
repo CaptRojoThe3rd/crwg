@@ -18,13 +18,13 @@ public class TabItems extends CreativeTabs {
 	}
 
 	@SideOnly(Side.CLIENT)
-	public void addItem(final Item item, final List<ItemStack> list) {
+	public void addItem(Item item, List<ItemStack> list) {
 		item.getSubItems(item, this, list);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void displayAllReleventItems(final List<ItemStack> list) {
+	public void displayAllReleventItems(List<ItemStack> list) {
 		/* We add blocks manually because new blocks/items will have effectively scrambled
 		 * IDs when loading an existing world, and that makes the creative tab look ugly.
 		 */

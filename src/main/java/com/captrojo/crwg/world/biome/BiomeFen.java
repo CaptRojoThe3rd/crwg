@@ -19,9 +19,7 @@ public class BiomeFen extends BiomeAbstractSwamp {
 	private final int grass_color;
 	private final int foliage_color;
 
-	public BiomeFen(
-		final BiomeInfo info, final float temperature, final float rainfall, final int type
-	) {
+	public BiomeFen(BiomeInfo info, float temperature, float rainfall, int type) {
 		super(info, temperature, rainfall);
 
 		if (type == 0) {
@@ -40,7 +38,7 @@ public class BiomeFen extends BiomeAbstractSwamp {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		super.initDecorators(world_seed);
 		DecoratorOptions optns = this.decorator.getOptions(null);
 
@@ -58,7 +56,7 @@ public class BiomeFen extends BiomeAbstractSwamp {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(12) == 0) {
 			return this.tree_1;
 		}
@@ -70,13 +68,13 @@ public class BiomeFen extends BiomeAbstractSwamp {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z) {
+	public int getBiomeGrassColor(int x, int y, int z) {
 		return this.grass_color;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeFoliageColor(final int x, final int y, final int z) {
+	public int getBiomeFoliageColor(int x, int y, int z) {
 		return this.foliage_color;
 	}
 }

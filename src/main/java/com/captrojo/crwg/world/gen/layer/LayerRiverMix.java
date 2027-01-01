@@ -6,17 +6,13 @@ import com.captrojo.crwg.world.gen.data.GConst;
 public final class LayerRiverMix extends Layer<int[], int[]> {
 	private final Layer<int[], ?> river;
 
-	public LayerRiverMix(
-		final ArrayCaches caches,
-		final Layer<int[], ?> parent,
-		final Layer<int[], ?> river
-	) {
+	public LayerRiverMix(ArrayCaches caches, Layer<int[], ?> parent, Layer<int[], ?> river) {
 		super(caches, parent);
 		this.river = river;
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int[] p_arr = this.parent.generate(ax, ay, aw, ah);
 		int[] r_arr = this.river.generate(ax, ay, aw, ah);
 
@@ -38,7 +34,7 @@ public final class LayerRiverMix extends Layer<int[], int[]> {
 	}
 
 	@Override
-	public void setWorldSeed(final long world_seed) {
+	public void setWorldSeed(long world_seed) {
 		super.setWorldSeed(world_seed);
 		this.river.setWorldSeed(world_seed);
 	}

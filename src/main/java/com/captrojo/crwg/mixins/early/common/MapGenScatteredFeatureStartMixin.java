@@ -20,7 +20,7 @@ public abstract class MapGenScatteredFeatureStartMixin {
 		),
 		ordinal = 0
 	)
-	private BiomeGenBase translateCRWGBiomes(final BiomeGenBase biome) {
+	private BiomeGenBase translateCRWGBiomes(BiomeGenBase biome) {
 		if (biome instanceof CRWGBiome crwgbiome) {
 			ScatteredFeatures feature = crwgbiome.getScatteredFeature();
 			if (feature == null) {

@@ -36,26 +36,26 @@ public class Decorator {
 
 	private List<Decoration> ore_decorations;
 
-	public Decorator(final CRWGBiome biome, final long seed) {
+	public Decorator(CRWGBiome biome, long seed) {
 		this.biome = biome;
 		this.setLandTypeDecoMode(LandTypeDecoMode.SINGLE_LAND_TYPE);
 		this.ore_decorations = OreGens.getDefaultOreGens();
 	}
 
-	public void setLandTypeDecoMode(final LandTypeDecoMode mode) {
+	public void setLandTypeDecoMode(LandTypeDecoMode mode) {
 		this.lt_mode = mode;
 		this.deco_optns = new DecoratorOptions[this.lt_mode.arr_size];
 	}
 
-	public void setOptions(final DecoratorOptions optns, final LandType lt) {
+	public void setOptions(DecoratorOptions optns, LandType lt) {
 		this.deco_optns[this.lt_mode.lt_to_idx[lt.ordinal()]] = optns;
 	}
 
-	public void setAllOptions(final DecoratorOptions optns) {
+	public void setAllOptions(DecoratorOptions optns) {
 		Arrays.fill(this.deco_optns, optns);
 	}
 
-	public DecoratorOptions getOptions(final LandType lt) {
+	public DecoratorOptions getOptions(LandType lt) {
 		if (lt == null) {
 			return this.deco_optns[0];
 		}
@@ -71,11 +71,11 @@ public class Decorator {
 		this.deco_optns = null;
 	}
 
-	public void addOreDecoration(final Decoration deco) {
+	public void addOreDecoration(Decoration deco) {
 		this.ore_decorations.add(deco);
 	}
 
-	public void decorate(final World world, final Random rand, final int x0, final int z0) {
+	public void decorate(World world, Random rand, int x0, int z0) {
 		if (this._decorating) {
 			CRWG.LOG.error("Already decorating! Chunk: {}, {} (Pos: {}, {})", x0 >> 4, z0 >> 4, x0, z0);
 			Thread.dumpStack();
@@ -94,10 +94,10 @@ public class Decorator {
 		this._decorating = false;
 	}
 
-	protected void genDecorations(final World world, final Random rand, final int x0, final int z0) {
-		final GenWorld gw = new GenWorldForChunkGen(world);
-		final Random event_rand = new Random(rand.nextLong());
-		final DecoCoords dpos = new DecoCoords(rand, x0, z0);
+	protected void genDecorations(World world, Random rand, int x0, int z0) {
+		GenWorld gw = new GenWorldForChunkGen(world);
+		Random event_rand = new Random(rand.nextLong());
+		DecoCoords dpos = new DecoCoords(rand, x0, z0);
 
 		MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Pre(world, event_rand, x0, z0));
 
@@ -121,7 +121,7 @@ public class Decorator {
 		MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Post(world, event_rand, x0, z0));
 	}
 
-	private ReportedException crash(final int x0, final int z0, final Throwable t) {
+	private ReportedException crash(int x0, int z0, Throwable t) {
 		CrashReport crash = CrashReport.makeCrashReport(t, t.getMessage());
 		CrashReportCategory cat = crash.makeCategory("DecorationChunk");
 		cat.addCrashSection("x0", Integer.valueOf(x0));

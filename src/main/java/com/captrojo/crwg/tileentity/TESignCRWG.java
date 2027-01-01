@@ -26,7 +26,7 @@ public class TESignCRWG extends TileEntitySign {
 
 		public final ResourceLocation resource;
 
-		Sign(final String texture_name) {
+		Sign(String texture_name) {
 			this.resource = CRWG.resource("textures/tile_entities/" + texture_name + ".png");
 		}
 	}
@@ -36,7 +36,7 @@ public class TESignCRWG extends TileEntitySign {
 	public TESignCRWG() {
 	}
 
-	public TESignCRWG(final Sign sign) {
+	public TESignCRWG(Sign sign) {
 		this.sign = sign;
 	}
 
@@ -53,14 +53,14 @@ public class TESignCRWG extends TileEntitySign {
 	}
 
 	@Override
-	public void writeToNBT(final NBTTagCompound nbt) {
+	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 
 		nbt.setByte("S", (byte) this.sign.ordinal());
 	}
 
 	@Override
-	public void readFromNBT(final NBTTagCompound nbt) {
+	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 
 		byte b = nbt.getByte("S");

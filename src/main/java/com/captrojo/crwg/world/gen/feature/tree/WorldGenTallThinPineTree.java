@@ -36,16 +36,14 @@ public class WorldGenTallThinPineTree extends WorldGenerator implements Feature.
 		this.max_height = max_height;
 	}
 
-	public void placeBlock(
-		final World world, final int x, final int y, final int z, final Block block, final int meta
-	) {
+	public void placeBlock(World world, int x, int y, int z, Block block, int meta) {
 		if (PlacementChecks.isReplaceableByLeaves(world, x, y, z)) {
 			this.setBlockAndNotifyAdequately(world, x, y, z, block, meta);
 		}
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, final int x, final int y, final int z) {
+	public boolean generate(World world, Random rand, int x, int y, int z) {
 		int height = this.min_height + rand.nextInt(this.max_height - this.min_height + 1);
 		int current_len = (height - 10) / 5;
 		int current_step = 8;

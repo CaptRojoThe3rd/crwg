@@ -151,7 +151,7 @@ public final class PreChunkData {
 		return this.meta_arr;
 	}
 
-	public void givePillarData(final GenPillarData data, final int x, final int z) {
+	public void givePillarData(GenPillarData data, int x, int z) {
 		final int cx = x & 15;
 		final int cz = z & 15;
 		data.set(
@@ -164,61 +164,61 @@ public final class PreChunkData {
 		);
 	}
 
-	public void setBlock(final int x, final int y, final int z, final IBlockMeta block) {
+	public void setBlock(int x, int y, int z, IBlockMeta block) {
 		int idx = idx(x, y, z);
 		this.block_arr[idx] = block.block();
 		this.meta_arr[idx] = block.meta();
 	}
 
-	public void setBlock(final int x, final int y, final int z, final Block block) {
+	public void setBlock(int x, int y, int z, Block block) {
 		this.block_arr[idx(x, y, z)] = block;
 	}
 
-	public Block getBlock(final int x, final int y, final int z) {
+	public Block getBlock(int x, int y, int z) {
 		return this.block_arr[idx(x, y, z)];
 	}
 
-	public void setMeta(final int x, final int y, final int z, final int meta) {
+	public void setMeta(int x, int y, int z, int meta) {
 		this.meta_arr[idx(x, y, z)] = meta;
 	}
 
-	public int getMeta(final int x, final int y, final int z) {
+	public int getMeta(int x, int y, int z) {
 		return this.meta_arr[idx(x, y, z)];
 	}
 
-	public BiomeGenBase getBiome(final int x, final int z) {
+	public BiomeGenBase getBiome(int x, int z) {
 		return this.biome_arr[idx(x, z)];
 	}
 
-	public BiomeTypeCRWG getBiomeType(final int x, final int z) {
+	public BiomeTypeCRWG getBiomeType(int x, int z) {
 		return this.biome_type_arr[idx(x, z)];
 	}
 
-	public LandType getLandType(final int x, final int z) {
+	public LandType getLandType(int x, int z) {
 		return this.land_type_arr[idx(x, z)];
 	}
 
-	public SoilType getSoilType(final int x, final int z) {
+	public SoilType getSoilType(int x, int z) {
 		return this.soil_type_arr[idx(x, z)];
 	}
 
-	public void setSoilType(final int x, final int z, final SoilType type) {
+	public void setSoilType(int x, int z, SoilType type) {
 		this.soil_type_arr[idx(x, z)] = type;
 	}
 
-	public int getSpecies(final int x, final int z) {
+	public int getSpecies(int x, int z) {
 		return this.species_arr[idx(x, z)];
 	}
 
-	public void setGndHeight(final int x, final int z, final int height) {
+	public void setGndHeight(int x, int z, int height) {
 		this.gnd_height_arr[idx(x, z)] = height;
 	}
 
-	public int getGndHeight(final int x, final int z) {
+	public int getGndHeight(int x, int z) {
 		return this.gnd_height_arr[idx(x, z)];
 	}
 
-	public void unpackLongArray(final long[] larr) {
+	public void unpackLongArray(long[] larr) {
 		final LandType[] LT_ENUM = LandType.values();
 		final BiomeTypeCRWG[] BT_ENUM = BiomeTypeCRWG.values();
 
@@ -240,7 +240,7 @@ public final class PreChunkData {
 		}
 	}
 
-	public Chunk createChunk(final World world, final int chunk_x, final int chunk_z) {
+	public Chunk createChunk(World world, int chunk_x, int chunk_z) {
 		Chunk chunk = new Chunk(world, chunk_x, chunk_z);
 
 		ExtendedBlockStorage[] ebs_arr = new ExtendedBlockStorage[32];
@@ -275,7 +275,7 @@ public final class PreChunkData {
 		return chunk;
 	}
 
-	private ExtendedBlockStorage createEBS(final int chunk_y, final int chunk_h) {
+	private ExtendedBlockStorage createEBS(int chunk_y, int chunk_h) {
 		ExtendedBlockStorage ebs = new ExtendedBlockStorage(chunk_y << 4, true);
 
 		int cy = chunk_h << 4;
@@ -291,11 +291,11 @@ public final class PreChunkData {
 		return ebs;
 	}
 
-	private static int idx(final int x, final int z) {
+	private static int idx(int x, int z) {
 		return x | (z << 4);
 	}
 
-	private static int idx(final int x, final int y, final int z) {
+	private static int idx(int x, int y, int z) {
 		return x | (z << 4) | (y << 8);
 	}
 }

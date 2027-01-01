@@ -34,7 +34,7 @@ public final class CaveGenDensity extends CaveGenBase {
 		this.use_mapgen = false;
 	}
 
-	public CaveGenDensity(final Random rand) {
+	public CaveGenDensity(Random rand) {
 		this.noise_big = new OctaveNoise(rand, 3);
 		this.noise_medium = new OctaveNoise(rand, 3);
 		this.noise_small = new OctaveNoise(rand, 3);
@@ -52,12 +52,7 @@ public final class CaveGenDensity extends CaveGenBase {
 
 	@Override
 	public void generate(
-		final World world,
-		final int r_chunk_x,
-		final int r_chunk_z,
-		final int chunk_x,
-		final int chunk_z,
-		final PreChunkData data
+		World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, PreChunkData data
 	) {
 		final Block[] ablock = data.block_arr();
 		int cx0 = chunk_x << 4;

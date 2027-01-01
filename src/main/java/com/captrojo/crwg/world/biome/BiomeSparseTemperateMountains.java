@@ -28,9 +28,7 @@ public class BiomeSparseTemperateMountains extends CRWGBiome {
 
 	private final GenLayer genlayer_soil;
 
-	public BiomeSparseTemperateMountains(
-		final BiomeInfo info, final float temperature, final float rainfall
-	) {
+	public BiomeSparseTemperateMountains(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 
 		GenLayer layer = new GenLayerRand(100L, TOP_BLOCKS.length);
@@ -40,7 +38,7 @@ public class BiomeSparseTemperateMountains extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 10;
@@ -56,18 +54,18 @@ public class BiomeSparseTemperateMountains extends CRWGBiome {
 	}
 
 	@Override
-	protected void addAdditionalDecorations(final long world_seed) {
+	protected void addAdditionalDecorations(long world_seed) {
 		this.decorator.addOreDecoration(OreGens.deco_emerald_mountain);
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed) {
+	protected void initWithWorldSeed(long world_seed) {
 		super.initWithWorldSeed(world_seed);
 		this.genlayer_soil.initWorldGenSeed(world_seed);
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a <= 1 && pdata.gnd_height() > (YVals.SEA_LVL_Y + 192)) {
@@ -82,7 +80,7 @@ public class BiomeSparseTemperateMountains extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a <= 1 && pdata.gnd_height() > (YVals.SEA_LVL_Y + 192)) {
@@ -100,7 +98,7 @@ public class BiomeSparseTemperateMountains extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		return rand.nextBoolean() ? TreeGens.spruce : TreeGens.oak_big;
 	}
 }

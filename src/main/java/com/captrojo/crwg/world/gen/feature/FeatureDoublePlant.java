@@ -13,16 +13,16 @@ import net.minecraft.init.Blocks;
 
 @Desugar
 public record FeatureDoublePlant(BlockDoublePlant block, int meta, int half_rounds) implements Feature {
-	public FeatureDoublePlant(final Block block, int half_rounds) {
+	public FeatureDoublePlant(Block block, int half_rounds) {
 		this((BlockDoublePlant) block, 0, half_rounds);
 	}
 
-	public FeatureDoublePlant(final int meta, final int half_rounds) {
+	public FeatureDoublePlant(int meta, int half_rounds) {
 		this(Blocks.double_plant, meta, half_rounds);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		int rounds = Feature.getRounds(rand, this.half_rounds);
 		for (int r = 0; r < rounds; r++) {
 			BlockPos pos = origin.offset(

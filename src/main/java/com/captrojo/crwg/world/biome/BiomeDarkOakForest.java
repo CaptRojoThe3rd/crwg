@@ -19,12 +19,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BiomeDarkOakForest extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeDarkOakForest(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeDarkOakForest(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 		optns.trees = 0; /* we will generate them ourselves */
 		optns.grass = 4;
@@ -38,7 +38,7 @@ public class BiomeDarkOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(3) == 0) {
 			return TreeGens.birch;
 		}
@@ -46,12 +46,12 @@ public class BiomeDarkOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		/* We generate trees here to ensure they are spaced nicely and create a canopy */
 		final GenWorld gw = new GenWorldForChunkGen(world);
 		final BlockPos pos = new BlockPos();
@@ -74,7 +74,7 @@ public class BiomeDarkOakForest extends CRWGBiome {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z) {
+	public int getBiomeGrassColor(int x, int y, int z) {
 		int color = super.getBiomeGrassColor(x, y, z);
 		return (color & 0xfefefe) + 0x28340a >> 1;
 	}

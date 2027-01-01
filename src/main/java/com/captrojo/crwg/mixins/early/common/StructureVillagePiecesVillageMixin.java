@@ -27,12 +27,8 @@ public abstract class StructureVillagePiecesVillageMixin extends StructureCompon
 		cancellable = true
 	)
 	private void placeBlockAtCurrentPosition_paletteEvent(
-		final World world,
-		final Block block,
-		final int meta,
-		final int x, final int y, final int z,
-		final StructureBoundingBox sbb,
-		final CallbackInfo ci
+		World world, Block block, int meta, int x, int y, int z, StructureBoundingBox sbb,
+		CallbackInfo ci
 	) {
 		StructureVillagePieces.Village self = (StructureVillagePieces.Village) (Object) this;
 		BiomeGenBase biome;
@@ -57,14 +53,15 @@ public abstract class StructureVillagePiecesVillageMixin extends StructureCompon
 		cancellable = true
 	)
 	private void fillWithBlocks_paletteEvent(
-		final World world,
-		final StructureBoundingBox sbb,
-		final int x1, final int y1, final int z1,
-		final int x2, final int y2, final int z2,
-		final Block block,
-		final Block replace_block,
-		final boolean always_replace /* I'm not sure this does what it says it does... */,
-		final CallbackInfo ci
+		World world,
+		StructureBoundingBox sbb,
+		int x1, int y1, int z1,
+		int x2, int y2, int z2,
+		Block block,
+		Block replace_block,
+		boolean always_replace /* I'm not sure this does what it says it does... */,
+
+		CallbackInfo ci
 	) {
 		StructureVillagePieces.Village self = (StructureVillagePieces.Village) (Object) this;
 		BiomeGenBase biome;
@@ -99,12 +96,8 @@ public abstract class StructureVillagePiecesVillageMixin extends StructureCompon
 		cancellable = true
 	)
 	private void func_151554_b_paletteEvent(
-		final World world,
-		final Block block,
-		final int meta,
-		final int x, final int y, final int z,
-		final StructureBoundingBox sbb,
-		final CallbackInfo ci
+		World world, Block block, int meta, int x, int y, int z, StructureBoundingBox sbb,
+		CallbackInfo ci
 	) {
 		StructureVillagePieces.Village self = (StructureVillagePieces.Village) (Object) this;
 		BiomeGenBase biome;

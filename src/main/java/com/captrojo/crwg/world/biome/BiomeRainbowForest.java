@@ -23,16 +23,14 @@ public class BiomeRainbowForest extends CRWGBiome {
 	private Feature[] flowers;
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeRainbowForest(
-		final BiomeInfo info, final float temperature, final float rainfall, final boolean jungle
-	) {
+	public BiomeRainbowForest(BiomeInfo info, float temperature, float rainfall, boolean jungle) {
 		super(info, temperature, rainfall);
 		this.jungle = jungle;
 		this.spawnableCreatureList.add(new SpawnListEntry(EntityChicken.class, 5, 7, 14));
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 20;
@@ -68,7 +66,7 @@ public class BiomeRainbowForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextBoolean()) {
 			switch (rand.nextInt(5)) {
 			case 0:
@@ -111,7 +109,7 @@ public class BiomeRainbowForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getFlowerGen(GenWorld gw, Random rand, BlockPos pos) {
 		double d0 = (1.0 + BiomeGenBase.plantNoise.func_151601_a(
 			(double) pos.x / 96.0, (double) pos.z / 96.0
 		)) / 2.0;
@@ -121,12 +119,12 @@ public class BiomeRainbowForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public Feature getWildCropGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getWildCropGen(GenWorld gw, Random rand, BlockPos pos) {
 		return FeatureGens.melon;
 	}
 

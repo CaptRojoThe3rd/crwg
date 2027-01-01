@@ -15,24 +15,21 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
 public class ItemDoublePlantCRWG extends ItemDoublePlant {
-	public ItemDoublePlantCRWG(final Block block) {
+	public ItemDoublePlantCRWG(Block block) {
 		super(block, (BlockDoublePlant) block, null);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void addInformation(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final List<String> list,
-		final boolean advanced_tooltips
+		ItemStack stack, EntityPlayer player, List<String> list, boolean advanced_tooltips
 	) {
 		I18nUtil.addItemDesc(stack, list);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIconFromDamage(final int meta) {
+	public IIcon getIconFromDamage(int meta) {
 		if (this.field_150938_b != null) {
 			return this.field_150938_b;
 		}
@@ -41,7 +38,7 @@ public class ItemDoublePlantCRWG extends ItemDoublePlant {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getColorFromItemStack(final ItemStack stack, final int render_pass) {
+	public int getColorFromItemStack(ItemStack stack, int render_pass) {
 		if (((BlockDoublePlantCRWG) this.field_150939_a).non_colored_layer) {
 			return 0xffffff;
 		}
@@ -49,7 +46,7 @@ public class ItemDoublePlantCRWG extends ItemDoublePlant {
 	}
 
 	@Override
-	public String getUnlocalizedName(final ItemStack stack) {
+	public String getUnlocalizedName(ItemStack stack) {
 		return super.getUnlocalizedName();
 	}
 }

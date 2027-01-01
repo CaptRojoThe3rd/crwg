@@ -3,7 +3,7 @@ package com.captrojo.crwg.world.gen.feature.tree;
 import java.util.Random;
 
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 import com.captrojo.crwg.block.data.SaplingArrangement;
 import com.captrojo.crwg.util.block.BlockMetas;
 import com.captrojo.crwg.util.position.BlockPos;
@@ -129,81 +129,81 @@ public abstract class TreeGens {
 
 		bald_cypress = new FeatureBaldCypressTree();
 
-		cedar_tiny_n = new WorldGenSmallSpruceTree(true, WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
-		cedar_tiny = new WorldGenSmallSpruceTree(false, WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
+		cedar_tiny_n = new WorldGenSmallSpruceTree(true, ModWoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
+		cedar_tiny = new WorldGenSmallSpruceTree(false, ModWoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
 		cedar_small = new FeatureBetterBorealTree(
-			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 9, 16, false
+			ModWoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 9, 16, false
 		);
 		cedar_big_a = new FeatureBetterBorealTree(
-			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 18, 32, true
+			ModWoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar, 18, 32, true
 		);
 		cedar_big_b = new FeatureMegaBorealTree(
-			WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar
+			ModWoodBlocks.CEDAR.log, ModBlocks.leaf_cedar, ModBlocks.sapling_cedar
 		);
-		cedar_shrub = new WorldGenTreeShrub(WoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
+		cedar_shrub = new WorldGenTreeShrub(ModWoodBlocks.CEDAR.log, ModBlocks.leaf_cedar);
 
-		chroma_red_small_n = new WorldGenBigTreeF(true, 5, 8, WoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
-		chroma_red = new WorldGenBigTreeF(false, 6, 16, WoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
-		chroma_red_big = (new WorldGenBigTreeF(false, 10, 18, WoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red)).big();
-		chroma_red_shrub = new WorldGenTreeShrub(WoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
+		chroma_red_small_n = new WorldGenBigTreeF(true, 5, 8, ModWoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
+		chroma_red = new WorldGenBigTreeF(false, 6, 16, ModWoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
+		chroma_red_big = (new WorldGenBigTreeF(false, 10, 18, ModWoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red)).big();
+		chroma_red_shrub = new WorldGenTreeShrub(ModWoodBlocks.CHROMA_RED.log, ModBlocks.leaf_chroma_red);
 
-		chroma_green_small_n = new WorldGenBigTreeF(true, 5, 8, WoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green);
-		chroma_green = new WorldGenBigTreeF(false, 6, 16, WoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green);
-		chroma_green_big = (new WorldGenBigTreeF(false, 10, 18, WoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green)).big();
-		chroma_green_shrub = new WorldGenTreeShrub(WoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green);
+		chroma_green_small_n = new WorldGenBigTreeF(true, 5, 8, ModWoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green);
+		chroma_green = new WorldGenBigTreeF(false, 6, 16, ModWoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green);
+		chroma_green_big = (new WorldGenBigTreeF(false, 10, 18, ModWoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green)).big();
+		chroma_green_shrub = new WorldGenTreeShrub(ModWoodBlocks.CHROMA_GREEN.log, ModBlocks.leaf_chroma_green);
 
-		chroma_blue_small_n = new WorldGenBigTreeF(true, 5, 8, WoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue);
-		chroma_blue = new WorldGenBigTreeF(false, 6, 16, WoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue);
-		chroma_blue_big = (new WorldGenBigTreeF(false, 10, 18, WoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue)).big();
-		chroma_blue_shrub = new WorldGenTreeShrub(WoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue);
+		chroma_blue_small_n = new WorldGenBigTreeF(true, 5, 8, ModWoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue);
+		chroma_blue = new WorldGenBigTreeF(false, 6, 16, ModWoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue);
+		chroma_blue_big = (new WorldGenBigTreeF(false, 10, 18, ModWoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue)).big();
+		chroma_blue_shrub = new WorldGenTreeShrub(ModWoodBlocks.CHROMA_BLUE.log, ModBlocks.leaf_chroma_blue);
 
-		chroma_violet_small_n = new WorldGenBigTreeF(true, 5, 8, WoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet);
-		chroma_violet = new WorldGenBigTreeF(false, 6, 16, WoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet);
-		chroma_violet_big = (new WorldGenBigTreeF(false, 10, 18, WoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet)).big();
-		chroma_violet_shrub = new WorldGenTreeShrub(WoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet);
+		chroma_violet_small_n = new WorldGenBigTreeF(true, 5, 8, ModWoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet);
+		chroma_violet = new WorldGenBigTreeF(false, 6, 16, ModWoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet);
+		chroma_violet_big = (new WorldGenBigTreeF(false, 10, 18, ModWoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet)).big();
+		chroma_violet_shrub = new WorldGenTreeShrub(ModWoodBlocks.CHROMA_VIOLET.log, ModBlocks.leaf_chroma_violet);
 
-		enchanted_ash_n = (new WorldGenBigTreeF(true, 12, 18, WoodBlocks.ENCHANTED_ASH.log, ModBlocks.leaf_enchanted_ash)).big();
-		enchanted_ash = (new WorldGenBigTreeF(false, 12, 18, WoodBlocks.ENCHANTED_ASH.log, ModBlocks.leaf_enchanted_ash)).big();
+		enchanted_ash_n = (new WorldGenBigTreeF(true, 12, 18, ModWoodBlocks.ENCHANTED_ASH.log, ModBlocks.leaf_enchanted_ash)).big();
+		enchanted_ash = (new WorldGenBigTreeF(false, 12, 18, ModWoodBlocks.ENCHANTED_ASH.log, ModBlocks.leaf_enchanted_ash)).big();
 
 		palm = new FeaturePalmTree();
 
-		pine_tiny = new WorldGenSmallSpruceTree(false, WoodBlocks.PINE.log, ModBlocks.leaf_pine);
+		pine_tiny = new WorldGenSmallSpruceTree(false, ModWoodBlocks.PINE.log, ModBlocks.leaf_pine);
 		pine_small = new FeatureBetterBorealTree(
-			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 9, 17, false
+			ModWoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 9, 17, false
 		);
 		pine_med = new FeatureBetterBorealTree(
-			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 14, 22, true
+			ModWoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 14, 22, true
 		);
 		pine_big_a = new FeatureBetterBorealTree(
-			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 18, 32, true
+			ModWoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine, 18, 32, true
 		);
 		pine_big_b = new FeatureMegaBorealTree(
-			WoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine
+			ModWoodBlocks.PINE.log, ModBlocks.leaf_pine, ModBlocks.sapling_pine
 		);
-		pine_shrub = new WorldGenTreeShrub(WoodBlocks.PINE.log, ModBlocks.leaf_pine);
+		pine_shrub = new WorldGenTreeShrub(ModWoodBlocks.PINE.log, ModBlocks.leaf_pine);
 
-		tamarack_tiny_n = new WorldGenSmallSpruceTree(true, WoodBlocks.TAMARACK.log, ModBlocks.leaf_tamarack);
-		tamarack_tiny = new WorldGenSmallSpruceTree(false, WoodBlocks.TAMARACK.log, ModBlocks.leaf_tamarack);
+		tamarack_tiny_n = new WorldGenSmallSpruceTree(true, ModWoodBlocks.TAMARACK.log, ModBlocks.leaf_tamarack);
+		tamarack_tiny = new WorldGenSmallSpruceTree(false, ModWoodBlocks.TAMARACK.log, ModBlocks.leaf_tamarack);
 
-		violet_tiny_n = new WorldGenSmallSpruceTree(true, WoodBlocks.VIOLET.log, ModBlocks.leaf_violet);
-		violet_small = new WorldGenTallThinPineTree(false, WoodBlocks.VIOLET.log, ModBlocks.leaf_violet, 20, 28);
-		violet_big = new WorldGenTallThinPineTree(false, WoodBlocks.VIOLET.log, ModBlocks.leaf_violet, 25, 35);
+		violet_tiny_n = new WorldGenSmallSpruceTree(true, ModWoodBlocks.VIOLET.log, ModBlocks.leaf_violet);
+		violet_small = new WorldGenTallThinPineTree(false, ModWoodBlocks.VIOLET.log, ModBlocks.leaf_violet, 20, 28);
+		violet_big = new WorldGenTallThinPineTree(false, ModWoodBlocks.VIOLET.log, ModBlocks.leaf_violet, 25, 35);
 
-		willow_black_n = new WorldGenSwampTree(true, WoodBlocks.WILLOW.log, ModBlocks.leaf_willow_black);
-		willow_black = new WorldGenSwampTree(false, WoodBlocks.WILLOW.log, ModBlocks.leaf_willow_black);
+		willow_black_n = new WorldGenSwampTree(true, ModWoodBlocks.WILLOW.log, ModBlocks.leaf_willow_black);
+		willow_black = new WorldGenSwampTree(false, ModWoodBlocks.WILLOW.log, ModBlocks.leaf_willow_black);
 
-		willow_white_n = new WorldGenSwampTree(true, WoodBlocks.WILLOW.log, ModBlocks.leaf_willow_white);
-		willow_white = new WorldGenSwampTree(false, WoodBlocks.WILLOW.log, ModBlocks.leaf_willow_white);
+		willow_white_n = new WorldGenSwampTree(true, ModWoodBlocks.WILLOW.log, ModBlocks.leaf_willow_white);
+		willow_white = new WorldGenSwampTree(false, ModWoodBlocks.WILLOW.log, ModBlocks.leaf_willow_white);
 	}
 
 	public static Feature getBaldCypressSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return bald_cypress;
 	}
 
 	public static Feature getCedarSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		if (arrangement == SaplingArrangement.TWOBYTWO) {
 			return cedar_big_b;
@@ -212,43 +212,43 @@ public abstract class TreeGens {
 	}
 
 	public static Feature getChromaRedSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return chroma_red_small_n;
 	}
 
 	public static Feature getChromaGreenSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return chroma_green_small_n;
 	}
 
 	public static Feature getChromaBlueSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return chroma_blue_small_n;
 	}
 
 	public static Feature getChromaVioletSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return chroma_violet_small_n;
 	}
 
 	public static Feature getEnchantedAshSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return enchanted_ash_n;
 	}
 
 	public static Feature getPalmSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return palm;
 	}
 
 	public static Feature getPineSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		if (arrangement == SaplingArrangement.TWOBYTWO) {
 			return pine_big_b;
@@ -257,25 +257,25 @@ public abstract class TreeGens {
 	}
 
 	public static Feature getTamarackSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return tamarack_tiny_n;
 	}
 
 	public static Feature getVioletSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return violet_tiny_n;
 	}
 
 	public static Feature getWillowBlackSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return willow_black_n;
 	}
 
 	public static Feature getWillowWhiteSaplingGen(
-		final GenWorld gw, final Random rand, final BlockPos pos, final SaplingArrangement arrangement
+		GenWorld gw, Random rand, BlockPos pos, SaplingArrangement arrangement
 	) {
 		return willow_white_n;
 	}

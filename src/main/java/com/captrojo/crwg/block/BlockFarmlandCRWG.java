@@ -2,6 +2,7 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.util.WorldUtil;
 import com.captrojo.crwg.world.biome.data.SoilType;
@@ -26,7 +27,7 @@ public class BlockFarmlandCRWG extends BlockFarmland implements SoilBlock {
 	private final Block dirt;
 	private final SoilType soil_type;
 
-	public BlockFarmlandCRWG(final String name, final Block dirt, final SoilType soil_type) {
+	public BlockFarmlandCRWG(String name, Block dirt, SoilType soil_type) {
 		this.setBlockName(name);
 		this.setHarvestLevel("shovel", 0);
 		this.setStepSound(Block.soundTypeGravel);
@@ -36,10 +37,7 @@ public class BlockFarmlandCRWG extends BlockFarmland implements SoilBlock {
 
 	@Override
 	public boolean canSustainPlant(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final ForgeDirection direction,
-		final IPlantable plantable
+		IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable
 	) {
 		switch (plantable.getPlantType(world, x, y, z)) {
 		case Crop:
@@ -51,9 +49,7 @@ public class BlockFarmlandCRWG extends BlockFarmland implements SoilBlock {
 	}
 
 	@Override
-	public void updateTick(
-		final World world, final int x, final int y, final int z, final Random random
-	) {
+	public void updateTick(World world, int x, int y, int z, Random rand) {
 		if (!this.func_149821_m(world, x, y, z) && !world.canLightningStrikeAt(x, y + 1, z)) {
 			int meta = world.getBlockMetadata(x, y, z);
 
@@ -68,28 +64,21 @@ public class BlockFarmlandCRWG extends BlockFarmland implements SoilBlock {
 	}
 
 	@Override
-	public void onFallenUpon(
-		final World world,
-		final int x, final int y, final int z,
-		final Entity entity,
-		final float fall_distance
-	) {
+	public void onFallenUpon(World world, int x, int y, int z, Entity entity, float fall_distance) {
 		if (world.isRemote) {
 			return;
 		}
 		if (!(entity instanceof EntityPlayer) && !WorldUtil.canMobsGrief(world)) {
 			return;
 		}
-		if (world.rand.nextFloat() >= (fall_distance - 0.5f)) {
+		if (world.rand.nextFloat() >= (fall_distance - 0.5F)) {
 			return;
 		}
 		world.setBlock(x, y, z, this.dirt);
 	}
 
 	@Override
-	public void onNeighborBlockChange(
-		final World world, final int x, final int y, final int z, final Block neighbor
-	) {
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
 		super.onNeighborBlockChange(world, x, y, z, neighbor);
 		Material material = world.getBlock(x, y + 1, z).getMaterial();
 
@@ -99,19 +88,19 @@ public class BlockFarmlandCRWG extends BlockFarmland implements SoilBlock {
 	}
 
 	@Override
-	public Item getItemDropped(final int meta, final Random rand, final int fortune) {
+	public Item getItemDropped(int meta, Random rand, int fortune) {
 		return this.dirt.getItemDropped(0, rand, fortune);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public Item getItem(final World world, final int x, final int y, final int z) {
+	public Item getItem(World world, int x, int y, int z) {
 		return Item.getItemFromBlock(this);
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(final int side, final int meta) {
+	public IIcon getIcon(@BlockFace int side, int meta) {
 		if (side == 1) {
 			return (meta > 0) ? this.field_149824_a : this.field_149823_b;
 		}

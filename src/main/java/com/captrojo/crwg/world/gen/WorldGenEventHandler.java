@@ -9,7 +9,7 @@ public class WorldGenEventHandler {
 	public static final WorldGenEventHandler INSTANCE = new WorldGenEventHandler();
 
 	@SubscribeEvent
-	public void villageBlockPaletteEvent(final VillageBlockPaletteEvent event) {
+	public void villageBlockPaletteEvent(VillageBlockPaletteEvent event) {
 		if (event.biome instanceof CRWGBiome crwgbiome) {
 			crwgbiome.modifyVillageBlockPalette(event);
 		}

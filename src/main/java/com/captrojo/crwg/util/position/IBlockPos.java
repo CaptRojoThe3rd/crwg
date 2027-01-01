@@ -75,14 +75,14 @@ public interface IBlockPos {
 
 	IBlockPos copy();
 
-	default int distanceSquared(final IBlockPos that) {
+	default int distanceSquared(IBlockPos that) {
 		int dx = this.x() - that.x();
 		int dy = this.y() - that.y();
 		int dz = this.z() - that.z();
 		return dx * dx + dy * dy + dz * dz;
 	}
 
-	default int horzDistanceSquared(final IBlockPos that) {
+	default int horzDistanceSquared(IBlockPos that) {
 		int dx = this.x() - that.x();
 		int dz = this.z() - that.z();
 		return dx * dx + dz * dz;

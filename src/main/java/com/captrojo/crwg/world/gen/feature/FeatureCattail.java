@@ -13,12 +13,12 @@ import net.minecraft.block.BlockDoublePlant;
 
 @Desugar
 public record FeatureCattail(BlockDoublePlant block, int half_rounds) implements Feature {
-	public FeatureCattail(final int half_rounds) {
+	public FeatureCattail(int half_rounds) {
 		this((BlockDoublePlant) ModBlocks.dplant_cattail, half_rounds);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		int rounds = Feature.getRounds(rand, this.half_rounds);
 		for (int r = 0; r < rounds; r++) {
 			BlockPos pos = origin.offset(

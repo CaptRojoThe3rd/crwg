@@ -5,12 +5,12 @@ import net.minecraft.block.Block;
 import net.minecraftforge.common.EnumPlantType;
 
 public class BlockDesertTallGrass extends BlockDoublePlantCRWG {
-	public BlockDesertTallGrass(final String name) {
+	public BlockDesertTallGrass(String name) {
 		super(name, EnumPlantType.Desert, true);
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(final Block ground) {
+	protected boolean canPlaceBlockOn(Block ground) {
 		return BlockDesertGrass.isValidSoil(ground);
 	}
 }

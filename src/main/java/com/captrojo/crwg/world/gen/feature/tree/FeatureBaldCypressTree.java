@@ -7,7 +7,7 @@ import com.github.bsideup.jabel.Desugar;
 import com.captrojo.crwg.annotation.Direction;
 import com.captrojo.crwg.annotation.PillarRotMeta;
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
@@ -28,14 +28,14 @@ public record FeatureBaldCypressTree(
 ) implements Feature {
 	public FeatureBaldCypressTree() {
 		this(
-			WoodBlocks.BALD_CYPRESS.log,
+			ModWoodBlocks.BALD_CYPRESS.log,
 			ModBlocks.leaf_bald_cypress,
 			(IPlantable) ModBlocks.sapling_bald_cypress,
 			8, 8
 		);
 	}
 
-	private void placeBranchLeaves_A(final GenWorld gw, final BlockPos pos) {
+	private void placeBranchLeaves_A(GenWorld gw, BlockPos pos) {
 		for (int x = -2; x <= 2; x++) {
 			for (int z = -2; z <= 2; z++) {
 				int ax = Math.abs(x);
@@ -51,7 +51,7 @@ public record FeatureBaldCypressTree(
 		}
 	}
 
-	private void placeBranchLeaves_B(final GenWorld gw, final BlockPos pos) {
+	private void placeBranchLeaves_B(GenWorld gw, BlockPos pos) {
 		for (int x = -2; x <= 2; x++) {
 			for (int z = -2; z <= 2; z++) {
 				int ax = Math.abs(x);
@@ -67,9 +67,7 @@ public record FeatureBaldCypressTree(
 		}
 	}
 
-	private void placeBranch(
-		final GenWorld gw, final Random rand, final BlockPos pos, final @Direction int dir
-	) {
+	private void placeBranch(GenWorld gw, Random rand, BlockPos pos, @Direction int dir) {
 		pos.go(dir);
 		gw.setBlock(pos, this.log, PillarRotMeta.DIR_TO_META[dir]);
 		pos.go(dir);
@@ -85,7 +83,7 @@ public record FeatureBaldCypressTree(
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		final int height = rand.nextInt(this.add_height) + this.min_height;
 
 		if (!PlacementChecks.isValidSoilFor(gw, origin.down(), this.sapling)) {

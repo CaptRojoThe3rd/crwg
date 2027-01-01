@@ -80,24 +80,24 @@ public class CRWG {
 
 	public static final WorldType WORLD_TYPE_CRWG = new WorldTypeCRWG("CRWG");
 
-	public static String ident(final String s) {
+	public static String ident(String s) {
 		if (s.contains(":")) {
 			return s;
 		}
 		return MOD_ID + ":" + s;
 	}
 
-	public static ResourceLocation resource(final String s) {
+	public static ResourceLocation resource(String s) {
 		return new ResourceLocation(ident(s));
 	}
 
 	@Mod.EventHandler
-	public void preInit(final FMLPreInitializationEvent event) {
+	public void preInit(FMLPreInitializationEvent event) {
 		proxy.preInit(event);
 	}
 
 	@Mod.EventHandler
-	public void init(final FMLInitializationEvent event) {
+	public void init(FMLInitializationEvent event) {
 		proxy.init(event);
 	}
 }

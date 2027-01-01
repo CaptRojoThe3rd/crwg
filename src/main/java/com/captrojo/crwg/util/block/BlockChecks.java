@@ -7,11 +7,11 @@ import net.minecraft.block.BlockGrass;
 import net.minecraft.init.Blocks;
 
 public abstract class BlockChecks {
-	public static boolean isAnyDirt(final Block block) {
+	public static boolean isAnyDirt(Block block) {
 		return (block == Blocks.dirt || ModBlocks.isModDirtBlock(block));
 	}
 
-	public static boolean isGrass(final Block block) {
+	public static boolean isGrass(Block block) {
 		return (block instanceof BlockGrass);
 	}
 }

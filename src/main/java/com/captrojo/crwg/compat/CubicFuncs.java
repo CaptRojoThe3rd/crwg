@@ -4,7 +4,7 @@ import com.captrojo.crwg.util.YVals;
 
 public class CubicFuncs implements ICRWGFuncs {
 	@Override
-	public boolean isWithinWorld(final int x, final int y, final int z) {
+	public boolean isWithinWorld(int x, int y, int z) {
 		if (!this.isWithinWorld(x, z)) {
 			return false;
 		}
@@ -15,7 +15,7 @@ public class CubicFuncs implements ICRWGFuncs {
 	}
 
 	@Override
-	public boolean isWithinWorld(final int x, final int z) {
+	public boolean isWithinWorld(int x, int z) {
 		if (-30_000_000 > x || x >= 30_000_000) {
 			return false;
 		}

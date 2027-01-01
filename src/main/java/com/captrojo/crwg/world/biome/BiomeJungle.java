@@ -28,9 +28,7 @@ public class BiomeJungle extends CRWGBiome {
 	
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeJungle(
-		final BiomeInfo info, final float temperature, final float rainfall, final int sparseness
-	) {
+	public BiomeJungle(BiomeInfo info, float temperature, float rainfall, int sparseness) {
 		super(info, temperature, rainfall);
 		this.sparseness = (byte) sparseness;
 
@@ -41,7 +39,7 @@ public class BiomeJungle extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.sparseness == 0) {
@@ -70,7 +68,7 @@ public class BiomeJungle extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.oak_big;
 		}
@@ -84,12 +82,12 @@ public class BiomeJungle extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public Feature getWildCropGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getWildCropGen(GenWorld gw, Random rand, BlockPos pos) {
 		return FeatureGens.melon;
 	}
 
@@ -99,7 +97,7 @@ public class BiomeJungle extends CRWGBiome {
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (event.original_block == Blocks.log) {
 			event.changeLogBlock(BlockMetas.jungle_log);
 		} else if (event.original_block == Blocks.planks) {
@@ -112,7 +110,7 @@ public class BiomeJungle extends CRWGBiome {
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		super.decorate(world, rand, cx0, cz0);
 
 		GenWorld gw = new GenWorldForChunkGen(world);

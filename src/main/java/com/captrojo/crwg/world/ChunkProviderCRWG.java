@@ -89,9 +89,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 
 	private WorldGenDungeons worldgen_dungeons = new WorldGenDungeons();
 
-	public ChunkProviderCRWG(
-		final World world, final long seed, final boolean map_features_enabled, final String gen_optns
-	) {
+	public ChunkProviderCRWG(World world, long seed, boolean map_features_enabled, String gen_optns) {
 		ModWorldCustomizationOptns optns = ModWorldCustomizationOptns.fromString(gen_optns);
 		((WorldChunkManagerCRWG) world.getWorldChunkManager()).init(world, optns);
 		this.enable_caves = optns.enable_caves;
@@ -132,7 +130,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		CRWGBiome.initAllBiomesWithWorldSeed(seed);
 	}
 
-	private Block[] initBlockArray(final Random rand, final Block[] ablock) {
+	private Block[] initBlockArray(Random rand, Block[] ablock) {
 		Arrays.fill(ablock, 0, 256, Blocks.bedrock);
 
 		for (int y = 1; y < 5; y++) {
@@ -161,9 +159,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		return ablock;
 	}
 
-	private void genTerrain(
-		final int chunk_x, final int chunk_z, final PreChunkData data
-	) {
+	private void genTerrain(int chunk_x, int chunk_z, PreChunkData data) {
 		float[] lt_bh_tmp = data.lt_bh_tmp();
 		float[] lt_hv_tmp = data.lt_hv_tmp();
 		float[] lt_pf_tmp = data.lt_pf_tmp();
@@ -331,7 +327,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 		data.gnd_height_avg /= 256;
 	}
 
-	public PreChunkData provideArrays(final int chunk_x, final int chunk_z) {
+	public PreChunkData provideArrays(int chunk_x, int chunk_z) {
 		this.rand.setSeed((long) chunk_x * 341873128712L + (long) chunk_z * 132897987541L);
 		int cx0 = chunk_x << 4;
 		int cz0 = chunk_z << 4;
@@ -383,25 +379,25 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	}
 
 	@Override
-	public boolean chunkExists(final int chunk_x, final int chunk_z) {
+	public boolean chunkExists(int chunk_x, int chunk_z) {
 		return true;
 	}
 
 	@Override
-	public Chunk provideChunk(final int chunk_x, final int chunk_z) {
+	public Chunk provideChunk(int chunk_x, int chunk_z) {
 		PreChunkData data = this.provideArrays(chunk_x, chunk_z);
 		return data.createChunk(this.world, chunk_x, chunk_z);
 	}
 
 	@Override
-	public Chunk loadChunk(final int chunk_x, final int chunk_z) {
+	public Chunk loadChunk(int chunk_x, int chunk_z) {
 		return this.provideChunk(chunk_x, chunk_z);
 	}
 
 	/* @formatter off */
 
 	@Override
-	public void populate(final IChunkProvider chunk_prov, final int chunk_x, final int chunk_z) {
+	public void populate(IChunkProvider chunk_prov, int chunk_x, int chunk_z) {
 		BlockFalling.fallInstantly = true;
 		int x0 = chunk_x << 4;
 		int z0 = chunk_z << 4;
@@ -489,7 +485,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	/* @formatter on */
 
 	@Override
-	public boolean saveChunks(final boolean save_all, final IProgressUpdate prog_update) {
+	public boolean saveChunks(boolean save_all, IProgressUpdate prog_update) {
 		return true;
 	}
 
@@ -509,9 +505,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	}
 
 	@Override
-	public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(
-		final EnumCreatureType type, final int x, final int y, final int z
-	) {
+	public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
 		BiomeGenBase biome = this.world.getBiomeGenForCoords(x, z);
 		if (type == EnumCreatureType.monster && this.mapgen_scattered_feature.func_143030_a(x, y, z)) {
 			return this.mapgen_scattered_feature.getScatteredFeatureSpawnList();
@@ -520,9 +514,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	}
 
 	@Override
-	public ChunkPosition func_147416_a(
-		final World world, final String name, final int x, final int y, final int z
-	) {
+	public ChunkPosition func_147416_a(World world, String name, int x, int y, int z) {
 		if ("Stronghold".equals(name) && this.mapgen_stronghold != null) {
 			return this.mapgen_stronghold.func_151545_a(world, x, y, z);
 		}
@@ -535,7 +527,7 @@ public class ChunkProviderCRWG implements IChunkProvider {
 	}
 
 	@Override
-	public void recreateStructures(final int chunk_x, final int chunk_z) {
+	public void recreateStructures(int chunk_x, int chunk_z) {
 		if (this.map_features_enabled) {
 			this.mapgen_mineshaft.func_151539_a(this, this.world, chunk_x, chunk_z, null);
 			this.mapgen_village.func_151539_a(this, this.world, chunk_x, chunk_z, null);

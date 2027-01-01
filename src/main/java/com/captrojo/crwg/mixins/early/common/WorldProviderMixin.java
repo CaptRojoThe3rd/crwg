@@ -15,7 +15,7 @@ import net.minecraft.world.WorldProvider;
 public abstract class WorldProviderMixin {
 	@Inject(method = "canCoordinateBeSpawn(II)Z", at = @At("HEAD"), cancellable = true)
 	private void canCoordinateBeSpawn_handleSingleBiomeOrLandTypeWorld(
-		final int x, final int z, final CallbackInfoReturnable<Boolean> cir
+		int x, int z, CallbackInfoReturnable<Boolean> cir
 	) {
 		WorldProvider self = (WorldProvider) (Object) this;
 		if (self.worldChunkMgr instanceof WorldChunkManagerCRWG wcm) {

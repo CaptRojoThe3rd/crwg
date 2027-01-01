@@ -15,13 +15,13 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 public class BiomeAbstractSwamp extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeAbstractSwamp(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeAbstractSwamp(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 		this.waterColorMultiplier = 0xcbfc7b;
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.underwater_gravel = 0;
@@ -51,12 +51,12 @@ public class BiomeAbstractSwamp extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public Feature getWaterlilyGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getWaterlilyGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(5) >= 3) {
 			return FeatureGens.waterlily;
 		}

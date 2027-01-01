@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.gen.feature;
 
 import java.util.Random;
 
-import com.captrojo.crwg.block.SoilBlocks;
+import com.captrojo.crwg.block.ModSoilBlocks;
 import com.captrojo.crwg.util.block.BlockChecks;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.biome.data.SoilType;
@@ -18,27 +18,25 @@ public interface Feature {
 
 	interface WorldGenFeature extends Feature {
 		@Override
-		default boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+		default boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 			return ((WorldGenerator) this).generate(
 				gw.world(), rand, origin.x, origin.y, origin.z
 			);
 		}
 	}
 
-	public static int getRounds(final Random rand, final int half_rounds) {
+	public static int getRounds(Random rand, int half_rounds) {
 		return rand.nextInt(half_rounds) + rand.nextInt(half_rounds);
 	}
 
-	public static BlockPos randNearbyPos(
-		final GenWorld gw, final Random rand, final BlockPos pos, final int rad
-	) {
+	public static BlockPos randNearbyPos(GenWorld gw, Random rand, BlockPos pos, int rad) {
 		BlockPos pos2 = pos.offset(
 			rand.nextInt(rad) - rand.nextInt(rad), pos.y, rand.nextInt(rad) - rand.nextInt(rad)
 		);
 		return pos2;
 	}
 
-	public static BlockPos randNearbyGndedPos(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public static BlockPos randNearbyGndedPos(GenWorld gw, Random rand, BlockPos pos) {
 		BlockPos pos2 = pos.offset(
 			rand.nextInt(8) - rand.nextInt(8), 0, rand.nextInt(8) - rand.nextInt(8)
 		);
@@ -46,11 +44,11 @@ public interface Feature {
 		return pos2;
 	}
 
-	public static BlockPos randAdjacentPos(final Random rand, final BlockPos pos) {
+	public static BlockPos randAdjacentPos(Random rand, BlockPos pos) {
 		return pos.offset(ForgeDirection.values()[rand.nextInt(4) + 2]);
 	}
 
-	public static void placePodzolAt2x2Tree(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public static void placePodzolAt2x2Tree(GenWorld gw, Random rand, BlockPos pos) {
 		placePodzolSquare(gw, rand, pos.offset(-1, 0, -1));
 		placePodzolSquare(gw, rand, pos.offset(2, 0, -1));
 		placePodzolSquare(gw, rand, pos.offset(-1, 0, 2));
@@ -66,7 +64,7 @@ public interface Feature {
 		}
 	}
 
-	public static void placePodzolSquare(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public static void placePodzolSquare(GenWorld gw, Random rand, BlockPos pos) {
 		for (int x = -2; x <= 2; x++) {
 			for (int z = -2; z <= 2; z++) {
 				for (int y = -3; y <= 2; y++) {
@@ -78,7 +76,7 @@ public interface Feature {
 					if (!BlockChecks.isGrass(block) && !BlockChecks.isAnyDirt(block)) {
 						continue;
 					}
-					SoilType type = SoilBlocks.getSoilTypeFromBlock(block);
+					SoilType type = ModSoilBlocks.getSoilTypeFromBlock(block);
 					gw.setBlock(pos2, type.podzol());
 					break;
 				}

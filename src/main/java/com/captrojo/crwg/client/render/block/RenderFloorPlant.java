@@ -9,18 +9,13 @@ import net.minecraft.world.IBlockAccess;
 
 public class RenderFloorPlant implements ISimpleBlockRenderingHandler {
 	@Override
-	public void renderInventoryBlock(
-		final Block block, final int meta, final int model_id, final RenderBlocks rb
+	public void renderInventoryBlock(Block block, int meta, int model_id, RenderBlocks rb
 	) {
 	}
 
 	@Override
 	public boolean renderWorldBlock(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final Block block,
-		final int model_id,
-		final RenderBlocks rb
+		IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb
 	) {
 		long rng = ((long) x * 3129871L) ^ ((long) z * 116129781L) ^ (long) y;
 		rng = (rng * rng * 42317861L) + (rng * 11L);
@@ -101,7 +96,7 @@ public class RenderFloorPlant implements ISimpleBlockRenderingHandler {
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(final int model_id) {
+	public boolean shouldRender3DInInventory(int model_id) {
 		return false;
 	}
 

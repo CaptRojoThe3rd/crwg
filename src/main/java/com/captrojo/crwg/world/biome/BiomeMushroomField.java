@@ -11,9 +11,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 public class BiomeMushroomField extends CRWGBiome {
 	private final byte mushrooms;
 
-	public BiomeMushroomField(
-		final BiomeInfo info, final float temperature, final float rainfall, final int mushrooms
-	) {
+	public BiomeMushroomField(BiomeInfo info, float temperature, float rainfall, int mushrooms) {
 		super(info, temperature, rainfall);
 
 		this.mushrooms = (byte) mushrooms;
@@ -26,7 +24,7 @@ public class BiomeMushroomField extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.big_mushrooms = this.mushrooms;
@@ -36,7 +34,7 @@ public class BiomeMushroomField extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		return pdata.soil_type().mycelium();
 	}
 }

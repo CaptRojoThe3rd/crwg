@@ -15,10 +15,10 @@ public abstract class ArrayCache<A> {
 	private int large_array_size;
 
 	public ArrayCache(
-		final int min_small_cache_len,
-		final int min_large_cache_len,
-		final int small_array_size,
-		final int starting_large_array_size
+		int min_small_cache_len,
+		int min_large_cache_len,
+		int small_array_size,
+		int starting_large_array_size
 	) {
 		this.free_small_arrays = new ArrayList<>();
 		this.free_large_arrays = new ArrayList<>();
@@ -36,7 +36,7 @@ public abstract class ArrayCache<A> {
 		}
 	}
 
-	public A getArray(final int size) {
+	public A getArray(int size) {
 		if (size <= this.small_array_size) {
 			if (this.free_small_arrays.size() == 0) {
 				A a = this.createArray(this.small_array_size);

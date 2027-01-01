@@ -82,7 +82,7 @@ public class DecoratorOptions {
 	public int liquid_waters = 50;
 	public int liquid_lavas = 20;
 
-	public void copyFrom(final DecoratorOptions that) {
+	public void copyFrom(DecoratorOptions that) {
 		for (Field field : DecoratorOptions.class.getFields()) {
 			try {
 				Object obj = field.get(this);
@@ -93,7 +93,7 @@ public class DecoratorOptions {
 		}
 	}
 
-	public List<Decoration> compileDecorations(final CRWGBiome biome) {
+	public List<Decoration> compileDecorations(CRWGBiome biome) {
 		List<Decoration> decorations = new ArrayList<>();
 		Decoration d;
 

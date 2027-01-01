@@ -1,5 +1,6 @@
 package com.captrojo.crwg.item;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.main.CRWG;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.gen.GenWorld;
@@ -23,12 +24,12 @@ public class ItemDebug extends Item {
 
 	@Override
 	public boolean onItemUse(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final World world,
+		ItemStack stack,
+		EntityPlayer player,
+		World world,
 		int x, int y, int z,
-		final int side,
-		final float hx, final float hy, final float hz
+		@BlockFace int side,
+		float hx, float hy, float hz
 	) {
 		if (world.isRemote) {
 			return true;

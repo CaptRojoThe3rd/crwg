@@ -15,7 +15,7 @@ public class BlockReplacerForDirt extends BlockReplacer {
 	}
 
 	@Override
-	public @Nullable IBlockMeta getFor(final World world, final int x, final int y, final int z) {
+	public @Nullable IBlockMeta getFor(World world, int x, int y, int z) {
 		Block existing_block = world.getBlock(x, y, z);
 		int existing_meta = world.getBlockMetadata(x, y, z);
 		for (BlockReplacement replacement : this.replacements) {

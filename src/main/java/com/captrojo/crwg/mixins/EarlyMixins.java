@@ -33,7 +33,7 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 	}
 
 	@Override
-	public void injectData(final Map<String, Object> data) {
+	public void injectData(Map<String, Object> data) {
 	}
 
 	@Override
@@ -47,7 +47,7 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 	}
 
 	@Override
-	public @Nonnull List<String> getMixins(final Set<String> loaded_core_mods) {
+	public @Nonnull List<String> getMixins(Set<String> loaded_core_mods) {
 		this.loadConfig("early_mixins");
 		final List<String> mixins = new ArrayList<>();
 

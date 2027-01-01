@@ -6,19 +6,14 @@ public class LayerTargetedInfect extends Layer<int[], int[]> {
 	protected final int type;
 	protected final int replace_type;
 
-	public LayerTargetedInfect(
-		final ArrayCaches caches,
-		final Layer<int[], ?> parent,
-		final int type,
-		final int replace_type
-	) {
+	public LayerTargetedInfect(ArrayCaches caches, Layer<int[], ?> parent, int type, int replace_type) {
 		super(caches, parent);
 		this.type = type;
 		this.replace_type = replace_type;
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

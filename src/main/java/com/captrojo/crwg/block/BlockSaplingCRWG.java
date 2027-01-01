@@ -3,6 +3,7 @@ package com.captrojo.crwg.block;
 import java.util.List;
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.annotation.SaplingArrangements;
 import com.captrojo.crwg.block.data.SaplingArrangement;
 import com.captrojo.crwg.util.position.BlockPos;
@@ -29,7 +30,7 @@ public class BlockSaplingCRWG extends BlockSapling {
 	private final BlockSaplingCRWG.SaplingGenProvider gen_prov;
 	private @SaplingArrangements int arrangements;
 
-	public BlockSaplingCRWG(final String name, final BlockSaplingCRWG.SaplingGenProvider gen_prov) {
+	public BlockSaplingCRWG(String name, BlockSaplingCRWG.SaplingGenProvider gen_prov) {
 		this.setBlockName(name);
 		this.setCreativeTab(null);
 		this.setStepSound(Block.soundTypeGrass);
@@ -38,13 +39,13 @@ public class BlockSaplingCRWG extends BlockSapling {
 		this.arrangements = 0;
 	}
 
-	public BlockSaplingCRWG addSaplingArrangement(final SaplingArrangement arrangement) {
+	public BlockSaplingCRWG addSaplingArrangement(SaplingArrangement arrangement) {
 		this.arrangements = 1 << arrangement.ordinal();
 		return this;
 	}
 
 	@Override
-	public BlockSaplingCRWG setBlockTextureName(final String texture_name) {
+	public BlockSaplingCRWG setBlockTextureName(String texture_name) {
 		super.setBlockTextureName(texture_name);
 		return this;
 	}
@@ -53,9 +54,7 @@ public class BlockSaplingCRWG extends BlockSapling {
 	 * Tree growth function
 	 */
 	@Override
-	public void func_149878_d(
-		final World world, int x, int y, int z, final Random rand
-	) {
+	public void func_149878_d(World world, int x, int y, int z, Random rand) {
 		if (!TerrainGen.saplingGrowTree(world, rand, x, y, z)) {
 			return;
 		}
@@ -98,7 +97,7 @@ public class BlockSaplingCRWG extends BlockSapling {
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(final Block ground) {
+	protected boolean canPlaceBlockOn(Block ground) {
 		if (this == ModBlocks.sapling_palm && ground == Blocks.sand) {
 			return true;
 		}
@@ -107,19 +106,19 @@ public class BlockSaplingCRWG extends BlockSapling {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void getSubBlocks(final Item item, final CreativeTabs tab, final List<ItemStack> list) {
+	public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
 		list.add(new ItemStack(item));
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(final int side, final int meta) {
+	public IIcon getIcon(@BlockFace int side, int meta) {
 		return this.blockIcon;
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		this.blockIcon = reg.registerIcon(this.textureName);
 	}
 

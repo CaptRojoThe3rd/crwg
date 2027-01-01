@@ -9,17 +9,17 @@ import net.minecraft.init.Blocks;
 import net.minecraftforge.common.EnumPlantType;
 
 public class BlockDesertGrass extends BlockPlant {
-	public BlockDesertGrass(final String name) {
+	public BlockDesertGrass(String name) {
 		super(name, Material.plants, EnumPlantType.Desert);
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(final Block ground) {
+	protected boolean canPlaceBlockOn(Block ground) {
 		return isValidSoil(ground);
 	}
 
-	static boolean isValidSoil(final Block ground) {
-		SoilType soil_type = SoilBlocks.getSoilTypeFromBlock(ground);
+	static boolean isValidSoil(Block ground) {
+		SoilType soil_type = ModSoilBlocks.getSoilTypeFromBlock(ground);
 		if (soil_type != null && soil_type.is_desert_like()) {
 			return true;
 		}

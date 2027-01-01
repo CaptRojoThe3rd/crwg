@@ -26,9 +26,7 @@ public class BiomeGrassland extends CRWGBiome {
 
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeGrassland(
-		final BiomeInfo info, final float temperature, final float rainfall, final int type
-	) {
+	public BiomeGrassland(BiomeInfo info, float temperature, float rainfall, int type) {
 		super(info, temperature, rainfall);
 		this.type = type;
 
@@ -48,7 +46,7 @@ public class BiomeGrassland extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.type == TYPE_SUNFLOWER) {
@@ -97,7 +95,7 @@ public class BiomeGrassland extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (this.type == TYPE_DRY) {
 			return TreeGens.acacia_shrub;
 		}
@@ -108,7 +106,7 @@ public class BiomeGrassland extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getFlowerGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (this.type == TYPE_SUNFLOWER) {
 			return FeatureGens.dplant_sunflower;
 		}
@@ -116,7 +114,7 @@ public class BiomeGrassland extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(8) == 0) {
 			return FeatureGens.tall_grass;
 		}
@@ -124,7 +122,7 @@ public class BiomeGrassland extends CRWGBiome {
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (this.type != TYPE_COLD) {
 			super.modifyVillageBlockPalette(event);
 		} else {

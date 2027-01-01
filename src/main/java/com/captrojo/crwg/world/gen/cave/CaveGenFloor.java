@@ -18,18 +18,13 @@ public final class CaveGenFloor extends CaveGenBase {
 	private final LegacyOctaveNoise noise;
 	private double[] arr;
 
-	public CaveGenFloor(final Random rand) {
+	public CaveGenFloor(Random rand) {
 		this.noise = new LegacyOctaveNoise(3, true, rand);
 	}
 
 	@Override
 	public void generate(
-		final World world,
-		final int r_chunk_x,
-		final int r_chunk_z,
-		final int chunk_x,
-		final int chunk_z,
-		final PreChunkData data
+		World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, PreChunkData data
 	) {
 		int nx0 = chunk_x << 1;
 		int nz0 = chunk_z << 1;

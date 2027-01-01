@@ -14,7 +14,7 @@ import net.minecraft.init.Blocks;
 
 @Desugar
 public record FeatureUnderwaterBlockBlob(Block block, int size, boolean replace_grass) implements Feature {
-	private boolean isValidBlock(final Block block) {
+	private boolean isValidBlock(Block block) {
 		if (BlockChecks.isAnyDirt(block)) {
 			return true;
 		}
@@ -22,7 +22,7 @@ public record FeatureUnderwaterBlockBlob(Block block, int size, boolean replace_
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		if (!gw.isWater(origin)) {
 			return false;
 		}

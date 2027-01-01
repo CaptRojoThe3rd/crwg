@@ -17,17 +17,13 @@ import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 public class RenderSoilCauldron implements ISimpleBlockRenderingHandler {
 	@Override
 	public void renderInventoryBlock(
-		final Block block, final int meta, final int model_id, final RenderBlocks rb
+		Block block, int meta, int model_id, RenderBlocks rb
 	) {
 	}
 
 	@Override
 	public boolean renderWorldBlock(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final Block block,
-		final int model_id,
-		final RenderBlocks rb
+		IBlockAccess world, int x, int y, int z, Block block, int model_id, RenderBlocks rb
 	) {
 		final double dx = (double) x;
 		final double dy = (double) y;

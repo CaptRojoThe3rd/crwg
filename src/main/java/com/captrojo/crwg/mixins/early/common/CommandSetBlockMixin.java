@@ -12,7 +12,7 @@ public abstract class CommandSetBlockMixin {
 		method = "processCommand(Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V",
 		constant = @Constant(intValue = 15)
 	)
-	private static int getMaxMeta(final int original) {
+	private static int getMaxMeta(int original) {
 		return 65535;
 	}
 }

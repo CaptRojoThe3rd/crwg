@@ -16,7 +16,7 @@ public class WorldGenBigMushroomF extends WorldGenerator implements Feature.Worl
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z) {
+	public boolean generate(World world, Random rand, int x, int y, int z) {
 		int height = rand.nextInt(3) + 4;
 
 		if (!(y >= (YVals.MIN_Y_LVL + 1) && y + height + 1 < YVals.MAX_Y_LVL)) {

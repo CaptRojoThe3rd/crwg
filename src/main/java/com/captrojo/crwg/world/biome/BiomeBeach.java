@@ -34,7 +34,7 @@ public class BiomeBeach extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.type == TYPE_TROPICAL) {
@@ -51,7 +51,7 @@ public class BiomeBeach extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		if (this.type == TYPE_STONE) {
 			return BlockMetas.stone;
 		}
@@ -62,17 +62,17 @@ public class BiomeBeach extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		return this.getTopBlock(pdata);
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		return TreeGens.palm;
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return (rand.nextInt(3) == 0) ? FeatureGens.dune_grass : FeatureGens.dune_short_grass;
 	}
 }

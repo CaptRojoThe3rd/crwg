@@ -6,7 +6,7 @@ import com.github.bsideup.jabel.Desugar;
 
 import com.captrojo.crwg.annotation.Direction;
 import com.captrojo.crwg.block.ModBlocks;
-import com.captrojo.crwg.block.WoodBlocks;
+import com.captrojo.crwg.block.ModWoodBlocks;
 import com.captrojo.crwg.util.position.BlockPos;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
@@ -25,11 +25,11 @@ public record FeaturePalmTree(
 	int add_height
 ) implements Feature {
 	public FeaturePalmTree() {
-		this(WoodBlocks.PALM.log, ModBlocks.leaf_palm, (IPlantable) ModBlocks.sapling_palm, 9, 5);
+		this(ModWoodBlocks.PALM.log, ModBlocks.leaf_palm, (IPlantable) ModBlocks.sapling_palm, 9, 5);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, BlockPos pos) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos pos) {
 		final int height = this.min_height + rand.nextInt(this.add_height);
 		final int top_y = pos.y + height;
 

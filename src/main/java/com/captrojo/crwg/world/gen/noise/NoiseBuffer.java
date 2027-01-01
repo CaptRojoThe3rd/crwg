@@ -18,9 +18,7 @@ public final class NoiseBuffer {
 	private int y_pos;
 	private int z_pos;
 
-	public NoiseBuffer(
-		final int w, final int h, final int l, final int x_step, final int y_step, final int z_step
-	) {
+	public NoiseBuffer(int w, int h, int l, int x_step, int y_step, int z_step) {
 		this.array = new float[w * h * l];
 		this.x_size = w;
 		this.y_size = h;
@@ -31,44 +29,44 @@ public final class NoiseBuffer {
 		this.y_inc = w * l;
 	}
 
-	public void add(final int idx, final float val) {
+	public void add(int idx, float val) {
 		this.array[idx] += val;
 	}
 
-	public void set(final int idx, final float val) {
+	public void set(int idx, float val) {
 		this.array[idx] = val;
 	}
 
-	public float get(final int idx) {
+	public float get(int idx) {
 		return this.array[idx];
 	}
 
-	public void fill(final float val) {
+	public void fill(float val) {
 		Arrays.fill(this.array, val);
 	}
 
-	public void setPosAndClear(final int x, final int z) {
+	public void setPosAndClear(int x, int z) {
 		this.x_pos = x;
 		this.y_pos = 0;
 		this.z_pos = z;
 		this.fill(0.0F);
 	}
 
-	public void setPosAndClear(final int x, final int y, final int z) {
+	public void setPosAndClear(int x, int y, int z) {
 		this.x_pos = x;
 		this.y_pos = y;
 		this.z_pos = z;
 		this.fill(0.0F);
 	}
 	
-	public void setPosAndFill(final int x, final int z, final float val) {
+	public void setPosAndFill(int x, int z, float val) {
 		this.x_pos = x;
 		this.y_pos = 0;
 		this.z_pos = z;
 		this.fill(val);
 	}
 
-	public void setPosAndFill(final int x, final int y, final int z, final float val) {
+	public void setPosAndFill(int x, int y, int z, float val) {
 		this.x_pos = x;
 		this.y_pos = y;
 		this.z_pos = z;
@@ -79,15 +77,15 @@ public final class NoiseBuffer {
 		return this.array;
 	}
 
-	public int x_pos(final int ix) {
+	public int x_pos(int ix) {
 		return this.x_pos + ix * this.x_step;
 	}
 
-	public int y_pos(final int iy) {
+	public int y_pos(int iy) {
 		return this.y_pos + iy * this.y_step;
 	}
 
-	public int z_pos(final int iz) {
+	public int z_pos(int iz) {
 		return this.z_pos + iz * this.z_step;
 	}
 }

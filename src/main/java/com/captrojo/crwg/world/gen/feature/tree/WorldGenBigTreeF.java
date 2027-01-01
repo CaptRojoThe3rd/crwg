@@ -15,18 +15,18 @@ public class WorldGenBigTreeF extends WorldGenBigTree implements Feature.WorldGe
 	private Block log_block = Blocks.log;
 	private Block leaf_block = Blocks.leaves;
 
-	public WorldGenBigTreeF(final boolean notify) {
+	public WorldGenBigTreeF(boolean notify) {
 		this(notify, 5, 17);
 	}
 
-	public WorldGenBigTreeF(final boolean notify, final int min_height, final int max_height) {
+	public WorldGenBigTreeF(boolean notify, int min_height, int max_height) {
 		super(notify);
 		this.min_height = min_height;
 		this.heightLimitLimit = max_height - min_height + 1;
 	}
 
 	public WorldGenBigTreeF(
-		final boolean notify, final int min_height, final int max_height, final Block log, final Block leaf
+		boolean notify, int min_height, int max_height, Block log, Block leaf
 	) {
 		this(notify, min_height, max_height);
 		this.log_block = log;
@@ -44,7 +44,7 @@ public class WorldGenBigTreeF extends WorldGenBigTree implements Feature.WorldGe
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, final int x, final int y, final int z) {
+	public boolean generate(World world, Random rand, int x, int y, int z) {
 		if (this.worldObj != null) {
 			return false; /* because for some reason Mojang wrote it this way */
 		}
@@ -55,7 +55,7 @@ public class WorldGenBigTreeF extends WorldGenBigTree implements Feature.WorldGe
 
 	@Override
 	protected void setBlockAndNotifyAdequately(
-		final World world, final int x, final int y, final int z, Block block, int meta
+		World world, int x, int y, int z, Block block, int meta
 	) {
 		if (block == Blocks.log) {
 			block = this.log_block;

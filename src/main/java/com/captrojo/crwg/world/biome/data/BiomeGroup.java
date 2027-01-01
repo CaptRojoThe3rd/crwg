@@ -7,15 +7,13 @@ public class BiomeGroup {
 	BiomeGenBase mountain;
 	BiomeGenBase plateau;
 
-	public BiomeGroup(
-		final BiomeGenBase plains, final BiomeGenBase mountain, final BiomeGenBase plateau
-	) {
+	public BiomeGroup(BiomeGenBase plains, BiomeGenBase mountain, BiomeGenBase plateau) {
 		this.plains = plains;
 		this.mountain = mountain;
 		this.plateau = plateau;
 	}
 
-	public BiomeGenBase getFromLandType(final LandType type) {
+	public BiomeGenBase getFromLandType(LandType type) {
 		switch (type) {
 		default:
 			return this.plains;

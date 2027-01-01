@@ -10,12 +10,12 @@ public abstract class Layer<T, P> {
 
 	protected Layer<P, ?> parent;
 
-	public Layer(final ArrayCaches caches) {
+	public Layer(ArrayCaches caches) {
 		this.caches = caches;
 		this.base_seed = 0L;
 	}
 
-	public Layer(final ArrayCaches caches, final long base_seed) {
+	public Layer(ArrayCaches caches, long base_seed) {
 		this.caches = caches;
 		long tmp = base_seed;
 		tmp *= tmp * 6364136223846793005L + 1442695040888963407L;
@@ -27,21 +27,19 @@ public abstract class Layer<T, P> {
 		this.base_seed = tmp;
 	}
 
-	public Layer(final ArrayCaches caches, final Layer<P, ?> parent) {
+	public Layer(ArrayCaches caches, Layer<P, ?> parent) {
 		this(caches, 0L);
 		this.parent = parent;
 	}
 
-	public Layer(
-		final ArrayCaches caches, final long base_seed, final Layer<P, ?> parent
-	) {
+	public Layer(ArrayCaches caches, long base_seed, Layer<P, ?> parent) {
 		this(caches, base_seed);
 		this.parent = parent;
 	}
 
 	public abstract T generate(int ax, int ay, int aw, int ah);
 
-	public void setWorldSeed(final long world_seed) {
+	public void setWorldSeed(long world_seed) {
 		if (this.parent != null) {
 			this.parent.setWorldSeed(world_seed);
 		}
@@ -54,7 +52,7 @@ public abstract class Layer<T, P> {
 		this.world_seed += this.base_seed;
 	}
 
-	protected final void initChunkSeed(final int x, final int z) {
+	protected final void initChunkSeed(int x, int z) {
 		this.chunk_seed = this.world_seed;
 		this.chunk_seed *= this.chunk_seed * 6364136223846793005L + 1442695040888963407L;
 		this.chunk_seed += x;
@@ -78,19 +76,19 @@ public abstract class Layer<T, P> {
 		return this.chunk_seed;
 	}
 
-	protected final byte randByteQL(final byte bound) {
+	protected final byte randByteQL(byte bound) {
 		return (byte) ((this.chunk_seed >> 48) % (long) bound);
 	}
 
-	protected final int randIntQL(final int bound) {
+	protected final int randIntQL(int bound) {
 		return (int) ((this.chunk_seed >> 24) % (long) bound);
 	}
 
-	protected final long randLongQL(final long bound) {
+	protected final long randLongQL(long bound) {
 		return this.chunk_seed % bound;
 	}
 
-	protected final byte randByte(final byte bound) {
+	protected final byte randByte(byte bound) {
 		byte n = (byte) ((this.chunk_seed >> 48) % (long) bound);
 
 		if (n < 0) {
@@ -102,7 +100,7 @@ public abstract class Layer<T, P> {
 		return n;
 	}
 
-	protected final int randInt(final int bound) {
+	protected final int randInt(int bound) {
 		int n = (int) ((this.chunk_seed >> 24) % (long) bound);
 
 		if (n < 0) {
@@ -114,7 +112,7 @@ public abstract class Layer<T, P> {
 		return n;
 	}
 
-	protected final long randLong(final long bound) {
+	protected final long randLong(long bound) {
 		long n = this.chunk_seed % bound;
 
 		if (n < 0) {
@@ -126,15 +124,15 @@ public abstract class Layer<T, P> {
 		return n;
 	}
 
-	protected final byte selectRand(final byte... bytes) {
+	protected final byte selectRand(byte... bytes) {
 		return bytes[this.randInt(bytes.length)];
 	}
 
-	protected final int selectRand(final int... ints) {
+	protected final int selectRand(int... ints) {
 		return ints[this.randInt(ints.length)];
 	}
 
-	protected final long selectRand(final long... longs) {
+	protected final long selectRand(long... longs) {
 		return longs[this.randInt(longs.length)];
 	}
 
@@ -216,15 +214,15 @@ public abstract class Layer<T, P> {
 		return this.selectRand(n1, n2, n3, n4);
 	}
 
-	protected final byte[] getByteArray(final int size) {
+	protected final byte[] getByteArray(int size) {
 		return this.caches.byte_cache().getArray(size);
 	}
 
-	protected final int[] getIntArray(final int size) {
+	protected final int[] getIntArray(int size) {
 		return this.caches.int_cache().getArray(size);
 	}
 
-	protected final long[] getLongArray(final int size) {
+	protected final long[] getLongArray(int size) {
 		return this.caches.long_cache().getArray(size);
 	}
 }

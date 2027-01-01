@@ -7,13 +7,13 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 
 public class BiomeWasteland extends CRWGBiome {
-	public BiomeWasteland(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeWasteland(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 0;
@@ -25,12 +25,12 @@ public class BiomeWasteland extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		return BlockMetas.gravel;
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		return BlockMetas.gravel;
 	}
 }

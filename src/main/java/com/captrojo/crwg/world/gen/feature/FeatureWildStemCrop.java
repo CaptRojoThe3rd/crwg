@@ -13,7 +13,7 @@ import net.minecraftforge.common.IPlantable;
 @Desugar
 public record FeatureWildStemCrop(IBlockMeta stem, IBlockMeta fruit, int half_rounds) implements Feature {
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		int rounds = Feature.getRounds(rand, this.half_rounds);
 		for (int r = 0; r < rounds; r++) {
 			BlockPos pos = Feature.randNearbyGndedPos(gw, rand, origin);

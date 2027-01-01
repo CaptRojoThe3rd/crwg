@@ -6,18 +6,13 @@ import com.captrojo.crwg.world.gen.data.GConst;
 public final class LayerRareIsland extends Layer<int[], int[]> {
 	private final int chance;
 
-	public LayerRareIsland(
-		final ArrayCaches caches,
-		final long base_seed,
-		final Layer<int[], ?> parent,
-		final int chance
-	) {
+	public LayerRareIsland(ArrayCaches caches, long base_seed, Layer<int[], ?> parent, int chance) {
 		super(caches, base_seed, parent);
 		this.chance = chance;
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

@@ -76,11 +76,7 @@ public enum BiomeTypeCRWG {
 	private BiomeGroup[] biomes_groups;
 
 	BiomeTypeCRWG(
-		final String name,
-		final int simple_temp,
-		final int simple_rain,
-		final int simple_awesome,
-		final WetlandType wetland_type
+		String name, int simple_temp, int simple_rain, int simple_awesome, WetlandType wetland_type
 	) {
 		this.name = name;
 		this.s_temp = simple_temp;
@@ -89,7 +85,7 @@ public enum BiomeTypeCRWG {
 		this.wetland_type = wetland_type;
 	}
 
-	public BiomeGenBase getBiome(final LandType land_type, final int species) {
+	public BiomeGenBase getBiome(LandType land_type, int species) {
 		if (this.biomes_groups == null) {
 			return ModBiomes.ocean;
 		}
@@ -97,7 +93,7 @@ public enum BiomeTypeCRWG {
 		return group.getFromLandType(land_type);
 	}
 
-	public void add(final BiomeGroup group) {
+	public void add(BiomeGroup group) {
 		if (this.biomes_groups == null) {
 			this.biomes_groups = new BiomeGroup[1];
 		} else {
@@ -106,9 +102,7 @@ public enum BiomeTypeCRWG {
 		this.biomes_groups[this.biomes_groups.length - 1] = group;
 	}
 
-	public void addGroupOf(
-		final BiomeGenBase plains, final BiomeGenBase mountains, final BiomeGenBase plateau
-	) {
+	public void addGroupOf(BiomeGenBase plains, BiomeGenBase mountains, BiomeGenBase plateau) {
 		this.add(new BiomeGroup(plains, mountains, plateau));
 	}
 
@@ -118,7 +112,7 @@ public enum BiomeTypeCRWG {
 		return this.name;
 	}
 
-	public static BiomeTypeCRWG next(final BiomeTypeCRWG type) {
+	public static BiomeTypeCRWG next(BiomeTypeCRWG type) {
 		int o = type.ordinal() + 1;
 		return values()[(o >= values().length) ? 1 : o];
 	}

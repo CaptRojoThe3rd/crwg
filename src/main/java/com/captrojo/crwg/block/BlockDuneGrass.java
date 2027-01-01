@@ -6,17 +6,17 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
 public class BlockDuneGrass extends BlockPlant {
-	public BlockDuneGrass(final String name) {
+	public BlockDuneGrass(String name) {
 		super(name);
 	}
 
 	@Override
-	protected boolean canPlaceBlockOn(final Block ground) {
+	protected boolean canPlaceBlockOn(Block ground) {
 		return isValidSoil(ground);
 	}
 
-	static boolean isValidSoil(final Block ground) {
-		SoilType soil_type = SoilBlocks.getSoilTypeFromBlock(ground);
+	static boolean isValidSoil(Block ground) {
+		SoilType soil_type = ModSoilBlocks.getSoilTypeFromBlock(ground);
 		if (soil_type != null) {
 			return true;
 		}

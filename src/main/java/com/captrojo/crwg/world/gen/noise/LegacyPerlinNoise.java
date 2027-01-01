@@ -8,11 +8,11 @@ import java.util.Random;
  * https://rtouti.github.io/graphics/perlin-noise-algorithm
  */
 public class LegacyPerlinNoise {
-	private static final double lerp(final double t, final double a, final double b) {
+	private static final double lerp(double t, double a, double b) {
 		return a + t * (b - a);
 	}
 
-	private static final double fade(final double t) {
+	private static final double fade(double t) {
 		return ((6 * t - 15) * t + 10) * t * t * t;
 	}
 
@@ -24,7 +24,7 @@ public class LegacyPerlinNoise {
 	private final double x_offset;
 	private final double y_offset;
 
-	public LegacyPerlinNoise(final Random rand) {
+	public LegacyPerlinNoise(Random rand) {
 		this.permutations = new int[2048];
 		for (int i = 0; i < 1024; i++) {
 			this.permutations[i] = i;
@@ -43,7 +43,7 @@ public class LegacyPerlinNoise {
 		this.y_offset = rand.nextDouble() * 1024.0;
 	}
 
-	public final double calcPoint(final double x, final double y) {
+	public final double calcPoint(double x, double y) {
 		final int xi = MathHelper.floor_double(x);
 		final int yi = MathHelper.floor_double(y);
 		final int xp = xi & 1023;
@@ -77,12 +77,12 @@ public class LegacyPerlinNoise {
 
 	public final double[] calcArray(
 		double[] array,
-		final int pos_x,
-		final int pos_y,
-		final int width,
-		final int height,
-		final double scale_x,
-		final double scale_y
+		int pos_x,
+		int pos_y,
+		int width,
+		int height,
+		double scale_x,
+		double scale_y
 	) {
 		int size = width * height;
 		if (array == null || array.length < size) {
@@ -108,13 +108,13 @@ public class LegacyPerlinNoise {
 
 	public final double[] calcArray(
 		double[] array,
-		final int pos_x,
-		final int pos_y,
-		final int width,
-		final int height,
-		final double scale_x,
-		final double scale_y,
-		final double[] selector
+		int pos_x,
+		int pos_y,
+		int width,
+		int height,
+		double scale_x,
+		double scale_y,
+		double[] selector
 	) {
 		int size = width * height;
 		if (array == null || array.length < size) {

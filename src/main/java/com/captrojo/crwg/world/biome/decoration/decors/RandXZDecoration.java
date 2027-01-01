@@ -15,11 +15,11 @@ public class RandXZDecoration extends Decoration {
 	private final Decoration.DecoFloatProvider chance;
 
 	public RandXZDecoration(
-		final EventType event_type,
-		final String event_desc,
-		final Decoration.FeatureProvider gen,
-		final Decoration.DecoIntProvider count,
-		final Decoration.DecoFloatProvider chance
+		EventType event_type,
+		String event_desc,
+		Decoration.FeatureProvider gen,
+		Decoration.DecoIntProvider count,
+		Decoration.DecoFloatProvider chance
 	) {
 		super(event_type, event_desc);
 		this.gen = gen;
@@ -28,10 +28,10 @@ public class RandXZDecoration extends Decoration {
 	}
 
 	@Override
-	public void decorate(final GenWorld gw, final Random rand, final DecoCoords dpos) {
-		final BlockPos pos = new BlockPos();
-		final int count = this.count.getInt(gw, rand, dpos);
-		final float chance = this.chance.getFloat(gw, rand, dpos);
+	public void decorate(GenWorld gw, Random rand, DecoCoords dpos) {
+		BlockPos pos = new BlockPos();
+		int count = this.count.getInt(gw, rand, dpos);
+		float chance = this.chance.getFloat(gw, rand, dpos);
 		for (int c = 0; c < count; c++) {
 			if (chance < 1.0F && rand.nextFloat() > chance) {
 				continue;

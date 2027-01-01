@@ -3,16 +3,12 @@ package com.captrojo.crwg.world.gen.layer;
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
 public final class LayerSmoothL extends Layer<long[], long[]> {
-	public LayerSmoothL(
-		final ArrayCaches caches,
-		final long base_seed,
-		final Layer<long[], ?> parent
-	) {
+	public LayerSmoothL(ArrayCaches caches, long base_seed, Layer<long[], ?> parent) {
 		super(caches, base_seed, parent);
 	}
 
 	@Override
-	public long[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public long[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

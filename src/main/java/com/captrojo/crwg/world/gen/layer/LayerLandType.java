@@ -4,14 +4,12 @@ import com.captrojo.crwg.util.cache.ArrayCaches;
 import com.captrojo.crwg.world.gen.data.GConst;
 
 public final class LayerLandType extends Layer<int[], int[]> {
-	public LayerLandType(
-		final ArrayCaches caches, final long base_seed, final Layer<int[], ?> parent
-	) {
+	public LayerLandType(ArrayCaches caches, long base_seed, Layer<int[], ?> parent) {
 		super(caches, base_seed, parent);
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int[] p_arr = this.parent.generate(ax, ay, aw, ah);
 
 		int asize = aw * ah;

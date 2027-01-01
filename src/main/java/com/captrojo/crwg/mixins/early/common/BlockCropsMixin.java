@@ -26,11 +26,11 @@ public abstract class BlockCropsMixin {
 	)
 	private int updateTick_growCropBasedOnSoilFertility(
 		int l,
-		final @Local(index = 1, argsOnly = true) World world,
-		final @Local(index = 2, argsOnly = true) int x,
-		final @Local(index = 3, argsOnly = true) int y,
-		final @Local(index = 4, argsOnly = true) int z,
-		final @Local(index = 5, argsOnly = true) Random rand
+		@Local(index = 1, argsOnly = true) World world,
+		@Local(index = 2, argsOnly = true) int x,
+		@Local(index = 3, argsOnly = true) int y,
+		@Local(index = 4, argsOnly = true) int z,
+		@Local(index = 5, argsOnly = true) Random rand
 	) {
 		Block ground = world.getBlock(x, y - 1, z);
 		float fertility;

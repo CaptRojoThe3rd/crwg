@@ -40,12 +40,12 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	}
 
 	@Override
-	public @Nullable String versionChangeMessage(final String prior_version) {
+	public @Nullable String versionChangeMessage(String prior_version) {
 		return null;
 	}
 
 	@Override
-	public void writeChunkToNBT(final Chunk chunk, final NBTTagCompound nbt) {
+	public void writeChunkToNBT(Chunk chunk, NBTTagCompound nbt) {
 		ChunkCRWG chunk_crwg = (ChunkCRWG) chunk;
 
 		nbt.setIntArray("SurfDataA", chunk_crwg.crwg$getSurfDataMapA());
@@ -53,7 +53,7 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	}
 
 	@Override
-	public void readChunkFromNBT(final Chunk chunk, final NBTTagCompound nbt) {
+	public void readChunkFromNBT(Chunk chunk, NBTTagCompound nbt) {
 		ChunkCRWG chunk_crwg = (ChunkCRWG) chunk;
 
 		int[] map_a = nbt.getIntArray("SurfDataA");
@@ -70,7 +70,7 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	}
 
 	@Override
-	public void cloneChunk(final Chunk from, final Chunk to) {
+	public void cloneChunk(Chunk from, Chunk to) {
 		ChunkCRWG from_crwg = (ChunkCRWG) from;
 		ChunkCRWG to_crwg = (ChunkCRWG) to;
 
@@ -84,9 +84,7 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	}
 
 	@Override
-	public void writeToBuffer(
-		final Chunk chunk, final int subchunk_mask, final boolean force_update, final ByteBuffer buf
-	) {
+	public void writeToBuffer(Chunk chunk, int subchunk_mask, boolean force_update, ByteBuffer buf) {
 		ChunkCRWG chunk_crwg = (ChunkCRWG) chunk;
 
 		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();
@@ -96,9 +94,7 @@ public class ChunkDataMgr implements DataManager.ChunkDataManager, DataManager.P
 	}
 
 	@Override
-	public void readFromBuffer(
-		final Chunk chunk, final int subchunk_mask, final boolean force_update, final ByteBuffer buf
-	) {
+	public void readFromBuffer(Chunk chunk, int subchunk_mask, boolean force_update, ByteBuffer buf) {
 		ChunkCRWG chunk_crwg = (ChunkCRWG) chunk;
 
 		int[] surf_data_map_a = chunk_crwg.crwg$getSurfDataMapA();

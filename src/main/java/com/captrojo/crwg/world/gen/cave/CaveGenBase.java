@@ -15,16 +15,14 @@ public abstract class CaveGenBase {
 	protected int range = 8;
 	protected Random rand = new Random();
 
-	public void initWorld(final World world) {
+	public void initWorld(World world) {
 	}
 
 	public abstract void generate(
 		World world, int r_chunk_x, int r_chunk_z, int chunk_x, int chunk_z, final PreChunkData data
 	);
 
-	public void generateAll(
-		final World world, final int chunk_x, final int chunk_z, final PreChunkData data
-	) {
+	public void generateAll(World world, int chunk_x, int chunk_z, PreChunkData data) {
 		if (!this.use_mapgen) {
 			this.generate(world, chunk_x, chunk_z, chunk_x, chunk_z, data);
 			return;
@@ -45,7 +43,7 @@ public abstract class CaveGenBase {
 		}
 	}
 
-	static boolean isWater(final PreChunkData data, final int cx, final int cy, final int cz) {
+	static boolean isWater(PreChunkData data, int cx, int cy, int cz) {
 		Block block = data.getBlock(cx, cy, cz);
 		return (block == Blocks.flowing_water || block == Blocks.water);
 	}

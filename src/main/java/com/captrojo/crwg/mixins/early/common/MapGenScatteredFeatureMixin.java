@@ -25,8 +25,8 @@ public abstract class MapGenScatteredFeatureMixin {
 		cancellable = true
 	)
 	private void canSpawnStructureAtCoords_allowCRWGBiomes(
-		final int x, final int z,
-		final CallbackInfoReturnable<Boolean> cir,
+		int x, int z,
+		CallbackInfoReturnable<Boolean> cir,
 		int k, int l, int i1, int j1, Random random, BiomeGenBase biomegenbase
 	) {
 		if (biomegenbase instanceof CRWGBiome crwgbiome && crwgbiome.getScatteredFeature() != null) {

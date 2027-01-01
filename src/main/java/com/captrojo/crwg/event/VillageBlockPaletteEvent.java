@@ -30,12 +30,7 @@ public class VillageBlockPaletteEvent extends BiomeEvent {
 	public int new_replace_meta;
 
 	public VillageBlockPaletteEvent(
-		final World world,
-		final BiomeGenBase biome,
-		final Block block,
-		final int meta,
-		final int x1, final int y1, final int z1,
-		final boolean checked
+		World world, BiomeGenBase biome, Block block, int meta, int x1, int y1, int z1, boolean checked
 	) {
 		this(
 			checked ? Operation.SINGLE_BLOCK_CHECKED : Operation.SINGLE_BLOCK,
@@ -44,25 +39,25 @@ public class VillageBlockPaletteEvent extends BiomeEvent {
 	}
 
 	public VillageBlockPaletteEvent(
-		final World world,
-		final BiomeGenBase biome,
-		final Block block,
-		final Block replace_block,
-		final int x1, final int y1, final int z1,
-		final int x2, final int y2, final int z2
+		World world,
+		BiomeGenBase biome,
+		Block block,
+		Block replace_block,
+		int x1, int y1, int z1,
+		int x2, int y2, int z2
 	) {
 		this(Operation.FILL_AREA, world, biome, block, 0, replace_block, x1, y1, z1, x2, y2, z2);
 	}
 
 	private VillageBlockPaletteEvent(
-		final VillageBlockPaletteEvent.Operation operation,
-		final World world,
-		final BiomeGenBase biome,
-		final Block block,
-		final int meta,
-		final Block replace_block,
-		final int x1, final int y1, final int z1,
-		final int x2, final int y2, final int z2
+		VillageBlockPaletteEvent.Operation operation,
+		World world,
+		BiomeGenBase biome,
+		Block block,
+		int meta,
+		Block replace_block,
+		int x1, int y1, int z1,
+		int x2, int y2, int z2
 	) {
 		super(biome);
 		this.operation = operation;
@@ -83,28 +78,28 @@ public class VillageBlockPaletteEvent extends BiomeEvent {
 		this.new_replace_meta = 0;
 	}
 
-	public void changeLogBlock(final IBlockMeta bm) {
+	public void changeLogBlock(IBlockMeta bm) {
 		this.new_meta &= ~0b11;
 		this.new_meta |= bm.meta();
 		this.changeBlock(bm.block());
 	}
 
-	public void changeBlock(final IBlockMeta bm) {
+	public void changeBlock(IBlockMeta bm) {
 		this.changeBlock(bm.block(), bm.meta());
 	}
 
-	public void changeBlock(final Block block, final int meta) {
+	public void changeBlock(Block block, int meta) {
 		this.setResult(Result.DENY);
 		this.new_block = block;
 		this.new_meta = meta;
 	}
 
-	public void changeBlock(final Block block) {
+	public void changeBlock(Block block) {
 		this.setResult(Result.DENY);
 		this.new_block = block;
 	}
 
-	public void changeReplaceBlock(final Block block, final int meta) {
+	public void changeReplaceBlock(Block block, int meta) {
 		this.setResult(Result.DENY);
 		this.new_replace_block = block;
 		this.new_replace_meta = meta;

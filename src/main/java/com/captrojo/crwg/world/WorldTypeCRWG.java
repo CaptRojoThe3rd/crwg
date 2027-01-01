@@ -24,12 +24,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 	iface = "com.cardinalstar.cubicchunks.api.world.ICubicWorldType", modid = "cubicchunks"
 )
 public class WorldTypeCRWG extends WorldType implements ICubicWorldType {
-	public WorldTypeCRWG(final String name) {
+	public WorldTypeCRWG(String name) {
 		super(name);
 	}
 
 	@Override
-	public IChunkProvider getChunkGenerator(final World world, final String gen_optns) {
+	public IChunkProvider getChunkGenerator(World world, String gen_optns) {
 		return new ChunkProviderCRWG(
 			world, world.getSeed(), world.getWorldInfo().isMapFeaturesEnabled(), gen_optns
 		);
@@ -52,25 +52,25 @@ public class WorldTypeCRWG extends WorldType implements ICubicWorldType {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void onCustomizeButton(final Minecraft mc, final GuiCreateWorld gui_create_world) {
+	public void onCustomizeButton(Minecraft mc, GuiCreateWorld gui_create_world) {
 		mc.displayGuiScreen(new GuiCustomizeCRWGWorld(gui_create_world));
 	}
 
 	@Optional.Method(modid = "cubicchunks")
 	@Override
-	public IWorldGenerator createCubeGenerator(final WorldServer world, final IChunkProvider chunk_gen) {
+	public IWorldGenerator createCubeGenerator(WorldServer world, IChunkProvider chunk_gen) {
 		return new CubicWorldGenerator(world, (ChunkProviderCRWG) chunk_gen);
 	}
 
 	@Optional.Method(modid = "cubicchunks")
 	@Override
-	public IntRange getGenerationRange(final World world) {
+	public IntRange getGenerationRange(World world) {
 		return new IntRange(YVals.MIN_Y_LVL, YVals.MAX_Y_LVL + 1);
 	}
 
 	@Optional.Method(modid = "cubicchunks")
 	@Override
-	public boolean hasCubicGeneratorForWorld(final World world) {
+	public boolean hasCubicGeneratorForWorld(World world) {
 		return (world.provider.dimensionId == 0);
 	}
 }

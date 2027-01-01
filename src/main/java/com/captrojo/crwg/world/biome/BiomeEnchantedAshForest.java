@@ -23,7 +23,7 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 	private Feature[] flower_features;
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeEnchantedAshForest(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeEnchantedAshForest(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 
 		this.addFlower(Blocks.red_flower, 1, 3);
@@ -38,7 +38,7 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 3;
@@ -71,7 +71,7 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(10) == 0) {
 			return TreeGens.spruce_tiny;
 		}
@@ -79,7 +79,7 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getFlowerGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(15) == 0) {
 			return FeatureGens.flower_blue_orchid;
 		}
@@ -87,12 +87,12 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		final GenWorld gw = new GenWorldForChunkGen(world);
 		final BlockPos pos = new BlockPos();
 		for (int i = 0; i < 2; i++) {
@@ -106,7 +106,7 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public int getBiomeGrassColor(final int x, final int y, final int z) {
+	public int getBiomeGrassColor(int x, int y, int z) {
 		double d0 = BiomeGenBase.plantNoise.func_151601_a((double) x * 0.0225, (double) z * 0.0225);
 		if (d0 < -0.3) {
 			return 0x69bc8c;

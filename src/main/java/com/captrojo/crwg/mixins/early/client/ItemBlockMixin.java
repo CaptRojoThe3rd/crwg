@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.ModBlocks;
 
 import net.minecraft.block.Block;
@@ -29,15 +30,9 @@ public abstract class ItemBlockMixin {
 		cancellable = true
 	)
 	private void func_150936_a_handleSnowedPlant(
-		final World world,
-		final int x, final int y, final int z,
-		final int side,
-		final EntityPlayer player,
-		final ItemStack stack,
-		
-		final CallbackInfoReturnable<Boolean> cir,
-		
-		final Block block
+		World world, int x, int y, int z, @BlockFace int side, EntityPlayer player, ItemStack stack,
+		CallbackInfoReturnable<Boolean> cir,
+		Block block
 	) {
 		if (((Object) this) == Item.getItemFromBlock(Blocks.snow_layer)) {
 			if (block instanceof BlockBush || block == ModBlocks.snowed_plant) {

@@ -6,12 +6,7 @@ public class LayerRaiseAlways extends Layer<int[], int[]> {
 	protected final int old_type;
 	protected final int new_type;
 
-	public LayerRaiseAlways(
-		final ArrayCaches caches,
-		final Layer<int[], ?> parent,
-		final int old_type,
-		final int new_type
-	) {
+	public LayerRaiseAlways(ArrayCaches caches, Layer<int[], ?> parent, int old_type, int new_type) {
 		super(caches, parent);
 		this.parent = parent;
 		this.old_type = old_type;
@@ -19,7 +14,7 @@ public class LayerRaiseAlways extends Layer<int[], int[]> {
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		int p_ax = ax - 1;
 		int p_ay = ay - 1;
 		int p_aw = aw + 2;

@@ -3,12 +3,12 @@ package com.captrojo.crwg.world.gen.layer;
 import com.captrojo.crwg.util.cache.ArrayCaches;
 
 public final class LayerRandUnbounded extends Layer<int[], int[]> {
-	public LayerRandUnbounded(final ArrayCaches caches, final long base_seed) {
+	public LayerRandUnbounded(ArrayCaches caches, long base_seed) {
 		super(caches, base_seed);
 	}
 
 	@Override
-	public int[] generate(final int ax, final int ay, final int aw, final int ah) {
+	public int[] generate(int ax, int ay, int aw, int ah) {
 		final int asize = aw * ah;
 		int[] array = this.getIntArray(asize);
 

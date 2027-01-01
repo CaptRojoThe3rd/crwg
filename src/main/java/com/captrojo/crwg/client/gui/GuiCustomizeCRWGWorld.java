@@ -33,7 +33,7 @@ public final class GuiCustomizeCRWGWorld extends GuiScreen {
 	private GuiButton btn_biome_type;
 	private GuiButton btn_enable_caves;
 
-	public GuiCustomizeCRWGWorld(final GuiCreateWorld parent_gui) {
+	public GuiCustomizeCRWGWorld(GuiCreateWorld parent_gui) {
 		this.parent_gui = parent_gui;
 		if (parent_gui.field_146334_a == null || parent_gui.field_146334_a.equals("")) {
 			this.options = new ModWorldCustomizationOptns();
@@ -65,7 +65,7 @@ public final class GuiCustomizeCRWGWorld extends GuiScreen {
 	}
 
 	@Override
-	public void drawScreen(final int mouse_x, final int mouse_y, final float partial_ticks) {
+	public void drawScreen(int mouse_x, int mouse_y, float partial_ticks) {
 		this.drawDefaultBackground();
 		super.drawScreen(mouse_x, mouse_y, partial_ticks);
 
@@ -78,7 +78,7 @@ public final class GuiCustomizeCRWGWorld extends GuiScreen {
 	}
 
 	@Override
-	protected void actionPerformed(final GuiButton button) {
+	protected void actionPerformed(GuiButton button) {
 		if (button.id == 0) {
 			this.closeGui();
 			return;

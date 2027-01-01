@@ -23,9 +23,7 @@ public class BiomeTundra extends CRWGBiome {
 	private final WorldGenIceSpike gen_ice_spike = new WorldGenIceSpike();
 	private final WorldGenIcePath gen_ice_path = new WorldGenIcePath(4);
 
-	public BiomeTundra(
-		final BiomeInfo info, final float temperature, final float rainfall, final boolean ice_spikes
-	) {
+	public BiomeTundra(BiomeInfo info, float temperature, float rainfall, boolean ice_spikes) {
 		super(info, temperature, rainfall);
 		this.is_ice_spikes = ice_spikes;
 		this.is_very_snowy = ice_spikes || (temperature < -0.5f);
@@ -35,7 +33,7 @@ public class BiomeTundra extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.grass = 3;
@@ -47,7 +45,7 @@ public class BiomeTundra extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		if (this.is_very_snowy) {
 			return BlockMetas.snow;
 		}
@@ -55,12 +53,12 @@ public class BiomeTundra extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return (rand.nextInt(3) == 0) ? FeatureGens.icy_grass : FeatureGens.icy_short_grass;
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		if (this.is_ice_spikes) {
 			int i, x, z;
 			for (i = 0; i < 3; i++) {

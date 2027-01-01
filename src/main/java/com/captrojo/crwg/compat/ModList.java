@@ -8,7 +8,7 @@ public enum ModList {
 
 	public final String id;
 
-	private ModList(final String id) {
+	private ModList(String id) {
 		this.id = id;
 	}
 

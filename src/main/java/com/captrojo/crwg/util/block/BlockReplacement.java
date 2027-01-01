@@ -6,17 +6,17 @@ public class BlockReplacement {
 	public final IBlockMeta from;
 	public final IBlockMeta to;
 
-	public BlockReplacement(final Block from, final Block to) {
+	public BlockReplacement(Block from, Block to) {
 		this(new ConstBlockMeta(from), new ConstBlockMeta(to));
 	}
 
-	public BlockReplacement(final IBlockMeta from, final IBlockMeta to) {
+	public BlockReplacement(IBlockMeta from, IBlockMeta to) {
 		this.from = from;
 		this.to = to;
 	}
 
 	@Override
-	public boolean equals(final Object o) {
+	public boolean equals(Object o) {
 		if (!(o instanceof BlockReplacement that)) {
 			return false;
 		}

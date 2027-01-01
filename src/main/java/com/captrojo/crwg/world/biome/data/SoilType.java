@@ -4,7 +4,7 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
-import com.captrojo.crwg.block.SoilBlocks;
+import com.captrojo.crwg.block.ModSoilBlocks;
 import com.captrojo.crwg.util.I18nUtil;
 import com.captrojo.crwg.util.block.ConstBlockMeta;
 
@@ -15,25 +15,25 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public enum SoilType {
 	SANDY_LOAM("sandy_loam", 0.55F, 1.2F, true, () -> {
-		return SoilBlocks.SANDY_LOAM;
+		return ModSoilBlocks.SANDY_LOAM;
 	}),
 	SANDY_CLAY("sandy_clay", 0.65F, 1.0F, true, () -> {
-		return SoilBlocks.SANDY_CLAY;
+		return ModSoilBlocks.SANDY_CLAY;
 	}),
 	SANDY_CLAY_LOAM("sandy_clay_loam", 0.9F, 1.1F, false, () -> {
-		return SoilBlocks.SANDY_CLAY_LOAM;
+		return ModSoilBlocks.SANDY_CLAY_LOAM;
 	}),
 	LOAM("loam", 1.25F, 1.0F, false, () -> {
-		return SoilBlocks.LOAM;
+		return ModSoilBlocks.LOAM;
 	}),
 	SILTY_LOAM("silty_loam", 0.95F, 0.8F, false, () -> {
-		return SoilBlocks.SILTY_LOAM;
+		return ModSoilBlocks.SILTY_LOAM;
 	}),
 	SILTY_CLAY_LOAM("silty_clay_loam", 0.9F, 0.75F, false, () -> {
-		return SoilBlocks.SILTY_CLAY_LOAM;
+		return ModSoilBlocks.SILTY_CLAY_LOAM;
 	}),
 	SILTY_CLAY("silty_clay", 0.8F, 0.65F, false, () -> {
-		return SoilBlocks.SILTY_CLAY;
+		return ModSoilBlocks.SILTY_CLAY;
 	}),
 	CLAY_LOAM();
 
@@ -47,7 +47,7 @@ public enum SoilType {
 	private final float fertility;
 	private final float reed_fertility;
 	private final boolean is_desert_like;
-	private final Supplier<SoilBlocks> soil_block_sup;
+	private final Supplier<ModSoilBlocks> soil_block_sup;
 
 	private ConstBlockMeta dirt;
 	private ConstBlockMeta coarse_dirt;
@@ -71,11 +71,11 @@ public enum SoilType {
 	}
 
 	SoilType(
-		final String name,
-		final float fertility,
-		final float reed_fertility,
-		final boolean is_desert_like,
-		final Supplier<SoilBlocks> soil_block_sup
+		String name,
+		float fertility,
+		float reed_fertility,
+		boolean is_desert_like,
+		Supplier<ModSoilBlocks> soil_block_sup
 	) {
 		this.name = name;
 		this.fertility = fertility;
@@ -88,7 +88,7 @@ public enum SoilType {
 		if (this.soil_block_sup == null) {
 			return;
 		}
-		SoilBlocks sb = this.soil_block_sup.get();
+		ModSoilBlocks sb = this.soil_block_sup.get();
 		sb.soil_type = this;
 		this.dirt = new ConstBlockMeta(sb.dirt);
 		this.coarse_dirt = new ConstBlockMeta(sb.coarse_dirt);
@@ -134,7 +134,7 @@ public enum SoilType {
 		return this.farmland;
 	}
 
-	public @Nullable ConstBlockMeta get(final @Nullable SoilIdx idx) {
+	public @Nullable ConstBlockMeta get(@Nullable SoilIdx idx) {
 		if (idx == null) {
 			return null;
 		}

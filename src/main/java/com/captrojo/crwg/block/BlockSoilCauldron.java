@@ -2,6 +2,7 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.item.ModItems;
 import com.captrojo.crwg.main.CRWG;
@@ -22,24 +23,24 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockSoilCauldron extends BlockCauldron {
-	public static boolean hasSoil(final int meta) {
+	public static boolean hasSoil(int meta) {
 		State state = getState(meta);
 		return state == State.DRY_SOIL || state == State.PROCESSING;
 	}
 
-	public static boolean hasWater(final int meta) {
+	public static boolean hasWater(int meta) {
 		return getState(meta) == State.PROCESSING;
 	}
 
-	public static boolean hasProcCompleted(final int meta) {
+	public static boolean hasProcCompleted(int meta) {
 		return getState(meta) == State.COMPLETED;
 	}
 
-	public static State getState(final int meta) {
+	public static State getState(int meta) {
 		return State.values()[meta & 0b11];
 	}
 
-	public static int setState(final int meta, final State state) {
+	public static int setState(int meta, State state) {
 		return (meta & ~0b11) | state.ordinal();
 	}
 
@@ -51,7 +52,7 @@ public class BlockSoilCauldron extends BlockCauldron {
 		return SoilType.values()[t];
 	}
 
-	public static int setSoilType(final int meta, final SoilType type) {
+	public static int setSoilType(int meta, SoilType type) {
 		return (meta & ~0b111100) | ((type == null) ? 0 : type.ordinal() << 2);
 	}
 
@@ -67,7 +68,7 @@ public class BlockSoilCauldron extends BlockCauldron {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		super.registerBlockIcons(reg);
 		this.icon_processing = reg.registerIcon(CRWG.ident("soil_cauldron_processing"));
 		this.icon_completed = reg.registerIcon(CRWG.ident("soil_cauldron_complete"));
@@ -79,9 +80,7 @@ public class BlockSoilCauldron extends BlockCauldron {
 	}
 
 	@Override
-	public void updateTick(
-		final World world, final int x, final int y, final int z, final Random rand
-	) {
+	public void updateTick(World world, int x, int y, int z, Random rand) {
 		int meta = world.getBlockMetadata(x, y, z);
 		if (getState(meta) == State.PROCESSING) {
 			world.setBlockMetadataWithNotify(x, y, z, setState(meta, State.COMPLETED), 2);
@@ -91,11 +90,11 @@ public class BlockSoilCauldron extends BlockCauldron {
 
 	@Override
 	public boolean onBlockActivated(
-		final World world,
-		final int x, final int y, final int z,
-		final EntityPlayer player,
-		final int side,
-		final float sx, final float sy, final float sz
+		World world,
+		int x, int y, int z,
+		EntityPlayer player,
+		@BlockFace int side,
+		float sx, float sy, float sz
 	) {
 		if (world.isRemote) {
 			return true;
@@ -210,7 +209,7 @@ public class BlockSoilCauldron extends BlockCauldron {
 	}
 
 	@Override
-	public void fillWithRain(final World world, final int x, final int y, final int z) {
+	public void fillWithRain(World world, int x, int y, int z) {
 		int meta = world.getBlockMetadata(x, y, z);
 		if (getState(meta) == State.DRY_SOIL) {
 			world.setBlockMetadataWithNotify(x, y, z, setState(meta, State.PROCESSING), 2);
@@ -219,9 +218,7 @@ public class BlockSoilCauldron extends BlockCauldron {
 	}
 
 	@Override
-	public int getComparatorInputOverride(
-		final World world, final int x, final int y, final int z, final int side
-	) {
+	public int getComparatorInputOverride(World world, int x, int y, int z, @BlockFace int side) {
 		return getState(world.getBlockMetadata(x, y, z)).ordinal();
 	}
 

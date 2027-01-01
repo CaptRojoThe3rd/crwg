@@ -21,13 +21,13 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import net.minecraft.init.Blocks;
 
 public class BiomeDesert extends CRWGBiome {
-	public BiomeDesert(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeDesert(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.flowers = 0;
@@ -42,7 +42,7 @@ public class BiomeDesert extends CRWGBiome {
 	}
 
 	@Override
-	public SoilType getSoilType(final BiomeTypeCRWG bt, final int species) {
+	public SoilType getSoilType(BiomeTypeCRWG bt, int species) {
 		SoilType soil_type = super.getSoilType(bt, species);
 		if (soil_type == SoilType.SANDY_CLAY_LOAM) {
 			return SoilType.SANDY_CLAY;
@@ -53,17 +53,17 @@ public class BiomeDesert extends CRWGBiome {
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		return BlockMetas.sand;
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		return BlockMetas.sand;
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextBoolean()) {
 			return FeatureGens.dry_short_grass;
 		}
@@ -74,7 +74,7 @@ public class BiomeDesert extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getBushGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getBushGen(GenWorld gw, Random rand, BlockPos pos) {
 		return FeatureGens.bush_dead;
 	}
 
@@ -84,7 +84,7 @@ public class BiomeDesert extends CRWGBiome {
 	}
 
 	@Override
-	public void modifyVillageBlockPalette(final VillageBlockPaletteEvent event) {
+	public void modifyVillageBlockPalette(VillageBlockPaletteEvent event) {
 		if (event.original_block == Blocks.cobblestone) {
 			event.changeBlock(BlockMetas.sandstone);
 		} else if (event.original_block == Blocks.log) {

@@ -15,7 +15,7 @@ public class BlockDoorCRWG extends BlockDoor {
 	public int flammability = 0;
 	public int fire_spread_speed = 0;
 
-	public BlockDoorCRWG(final String name, final Material material) {
+	public BlockDoorCRWG(String name, Material material) {
 		super(material);
 		this.setBlockName(name);
 
@@ -27,7 +27,7 @@ public class BlockDoorCRWG extends BlockDoor {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public Item getItem(final World world, final int x, final int y, final int z) {
+	public Item getItem(World world, int x, int y, int z) {
 		return Item.getItemFromBlock(this);
 	}
 
@@ -38,21 +38,17 @@ public class BlockDoorCRWG extends BlockDoor {
 	}
 
 	@Override
-	public Item getItemDropped(final int meta, final Random random, final int fortune) {
+	public Item getItemDropped(int meta, Random random, int fortune) {
 		return Item.getItemFromBlock(this);
 	}
 
 	@Override
-	public int getFlammability(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.flammability;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(
-		final IBlockAccess world, final int x, final int y, final int z, final ForgeDirection face
-	) {
+	public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
 		return this.fire_spread_speed;
 	}
 }

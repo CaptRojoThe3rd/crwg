@@ -43,13 +43,13 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 		return this.gen_objs;
 	}
 
-	public void init(final World world, final ModWorldCustomizationOptns optns) {
+	public void init(World world, ModWorldCustomizationOptns optns) {
 		this.optns = optns;
 		this.gen_objs = GenObjects.create(world.getSeed(), optns);
 	}
 
 	@Override
-	public float[] getRainfall(float[] array, final int ax, final int az, final int aw, final int ah) {
+	public float[] getRainfall(float[] array, int ax, int az, int aw, int ah) {
 		int size = aw * ah;
 		if (array == null || array.length < size) {
 			array = new float[size];
@@ -69,7 +69,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 
 	@Override
 	public BiomeGenBase[] getBiomeGenAt(
-		BiomeGenBase[] array, final int ax, final int az, final int aw, final int ah, final boolean use_cache
+		BiomeGenBase[] array, int ax, int az, int aw, int ah, boolean use_cache
 	) {
 		if (array == null || array.length < aw * ah) {
 			array = new BiomeGenBase[aw * ah];
@@ -92,9 +92,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 	}
 
 	@Override
-	public boolean areBiomesViable(
-		final int x, final int z, final int size, final List<BiomeGenBase> biome_list
-	) {
+	public boolean areBiomesViable(int x, int z, int size, List<BiomeGenBase> biome_list) {
 		int ax = x - size;
 		int az = z - size;
 		int ax2 = x + size;
@@ -116,7 +114,7 @@ public class WorldChunkManagerCRWG extends WorldChunkManager {
 
 	@Override
 	public ChunkPosition findBiomePosition(
-		final int x, final int z, final int size, final List<BiomeGenBase> biome_list, final Random rand
+		 int x, int z, int size, List<BiomeGenBase> biome_list, Random rand
 	) {
 		int ax = x - size;
 		int az = z - size;

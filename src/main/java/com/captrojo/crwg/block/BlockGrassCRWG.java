@@ -2,6 +2,7 @@ package com.captrojo.crwg.block;
 
 import java.util.Random;
 
+import com.captrojo.crwg.annotation.BlockFace;
 import com.captrojo.crwg.block.data.SoilBlock;
 import com.captrojo.crwg.client.render.block.BlockRenderIDs;
 import com.captrojo.crwg.world.biome.data.SoilType;
@@ -32,7 +33,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 	@SideOnly(Side.CLIENT) private Block render_hack_outer;
 	@SideOnly(Side.CLIENT) private Block render_hack_item;
 
-	public BlockGrassCRWG(final String name, final Block dirt_block, final SoilType soil_type) {
+	public BlockGrassCRWG(String name, Block dirt_block, SoilType soil_type) {
 		this.dirt_block = dirt_block;
 		this.soil_type = soil_type;
 
@@ -64,9 +65,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(
-		final IBlockAccess world, final int x, final int y, final int z, final int side
-	) {
+	public IIcon getIcon(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 		if (side == 1) {
 			return this.field_149991_b;
 		}
@@ -79,7 +78,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(final IIconRegister reg) {
+	public void registerBlockIcons(IIconRegister reg) {
 		super.registerBlockIcons(reg);
 		this.render_hack_inner = new RenderHackInner(this);
 		this.render_hack_outer = new RenderHackOuter(this);
@@ -91,46 +90,37 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 	}
 
 	@Override
-	public Item getItemDropped(final int meta, final Random random, final int fortune) {
+	public Item getItemDropped(int meta, Random random, int fortune) {
 		return Item.getItemFromBlock(this.dirt_block);
 	}
 
 	@Override
-	public void onPlantGrow(
-		final World world,
-		final int x, final int y, final int z,
-		final int source_x, final int source_y, final int source_z
-	) {
+	public void onPlantGrow(World world, int x, int y, int z, int source_x, int source_y, int source_z) {
 		world.setBlock(x, y, z, this.dirt_block);
 	}
 
 	@Override
 	public boolean canSustainPlant(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final ForgeDirection direction,
-		final IPlantable plantable
+		IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable
 	) {
 		switch (plantable.getPlantType(world, x, y, z)) {
 		case Plains:
 			return true;
 		case Beach:
-			boolean hasWater = (
+			boolean has_water = (
 				world.getBlock(x - 1, y, z).getMaterial() == Material.water
 				|| world.getBlock(x + 1, y, z).getMaterial() == Material.water
 				|| world.getBlock(x, y, z - 1).getMaterial() == Material.water
 				|| world.getBlock(x, y, z + 1).getMaterial() == Material.water
 			);
-			return hasWater;
+			return has_water;
 		default:
 			return super.canSustainPlant(world, x, y, z, direction, plantable);
 		}
 	}
 
 	@Override
-	public void updateTick(
-		final World world, final int x, final int y, final int z, final Random rand
-	) {
+	public void updateTick(World world, int x, int y, int z, Random rand) {
 		if (world.isRemote) {
 			return;
 		}
@@ -143,9 +133,9 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 				int z1 = z + rand.nextInt(3) - 1;
 				if (
 					world.getBlock(x1, y1, z1) == this.dirt_block
-						&& world.getBlockMetadata(x1, y1, z1) == 0
-						&& world.getBlockLightValue(x1, y1 + 1, z1) >= 4
-						&& world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
+					&& world.getBlockMetadata(x1, y1, z1) == 0
+					&& world.getBlockLightValue(x1, y1 + 1, z1) >= 4
+					&& world.getBlockLightOpacity(x1, y1 + 1, z1) <= 2
 				) {
 					world.setBlock(x1, y1, z1, this);
 				}
@@ -154,9 +144,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 	}
 
 	@Override
-	public void func_149853_b(
-		final World world, final Random rand, final int x, final int y, final int z
-	) {
+	public void func_149853_b(World world, Random rand, int x, int y, int z) {
 		int l = 0;
 
 		while (l < 128) {
@@ -196,25 +184,23 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 		return this.soil_type;
 	}
 
-	private static class RenderHackInner extends Block {
+	private static final class RenderHackInner extends Block {
 		private final BlockGrassCRWG parent_block;
 
-		private RenderHackInner(final BlockGrassCRWG parent_block) {
+		private RenderHackInner(BlockGrassCRWG parent_block) {
 			super(parent_block.getMaterial());
 			this.parent_block = parent_block;
 		}
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public IIcon getIcon(final int side, final int meta) {
+		public IIcon getIcon(@BlockFace int side, int meta) {
 			return this.parent_block.getIcon(side, meta);
 		}
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public IIcon getIcon(
-			final IBlockAccess world, final int x, final int y, final int z, final int side
-		) {
+		public IIcon getIcon(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 			if (side == 0) {
 				return this.parent_block.dirt_block.getBlockTextureFromSide(0);
 			}
@@ -227,9 +213,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public boolean shouldSideBeRendered(
-			final IBlockAccess world, final int x, final int y, final int z, final int side
-		) {
+		public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 			if (side == 1) {
 				return false;
 			}
@@ -237,17 +221,17 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 		}
 	}
 
-	private static class RenderHackOuter extends Block {
+	private static final class RenderHackOuter extends Block {
 		private final BlockGrassCRWG parent_block;
 
-		private RenderHackOuter(final BlockGrassCRWG parent_block) {
+		private RenderHackOuter(BlockGrassCRWG parent_block) {
 			super(parent_block.getMaterial());
 			this.parent_block = parent_block;
 		}
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public IIcon getIcon(final int side, final int meta) {
+		public IIcon getIcon(@BlockFace int side, int meta) {
 			if (side == 1) {
 				return this.parent_block.field_149991_b;
 			}
@@ -256,9 +240,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public IIcon getIcon(
-			final IBlockAccess world, final int x, final int y, final int z, final int side
-		) {
+		public IIcon getIcon(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 			if (side == 1) {
 				return this.parent_block.field_149991_b;
 			}
@@ -267,9 +249,7 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public boolean shouldSideBeRendered(
-			final IBlockAccess world, final int x, final int y, final int z, final int side
-		) {
+		public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, @BlockFace int side) {
 			if (side == 0) {
 				return false;
 			}
@@ -293,15 +273,13 @@ public class BlockGrassCRWG extends BlockGrass implements SoilBlock {
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public int getRenderColor(final int meta) {
+		public int getRenderColor(int meta) {
 			return this.parent_block.getRenderColor(meta);
 		}
 
 		@Override
 		@SideOnly(Side.CLIENT)
-		public int colorMultiplier(
-			final IBlockAccess world, final int x, final int y, final int z
-		) {
+		public int colorMultiplier(IBlockAccess world, int x, int y, int z) {
 			return this.parent_block.colorMultiplier(world, x, y, z);
 		}
 	}

@@ -14,7 +14,7 @@ import net.minecraft.world.gen.layer.IntCache;
 public class BiomeMushroomMountains extends BiomeMushroomField {
 	private final GenLayer genlayer_soil;
 
-	public BiomeMushroomMountains(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeMushroomMountains(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall, 1);
 
 		GenLayer layer = new GenLayerRand(100L, 2);
@@ -24,13 +24,13 @@ public class BiomeMushroomMountains extends BiomeMushroomField {
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed) {
+	protected void initWithWorldSeed(long world_seed) {
 		super.initWithWorldSeed(world_seed);
 		this.genlayer_soil.initWorldGenSeed(world_seed);
 	}
 
 	@Override
-	public IBlockMeta getTopBlock(final GenPillarData pdata) {
+	public IBlockMeta getTopBlock(GenPillarData pdata) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a == 0) {
@@ -40,7 +40,7 @@ public class BiomeMushroomMountains extends BiomeMushroomField {
 	}
 
 	@Override
-	public IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	public IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		IntCache.resetIntCache();
 		int a = this.genlayer_soil.getInts(pdata.x(), pdata.z(), 1, 1)[0];
 		if (a == 0) {

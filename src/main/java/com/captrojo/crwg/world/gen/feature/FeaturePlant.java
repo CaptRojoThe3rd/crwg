@@ -13,12 +13,12 @@ import net.minecraft.block.Block;
 
 @Desugar
 public record FeaturePlant(IBlockMeta block, int half_rounds) implements Feature {
-	public FeaturePlant(final Block block, final int half_rounds) {
+	public FeaturePlant(Block block, int half_rounds) {
 		this(new ConstBlockMeta(block), half_rounds);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		int rounds = Feature.getRounds(rand, this.half_rounds);
 		for (int r = 0; r < rounds; r++) {
 			BlockPos pos = Feature.randNearbyGndedPos(gw, rand, origin);

@@ -23,11 +23,11 @@ public class TESnowedPlant extends TileEntity {
 	public TESnowedPlant() {
 	}
 
-	public TESnowedPlant(final Block plant_block) {
+	public TESnowedPlant(Block plant_block) {
 		this.plant_block = plant_block;
 	}
 
-	public void breakBlock(final World world, final boolean drop) {
+	public void breakBlock(World world, boolean drop) {
 		final int x = this.xCoord, y = this.yCoord, z = this.zCoord;
 		if (this.plant_block instanceof BlockDoublePlant) {
 			int meta = world.getBlockMetadata(x, y, z);
@@ -41,7 +41,7 @@ public class TESnowedPlant extends TileEntity {
 		this.meltSnow(world, drop);
 	}
 
-	public void meltSnow(final World world, final boolean drop) {
+	public void meltSnow(World world, boolean drop) {
 		final int x = this.xCoord, y = this.yCoord, z = this.zCoord;
 		int meta = world.getBlockMetadata(x, y, z);
 		if (drop) {
@@ -59,7 +59,7 @@ public class TESnowedPlant extends TileEntity {
 		}
 	}
 
-	public void addSnow(final World world) {
+	public void addSnow(World world) {
 		final int x = this.xCoord, y = this.yCoord, z = this.zCoord;
 		if (this.plant_block instanceof BlockDoublePlant) {
 			int meta = world.getBlockMetadata(x, y, z);
@@ -84,7 +84,7 @@ public class TESnowedPlant extends TileEntity {
 	}
 
 	@Override
-	public void readFromNBT(final NBTTagCompound nbt) {
+	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 		this.plant_block = Block.getBlockById(nbt.getInteger("Block"));
 		if (this.plant_block == null) {
@@ -95,7 +95,7 @@ public class TESnowedPlant extends TileEntity {
 	}
 
 	@Override
-	public void writeToNBT(final NBTTagCompound nbt) {
+	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 		nbt.setInteger("Block", Block.getIdFromBlock(this.plant_block));
 		nbt.setByte("Snow", (byte) this.snow_layers);
@@ -109,7 +109,7 @@ public class TESnowedPlant extends TileEntity {
 	}
 
 	@Override
-	public void onDataPacket(final NetworkManager net, final S35PacketUpdateTileEntity packet) {
+	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
 		this.readFromNBT(packet.func_148857_g());
 	}
 
@@ -118,20 +118,14 @@ public class TESnowedPlant extends TileEntity {
 		return false;
 	}
 
-	public static @Nullable TESnowedPlant get(final IBlockAccess world, final int x, final int y, final int z) {
+	public static @Nullable TESnowedPlant get(IBlockAccess world, int x, int y, int z) {
 		if (world.getTileEntity(x, y, z) instanceof TESnowedPlant te) {
 			return te;
 		}
 		return null;
 	}
 
-	public static void initAt(
-		final World world,
-		final int x, final int y, final int z,
-		final Block block,
-		final int meta,
-		final int snow_level
-	) {
+	public static void initAt(World world, int x, int y, int z, Block block, int meta, int snow_level) {
 		world.setBlock(x, y, z, ModBlocks.snowed_plant, meta, 3);
 		TESnowedPlant te = get(world, x, y, z);
 		if (te != null) {

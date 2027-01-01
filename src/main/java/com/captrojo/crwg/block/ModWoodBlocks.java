@@ -18,7 +18,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemSlab;
 import net.minecraft.item.ItemStack;
 
-public enum WoodBlocks {
+public enum ModWoodBlocks {
 	BALD_CYPRESS("bald_cypress", Sign.BALD_CYPRESS),
 	CEDAR("cedar", Sign.CEDAR),
 	CHROMA_RED("red_chromaticus", Sign.CHROMATICUS_RED),
@@ -48,10 +48,7 @@ public enum WoodBlocks {
 	public BlockSignCRWG sign_standing; /* this one has the item mapped to it */
 	public BlockSignCRWG sign_wall;
 
-	WoodBlocks(
-		final String name,
-		final TESignCRWG.Sign sign
-	) {
+	ModWoodBlocks(String name, TESignCRWG.Sign sign) {
 		this.name = name;
 
 		this.log = (BlockLogCRWG) (new BlockLogCRWG(name + "_log"))
@@ -119,7 +116,7 @@ public enum WoodBlocks {
 		GameRegistry2.registerBlock(this.sign_wall, null, this.sign_wall.getUnlocalizedName());
 	}
 
-	public void addWoodBlocksToList(final List<ItemStack> list) {
+	public void addWoodBlocksToList(List<ItemStack> list) {
 		list.add(new ItemStack(this.log, 1, 0x0));
 		list.add(new ItemStack(this.log, 1, 0x1));
 		list.add(new ItemStack(this.log, 1, 0xc));

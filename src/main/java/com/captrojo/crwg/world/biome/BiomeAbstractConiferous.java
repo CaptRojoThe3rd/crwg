@@ -41,12 +41,7 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeAbstractConiferous(
-		final BiomeInfo info,
-		final float temperature,
-		final float rainfall,
-		final boolean old_growth
-	) {
+	public BiomeAbstractConiferous(BiomeInfo info, float temperature, float rainfall, boolean old_growth) {
 		super(info, temperature, rainfall);
 		this.old_growth = old_growth;
 
@@ -61,7 +56,7 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.boulders = 1;
@@ -97,7 +92,7 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 	}
 
 	@Override
-	protected void initWithWorldSeed(final long world_seed) {
+	protected void initWithWorldSeed(long world_seed) {
 		super.initWithWorldSeed(world_seed);
 		if (this.genlayer_soil != null) {
 			this.genlayer_soil.initWorldGenSeed(world_seed);
@@ -105,7 +100,7 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 	}
 
 	@Override
-	protected IBlockMeta getTopBlock(final GenPillarData pdata) {
+	protected IBlockMeta getTopBlock(GenPillarData pdata) {
 		if (!this.old_growth) {
 			return super.getTopBlock(pdata);
 		}
@@ -117,7 +112,7 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 	}
 
 	@Override
-	protected IBlockMeta getFillerBlock(final GenPillarData pdata, final boolean low) {
+	protected IBlockMeta getFillerBlock(GenPillarData pdata, boolean low) {
 		if (!this.old_growth) {
 			return super.getFillerBlock(pdata, low);
 		}
@@ -132,10 +127,10 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 
 	@Override
-	public abstract Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos);
+	public abstract Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos);
 }

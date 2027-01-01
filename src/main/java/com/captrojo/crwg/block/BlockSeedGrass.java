@@ -8,14 +8,12 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 
 public class BlockSeedGrass extends BlockPlant {
-	public BlockSeedGrass(final String name) {
+	public BlockSeedGrass(String name) {
 		super(name);
 	}
 
 	@Override
-	public ArrayList<ItemStack> getDrops(
-		final World world, final int x, final int y, final int z, final int meta, final int fortune
-	) {
+	public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 		if (world.rand.nextInt(8) != 0) {
 			return ret;

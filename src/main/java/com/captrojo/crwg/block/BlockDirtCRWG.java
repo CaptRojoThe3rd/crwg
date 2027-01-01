@@ -14,9 +14,7 @@ public class BlockDirtCRWG extends BlockCRWG implements SoilBlock {
 	private final SoilType soil_type;
 	public final boolean is_coarse;
 
-	public BlockDirtCRWG(
-		final String name, final Material material, final SoilType soil_type, final boolean is_coarse
-	) {
+	public BlockDirtCRWG(String name, Material material, SoilType soil_type, boolean is_coarse) {
 		super(name, material);
 		this.soil_type = soil_type;
 		this.is_coarse = is_coarse;
@@ -26,20 +24,19 @@ public class BlockDirtCRWG extends BlockCRWG implements SoilBlock {
 
 	@Override
 	public boolean canSustainPlant(
-		final IBlockAccess world,
-		final int x, final int y, final int z,
-		final ForgeDirection direction,
-		final IPlantable plantable
+		IBlockAccess world, int x, int y, int z, ForgeDirection direction, IPlantable plantable
 	) {
 		switch (plantable.getPlantType(world, x, y, z)) {
 		case Plains:
 			return true;
 		case Beach:
-			boolean hasWater = (world.getBlock(x - 1, y, z).getMaterial() == Material.water
+			boolean has_water = (
+				world.getBlock(x - 1, y, z).getMaterial() == Material.water
 				|| world.getBlock(x + 1, y, z).getMaterial() == Material.water
 				|| world.getBlock(x, y, z - 1).getMaterial() == Material.water
-				|| world.getBlock(x, y, z + 1).getMaterial() == Material.water);
-			return hasWater;
+				|| world.getBlock(x, y, z + 1).getMaterial() == Material.water
+			);
+			return has_water;
 		default:
 			return super.canSustainPlant(world, x, y, z, direction, plantable);
 		}

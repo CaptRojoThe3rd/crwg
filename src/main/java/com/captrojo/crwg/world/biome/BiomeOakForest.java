@@ -37,9 +37,7 @@ public class BiomeOakForest extends CRWGBiome {
 	final boolean chaparral;
 	final boolean flower_forest;
 
-	public BiomeOakForest(
-		final BiomeInfo info, final float temperature, final float rainfall, final byte type
-	) {
+	public BiomeOakForest(BiomeInfo info, float temperature, float rainfall, byte type) {
 		super(info, temperature, rainfall);
 		this.type = type;
 
@@ -61,13 +59,13 @@ public class BiomeOakForest extends CRWGBiome {
 		}
 	}
 
-	private FeaturePlant[] getFlowerArray(final GenWorld world, final BlockPos pos) {
+	private FeaturePlant[] getFlowerArray(GenWorld world, BlockPos pos) {
 		int s = world.getSubspeciesVal(pos);
 		return ((s & 1) == 0) ? this.ff_flowers_a : this.ff_flowers_b;
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.boulders = 1;
@@ -133,7 +131,7 @@ public class BiomeOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (this.chaparral) {
 			return (rand.nextInt(10) == 0) ? TreeGens.oak_big : TreeGens.oak;
 		}
@@ -141,7 +139,7 @@ public class BiomeOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getFlowerGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getFlowerGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (this.flower_forest) {
 			FeaturePlant[] flower_arr = this.getFlowerArray(gw, pos);
 			double d = BiomeGenBase.plantNoise.func_151601_a(
@@ -159,7 +157,7 @@ public class BiomeOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(4) == 0) {
 			return this.grass_features.getRandomFeature(rand);
 		}
@@ -170,7 +168,7 @@ public class BiomeOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public void decorate(final World world, final Random rand, final int cx0, final int cz0) {
+	public void decorate(World world, Random rand, int cx0, int cz0) {
 		final GenWorld gw = new GenWorldForChunkGen(world);
 		final BlockPos pos = new BlockPos(cx0 + 8, 0, cz0 + 8);
 		gw.getPutTopHeight(pos);
@@ -187,7 +185,7 @@ public class BiomeOakForest extends CRWGBiome {
 	}
 
 	@Override
-	public void plantFlower(final World world, final Random rand, final int x, final int y, final int z) {
+	public void plantFlower(World world, Random rand, int x, int y, int z) {
 		if (!this.flower_forest) {
 			super.plantFlower(world, rand, x, y, z);
 			return;

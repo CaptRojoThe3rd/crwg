@@ -14,7 +14,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 @Desugar
 public record FeatureShallowPond(Block liquid) implements Feature {
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		for (int i = 0; i < 3; i++) {
 			BlockPos c = Feature.randNearbyPos(gw, rand, origin, 4);
 			for (BlockPos p : BlockPos.getAllInBox(c.offset(-4, -4, -4), c.offset(4, 4, 4))) {

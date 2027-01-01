@@ -13,12 +13,12 @@ import net.minecraft.block.Block;
 
 @Desugar
 public record FeatureWaterlily(Block block, int half_rounds, boolean is_2x2) implements Feature {
-	public FeatureWaterlily(final Block block) {
+	public FeatureWaterlily(Block block) {
 		this(block, 2, block == ModBlocks.small_waterlily);
 	}
 
 	@Override
-	public boolean generate(final GenWorld gw, final Random rand, final BlockPos origin) {
+	public boolean generate(GenWorld gw, Random rand, BlockPos origin) {
 		int rounds = Feature.getRounds(rand, this.half_rounds);
 		for (int r = 0; r < rounds; r++) {
 			BlockPos pos = Feature.randNearbyGndedPos(gw, rand, origin);

@@ -12,7 +12,7 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 
 public class ItemLogCRWG extends ItemBlock {
-	public ItemLogCRWG(final Block block) {
+	public ItemLogCRWG(Block block) {
 		super(block);
 		this.setHasSubtypes(true);
 	}
@@ -20,21 +20,18 @@ public class ItemLogCRWG extends ItemBlock {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void addInformation(
-		final ItemStack stack,
-		final EntityPlayer player,
-		final List<String> list,
-		final boolean advanced_tooltips
+		ItemStack stack, EntityPlayer player, List<String> list, boolean advanced_tooltips
 	) {
 		I18nUtil.addItemDesc(stack, list);
 	}
 
 	@Override
-	public int getMetadata(final int meta) {
+	public int getMetadata(int meta) {
 		return meta;
 	}
 
 	@Override
-	public String getUnlocalizedName(final ItemStack stack) {
+	public String getUnlocalizedName(ItemStack stack) {
 		int meta = stack.getItemDamage() & 0xd;
 
 		switch (meta) {

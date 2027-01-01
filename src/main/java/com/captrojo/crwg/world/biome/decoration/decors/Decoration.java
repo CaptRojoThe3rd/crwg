@@ -22,22 +22,22 @@ import cpw.mods.fml.common.eventhandler.Event.Result;
 
 public abstract class Decoration {
 	public static interface DecoIntProvider extends TriArgIntProvider<GenWorld, Random, DecoCoords> {
-		public static DecoIntProvider createDefaultIfNecessary(final int i, final DecoIntProvider p) {
+		public static DecoIntProvider createDefaultIfNecessary(int i, DecoIntProvider p) {
 			if (p != null) {
 				return p;
 			}
-			return (final GenWorld gw, final Random rand, final DecoCoords dpos) -> {
+			return (GenWorld gw, Random rand, DecoCoords dpos) -> {
 				return i;
 			};
 		}
 	}
 
 	public static interface DecoFloatProvider extends TriArgFloatProvider<GenWorld, Random, DecoCoords> {
-		public static DecoFloatProvider createDefaultIfNecessary(final float f, final DecoFloatProvider p) {
+		public static DecoFloatProvider createDefaultIfNecessary(float f, DecoFloatProvider p) {
 			if (p != null) {
 				return p;
 			}
-			return (final GenWorld gw, final Random rand, final DecoCoords dpos) -> {
+			return (GenWorld gw, Random rand, DecoCoords dpos) -> {
 				return f;
 			};
 		}
@@ -47,11 +47,11 @@ public abstract class Decoration {
 	}
 
 	public static Decoration newRandXZ(
-		final Decorate.EventType type,
-		final String desc,
-		final Decoration.FeatureProvider p_gen,
-		final int count,
-		final float chance,
+		Decorate.EventType type,
+		String desc,
+		Decoration.FeatureProvider p_gen,
+		int count,
+		float chance,
 		Decoration.DecoIntProvider p_count,
 		Decoration.DecoFloatProvider p_chance
 	) {
@@ -61,11 +61,11 @@ public abstract class Decoration {
 	}
 
 	public static Decoration newRandXZGnd(
-		final Decorate.EventType type,
-		final String desc,
-		final Decoration.FeatureProvider p_gen,
-		final int count,
-		final float chance,
+		Decorate.EventType type,
+		String desc,
+		Decoration.FeatureProvider p_gen,
+		int count,
+		float chance,
 		Decoration.DecoIntProvider p_count,
 		Decoration.DecoFloatProvider p_chance
 	) {
@@ -75,11 +75,11 @@ public abstract class Decoration {
 	}
 
 	public static Decoration newRandXZSeafloor(
-		final Decorate.EventType type,
-		final String desc,
-		final Decoration.FeatureProvider p_gen,
-		final int count,
-		final float chance,
+		Decorate.EventType type,
+		String desc,
+		Decoration.FeatureProvider p_gen,
+		int count,
+		float chance,
 		Decoration.DecoIntProvider p_count,
 		Decoration.DecoFloatProvider p_chance
 	) {
@@ -89,11 +89,11 @@ public abstract class Decoration {
 	}
 
 	public static Decoration newRandXYZ(
-		final Decorate.EventType type,
-		final String desc,
-		final Decoration.FeatureProvider p_gen,
-		final int count,
-		final float chance,
+		Decorate.EventType type,
+		String desc,
+		Decoration.FeatureProvider p_gen,
+		int count,
+		float chance,
 		Decoration.DecoIntProvider p_count,
 		Decoration.DecoFloatProvider p_chance
 	) {
@@ -103,23 +103,23 @@ public abstract class Decoration {
 	}
 
 	public static Decoration newOre(
-		final GenerateMinable.EventType type,
-		final String desc,
-		final Feature gen,
-		final HeightProvider height_prov,
-		final int count,
-		final float chance
+		GenerateMinable.EventType type,
+		String desc,
+		Feature gen,
+		HeightProvider height_prov,
+		int count,
+		float chance
 	) {
 		return newOre(type, desc, gen, height_prov, count, chance, null, null);
 	}
 
 	public static Decoration newOre(
-		final GenerateMinable.EventType type,
-		final String desc,
-		final Feature gen,
-		final HeightProvider height_prov,
-		final int count,
-		final float chance,
+		GenerateMinable.EventType type,
+		String desc,
+		Feature gen,
+		HeightProvider height_prov,
+		int count,
+		float chance,
 		Decoration.DecoIntProvider p_count,
 		Decoration.DecoFloatProvider p_chance
 	) {
@@ -131,7 +131,7 @@ public abstract class Decoration {
 	private final Enum<?> event_type;
 	private final String event_desc;
 
-	public Decoration(final Enum<?> event_type, final String event_desc) {
+	public Decoration(Enum<?> event_type, String event_desc) {
 		this.event_type = event_type;
 		this.event_desc = event_desc;
 	}
@@ -139,7 +139,7 @@ public abstract class Decoration {
 	public abstract void decorate(GenWorld GenWorld, Random rand, DecoCoords dpos);
 
 	/* A return value of `true` indiciates decoration can proceed */
-	public boolean preDecoEvent(final GenWorld gw, final Random rand, final DecoCoords dpos) {
+	public boolean preDecoEvent(GenWorld gw, Random rand, DecoCoords dpos) {
 		if (this.event_type instanceof Decorate.EventType) {
 			Event event = new CRWGDecorateEvent(
 				gw,

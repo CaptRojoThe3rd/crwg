@@ -13,12 +13,12 @@ import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 public class BiomeVibrantForest extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeVibrantForest(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeVibrantForest(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.trees = 8;
@@ -36,7 +36,7 @@ public class BiomeVibrantForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextInt(7) == 0) {
 			int s = gw.getSubspeciesVal(pos) & 3;
 			switch (s) {
@@ -59,7 +59,7 @@ public class BiomeVibrantForest extends CRWGBiome {
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		return this.grass_features.getRandomFeature(rand);
 	}
 }

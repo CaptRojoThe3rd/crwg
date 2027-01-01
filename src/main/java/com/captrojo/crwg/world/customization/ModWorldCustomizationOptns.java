@@ -42,7 +42,7 @@ public final class ModWorldCustomizationOptns {
 		return sb.toString();
 	}
 
-	public static ModWorldCustomizationOptns fromString(final String str) {
+	public static ModWorldCustomizationOptns fromString(String str) {
 		ModWorldCustomizationOptns optns = new ModWorldCustomizationOptns();
 
 		if (str == null || str.equals("")) {
@@ -108,9 +108,7 @@ public final class ModWorldCustomizationOptns {
 		return optns;
 	}
 
-	private static ReportedException crash(
-		final String optn_str, final String message, final Throwable cause
-	) {
+	private static ReportedException crash(String optn_str, String message, Throwable cause) {
 		CrashReport report = CrashReport.makeCrashReport(
 			(cause != null) ? new IllegalArgumentException(cause) : new IllegalArgumentException(),
 			"Failed to parse CRWG world customization settings: " + message

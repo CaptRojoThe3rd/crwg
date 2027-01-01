@@ -11,14 +11,14 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomeOasis extends BiomeDesert {
-	public BiomeOasis(final BiomeInfo info, final float temperature, final float rainfall) {
+	public BiomeOasis(BiomeInfo info, float temperature, float rainfall) {
 		super(info, temperature, rainfall);
 		this.waterColorMultiplier = 0xa1fcf0;
 		this.spawnableCreatureList.clear();
 	}
 
 	@Override
-	protected void initDecorators(final long world_seed) {
+	protected void initDecorators(long world_seed) {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		optns.underwater_gravel = 0;
@@ -37,12 +37,12 @@ public class BiomeOasis extends BiomeDesert {
 	}
 
 	@Override
-	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getTreeGen(GenWorld gw, Random rand, BlockPos pos) {
 		return TreeGens.palm;
 	}
 
 	@Override
-	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+	public Feature getGrassGen(GenWorld gw, Random rand, BlockPos pos) {
 		if (rand.nextBoolean()) {
 			return super.getGrassGen(gw, rand, pos);
 		}

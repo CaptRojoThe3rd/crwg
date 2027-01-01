@@ -19,12 +19,12 @@ public class WorldGenSmallSpruceTree extends WorldGenerator implements Feature.W
 	private final Block leaf_block;
 	private final int leaf_meta;
 
-	public WorldGenSmallSpruceTree(final boolean notify, final Block log, final Block leaf) {
+	public WorldGenSmallSpruceTree(boolean notify, Block log, Block leaf) {
 		this(notify, log, 0, leaf, 0);
 	}
 
 	public WorldGenSmallSpruceTree(
-		final boolean notify, final Block log, final int log_meta, final Block leaf, final int leaf_meta
+		boolean notify, Block log, int log_meta, Block leaf, int leaf_meta
 	) {
 		super(notify);
 		this.log_block = log;
@@ -34,7 +34,7 @@ public class WorldGenSmallSpruceTree extends WorldGenerator implements Feature.W
 	}
 
 	@Override
-	public boolean generate(final World world, final Random rand, int x, int y, int z) {
+	public boolean generate(World world, Random rand, int x, int y, int z) {
 		int height = rand.nextInt(4) + 6;
 		int adj = 1 + rand.nextInt(2);
 		int adj_height = height - adj;

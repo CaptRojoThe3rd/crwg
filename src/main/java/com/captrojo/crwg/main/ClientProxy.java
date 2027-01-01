@@ -26,7 +26,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class ClientProxy extends CommonProxy {
 	@Override
-	public void preInit(final FMLPreInitializationEvent event) {
+	public void preInit(FMLPreInitializationEvent event) {
 		super.preInit(event);
 
 		ModConfig.load(new File(CRWG.dir_config + File.separator + "client.cfg"));
@@ -35,7 +35,7 @@ public class ClientProxy extends CommonProxy {
 	}
 
 	@Override
-	public void init(final FMLInitializationEvent event) {
+	public void init(FMLInitializationEvent event) {
 		super.init(event);
 
 		if (ClientConfig.cmd_flight_speed) {
