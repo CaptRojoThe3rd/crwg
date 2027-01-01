@@ -7,6 +7,7 @@ import com.captrojo.crwg.world.biome.decoration.DecoratorOptions;
 import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.feature.Feature;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomeOasis extends BiomeDesert {
@@ -24,9 +25,11 @@ public class BiomeOasis extends BiomeDesert {
 		optns.underwater_sand = 3;
 		optns.underwater_clay = 1;
 
+		optns.grass = 5;
 		optns.grass_chance = 0.5F;
 
 		optns.trees = 2;
+		optns.tree_chance = 0.75F;
 
 		optns.cacti = 5;
 
@@ -36,5 +39,13 @@ public class BiomeOasis extends BiomeDesert {
 	@Override
 	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return TreeGens.palm;
+	}
+
+	@Override
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		if (rand.nextBoolean()) {
+			return super.getGrassGen(gw, rand, pos);
+		}
+		return (rand.nextInt(3) == 0) ? FeatureGens.dune_grass : FeatureGens.dune_short_grass;
 	}
 }

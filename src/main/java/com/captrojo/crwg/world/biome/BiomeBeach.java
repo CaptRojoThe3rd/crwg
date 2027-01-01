@@ -10,13 +10,15 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.GenWorld;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 import com.captrojo.crwg.world.gen.feature.Feature;
+import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomeBeach extends CRWGBiome {
 	static final byte TYPE_STONE = 0;
 	static final byte TYPE_GRAVEL = 1;
 	static final byte TYPE_NORMAL = 2;
-	static final byte TYPE_TROPICAL = 3;
+	static final byte TYPE_WARM = 3;
+	static final byte TYPE_TROPICAL = 4;
 
 	private final byte type;
 
@@ -36,8 +38,13 @@ public class BiomeBeach extends CRWGBiome {
 		DecoratorOptions optns = new DecoratorOptions();
 
 		if (this.type == TYPE_TROPICAL) {
+			optns.grass = 3;
 			optns.trees = 1;
 			optns.tree_chance = 0.75F;
+		} else if (this.type == TYPE_WARM) {
+			optns.grass = 1;
+		} else {
+			optns.grass = 0;
 		}
 
 		this.decorator.setAllOptions(optns);
@@ -62,5 +69,10 @@ public class BiomeBeach extends CRWGBiome {
 	@Override
 	public Feature getTreeGen(final GenWorld gw, final Random rand, final BlockPos pos) {
 		return TreeGens.palm;
+	}
+
+	@Override
+	public Feature getGrassGen(final GenWorld gw, final Random rand, final BlockPos pos) {
+		return (rand.nextInt(3) == 0) ? FeatureGens.dune_grass : FeatureGens.dune_short_grass;
 	}
 }

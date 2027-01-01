@@ -21,6 +21,13 @@ public class Colorizer {
 		return c;
 	}
 
+	public static Colorizer biomeGrassAvg(final int color, final float biome_color_weight) {
+		Colorizer c = new Colorizer(ColorType.BIOME_GRASS_AVERAGED);
+		c.fixed_color = color;
+		c.biome_color_weight = biome_color_weight;
+		return c;
+	}
+
 	public static Colorizer fixed(final int color) {
 		Colorizer c = new Colorizer(ColorType.FIXED);
 		c.fixed_color = color;
@@ -96,11 +103,16 @@ public class Colorizer {
 		default:
 		case BIOME_FOLIAGE:
 			return ColorizerFoliage.getFoliageColorBasic();
-		case BIOME_FOLIAGE_AVERAGED:
+		case BIOME_FOLIAGE_AVERAGED: {
 			int biome_color = ColorizerFoliage.getFoliageColorBasic();
 			return MathUtil.averageColors(biome_color, this.fixed_color, this.biome_color_weight);
+		}
 		case BIOME_GRASS:
 			return ColorizerGrass.getGrassColor(0.5, 1.0);
+		case BIOME_GRASS_AVERAGED: {
+			int biome_color = ColorizerGrass.getGrassColor(0.5, 1.0);
+			return MathUtil.averageColors(biome_color, this.fixed_color, this.biome_color_weight);
+		}
 		case FIXED:
 			return this.fixed_color;
 		}
@@ -112,11 +124,16 @@ public class Colorizer {
 		default:
 		case BIOME_FOLIAGE:
 			return this.getBiomeFoliageColor(world, x, y, z);
-		case BIOME_FOLIAGE_AVERAGED:
+		case BIOME_FOLIAGE_AVERAGED: {
 			int biome_color = this.getBiomeFoliageColor(world, x, y, z);
 			return MathUtil.averageColors(biome_color, this.fixed_color, this.biome_color_weight);
+		}
 		case BIOME_GRASS:
 			return this.getBiomeGrassColor(world, x, y, z);
+		case BIOME_GRASS_AVERAGED: {
+			int biome_color = this.getBiomeGrassColor(world, x, y, z);
+			return MathUtil.averageColors(biome_color, this.fixed_color, this.biome_color_weight);
+		}
 		case FIXED:
 			return this.fixed_color;
 		}

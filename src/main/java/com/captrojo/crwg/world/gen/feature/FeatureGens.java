@@ -28,6 +28,9 @@ public abstract class FeatureGens {
 	public static Feature damp_short_grass;
 	public static Feature damp_grass;
 
+	public static Feature dune_short_grass;
+	public static Feature dune_grass;
+
 	public static Feature dry_short_grass;
 	public static Feature dry_grass;
 	public static Feature dry_tall_grass;
@@ -125,6 +128,9 @@ public abstract class FeatureGens {
 
 		damp_short_grass = new FeaturePlant(ModBlocks.damp_short_grass, 8);
 		damp_grass = new FeaturePlant(ModBlocks.damp_grass, 8);
+
+		dune_short_grass = new FeaturePlant(ModBlocks.dune_short_grass, 8);
+		dune_grass = new FeaturePlant(ModBlocks.dune_grass, 8);
 
 		dry_short_grass = new FeaturePlant(ModBlocks.dry_short_grass, 8);
 		dry_grass = new FeaturePlant(ModBlocks.dry_grass, 8);

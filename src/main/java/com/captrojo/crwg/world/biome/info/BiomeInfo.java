@@ -18,6 +18,7 @@ public class BiomeInfo {
 	public static final BiomeInfo BEACH_FROZEN = (new BiomeInfo(0x005, "frozen_beach", 0xa2a284));
 	public static final BiomeInfo BEACH_GRAVEL = (new BiomeInfo(0x006, "gravel_beach", 0xa3a392));
 	public static final BiomeInfo BEACH = (new BiomeInfo(0x007, "beach", 0xc6c66f));
+	public static final BiomeInfo BEACH_WARM = (new BiomeInfo(0x0f7, "warm_beach", 0xc9c94a));
 	public static final BiomeInfo BEACH_TROPICAL = (new BiomeInfo(0x008, "tropical_beach", 0xe9f46b));
 	public static final BiomeInfo BEACH_STONE = (new BiomeInfo(0x009, "stone_beach", 0x939382));
 

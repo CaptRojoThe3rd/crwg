@@ -314,6 +314,9 @@ tile.dry_tall_grass.name=Dry Tall Grass
 tile.damp_short_grass.name=Damp Short Grass
 tile.damp_grass.name=Damp Grass
 
+tile.dune_short_grass.name=Short Dune Grass
+tile.dune_grass.name=Dune Grass
+
 tile.wheat_grass.name=Wheat Grass
 
 tile.icy_short_grass.name=Icy Short Grass

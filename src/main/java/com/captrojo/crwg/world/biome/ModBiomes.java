@@ -24,6 +24,7 @@ public abstract class ModBiomes {
 	public static CRWGBiome beach_frozen;
 	public static CRWGBiome beach_gravel;
 	public static CRWGBiome beach;
+	public static CRWGBiome beach_warm;
 	public static CRWGBiome beach_tropical;
 	public static CRWGBiome beach_stone;
 
@@ -144,6 +145,7 @@ public abstract class ModBiomes {
 		beach_frozen = new BiomeBeach(BiomeInfo.BEACH_FROZEN, 0.0F, 0.4F, BiomeBeach.TYPE_STONE);
 		beach_gravel = new BiomeBeach(BiomeInfo.BEACH_GRAVEL, 0.2F, 0.4F, BiomeBeach.TYPE_GRAVEL);
 		beach = new BiomeBeach(BiomeInfo.BEACH, 0.8F, 0.4F, BiomeBeach.TYPE_NORMAL);
+		beach_warm = new BiomeBeach(BiomeInfo.BEACH_WARM, 1.0F, 0.4F, BiomeBeach.TYPE_WARM);
 		beach_tropical = new BiomeBeach(BiomeInfo.BEACH_TROPICAL, 1.2F, 0.3F, BiomeBeach.TYPE_TROPICAL);
 		beach_stone = new BiomeBeach(BiomeInfo.BEACH_STONE, 0.8F, 0.4F, BiomeBeach.TYPE_STONE);
 
@@ -265,6 +267,7 @@ public abstract class ModBiomes {
 		add(beach_frozen, Type.BEACH, Type.COLD, Type.SNOWY);
 		add(beach_gravel, Type.BEACH, Type.COLD);
 		add(beach, Type.BEACH);
+		add(beach_warm, Type.BEACH);
 		add(beach_tropical, Type.BEACH, Type.HOT);
 		add(beach_stone, Type.BEACH);
 
@@ -382,7 +385,7 @@ public abstract class ModBiomes {
 			{beach_frozen, beach_frozen, beach_frozen},
 			{beach_gravel, beach_gravel, beach_gravel},
 			{beach, beach, beach},
-			{beach, beach, beach_tropical},
+			{beach_warm, beach_warm, beach_tropical},
 			{beach_tropical, beach_tropical, beach_tropical}
 		};
 	}

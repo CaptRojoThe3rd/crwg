@@ -59,6 +59,9 @@ public abstract class ModBlocks {
 	public static Block damp_short_grass;
 	public static Block damp_grass;
 
+	public static Block dune_short_grass;
+	public static Block dune_grass;
+
 	public static Block wheat_grass;
 
 	public static Block icy_short_grass;
@@ -229,14 +232,14 @@ public abstract class ModBlocks {
 			.setBlockTextureName(CRWG.ident("plants/dry_tall_grass"))
 			.setStepSound(Block.soundTypeGrass);
 
-		damp_short_grass = (new BlockPlant("damp_short_grass"))
+		damp_short_grass = (new BlockSeedGrass("damp_short_grass"))
 			.setColorizer(Colorizer.BIOME_GRASS)
 			.setVariantCount(2)
 			.setShearsRequired()
 			.setSize(0.8F, 0.3F)
 			.setBlockTextureName(CRWG.ident("plants/damp_short_grass"))
 			.setStepSound(Block.soundTypeGrass);
-		damp_grass = (new BlockPlant("damp_grass"))
+		damp_grass = (new BlockSeedGrass("damp_grass"))
 			.setColorizer(Colorizer.BIOME_GRASS)
 			.setVariantCount(2)
 			.setShearsRequired()
@@ -245,8 +248,23 @@ public abstract class ModBlocks {
 			.setBlockTextureName(CRWG.ident("plants/damp_grass"))
 			.setStepSound(Block.soundTypeGrass);
 
-		wheat_grass = (new BlockPlant("wheat_grass"))
-			.setColorizer(Colorizer.BIOME_GRASS)
+		dune_short_grass = (new BlockDuneGrass("dune_short_grass"))
+			.setColorizer(Colorizer.biomeGrassAvg(0xc9cc78, 0.2F))
+			.setVariantCount(2)
+			.setShearsRequired()
+			.setSize(0.8F, 0.3F)
+			.setBlockTextureName(CRWG.ident("plants/dune_short_grass"))
+			.setStepSound(Block.soundTypeGrass);
+		dune_grass = (new BlockDuneGrass("dune_grass"))
+			.setColorizer(Colorizer.biomeGrassAvg(0xc9cc78, 0.2F))
+			.setVariantCount(2)
+			.setShearsRequired()
+			.setSize(0.8F, 0.6F)
+			.setBlockTextureName(CRWG.ident("plants/dune_grass"))
+			.setStepSound(Block.soundTypeGrass);
+
+		wheat_grass = (new BlockSeedGrass("wheat_grass"))
+			.setColorizer(Colorizer.biomeGrassAvg(0xc3ce7d, 0.8F))
 			.setVariantCount(2)
 			.setShearsRequired()
 			.setSize(0.8F, 0.6F)
@@ -427,6 +445,9 @@ public abstract class ModBlocks {
 
 		registerBlock(damp_short_grass);
 		registerBlock(damp_grass);
+
+		registerBlock(dune_short_grass);
+		registerBlock(dune_grass);
 
 		registerBlock(wheat_grass);
 
