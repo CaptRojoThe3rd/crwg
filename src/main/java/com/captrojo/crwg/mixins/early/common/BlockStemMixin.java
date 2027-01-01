@@ -20,7 +20,6 @@ public abstract class BlockStemMixin {
 	private void canPlaceBlockOn_allowGrass(final Block ground, final CallbackInfoReturnable<Boolean> cir) {
 		if (BlockChecks.isGrass(ground) || BlockChecks.isAnyDirt(ground)) {
 			cir.setReturnValue(true);
-			cir.cancel();
 		}
 	}
 }

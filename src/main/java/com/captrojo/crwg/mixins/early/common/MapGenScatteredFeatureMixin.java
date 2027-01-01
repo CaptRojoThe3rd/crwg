@@ -31,7 +31,6 @@ public abstract class MapGenScatteredFeatureMixin {
 	) {
 		if (biomegenbase instanceof CRWGBiome crwgbiome && crwgbiome.getScatteredFeature() != null) {
 			cir.setReturnValue(true);
-			cir.cancel();
 		}
 	}
 }

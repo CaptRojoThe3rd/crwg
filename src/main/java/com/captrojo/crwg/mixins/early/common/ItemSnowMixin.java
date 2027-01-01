@@ -49,6 +49,5 @@ public abstract class ItemSnowMixin {
 		);
 		stack.stackSize--;
 		cir.setReturnValue(true);
-		cir.cancel();
 	}
 }

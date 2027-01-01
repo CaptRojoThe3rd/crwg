@@ -24,7 +24,6 @@ public abstract class WorldProviderMixin {
 				|| wcm.optns().land_mode == LandTypeMode.SINGLE
 			) {
 				cir.setReturnValue(true);
-				cir.cancel();
 			}
 		}
 	}

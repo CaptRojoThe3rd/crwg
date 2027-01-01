@@ -42,7 +42,6 @@ public abstract class ItemBlockMixin {
 		if (((Object) this) == Item.getItemFromBlock(Blocks.snow_layer)) {
 			if (block instanceof BlockBush || block == ModBlocks.snowed_plant) {
 				cir.setReturnValue(true);
-				cir.cancel();
 			}
 		}
 	}

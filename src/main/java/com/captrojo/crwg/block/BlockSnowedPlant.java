@@ -9,8 +9,8 @@ import com.captrojo.crwg.tileentity.TESnowedPlant;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.BlockDoublePlant;
+import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.BlockSnow;
-import net.minecraft.block.BlockStem;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -25,10 +25,13 @@ import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import cpw.mods.fml.common.Optional;
+import jss.notfine.util.IFaceObstructionCheckHelper;
 
-public class BlockSnowedPlant extends BlockSnow implements ITileEntityProvider, IPlantable {
+@Optional.Interface(iface = "jss.notfine.util.IFaceObstructionCheckHelper", modid = "angelica")
+public class BlockSnowedPlant extends BlockSnow implements
+	ITileEntityProvider, IPlantable, IFaceObstructionCheckHelper {
+
 	public BlockSnowedPlant() {
 		this.setBlockName("snowed_plant");
 		this.setCreativeTab(null);
@@ -40,16 +43,8 @@ public class BlockSnowedPlant extends BlockSnow implements ITileEntityProvider, 
 	protected void checkAndDropBlock(final World world, final int x, final int y, final int z) {
 		if (!this.canBlockStay(world, x, y, z)) {
 			this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
-			world.setBlock(x, y, z, getBlockById(0), 0, 2);
+			world.setBlock(x, y, z, Blocks.air, 0, 2);
 		}
-	}
-
-	@Override
-	@SideOnly(Side.CLIENT)
-	public boolean shouldSideBeRendered(
-		final IBlockAccess world, final int x, final int y, final int z, final int side
-	) {
-		return true;
 	}
 
 	@Override
@@ -108,6 +103,8 @@ public class BlockSnowedPlant extends BlockSnow implements ITileEntityProvider, 
 	public boolean canPlaceBlockAt(final World world, final int x, final int y, final int z) {
 		Block below = world.getBlock(x, y - 1, z);
 		if (below == this) {
+			return true;
+		} else if (below instanceof BlockFarmland) {
 			return true;
 		}
 		return super.canPlaceBlockAt(world, x, y, z) && this.canBlockStay(world, x, y, z);
@@ -171,10 +168,33 @@ public class BlockSnowedPlant extends BlockSnow implements ITileEntityProvider, 
 		return world.getBlockMetadata(x, y, z);
 	}
 
+	@Optional.Method(modid = "angelica")
+	@Override
+	public boolean isFaceNonObstructing(
+		final IBlockAccess world,
+		final int x, final int y, final int z,
+		final int side,
+		final double other_min_x, final double other_min_y, final double other_min_z,
+		final double other_max_x, final double other_max_y, final double other_max_z
+	) {
+		if (this.getRenderBlockPass() == 1) {
+			return true;
+		}
+		TESnowedPlant te = TESnowedPlant.get(world, x, y, z);
+		int snow_layers = (te == null) ? 0 : te.snow_layers;
+		switch (side) {
+		case 0:
+			return snow_layers != 8;
+		case 1:
+			return false;
+		default:
+			return other_max_y > ((float) snow_layers * 0.125F);
+		}
+	}
+
 	public static boolean tryPlaceAt(final World world, final int x, final int y, final int z) {
 		Block block = world.getBlock(x, y, z);
-		/* For some reason, stems specifically break the rendering of adjacent blocks. */
-		if (block instanceof BlockBush && !(block instanceof BlockStem)) {
+		if (block instanceof BlockBush) {
 			int meta = world.getBlockMetadata(x, y, z);
 			if (block instanceof BlockDoublePlant) {
 				if (BlockDoublePlant.func_149887_c(meta)) {
