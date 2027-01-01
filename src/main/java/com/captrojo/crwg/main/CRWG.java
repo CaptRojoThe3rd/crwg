@@ -51,9 +51,9 @@ public class CRWG {
 //	public static final String VERSION = "v1.0.0";
 //	public static final String VERSIONS_ACCEPTED = "v1.0.0*";
 //	public static final String VERSION_NAME = "v1.0.0 (Build #0003)";
-//	public static final String VERSION = "X0003";
-//	public static final String VERSIONS_ACCEPTED = "X0003";
-//	public static final String VERSION_NAME = "Build #0003";
+//	public static final String VERSION = "X0004";
+//	public static final String VERSIONS_ACCEPTED = "X0004";
+//	public static final String VERSION_NAME = "Build #0004";
 	public static final String VERSION = GeneratedTags.VERSION;
 	public static final String VERSIONS_ACCEPTED = GeneratedTags.VERSION;
 	public static final String VERSION_NAME = GeneratedTags.VERSION;
