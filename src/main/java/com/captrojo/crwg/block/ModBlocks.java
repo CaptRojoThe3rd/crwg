@@ -349,6 +349,7 @@ public abstract class ModBlocks {
 			.setBlockTextureName(CRWG.ident("plants/large_clover"));
 
 		leaf_pile = (new Block2x2FloorPlant("leaf_pile"))
+			.setCanPlaceAnywhere()
 			.setColorizer(Colorizer.BIOME_FOLIAGE)
 			.setBlockTextureName(CRWG.ident("plants/leaf_pile"));
 

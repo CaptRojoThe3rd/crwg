@@ -10,9 +10,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
-import net.minecraftforge.common.IPlantable;
-import net.minecraftforge.common.util.ForgeDirection;
-
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -47,7 +44,7 @@ public class Item2x2FloorPlant extends ItemBlock {
 		int meta = world.getBlockMetadata(x, y, z);
 
 		if (block != this.field_150939_a) {
-			if (!block.canSustainPlant(world, x, y, z, ForgeDirection.UP, (IPlantable) this.field_150939_a)) {
+			if (!block.canBlockStay(world, x, y, z)) {
 				return false;
 			}
 			y++;
@@ -55,9 +52,8 @@ public class Item2x2FloorPlant extends ItemBlock {
 			block = world.getBlock(x, y, z);
 			if (
 				block != this.field_150939_a
-					&&
-					!block.isReplaceable(world, x, y, z) &&
-					!block.isAir(world, x, y, z)
+				&& !block.isReplaceable(world, x, y, z) 
+				&& !block.isAir(world, x, y, z)
 			) {
 				return false;
 			}
@@ -97,7 +93,15 @@ public class Item2x2FloorPlant extends ItemBlock {
 			}
 		}
 		if (old_meta == meta) {
-			return true;
+			for (int m = 0b0001; m <= 0b1000; m <<= 1) {
+				meta |= m;
+				if (old_meta != meta) {
+					break;
+				}
+			}
+			if (old_meta == meta) {
+				return true;
+			}
 		}
 
 		world.setBlockMetadataWithNotify(x, y, z, meta, 3);

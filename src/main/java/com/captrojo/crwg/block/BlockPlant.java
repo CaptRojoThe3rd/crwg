@@ -37,6 +37,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockPlant extends BlockBush implements IShearable {
 	public final EnumPlantType type;
+	private boolean can_place_anywhere = false;
 
 	protected int variants = 1;
 	private boolean shears_required = false;
@@ -65,6 +66,11 @@ public class BlockPlant extends BlockBush implements IShearable {
 		this.setStepSound(Block.soundTypeGrass);
 
 		this.setSize(0.4F, 0.6F);
+	}
+
+	public BlockPlant setCanPlaceAnywhere() {
+		this.can_place_anywhere = true;
+		return this;
 	}
 
 	public BlockPlant setVariantCount(int variants) {
@@ -179,6 +185,11 @@ public class BlockPlant extends BlockBush implements IShearable {
 				}
 			}
 		}
+	}
+
+	@Override
+	public boolean canBlockStay(World world, int x, int y, int z) {
+		return this.can_place_anywhere || super.canBlockStay(world, x, y, z);
 	}
 
 	@Override
