@@ -23,8 +23,8 @@ public class BiomeRainbowForest extends CRWGBiome {
 	private Feature[] flowers;
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeRainbowForest(BiomeInfo info, float temperature, float rainfall, boolean jungle) {
-		super(info, temperature, rainfall);
+	public BiomeRainbowForest(BiomeInfo info, boolean jungle) {
+		super(info);
 		this.jungle = jungle;
 		this.spawnableCreatureList.add(new SpawnListEntry(EntityChicken.class, 5, 7, 14));
 	}

@@ -9,8 +9,8 @@ import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomePineForest extends BiomeAbstractConiferous {
-	public BiomePineForest(BiomeInfo info, float temperature, float rainfall, boolean old_growth) {
-		super(info, temperature, rainfall, old_growth);
+	public BiomePineForest(BiomeInfo info, boolean old_growth) {
+		super(info, old_growth);
 	}
 
 	@Override

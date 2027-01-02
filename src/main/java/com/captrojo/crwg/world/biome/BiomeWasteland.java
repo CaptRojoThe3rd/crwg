@@ -7,8 +7,8 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 
 public class BiomeWasteland extends CRWGBiome {
-	public BiomeWasteland(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeWasteland(BiomeInfo info) {
+		super(info);
 		this.spawnableCreatureList.clear();
 	}
 

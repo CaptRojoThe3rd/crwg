@@ -16,8 +16,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeSavanna extends CRWGBiome {
-	public BiomeSavanna(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeSavanna(BiomeInfo info) {
+		super(info);
 		this.spawnableCreatureList.add(new BiomeGenBase.SpawnListEntry(EntityHorse.class, 1, 2, 6));
 	}
 

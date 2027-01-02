@@ -37,8 +37,8 @@ public class BiomeOakForest extends CRWGBiome {
 	final boolean chaparral;
 	final boolean flower_forest;
 
-	public BiomeOakForest(BiomeInfo info, float temperature, float rainfall, byte type) {
-		super(info, temperature, rainfall);
+	public BiomeOakForest(BiomeInfo info, byte type) {
+		super(info);
 		this.type = type;
 
 		this.chaparral = (type == CHAPARRAL || type == FLOWER_CHAPARRAL);

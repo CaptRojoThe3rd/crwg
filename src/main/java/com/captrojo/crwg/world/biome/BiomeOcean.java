@@ -6,8 +6,8 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeOcean extends CRWGBiome {
-	public BiomeOcean(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeOcean(BiomeInfo info) {
+		super(info);
 		this.spawnableCreatureList.clear();
 	}
 

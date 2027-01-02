@@ -10,10 +10,8 @@ public class BiomeBog extends BiomeAbstractSwamp {
 	private final int grass_color;
 	private final int foliage_color;
 
-	public BiomeBog(
-		BiomeInfo info, float temperature, float rainfall, int type
-	) {
-		super(info, temperature, rainfall);
+	public BiomeBog(BiomeInfo info, int type) {
+		super(info);
 
 		if (type == 0) {
 			this.grass_color = 0x6a8232;

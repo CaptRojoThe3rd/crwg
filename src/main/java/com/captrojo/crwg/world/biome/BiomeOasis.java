@@ -11,9 +11,8 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 
 public class BiomeOasis extends BiomeDesert {
-	public BiomeOasis(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
-		this.waterColorMultiplier = 0xa1fcf0;
+	public BiomeOasis(BiomeInfo info) {
+		super(info);
 		this.spawnableCreatureList.clear();
 	}
 

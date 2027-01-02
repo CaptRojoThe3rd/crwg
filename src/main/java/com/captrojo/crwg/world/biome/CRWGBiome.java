@@ -88,14 +88,15 @@ public abstract class CRWGBiome extends BiomeGenBase {
 
 	public Decorator decorator;
 
-	public CRWGBiome(BiomeInfo info, float temperature, float rainfall) {
+	public CRWGBiome(BiomeInfo info) {
 		super(checkBiomeID(info));
 		this.info = info;
 		CRWGBiome.BIOMES.add(this);
 
 		this.setBiomeName(info.unlocalized_name);
-		this.setColor(info.color);
-		this.setTemperatureRainfall(temperature, rainfall);
+		this.setColor(info.map_color());
+		this.setTemperatureRainfall(info.temperature(), info.rainfall());
+		this.waterColorMultiplier = info.getWaterColor();
 
 		/* I clear out everything I don't use to save (a tiny amount of) memory. */
 		this.worldGeneratorTrees = null;

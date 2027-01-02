@@ -26,8 +26,8 @@ public class BiomeGrassland extends CRWGBiome {
 
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeGrassland(BiomeInfo info, float temperature, float rainfall, int type) {
-		super(info, temperature, rainfall);
+	public BiomeGrassland(BiomeInfo info, int type) {
+		super(info);
 		this.type = type;
 
 		this.spawnableCreatureList.add(new BiomeGenBase.SpawnListEntry(EntityHorse.class, 5, 2, 6));

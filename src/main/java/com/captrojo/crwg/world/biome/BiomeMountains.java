@@ -22,8 +22,8 @@ public class BiomeMountains extends CRWGBiome {
 	private LegacyPerlinNoise snow_noise;
 	private LegacyPerlinNoise ice_noise;
 
-	public BiomeMountains(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeMountains(BiomeInfo info) {
+		super(info);
 
 		if (temperature <= 0.0F) {
 			this.type = TYPE_FROZEN;

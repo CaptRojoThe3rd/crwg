@@ -22,13 +22,8 @@ public class BiomeBeach extends CRWGBiome {
 
 	private final byte type;
 
-	public BiomeBeach(
-		final BiomeInfo info,
-		final float temperature,
-		final float rainfall,
-		final byte type
-	) {
-		super(info, temperature, rainfall);
+	public BiomeBeach(BiomeInfo info, byte type) {
+		super(info);
 		this.type = type;
 		this.spawnableCreatureList.clear();
 	}

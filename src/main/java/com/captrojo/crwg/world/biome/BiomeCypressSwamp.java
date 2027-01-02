@@ -15,9 +15,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BiomeCypressSwamp extends BiomeAbstractSwamp {
-	public BiomeCypressSwamp(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
-		this.waterColorMultiplier = 0x9ffc4e;
+	public BiomeCypressSwamp(BiomeInfo info) {
+		super(info);
 	}
 
 	@Override

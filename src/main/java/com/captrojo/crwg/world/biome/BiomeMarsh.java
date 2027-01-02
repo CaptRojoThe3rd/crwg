@@ -20,8 +20,8 @@ public class BiomeMarsh extends BiomeAbstractSwamp {
 	private final int grass_color;
 	private final int foliage_color;
 
-	public BiomeMarsh(BiomeInfo info, float temperature, float rainfall, int type) {
-		super(info, temperature, rainfall);
+	public BiomeMarsh(BiomeInfo info, int type) {
+		super(info);
 
 		if (type == 0) {
 			this.grass_color = 0x708440;

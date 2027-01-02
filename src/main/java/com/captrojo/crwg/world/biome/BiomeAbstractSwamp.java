@@ -15,9 +15,8 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 public class BiomeAbstractSwamp extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeAbstractSwamp(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
-		this.waterColorMultiplier = 0xcbfc7b;
+	public BiomeAbstractSwamp(BiomeInfo info) {
+		super(info);
 	}
 
 	@Override

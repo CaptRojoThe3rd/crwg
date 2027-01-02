@@ -23,8 +23,8 @@ public class BiomeEnchantedAshForest extends CRWGBiome {
 	private Feature[] flower_features;
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeEnchantedAshForest(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeEnchantedAshForest(BiomeInfo info) {
+		super(info);
 
 		this.addFlower(Blocks.red_flower, 1, 3);
 		this.addFlower(Blocks.red_flower, 2, 10);

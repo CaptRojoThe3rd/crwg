@@ -16,8 +16,8 @@ import net.minecraft.init.Blocks;
 public class BiomeScrubland extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeScrubland(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeScrubland(BiomeInfo info) {
+		super(info);
 	}
 
 	@Override

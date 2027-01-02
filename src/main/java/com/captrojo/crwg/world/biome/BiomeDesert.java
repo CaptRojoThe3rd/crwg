@@ -21,8 +21,8 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 import net.minecraft.init.Blocks;
 
 public class BiomeDesert extends CRWGBiome {
-	public BiomeDesert(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeDesert(BiomeInfo info) {
+		super(info);
 		this.spawnableCreatureList.clear();
 	}
 

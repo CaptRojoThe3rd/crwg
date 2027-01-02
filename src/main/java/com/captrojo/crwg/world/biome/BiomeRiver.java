@@ -12,8 +12,8 @@ import com.captrojo.crwg.world.gen.feature.FeatureGens;
 public class BiomeRiver extends CRWGBiome {
 	private final boolean swampy;
 
-	public BiomeRiver(BiomeInfo info, float temperature, float rainfall, boolean swampy) {
-		super(info, temperature, rainfall);
+	public BiomeRiver(BiomeInfo info, boolean swampy) {
+		super(info);
 		this.swampy = swampy;
 		this.spawnableCreatureList.clear();
 	}

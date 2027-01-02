@@ -22,11 +22,14 @@ import com.captrojo.crwg.util.i18n.I18nHlpr;
 import com.captrojo.crwg.util.i18n.I18nHlprClient;
 import com.captrojo.crwg.util.i18n.I18nHlprClientDev;
 
+import net.minecraft.world.biome.BiomeGenBase;
+
 import net.minecraftforge.client.ClientCommandHandler;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -59,6 +62,21 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerBlockHandler(new RenderPlant());
 		RenderingRegistry.registerBlockHandler(new RenderSnowedPlant(renderdoubleplant));
 		RenderingRegistry.registerBlockHandler(new RenderSoilCauldron());
+	}
+
+	@Override
+	public void postInit(FMLPostInitializationEvent event) {
+		if (ClientConfig.modern_water_colors) {
+			for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
+				if (biome == null) {
+					continue;
+				} else if (biome.waterColorMultiplier == 0xffffff) {
+					biome.waterColorMultiplier = 0x3f76e4;
+				} else if (biome.waterColorMultiplier == 0xe0ffae) {
+					biome.waterColorMultiplier = 0x617b64;
+				}
+			}
+		}
 	}
 
 	@Override

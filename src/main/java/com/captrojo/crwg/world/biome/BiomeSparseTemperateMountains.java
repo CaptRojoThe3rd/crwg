@@ -28,8 +28,8 @@ public class BiomeSparseTemperateMountains extends CRWGBiome {
 
 	private final GenLayer genlayer_soil;
 
-	public BiomeSparseTemperateMountains(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeSparseTemperateMountains(BiomeInfo info) {
+		super(info);
 
 		GenLayer layer = new GenLayerRand(100L, TOP_BLOCKS.length);
 		layer = GenLayerZoom.magnify(110L, layer, 4);

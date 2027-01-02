@@ -24,13 +24,13 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeJungle extends CRWGBiome {
-	private final byte sparseness;
+	private final int sparseness;
 	
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeJungle(BiomeInfo info, float temperature, float rainfall, int sparseness) {
-		super(info, temperature, rainfall);
-		this.sparseness = (byte) sparseness;
+	public BiomeJungle(BiomeInfo info, int sparseness) {
+		super(info);
+		this.sparseness = sparseness;
 
 		if (sparseness < 1) {
 			this.spawnableMonsterList.add(new BiomeGenBase.SpawnListEntry(EntityOcelot.class, 2, 1, 1));

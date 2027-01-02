@@ -9,12 +9,12 @@ import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class BiomeMushroomField extends CRWGBiome {
-	private final byte mushrooms;
+	private final int mushrooms;
 
-	public BiomeMushroomField(BiomeInfo info, float temperature, float rainfall, int mushrooms) {
-		super(info, temperature, rainfall);
+	public BiomeMushroomField(BiomeInfo info, int mushrooms) {
+		super(info);
 
-		this.mushrooms = (byte) mushrooms;
+		this.mushrooms = mushrooms;
 
 		this.spawnableMonsterList.clear();
 		this.spawnableCreatureList.clear();

@@ -25,10 +25,8 @@ public class BiomeBirchForest extends CRWGBiome {
 
 	private final int type;
 
-	public BiomeBirchForest(
-		BiomeInfo info, float temperature, float rainfall, byte type
-	) {
-		super(info, temperature, rainfall);
+	public BiomeBirchForest(BiomeInfo info, byte type) {
+		super(info);
 		this.type = type;
 
 		if (type == NORMAL || type == OLD_GROWTH) {

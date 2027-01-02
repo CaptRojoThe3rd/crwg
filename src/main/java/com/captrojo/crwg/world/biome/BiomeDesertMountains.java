@@ -13,8 +13,8 @@ import com.captrojo.crwg.world.gen.feature.Feature;
 import com.captrojo.crwg.world.gen.feature.FeatureGens;
 
 public class BiomeDesertMountains extends CRWGBiome {
-	public BiomeDesertMountains(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeDesertMountains(BiomeInfo info) {
+		super(info);
 		this.spawnableCreatureList.clear();
 	}
 

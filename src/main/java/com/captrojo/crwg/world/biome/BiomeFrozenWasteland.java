@@ -6,8 +6,8 @@ import com.captrojo.crwg.world.biome.info.BiomeInfo;
 import com.captrojo.crwg.world.gen.data.GenPillarData;
 
 public class BiomeFrozenWasteland extends BiomeWasteland {
-	public BiomeFrozenWasteland(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeFrozenWasteland(BiomeInfo info) {
+		super(info);
 	}
 
 	@Override

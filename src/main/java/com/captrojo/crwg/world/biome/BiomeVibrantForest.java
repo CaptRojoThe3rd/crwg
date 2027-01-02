@@ -13,8 +13,8 @@ import com.captrojo.crwg.world.gen.feature.tree.TreeGens;
 public class BiomeVibrantForest extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeVibrantForest(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeVibrantForest(BiomeInfo info) {
+		super(info);
 	}
 
 	@Override

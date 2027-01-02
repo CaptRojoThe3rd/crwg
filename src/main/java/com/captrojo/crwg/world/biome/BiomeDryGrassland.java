@@ -6,8 +6,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BiomeDryGrassland extends BiomeGrassland {
-	public BiomeDryGrassland(BiomeInfo info, float temperature, float rainfall, int type) {
-		super(info, temperature, rainfall, type);
+	public BiomeDryGrassland(BiomeInfo info, int type) {
+		super(info, type);
 	}
 
 	@Override

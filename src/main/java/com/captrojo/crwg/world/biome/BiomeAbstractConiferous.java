@@ -41,8 +41,8 @@ public abstract class BiomeAbstractConiferous extends CRWGBiome {
 
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeAbstractConiferous(BiomeInfo info, float temperature, float rainfall, boolean old_growth) {
-		super(info, temperature, rainfall);
+	public BiomeAbstractConiferous(BiomeInfo info, boolean old_growth) {
+		super(info);
 		this.old_growth = old_growth;
 
 		if (old_growth) {

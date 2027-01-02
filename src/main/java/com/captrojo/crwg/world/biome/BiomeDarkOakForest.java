@@ -19,8 +19,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BiomeDarkOakForest extends CRWGBiome {
 	private FeatureGens.WeightedFeatureList grass_features;
 
-	public BiomeDarkOakForest(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall);
+	public BiomeDarkOakForest(BiomeInfo info) {
+		super(info);
 	}
 
 	@Override

@@ -23,10 +23,10 @@ public class BiomeTundra extends CRWGBiome {
 	private final WorldGenIceSpike gen_ice_spike = new WorldGenIceSpike();
 	private final WorldGenIcePath gen_ice_path = new WorldGenIcePath(4);
 
-	public BiomeTundra(BiomeInfo info, float temperature, float rainfall, boolean ice_spikes) {
-		super(info, temperature, rainfall);
+	public BiomeTundra(BiomeInfo info, boolean ice_spikes) {
+		super(info);
 		this.is_ice_spikes = ice_spikes;
-		this.is_very_snowy = ice_spikes || (temperature < -0.5f);
+		this.is_very_snowy = ice_spikes || (info.temperature() < -0.5F);
 
 		this.setEnableSnow();
 		this.spawnableCreatureList.clear();

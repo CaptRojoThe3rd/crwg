@@ -14,8 +14,8 @@ import net.minecraft.world.gen.layer.IntCache;
 public class BiomeMushroomMountains extends BiomeMushroomField {
 	private final GenLayer genlayer_soil;
 
-	public BiomeMushroomMountains(BiomeInfo info, float temperature, float rainfall) {
-		super(info, temperature, rainfall, 1);
+	public BiomeMushroomMountains(BiomeInfo info) {
+		super(info, 1);
 
 		GenLayer layer = new GenLayerRand(100L, 2);
 		layer = GenLayerZoom.magnify(110L, layer, 5);

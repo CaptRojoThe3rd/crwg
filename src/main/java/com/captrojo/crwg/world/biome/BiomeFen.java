@@ -19,8 +19,8 @@ public class BiomeFen extends BiomeAbstractSwamp {
 	private final int grass_color;
 	private final int foliage_color;
 
-	public BiomeFen(BiomeInfo info, float temperature, float rainfall, int type) {
-		super(info, temperature, rainfall);
+	public BiomeFen(BiomeInfo info, int type) {
+		super(info);
 
 		if (type == 0) {
 			this.tree_1 = TreeGens.spruce_tiny;

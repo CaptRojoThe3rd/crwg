@@ -4,6 +4,7 @@ import com.captrojo.crwg.main.CommonGeneralEventHandler;
 import com.captrojo.crwg.util.i18n.I18nHlpr;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public abstract class CommonProxy {
@@ -11,6 +12,9 @@ public abstract class CommonProxy {
 	}
 
 	public void init(FMLInitializationEvent event) {
+	}
+
+	public void postInit(FMLPostInitializationEvent event) {
 	}
 
 	public CommonGeneralEventHandler getGeneralEventHandler() {

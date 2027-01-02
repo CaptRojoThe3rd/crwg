@@ -74,6 +74,7 @@ public class EarlyMixins extends ConfigurableMixins implements IFMLLoadingPlugin
 		this.addMixin(mixins, "common.joke.MapGenVillageMixin");
 
 		if (SIDE == MixinEnvironment.Side.CLIENT) {
+			this.addMixin(mixins, "client.BlockLiquidMixin");
 			this.addMixin(mixins, "client.BlockMyceliumMixin");
 			this.addMixin(mixins, "client.ItemBlockMixin");
 		}
