@@ -2,7 +2,7 @@ package com.captrojo.crwg.item;
 
 import java.util.List;
 
-import com.captrojo.crwg.util.I18nUtil;
+import com.captrojo.crwg.util.i18n.I18nHlpr;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -22,7 +22,7 @@ public class ItemLogCRWG extends ItemBlock {
 	public void addInformation(
 		ItemStack stack, EntityPlayer player, List<String> list, boolean advanced_tooltips
 	) {
-		I18nUtil.addItemDesc(stack, list);
+		I18nHlpr.addItemDesc(stack, list);
 	}
 
 	@Override

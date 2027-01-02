@@ -5,8 +5,8 @@ import java.util.function.Supplier;
 import javax.annotation.Nullable;
 
 import com.captrojo.crwg.block.ModSoilBlocks;
-import com.captrojo.crwg.util.I18nUtil;
 import com.captrojo.crwg.util.block.ConstBlockMeta;
+import com.captrojo.crwg.util.i18n.I18nHlpr;
 
 import net.minecraft.init.Blocks;
 
@@ -158,11 +158,11 @@ public enum SoilType {
 
 	@SideOnly(Side.CLIENT)
 	public String getLocalizedName() {
-		return I18nUtil.get("soil." + this.name + ".name");
+		return I18nHlpr.get("soil." + this.name + ".name");
 	}
 
 	@SideOnly(Side.CLIENT)
 	public String getItemDesc() {
-		return I18nUtil.get("soil." + this.name + ".item_desc");
+		return I18nHlpr.get("soil." + this.name + ".item_desc");
 	}
 }

@@ -1,4 +1,4 @@
-package com.captrojo.crwg.main;
+package com.captrojo.crwg.main.proxy;
 
 import java.io.File;
 
@@ -12,7 +12,15 @@ import com.captrojo.crwg.client.render.block.RenderSoilCauldron;
 import com.captrojo.crwg.client.render.tileentity.RenderTESignCRWG;
 import com.captrojo.crwg.config.ClientConfig;
 import com.captrojo.crwg.config.ModConfig;
+import com.captrojo.crwg.main.CRWG;
+import com.captrojo.crwg.main.ClientGeneralEventHandler;
+import com.captrojo.crwg.main.CommandFlightSpeed;
+import com.captrojo.crwg.main.CommandResetPerformanceInfo;
+import com.captrojo.crwg.main.CommonGeneralEventHandler;
 import com.captrojo.crwg.tileentity.TESignCRWG;
+import com.captrojo.crwg.util.i18n.I18nHlpr;
+import com.captrojo.crwg.util.i18n.I18nHlprClient;
+import com.captrojo.crwg.util.i18n.I18nHlprClientDev;
 
 import net.minecraftforge.client.ClientCommandHandler;
 
@@ -27,8 +35,6 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ClientProxy extends CommonProxy {
 	@Override
 	public void preInit(FMLPreInitializationEvent event) {
-		super.preInit(event);
-
 		ModConfig.load(new File(CRWG.dir_config + File.separator + "client.cfg"));
 		ClientConfig.init();
 		ModConfig.save();
@@ -36,8 +42,6 @@ public class ClientProxy extends CommonProxy {
 
 	@Override
 	public void init(FMLInitializationEvent event) {
-		super.init(event);
-
 		if (ClientConfig.cmd_flight_speed) {
 			ClientCommandHandler.instance.registerCommand(new CommandFlightSpeed());
 		}
@@ -60,5 +64,10 @@ public class ClientProxy extends CommonProxy {
 	@Override
 	public CommonGeneralEventHandler getGeneralEventHandler() {
 		return new ClientGeneralEventHandler();
+	}
+
+	@Override
+	public I18nHlpr getI18nHlpr() {
+		return CRWG.is_dev_environment ? (new I18nHlprClientDev()) : (new I18nHlprClient());
 	}
 }

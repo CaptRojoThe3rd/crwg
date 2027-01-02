@@ -1,19 +1,16 @@
-package com.captrojo.crwg.util;
+package com.captrojo.crwg.util.i18n;
 
 import java.util.List;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.captrojo.crwg.main.CRWG;
 
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 
-public abstract class I18nUtil {
-	@SideOnly(Side.CLIENT)
+public abstract class I18nHlpr {
 	public static void addItemDesc(ItemStack stack, List<String> list) {
 		String key = stack.getUnlocalizedName() + ".desc";
-		String val = I18nUtil.get(key);
+		String val = I18nHlpr.get(key);
 
 		if (key.equals(val)) {
 			return;
@@ -25,21 +22,29 @@ public abstract class I18nUtil {
 		}
 	}
 
-	@SideOnly(Side.CLIENT)
 	public static String get(String key) {
-		return I18n.format(key);
+		return INSTANCE.getI(key);
 	}
 
-	@SideOnly(Side.CLIENT)
 	public static String getf(String key, Object... data) {
-		return I18n.format(key, data);
+		return INSTANCE.getfI(key, data);
 	}
 
 	public static ChatComponentTranslation chat(String key) {
-		return new ChatComponentTranslation(key);
+		return INSTANCE.chatI(key);
 	}
 
 	public static ChatComponentTranslation chatf(String key, Object... data) {
-		return new ChatComponentTranslation(key, data);
+		return INSTANCE.chatfI(key, data);
 	}
+
+	private static final I18nHlpr INSTANCE = CRWG.proxy.getI18nHlpr();
+
+	protected abstract String getI(String key);
+
+	protected abstract String getfI(String key, Object... data);
+
+	protected abstract ChatComponentTranslation chatI(String key);
+
+	protected abstract ChatComponentTranslation chatfI(String key, Object... data);
 }

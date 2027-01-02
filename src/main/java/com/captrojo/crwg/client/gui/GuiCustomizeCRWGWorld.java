@@ -1,6 +1,6 @@
 package com.captrojo.crwg.client.gui;
 
-import com.captrojo.crwg.util.I18nUtil;
+import com.captrojo.crwg.util.i18n.I18nHlpr;
 import com.captrojo.crwg.world.biome.data.BiomeTypeCRWG;
 import com.captrojo.crwg.world.biome.data.LandType;
 import com.captrojo.crwg.world.customization.BiomeTypeMode;
@@ -40,11 +40,11 @@ public final class GuiCustomizeCRWGWorld extends GuiScreen {
 		} else {
 			this.options = ModWorldCustomizationOptns.fromString(parent_gui.field_146334_a);
 		}
-		this.lbl_land_mode = I18nUtil.get("gui.landTypeMode");
-		this.lbl_land_type = I18nUtil.get("gui.landType");
-		this.lbl_biome_mode = I18nUtil.get("gui.biomeTypeMode");
-		this.lbl_biome_type = I18nUtil.get("gui.biomeType");
-		this.lbl_enable_caves = I18nUtil.get("gui.enableCaves");
+		this.lbl_land_mode = I18nHlpr.get("gui.landTypeMode");
+		this.lbl_land_type = I18nHlpr.get("gui.landType");
+		this.lbl_biome_mode = I18nHlpr.get("gui.biomeTypeMode");
+		this.lbl_biome_type = I18nHlpr.get("gui.biomeType");
+		this.lbl_enable_caves = I18nHlpr.get("gui.enableCaves");
 	}
 
 	private void closeGui() {
@@ -53,13 +53,13 @@ public final class GuiCustomizeCRWGWorld extends GuiScreen {
 	}
 
 	private void updateButtons() {
-		this.btn_land_mode.displayString = I18nUtil.get(this.options.land_mode.i18n_key);
+		this.btn_land_mode.displayString = I18nHlpr.get(this.options.land_mode.i18n_key);
 		this.btn_land_type.enabled = this.options.land_mode == LandTypeMode.SINGLE;
 		this.btn_land_type.displayString = this.options.land_type.getLocalizedName();
-		this.btn_biome_mode.displayString = I18nUtil.get(this.options.biome_mode.i18n_key);
+		this.btn_biome_mode.displayString = I18nHlpr.get(this.options.biome_mode.i18n_key);
 		this.btn_biome_type.enabled = this.options.biome_mode == BiomeTypeMode.SINGLE;
 		this.btn_biome_type.displayString = this.options.biome_type.getLocalizedName();
-		this.btn_enable_caves.displayString = I18nUtil.get(
+		this.btn_enable_caves.displayString = I18nHlpr.get(
 			this.options.enable_caves ? "options.on" : "options.off"
 		);
 	}
@@ -106,7 +106,7 @@ public final class GuiCustomizeCRWGWorld extends GuiScreen {
 
 		this.buttonList.add(
 			new GuiButton(
-				0, this.width / 2 - 50, this.height / 2 + 50, 100, 20, I18nUtil.get("gui.done")
+				0, this.width / 2 - 50, this.height / 2 + 50, 100, 20, I18nHlpr.get("gui.done")
 			)
 		);
 		this.buttonList.add(this.btn_land_mode);

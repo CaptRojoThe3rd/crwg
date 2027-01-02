@@ -2,7 +2,7 @@ package com.captrojo.crwg.world.biome.info;
 
 import java.util.ArrayList;
 
-import com.captrojo.crwg.util.I18nUtil;
+import com.captrojo.crwg.util.i18n.I18nHlpr;
 
 public class BiomeInfo {
 	private static final ArrayList<BiomeInfo> INFO_LIST = new ArrayList<>();
@@ -163,6 +163,6 @@ public class BiomeInfo {
 	}
 
 	public String getLocalizedName() {
-		return I18nUtil.get("biome." + this.unlocalized_name + ".name");
+		return I18nHlpr.get("biome." + this.unlocalized_name + ".name");
 	}
 }

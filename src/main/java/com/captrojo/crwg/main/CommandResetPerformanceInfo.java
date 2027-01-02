@@ -3,6 +3,10 @@ package com.captrojo.crwg.main;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+@SideOnly(Side.CLIENT)
 public class CommandResetPerformanceInfo extends CommandBase {
 	@Override
 	public int getRequiredPermissionLevel() {

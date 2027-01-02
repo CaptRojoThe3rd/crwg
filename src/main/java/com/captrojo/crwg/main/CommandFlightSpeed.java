@@ -3,16 +3,17 @@ package com.captrojo.crwg.main;
 import java.util.ArrayList;
 import java.util.List;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.entity.player.EntityPlayer;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+@SideOnly(Side.CLIENT)
 public class CommandFlightSpeed extends CommandBase {
-	@SideOnly(Side.CLIENT)
 	public void setFS(float speed) {
 		Minecraft.getMinecraft().thePlayer.capabilities.setFlySpeed(speed);
 	}
